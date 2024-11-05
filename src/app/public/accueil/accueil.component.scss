@@ -1,0 +1,49 @@
+.article_wrapper {
+
+    .image_wrapper {
+        img {
+            width: 100%;
+        }
+
+        border-radius: 5%;
+        overflow: hidden;
+        position: relative;
+
+        p-button {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+    }
+
+    .content_wrapper {
+
+
+        .prix {
+            span {
+                font-size: 1rem;
+            }
+        }
+    }
+}
+
+.btn_add1 {
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.fcfa {
+    font-size: 0.8rem;
+}
+
+.gauche {
+    // background: #e2b48d;
+    // color: black;
+}
+.droite {
+    background: #e5e5e5;
+    // color: black;
+}

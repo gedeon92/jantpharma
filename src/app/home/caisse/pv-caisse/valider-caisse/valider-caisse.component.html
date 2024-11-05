@@ -1,0 +1,233 @@
+<div class="modal-header" data-bs-theme="ligth" style="background-color: #f5f5f5;">
+    <h1 class="modal-title fs-5">Valider PV Caisse n° {{caisse_pv_caisse_to_edit.id_pv_caisse}} </h1>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body" style="background-color: #f5f5f5;">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-center">
+                <ng-container *ngIf="api.current_entreprise.nom_entreprise_donneur_ordre">
+                    <img [src]="api.files_base_url+api.current_entreprise.logo_entreprise_donneur_ordre"
+                        style="height: 50px;">
+                </ng-container>
+                <ng-container *ngIf="!api.current_entreprise.nom_entreprise_donneur_ordre">
+                    <img [src]="api.files_base_url+api.current_entreprise.logo_entreprise" style="height: 50px;">
+                </ng-container>
+            </div>
+            <br>
+            <h2 class="text-center border border-dark border-3">PV DE CAISSE
+                {{caisse_pv_caisse_to_edit?.date_heure|date:"dd-MM-YYYY"}}
+            </h2>
+            <br>
+            <table class="table table-bordered border-dark text-center">
+                <thead>
+                    <tr>
+                        <td class="modele1">Mode de paiement</td>
+                        <td class="modele1">Valeur nominale</td>
+                        <td class="modele1">Nombre </td>
+                        <td class="modele1">Total</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (mode_payment of modes_payments; track $index) {
+                    @for (item of mode_payment.items; track $index) {
+                    @switch (mode_payment.type) {
+                    @case ("Billets") {
+                    <tr>
+                        @if (item === mode_payment.items[0]) {
+                        <td [attr.rowspan]="mode_payment.items.length"
+                            style="vertical-align: middle;padding-right: 8px;">
+                            {{mode_payment.type}}</td>
+                        }
+                        <td><span>{{api.formatNumber(item.value)}}</span></td>
+                        <td>
+                            {{item.nombre}}
+                        </td>
+                        <td>
+                            {{api.formatNumber(item.total)}}
+                        </td>
+                    </tr>
+                    @if (item === mode_payment.items[mode_payment.items.length - 1]) {
+                    <tr>
+                        <td colspan="3" class="text-end">
+                            <b>
+                                Sous
+                                total
+                                billets XOF
+                            </b>
+                        </td>
+                        <td>
+                            <b>
+                                {{api.formatNumber(caisse_pv_caisse_to_edit.sous_total_billet)}}
+                            </b>
+                        </td>
+                    </tr>
+                    }
+                    }
+                    @case ("Pièces") {
+                    <tr class="mb-3">
+                        @if (item === mode_payment.items[0]) {
+                        <td [attr.rowspan]="mode_payment.items.length"
+                            style="vertical-align: middle;padding-right: 8px;">
+                            {{mode_payment.type}}</td>
+                        }
+                        <td><span>{{api.formatNumber(item.value)}}</span></td>
+                        <td>
+                            {{item.nombre}}
+                        </td>
+                        <td>
+                            {{item.total}}
+                            <!-- {{api.formatNumber(item.total)}} -->
+                        </td>
+                    </tr>
+                    @if (item === mode_payment.items[mode_payment.items.length - 1]) {
+                    <tr>
+                        <td colspan="3" class="text-end">
+                            <b>
+                                Sous
+                                total
+                                pièces XOF
+                            </b>
+                        </td>
+                        <td>
+                            <b>
+                                {{api.formatNumber(caisse_pv_caisse_to_edit.sous_total_piece)}}
+                            </b>
+                        </td>
+                    </tr>
+                    <!--total en caisse reel-->
+                    <tr>
+                        <td colspan="3" class="text-end">
+                            <b>
+                                Total en
+                                caisse
+                                XOF réel
+                            </b>
+                        </td>
+                        <td>
+                            <b>
+                                {{api.formatNumber(caisse_pv_caisse_to_edit.total_en_caisse_reel)}}
+                            </b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="text-end">
+                            <b>
+                                Solde
+                                livre
+                                de
+                                caisse
+                                (Théorique)
+                            </b>
+                        </td>
+                        <td>
+                            <b>
+                                {{caisse_pv_caisse_to_edit.solde_en_caisse_theorique}}
+                            </b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="text-end">
+                            <b>
+                                Ecart + OU -
+                            </b>
+                        </td>
+                        <td>
+                            <b>
+                                {{caisse_pv_caisse_to_edit.ecart}}
+                            </b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="text-end">
+                            <b>
+                                État de la caisse
+                            </b>
+                        </td>
+                        <td>
+                            <span class="badge"
+                                [ngClass]="{ 'bg-success': caisse_pv_caisse_to_edit.id_etat_pv_caisse == 3, 'bg-secondary': caisse_pv_caisse_to_edit.id_etat_pv_caisse == 1, 'bg-danger': caisse_pv_caisse_to_edit.id_etat_pv_caisse == 2,  }">
+                                {{caisse_pv_caisse_to_edit.id_etat_pv_caisse == 3 ? 'Conforme' :
+                                caisse_pv_caisse_to_edit.id_etat_pv_caisse == 2 ? 'Non conforme' :
+                                caisse_pv_caisse_to_edit.id_etat_pv_caisse == 1 ?
+                                'En attente' : '...'}}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="text-end">
+                            <b>
+                                Commentaire
+                            </b>
+                        </td>
+                        <td>
+                            <b>
+                                {{caisse_pv_caisse_to_edit?.commentaire || '-'}}
+                            </b>
+                        </td>
+                    </tr>
+                    }
+                    }
+                    @case ("Électroniques") {
+                    <tr>
+                        @if (item === mode_payment.items[0]) {
+                        <td [attr.rowspan]="mode_payment.items.length"
+                            style="vertical-align: middle;padding-right: 8px;">
+                            {{mode_payment.type}}</td>
+                        }
+                        <td><span>{{item.value}}</span></td>
+                        <td>
+                            {{api.formatNumber(item.nombre)}}
+                        </td>
+                        <td>
+                            {{api.formatNumber(item.total)}}
+                        </td>
+                    </tr>
+                    @if (item === mode_payment.items[mode_payment.items.length - 1]) {
+                    <tr>
+                        <td colspan="3" class="text-end">
+                            <b>
+                                Sous
+                                total
+                                électronique
+                            </b>
+                        </td>
+                        <td>
+                            <b>
+                                {{api.formatNumber(caisse_pv_caisse_to_edit.sous_total_electronique)}}
+                            </b>
+                        </td>
+                    </tr>
+                    <tr class="mt-3">
+                        <td colspan="3" class="text-end">
+                            <b>
+                                Total
+                            </b>
+                        </td>
+                        <td>
+                            <b>
+                                {{api.formatNumber(caisse_pv_caisse_to_edit.total)}}
+                            </b>
+                        </td>
+                    </tr>
+                    }
+                    }
+                    }
+                    }
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_caisse_pv_caisse ||
+    loading_get_details_edit_caisse_pv_caisse_form || caisse_pv_caisse_to_edit.valider == 1"
+            (click)="onSubmit_edit_fiche_pv_caisse()">
+            {{ loading_edit_caisse_pv_caisse ? "En cours ..." : "Valider" }}
+        </button>
+        <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_caisse_pv_caisse()">
+            Vider
+        </button>
+        <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+    </div>

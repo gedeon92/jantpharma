@@ -1,0 +1,844 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
+import { JwtHelperService } from '@auth0/angular-jwt';
+import moment from 'moment';
+import 'moment/locale/fr';
+import Swal from 'sweetalert2';
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ApiService {
+  local_storage_prefixe = "bi.jant.tech.";
+  taf_base_url = "https://bi.jant.tech/taf/";
+  files_base_url = "https://bi.jant.tech/logo/";
+  network: any = {
+    token: undefined,
+    status: true,
+    message: "Aucun probléme détecté",
+  }
+  token: any = {
+    token_key: null,
+    token_decoded: null,
+    user_connected: null,
+    is_expired: null,
+    date_expiration: null
+  }
+  menu: any[] = []
+  les_utilisateurs: any[] = []
+  mode: any = {
+    status: true// true = online et false = offline
+  }
+  /*
+  1 admin
+  2 ...
+  */
+  full_menu: any[] = [
+    {
+      menu_header: "Commerciale",
+      items: [
+        {
+          text: "Articles",
+          path: "/home/facturation/article",
+          icone: "bi bi-box-seam",
+          privileges: [1, 5, 6],
+          items: []
+        },
+        {
+          text: "Clients",
+          path: "/home/facturation/client",
+          icone: "bi bi-people",
+          privileges: [1, 5, 6],
+          items: []
+        },
+        // {
+        //   text: "Comptes",
+        //   path: "/home/facturation/compte",
+        //   icone: "bi bi-person-circle",
+        //   privileges: [1, 5, 6],
+        //   items: []
+        // },
+        {
+          text: "Achats",
+          path: "/home/facturation/approvisionnement",
+          icone: "bi bi-box-arrow-in-down",
+          privileges: [1, 5],
+          items: []
+        },
+        {
+          text: "Inventaire",
+          path: "/home/facturation/controle",
+          icone: "bi bi-lock",
+          privileges: [1],
+          items: []
+        },
+        // {
+        //   text: "Transfert",
+        //   path: "/home/facturation/transfert",
+        //   icone: "bi bi-graph-up-arrow",
+        //   privileges: [1, 5],
+        //   items: []
+        // },
+        {
+          text: "Mouvement de stock",
+          path: "/home/facturation/stock",
+          icone: "bi bi-shop",
+          privileges: [1, 5, 6],
+          items: []
+        },
+        {
+          text: "Vente",
+          path: "/home/facturation/vente",
+          icone: "bi bi-cart",
+          privileges: [1, 5, 6, 7],
+          items: []
+        },
+      ]
+    },
+    {
+      menu_header: "Comptabilité",
+      items: [
+        // {
+        //   text: "Tableau de bord",
+        //   path: "/home/comptabilite/dashboard",
+        //   icone: "bi bi-speedometer2",
+        //   privileges: [],
+        //   items: []
+        // },
+        {
+          text: "Chèque",
+          path: "/home/comptabilite/cheque",
+          icone: "bi bi-wallet2",
+          privileges: [1],
+          items: []
+        },
+      ]
+    },
+    {
+      menu_header: "Caisse",
+      items: [
+        // {
+        //   text: "Tableau de bord",
+        //   path: "/home/caisse/dashboard",
+        //   icone: "bi bi-speedometer2",
+        //   privileges: [],
+        //   items: []
+        // },
+        {
+          text: "Procés verbal",
+          path: "/home/caisse/pv",
+          icone: "bi bi-file-earmark-text",
+          privileges: [1, 2, 3, 4, 5],
+          items: []
+        },
+        // {
+        //   text: "Procés verbal 2",
+        //   path: "/home/caisse/ma_caisse",
+        //   icone: "bi bi-file-earmark-text",
+        //   privileges: [1, 5, 7],
+        //   items: []
+        // },
+        {
+          text: "Mode de paiement",
+          path: "/home/caisse/mode_paiement",
+          icone: "bi bi-graph-up-arrow",
+          privileges: [1, 5],
+          items: []
+        },
+        {
+          text: "Caisse",
+          path: "/home/caisse/caisse",
+          icone: "bi bi-box",
+          privileges: [1, 5],
+          items: []
+        },
+        {
+          text: "Session",
+          path: "/home/caisse/session",
+          icone: "bi bi-hourglass-split",
+          privileges: [1, 5],
+          items: []
+        },
+      ]
+    },
+    {
+      menu_header: "Pointage",
+      items: [
+        {
+          text: "Tableau de bord",
+          path: "/home/pointage/dashboard",
+          icone: "bi bi-speedometer2",
+          privileges: [1, 5],
+          items: []
+        },
+        {
+          text: "Pointage",
+          path: "/home/pointage",
+          icone: "bi bi-hand-thumbs-up",
+          privileges: [1, 5],
+          items: []
+        },
+        // {
+        //   text: "Equipe",
+        //   path: "/home/pointage/equipe",
+        //   icone: "bi bi-person",
+        //   privileges: [],
+        //   items: []
+        // },
+      ]
+    },
+    {
+      menu_header: "Paramétrages",
+      items: [
+        {
+          text: "Entreprises",
+          path: "/home/entreprise",
+          icone: "bi bi-bank",
+          privileges: [1],
+          items: []
+        },
+        {
+          text: "Utilisateurs",
+          path: "/home/utilisateur",
+          icone: "bi bi-person",
+          privileges: [1],
+          items: []
+        },
+        {
+          text: "Mon profil",
+          path: "/home/profil",
+          icone: "bi bi-person-circle",
+          privileges: [],
+          items: []
+        },
+        // {
+        //   text: "Abonnement",
+        //   path: "/home/abonnement",
+        //   icone: "bi bi-heart",
+        //   privileges: [],
+        //   items: []
+        // },
+        // {
+        //   text: "Service client JantPharma",
+        //   path: "/home/service_client",
+        //   icone: "bi bi-diagram-3",
+        //   privileges: [],
+        //   items: []
+        // },
+      ]
+    },
+  ];
+
+  les_droits: any = {
+    // Gestion de la parti commerciale
+    "article.add": [1, 5],
+    "article.edit": [1, 5],
+    "stock.add": [1, 5],
+    "stock.edit": [1, 5],
+    "vente.add": [1, 5, 6],
+    "vente.edit": [1, 5, 6],
+    "vente.chiffrage": [1, 5],
+    "vente.acompte": [1, 7, 5 , 6],
+
+    // gestion des utilisateurs
+    "utilisateur.edit": [1],
+    "utilisateur.list": [1],
+
+    // les routes
+    "/home/profil": [1, 2, 3, 4, 5, 6, 7, 8],
+    "/home/pointage": [1, 2, 3, 4, 5, 6, 7, 8],
+    "/home/comptabilite/cheque": [1, 5],
+    "/home/caisse/pv": [1, 2, 3, 4, 5],
+    "/home/caisse/mode_paiement": [1, 5],
+    "/home/caisse/session": [1, 5],
+    "/home/caisse/caisse": [1, 5],
+    "/home/pointage/dashboard": [1, 5],
+    "/home/entreprise": [1],
+    "/home/utilisateur": [1],
+  }
+
+  // les données
+  /////// caisse
+  les_pv_caisses: any[] = []
+  /////// caisse
+  les_cheques: any[] = []
+  les_new_cheques: any[] = []
+  settings: any = {
+    cheque: {
+      column: {
+        all: ['id_cheque', 'date', 'code', 'nom', 'cheque', 'banque', 'echeance', 'montant', 'facture', 'date_encaissement', 'observation', 'commercial', 'produit', 'site', 'id_utilisateur', 'acompte', 'date_impaye', 'date_enregistrement'],
+        selected: [
+          {
+            key: 'date',
+            titre: "Date",
+            terme_recherche: ''
+          },
+          {
+            key: 'code',
+            titre: "Code",
+            terme_recherche: ''
+          },
+          {
+            key: 'nom',
+            titre: "Nom",
+            terme_recherche: ''
+          },
+          {
+            key: 'commercial',
+            titre: "Com.",
+            terme_recherche: ''
+          },
+          {
+            key: 'cheque',
+            titre: "Chèque",
+            terme_recherche: ''
+          },
+          {
+            key: 'banque',
+            titre: "Banque",
+            terme_recherche: ''
+          },
+          {
+            key: 'echeance',
+            titre: "D.échéance",
+            terme_recherche: ''
+          },
+          {
+            key: 'produit',
+            titre: "Produit",
+            terme_recherche: ''
+          },
+          {
+            key: 'montant',
+            titre: 'Montant',
+            terme_recherche: ''
+          },
+          {
+            key: 'facture',
+            titre: "Facture",
+            terme_recherche: ''
+          },
+          {
+            key: 'date_encaissement',
+            titre: "D.encaissement",
+            terme_recherche: ''
+          },
+          {
+            key: 'observation',
+            titre: "Observation",
+            terme_recherche: ''
+          }
+        ],
+        add: [
+          {
+            key: 'date',
+            titre: "Date",
+            terme_recherche: ''
+          },
+          {
+            key: 'code',
+            titre: "Code",
+            terme_recherche: ''
+          },
+          {
+            key: 'nom',
+            titre: "Nom",
+            terme_recherche: ''
+          },
+          {
+            key: 'commercial',
+            titre: "Com.",
+            terme_recherche: ''
+          },
+          {
+            key: 'cheque',
+            titre: "Chèque",
+            terme_recherche: ''
+          },
+          {
+            key: 'banque',
+            titre: "Banque",
+            terme_recherche: ''
+          },
+          {
+            key: 'echeance',
+            titre: "D.échéance",
+            terme_recherche: ''
+          },
+          {
+            key: 'produit',
+            titre: "Produit",
+            terme_recherche: ''
+          },
+          {
+            key: 'montant',
+            titre: 'Montant',
+            terme_recherche: ''
+          },
+          {
+            key: 'facture',
+            titre: "Facture",
+            terme_recherche: ''
+          },
+          {
+            key: 'date_encaissement',
+            titre: "D.encaissement",
+            terme_recherche: ''
+          },
+          {
+            key: 'observation',
+            titre: "Observation",
+            terme_recherche: ''
+          }
+        ],
+      },
+      items_par_page: 25,
+      current_page: 1,
+      max_size: 20
+    }
+  }
+
+  infos: any = {
+    utilisateur: {},
+    les_entreprises: []
+  }
+  current_entreprise: any = {}
+  loading_get_utilisateur = false
+  les_commandes: any[] = []
+
+  hide_on_print = false
+  constructor(private http: HttpClient, private route: Router) { }
+  // sauvegardes
+  get_from_local_storage(key: string): any {
+    let res: any = localStorage.getItem(this.local_storage_prefixe + key);
+    try {
+      return JSON.parse(res)
+    } catch (error) {
+      return ""
+    }
+  }
+  save_on_local_storage(key: string, value: any) {
+    localStorage.setItem(this.local_storage_prefixe + key, JSON.stringify(value));
+  }
+  delete_from_local_storage(key: string) {
+    localStorage.setItem(this.local_storage_prefixe + key, 'null');
+  }
+
+  async get_token() {
+    //le token n'est pas encore chargé
+    if (this.network.token == undefined) {
+      this.network.token = await this.get_from_local_storage("token")
+      if (this.network.token != undefined && this.network.token != null) {// token existant
+        this.update_data_from_token()// mise a jour du token
+      }
+    } else {// token dèja chargé
+      this.update_data_from_token()// mise a jour du token
+    }
+    return this.network.token
+  }
+  //les requetes http
+  async taf_get(path: string, on_success: Function, on_error: Function) {
+    let api_url = this.taf_base_url + path;
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Authorization: "Bearer " + await this.get_token(),
+      })
+    };
+
+    this.http.get(api_url, httpOptions).subscribe(
+      (reponse: any) => {// on success
+        on_success(reponse)
+      },
+      (error: any) => {// on error
+        this.on_taf_get_error(error, on_error)
+      }
+    )
+  }
+  on_taf_get_error(error: any, on_error: Function) {
+    this.network.status = false;
+    this.network.message = error
+    alert("Merci de vérifier votre connexion")
+    on_error(error)
+  }
+  async taf_post(path: string, data_to_send: any, on_success: Function, on_error: Function) {
+    if (!this.mode.status) {// on est pas en ligne
+
+      let segments = path.split("/")
+      let dernier = segments[segments.length - 1]
+      if (dernier.includes("get")) {// reception
+        let reponse_offline = await this.get_from_local_storage(path)
+        if (reponse_offline == null) {
+          reponse_offline = {
+            status: true,
+            data: []
+          }
+        }
+        console.log("on est pas en ligne et reponse_offline= ", reponse_offline)
+        on_success(reponse_offline)
+      } else if (dernier.includes("add")) {// ajout
+        // LS recuperer
+        let data_offline = (await this.get_from_local_storage(path)) || []
+        data_offline.push(data_to_send)
+        await this.save_on_local_storage(path, data_offline)
+
+        console.log("on est pas en ligne et taf_post_add")
+        on_success({ status: true })
+      } else {
+        alert("requete impossible en mode hors ligne")
+        on_error({ status: false })
+      }
+      return
+    }
+
+    let api_url = this.taf_base_url + path;
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Authorization: "Bearer " + await this.get_token(),
+      })
+    };
+    this.http.post(api_url, data_to_send, httpOptions).subscribe(
+      (reponse: any) => {// on success
+        on_success(reponse)
+        this.save_on_local_storage(path, reponse)
+      },
+      (error: any) => {// on error
+        this.on_taf_post_error(error, on_error)
+      }
+    )
+  }
+  async taf_post_with_files(path: string, data_to_send: any, form_files: any, on_success: Function, on_error: Function) {
+    let api_url = this.taf_base_url + path;
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Authorization: "Bearer " + await this.get_token(),
+      })
+    };
+    const formData = new FormData();
+    // Ajouter les données du formulaire au FormData
+    for (const key in data_to_send) {
+      formData.append(key, data_to_send[key]);
+    }
+    // Ajouter les fichiers sélectionné au FormData
+    for (const key in form_files) {
+      for (let i = 0; i < form_files[key].length; i++) {
+        const one_file = form_files[key][i];
+        formData.append(key + "[]", one_file);
+      }
+    }
+    this.http.post(api_url, formData, httpOptions).subscribe(
+      (reponse: any) => {// on success
+        on_success(reponse)
+      },
+      (error: any) => {// on error
+        this.on_taf_post_error(error, on_error)
+      }
+    )
+  }
+  async taf_post_login(path: string, data_to_send: any, on_success: Function, on_error: Function) {
+    let api_url = this.taf_base_url + path;
+
+    this.http.post(api_url, data_to_send).subscribe(
+      (reponse: any) => {// on success
+        on_success(reponse)
+      },
+      (error: any) => {// on error
+        this.on_taf_post_error(error, on_error)
+      }
+    )
+  }
+  on_taf_post_error(error: any, on_error: any) {
+    this.network.status = false;
+    this.network.message = error
+    alert("Merci de vérifier votre connexion")
+    on_error(error)
+  }
+  async update_data_from_token() {
+    let token_key = await this.get_from_local_storage("token")
+    const helper = new JwtHelperService();
+    const decodedToken = helper.decodeToken(token_key);
+    const expirationDate = helper.getTokenExpirationDate(token_key);
+    const isExpired = helper.isTokenExpired(token_key);
+
+    this.token = {
+      token_key: token_key,
+      token_decoded: decodedToken,
+      user_connected: decodedToken.taf_data,
+      is_expired: isExpired,
+      date_expiration: expirationDate
+    }
+    if (this.token.is_expired) {
+      this.on_token_expire()
+    }
+  }
+  decode_token(token_text: string) {
+    const helper = new JwtHelperService();
+    const decodedToken = helper.decodeToken(token_text);
+    const expirationDate = helper.getTokenExpirationDate(token_text);
+    const isExpired = helper.isTokenExpired(token_text);
+
+    return {
+      token_key: token_text,
+      token_decoded: decodedToken,
+      user_connected: decodedToken.taf_data,
+      is_expired: isExpired,
+      date_expiration: expirationDate
+    }
+  }
+  on_token_expire() {
+    alert("Votre session s'est expiré! Veuillez vous connecter à nouveau")
+    this.delete_from_local_storage("token")
+    this.route.navigate(['/public/login'])
+  }
+
+  Swal_success(title: any) {
+    let succes = Swal.fire({
+      title: title,
+      icon: "success",
+      timer: 500
+    });
+    return succes
+  }
+
+  Swal_error(title: any) {
+    let error = Swal.fire({
+      title: title,
+      icon: "error",
+      timer: 800
+    });
+    return error
+  }
+
+  Swal_info(title: any) {
+    let info = Swal.fire({
+      title: title,
+      icon: "info",
+      timer: 1500
+    });
+    return info
+  }
+
+  async Swal_confirm(titre: any, text: any) {
+    const result = await Swal.fire({
+      title: titre,
+      text: text,
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Oui",
+      cancelButtonText: "Non"
+    });
+    return result.isConfirmed;
+  }
+
+  deconnexion() {
+    this.delete_from_local_storage("token")
+
+    this.network = {
+      token: undefined,
+      status: true,
+      message: "Aucun probléme détecté",
+    }
+    this.token = {
+      token_key: null,
+      token_decoded: null,
+      user_connected: null,
+      is_expired: null,
+      date_expiration: null
+    }
+    this.route.navigate(['/'])
+  }
+
+  custom_menu() {
+    console.log("agent", this.token.token_decoded.taf_data)
+    let id_type_utilisateur = this.current_entreprise.id_utilisateur || 0
+    let id_privilege = this.current_entreprise.id_privilege || 0
+    console.log("id_privilege", id_privilege)
+    this.menu = this.full_menu.map((one: any) => {
+      let res = Object.assign({}, one)
+      res.items = one.items.filter((one_item: any) => {
+        let is_vide = one_item.privileges.length == 0
+        let es_dans_privileges = one_item.privileges.indexOf(id_privilege) != -1
+        return is_vide || es_dans_privileges
+      }).map((one_item: any) => {
+        let res2 = Object.assign({}, one_item)
+        res2.items = one_item.items.filter((one_sub_item: any) => {
+          let is_vide = one_sub_item.privileges.length == 0
+          let es_dans_privileges = one_sub_item.privileges.indexOf(id_privilege) != -1
+          return is_vide || es_dans_privileges
+        })
+        return res2
+      })
+      return res
+    }).filter((one: any) => one.items.length > 0)
+    // console.log("full_menu= ", this.full_menu, " menu= ", this.menu)
+  }
+  can(action: string): boolean {
+    let id_type_utilisateur = +this.current_entreprise.id_privilege || 0
+    if (this.les_droits[action] && this.les_droits[action].indexOf(id_type_utilisateur) != -1) {
+      return true
+    } else {
+      return false
+    }
+  }
+  formatNumber(value: string): string {
+    if (!value || isNaN(Number(value))) {
+      return value; // Retourne la valeur telle quelle si elle est null, vide ou non numérique
+    }
+    return Number(value).toLocaleString('fr-FR'); // Utilise Number.toLocaleString pour formater le nombre
+  }
+
+  // mode online/offline
+  mode_online_offline() {
+    // console.warn('before',this.mode.status)
+    this.mode.status = !this.mode.status;
+    // console.warn('after',this.mode.status)
+    return this.mode.status;
+  }
+  transformer_commande(data: any[]): any[] {
+    console.log("datat", data)
+    return data.reduce((res: any[], actu: any) => {
+      // verifier si
+      const newEntry = Object.assign({}, actu)
+      let actu_existe_index = res.findIndex((one: any) => one.id_commande == actu.id_commande)// -1 s'il n'existe pas
+      if (actu_existe_index !== -1) {
+        res[actu_existe_index].les_details.push(newEntry);
+      } else {
+        newEntry.les_details = [actu]
+        res.push(newEntry);
+      }
+      return res
+    }, [])
+      .map((one: any) => {
+        let data_grouped_by_details_commande = one.les_details = one.les_details.reduce((res: any[], actu: any) => {
+          // verifier si
+          const newEntry = Object.assign({}, actu)
+          let actu_existe_index = res.findIndex((one2: any) => one2.id_detail_commande == actu.id_detail_commande)// -1 s'il n'existe pas
+          if (actu_existe_index !== -1) {
+            res[actu_existe_index].les_details.push({
+              id_accompte: one.id_accompte,
+              v_accompte: actu.v_accompte,
+              date_accompte: actu.date_accompte,
+              heure_acompte: actu.heure_acompte,
+              mode_de_paiement: actu.mode_de_paiement,
+              id_mode_de_paiement: actu.id_mode_de_paiement_acompte,
+              id_compte: actu.id_compte_accompte
+            });
+          } else {
+            newEntry.les_details = [{
+              id_accompte: one.id_accompte,
+              v_accompte: actu.v_accompte,
+              date_accompte: actu.date_accompte,
+              heure_acompte: actu.heure_acompte,
+              mode_de_paiement: actu.mode_de_paiement,
+              id_mode_de_paiement: actu.id_mode_de_paiement_acompte,
+              id_compte: actu.id_compte_accompte
+            }]
+            res.push(newEntry);
+          }
+          return res
+        }, [])
+        one.montant_a_payer = data_grouped_by_details_commande.reduce((prev: number, actu: any) => {
+          return prev + +(actu.prix_ui * actu.quantite)
+        }, 0)
+        one.total_accompte = one.les_details[0].les_details.reduce((prev: number, actu: any) => {
+          return prev + +actu.v_accompte
+        }, 0)
+        one.reste_a_payer = +one.montant_a_payer - +one.total_accompte
+        if (one.tva) {
+          one.montant_tva = +one.montant_a_payer * 0.18
+          one.montant_ttc = +one.montant_a_payer + +one.montant_tva
+          one.reste_a_payer = +one.montant_ttc - +one.total_accompte
+        }
+        console.log("testest", one)
+        // etat des commandes
+        if (one.id_etat_commande == 1) {
+          one.etat_commande_couleur = "text-secondary"
+        } else if (one.id_etat_commande == 2) {
+          one.etat_commande_couleur = "text-success"
+        } else if (one.id_etat_commande == 3) {
+          one.etat_commande_couleur = "text-danger"
+        } else if (one.id_etat_commande == 4) {
+          one.etat_commande_couleur = "text-warning"
+        } else if (one.id_etat_commande == 5) {
+          one.etat_commande_couleur = "text-info"
+        }
+        one.reste_a_livre = one.les_details.reduce((prev: number, actu: any) => {
+          return +prev + +actu.reste_a_livrer;
+        }, 0)
+        // etat de paiement
+        if (+one.reste_a_payer == +one.montant_a_payer) {
+          one.etat_paiement_couleur = "text-danger"
+        } else if (+one.reste_a_payer == 0) {
+          one.etat_paiement_couleur = "text-success"
+        } else if (+one.reste_a_payer < +one.montant_a_payer) {
+          one.etat_paiement_couleur = "text-warning"
+        } else {
+          one.etat_paiement_couleur = "text-secondary"
+        }
+        // dette accompte par date
+        one.les_details = one.les_details.map((a: any) => {
+          a.les_details = a.les_details
+            // .sort((a: any, b: any) => b.id_accompte - a.id_accompte<0)
+            .reduce((res: any[], actu: any, index: number) => {
+              let precedent = res[index - 1]
+              actu.cumul_acompte = +(precedent?.cumul_acompte || 0) + +actu.v_accompte
+              actu.dette_apres_acompte = +one.montant_ttc ?
+                +one.montant_ttc - +actu.cumul_acompte :
+                +one.montant_a_payer - +actu.cumul_acompte
+              actu.dette_avant_acompte = +actu.dette_apres_acompte + +actu.v_accompte
+
+              res.push(actu)
+              return res
+            }, [])
+          return a
+        })
+        return one
+      })
+  }
+  transformer_article(data: any[]): any[] {
+    return data.map((one: any) => {
+      one.quantite_theorique = +one.dernier_inventaire + +one.total_achat - +one.total_vente
+      one.ecart = +one.quantite_reelle - +one.quantite_theorique
+      one.perte_profit = one.ecart * (one.prix || one.prix_defaut)
+      one.perte_profit_achat = one.ecart * (one.prix_achat)
+      one.perte_profit_achat_devise = one.ecart * one.prix_achat_devise
+      // ecart
+      if (one.ecart < 0) {
+        one.ecart_couleur = "bg-danger"
+      } else if (one.ecart == 0) {
+        one.ecart_couleur = "bg-success"
+      } else if (one.ecart > 0) {
+        one.ecart_couleur = "bg-secondary"
+      }
+      return one
+    })
+  }
+
+  is_already_selected(id: any, form: any, condition: string) {//la fonction désactive les options déja sélectionné dans le select
+    return form.filter((one_detail: any) => one_detail[condition] == id)[0]?.[condition] || 0
+  }
+
+  format_date(date_string: string) {
+    return {
+      full: moment(date_string).locale("fr").format("dddd Do MMMM YYYY"),// 27 février 2023
+      jma: moment(date_string).locale("fr").format("Do MMMM YYYY"),// jeudi ...
+      jma2: moment(date_string).locale("fr").format("DD-MM-YYYY"),// 01-11-2023
+      jma3: moment(date_string).locale("fr").format("YYYY-MM-DD"),// 2023-10-21
+      jma3_hour: moment(date_string).locale("fr").format("YYYY-MM-DD HH:mm"),// 2023-10-21 14:50
+      full_datetime: moment(date_string).locale("fr").format("dddd Do MMMM YYYY à HH:mm"),// 27 février 2023
+    }
+  }
+  format_current_date() {
+    return {
+      full: moment().locale("fr").format("dddd Do MMMM YYYY"),// 27 février 2023
+      jma: moment().locale("fr").format("Do MMMM YYYY"),// jeudi ...
+      jma2: moment().locale("fr").format("DD-MM-YYYY"),// 01-11-2023
+      jma3: moment().locale("fr").format("YYYY-MM-DD"),// 2023-10-21
+      jma3_hour: moment().locale("fr").format("YYYY-MM-DD HH:mm"),// 2023-10-21 14:50
+      full_datetime: moment().locale("fr").format("dddd Do MMMM YYYY à HH:mm"),// 27 février 2023
+    }
+  }
+}

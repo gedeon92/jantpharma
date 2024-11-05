@@ -1,0 +1,103 @@
+<div class="d-flex align-items-center justify-content-between mb-4 mt-4">
+  <h1 class="mb-0">
+    {{(selection.periode.date.debut=='' || selection.periode.date.fin=='')?"Chèque":
+    "Les données entre "+selection.periode.date.debut_formatted+" et "+selection.periode.date.fin_formatted}}
+  </h1>
+  <div class="d-flex">
+    <div class="m-auto">
+      <span *ngIf="loading_export_data || loading_get_cheque">en cours ...</span>
+      <ng-container *ngIf="!loading_export_data && !loading_get_cheque">
+        <i data-bs-toggle="modal" data-bs-target="#modal_select_periode" title="Choisir la période des données"
+          class="fa-solid fa-calendar-days fa-2xl me-2 text-dark clique"></i>
+        <i title="Metre à jour toutes les données" class="fa-solid fa-refresh fa-2xl me-2 text-primary clique"
+          (click)="refresh_data()"></i>
+        <i title="Exporter les données sous format excel" class="fa-solid fa-download fa-2xl me-2 text-secondary clique"
+          (click)="exporter_fichier()"></i>
+        <!-- <i title="Choisir les colonnes à afficher" class="fa-solid fa-list fa-2xl me-2 text-dark clique"></i> -->
+      </ng-container>
+    </div>
+    <button class="btn btn-primary me-2" (click)="openModal_add_comptabilite_cheque()">
+      <i class="fa-solid fa-plus fa-xl text-white clique"></i>
+      Chèques</button>
+  </div>
+</div>
+<div class="categorie_wrapper">
+  <div class="btn-group text-nowrap" role="group" aria-label="Basic radio toggle button group">
+    <ng-container *ngFor="let une_categorie of selection.les_categories">
+      <input [value]="une_categorie.id" type="radio" class="btn-check" name="btnradio"
+        [id]="'btnradio'+une_categorie.id" autocomplete="off" [checked]="selection.active==une_categorie.id"
+        (change)="selection_change(une_categorie.id)" [(ngModel)]="selection.active">
+      <label class="btn" [class]="une_categorie.color" [for]="'btnradio'+une_categorie.id">
+        <b>{{une_categorie.titre+"
+          ("+(selection.active==une_categorie.id?(((selection.les_cheques)?.length)+"/"):"")+une_categorie.les_cheques.length+")"}}</b></label>
+    </ng-container>
+  </div>
+</div>
+<div class="d-flex align-items-center m-3">
+  <p class="me-2"> Nombre de cheques: <strong>{{(selection.les_cheques).length}}</strong>
+  </p>
+  <p class="me-2">Montant total: <strong
+      class="text-success">{{get_montant_total((selection.les_cheques)).total|number}}</strong> Fcfa</p>
+  <p class="me-2">Montants incorrects: <strong
+      class="text-danger">{{get_montant_total((selection.les_cheques)).incorrect}}</strong></p>
+</div>
+<div class="table-responsive m-0 p-0 mt-4">
+  <table class="table table-striped" id="table_cheque">
+    <thead>
+      <tr>
+        <th *ngFor="let une_colonne of api.settings.cheque.column.selected">{{une_colonne.titre|uppercase}}</th>
+        <th class="on-scroll-fixed">Actions</th>
+      </tr>
+      <!-- <tr>
+                <th *ngFor="let une_colonne of api.settings.cheque.column.selected">
+                    <input [name]="une_colonne.key" class="form-control" type="text"
+                        [(ngModel)]="une_colonne.terme_recherche" (keyup)="filter_input_change(une_colonne)" />
+                </th>
+            </tr> -->
+    </thead>
+    <tbody>
+      <tr>
+        <td [colSpan]="api.settings.cheque.column.selected.length" class="text-center fs-1" *ngIf="loading_get_cheque">
+          Chargement en cours ...
+        </td>
+        <td [colSpan]="api.settings.cheque.column.selected.length" class="text-center fs-1"
+          *ngIf="!loading_get_cheque &&selection.les_cheques.length==0">
+          Pas de données
+        </td>
+      </tr>
+      <tr [ngClass]="{'is_ene':is_ene(un_cheque)}"
+        *ngFor="let un_cheque of selection.les_cheques| paginate : { itemsPerPage: 10, currentPage: p }">
+
+        <td class="text-dark fs-5" *ngFor="let une_colone of api.settings.cheque.column.selected">
+          <span>{{un_cheque[une_colone.key]}}</span>
+          <!-- </ng-template> -->
+        </td>
+        <td class="on-scroll-fixed text-center">
+          <span *ngIf="un_cheque.loading_delete">en cours ...</span>
+          <ng-container *ngIf="!un_cheque.loading_delete">
+            <!-- <i title="Supprimer le cheque" class="fa-solid fa-trash me-2 text-danger clique" (click)="go_delete(un_cheque)"></i> -->
+            <i title="Modifier le cheque" class="fa-solid fa-pen-to-square me-2 text-primary clique"
+              (click)="openModal_edit_comptabilite_cheque(un_cheque)"></i>
+          </ng-container>
+        </td>
+
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="m-auto w-50">
+  <!-- Pagination -->
+  <pagination-controls (pageChange)="p = $event" previousLabel="Précédent" nextLabel="Suivant"></pagination-controls>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-12">
+    <!-- <pagination [itemsPerPage]="api.settings.cheque.items_par_page"
+            [totalItems]="(selection.les_cheques | filter:api.terme_recherche)?.length"
+            [maxSize]="api.settings.cheque.max_size" [(ngModel)]="api.settings.cheque.current_page"></pagination> -->
+  </div>
+</div>
+
+<!-- <app-add-cheque (cb_add_cheque)="cb_add_cheque($event)"></app-add-cheque>
+<app-edit-cheque (cb_edit_cheque)="cb_edit_cheque($event)" #edit_cheque [un_cheque]="cheque_to_edit"></app-edit-cheque>
+<app-select-periode (cb_select_periode)="cb_select_periode($event)"></app-select-periode>
+<app-delete-cheque  (cb_delete)="cb_delete_cheque($event)"></app-delete-cheque> -->

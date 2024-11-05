@@ -1,0 +1,58 @@
+<div class="container" style="min-height: 50vh;">
+  <div class="modal-header" >
+    <h1 class="modal-title fs-5">Détails : <i class="bi bi-calendar3"></i> {{selected_approvisionnement.created_at|date:"dd-MM-YYYY"}}</h1>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+  </div>
+  <div class="d-flex w-50 justify-content-between">
+    <p class="fs-5">
+      <span >Fournisseur : {{selected_approvisionnement.nom_fournisseur}} </span>
+    </p>
+    <p class="fs-5">
+      Etat : <span class="badge" [ngClass]="selected_approvisionnement.couleur_etatapprovisionnement">{{selected_approvisionnement.titre}}</span>
+    </p>
+    <!-- <span class="fs-4">Etat : {{selected_approvisionnement.nom_fournisseur}} </span> -->
+  </div>
+  <!-- list -->
+  <div class="table-responsive text-nowrap">
+    <table class="table table-bordered">
+      <thead class="header">
+        <tr class="header1">
+          <!-- <th scope="col" class="frozen-column" ng->ID</th> -->
+          <!-- <th scope="col">Etat</th> -->
+          <!-- <th scope="col">Fournisseur</th> -->
+          <!-- <th scope="col">Date</th> -->
+          <th scope="col" class="frozen-column2" ng->Produit</th>
+          <th scope="col">Qté</th>
+          <th scope="col">PU</th>
+          <th scope="col">Montant.Total</th>
+          <th scope="col" class="text-nowrap">Entrepôt</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr *ngFor="let one_detail of selected_approvisionnement.les_details; let premier=first">
+            <!-- <td *ngIf="premier" [attr.rowspan]="selected_approvisionnement.les_details.length">
+              <b> A°{{selected_approvisionnement.id_approvisionnement}}</b>
+            </td> -->
+            <!-- <td *ngIf="premier" [attr.rowspan]="selected_approvisionnement.les_details.length">
+              <span class="badge" [ngClass]="selected_approvisionnement.couleur_etatapprovisionnement">
+                {{selected_approvisionnement.titre}}
+              </span>
+
+            </td> -->
+            <!-- <td *ngIf="premier" [attr.rowspan]="selected_approvisionnement.les_details.length">
+              {{selected_approvisionnement.nom_fournisseur}}
+            </td> -->
+            <!-- <td *ngIf="premier" [attr.rowspan]="selected_approvisionnement.les_details.length">
+              {{selected_approvisionnement.date_arrivee|date:"dd/MM/YYYY"}}</td> -->
+            <td>{{"P°"+one_detail.id_detail_approvisionnement+" - "+one_detail.libelle}}</td>
+            <td>{{(one_detail.quantite | number)}}</td>
+            <td>{{(one_detail.prix_unitaire |number:'1.0-0':'FR-fr')}} {{one_detail.prix_unitaire_devise?"( "+(one_detail.prix_unitaire_devise |number:'1.0-0':'FR-fr')+" "+one_detail.symbole+" )":""}}</td>
+            <td>{{(one_detail.prix_unitaire*one_detail.quantite |number:'1.0-0':'FR-fr')}}</td>
+            <td>{{one_detail.nom_entrepot}}</td>
+          </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+</div>

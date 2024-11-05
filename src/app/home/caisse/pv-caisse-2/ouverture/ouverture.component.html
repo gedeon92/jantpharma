@@ -1,0 +1,56 @@
+<div class="modal-header" data-bs-theme="light">
+    <h1 class="modal-title fs-5">Ajouter caisse_pv_caisse_2</h1>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+
+<ng-container *ngIf="loading_get_details_add_caisse_pv_caisse_2_form; else loadedContent">
+    <div class="d-flex justify-content-center align-items-center p-3">
+        <p class="me-2">Chargement des détails, veuillez patienter...</p>
+        <i class="bx bx-loader bx-spin fs-3 text-primary"></i>
+    </div>
+</ng-container>
+
+<ng-template #loadedContent>
+    <div class="modal-body">
+        <form [formGroup]="reactiveForm_add_caisse_pv_caisse_2" (ngSubmit)="onSubmit_add_caisse_pv_caisse_2()"
+            #form_add_caisse_pv_caisse_2="ngForm" class="row g-3">
+
+            <!-- id_caisse field avec un control de validite -->
+            <div class="form-group col-sm-6">
+                <label for="id_caisse">Caisse rattachée <span class="text-danger">*</span>:</label>
+                <ng-select formControlName="id_caisse" id="id_caisse"
+                    [ngClass]="{ 'is-invalid': submitted && f.id_caisse.errors }">
+                    <ng-option value="" disabled="true">Choisir la caisse</ng-option>
+                    <ng-option *ngFor="let one_caisse_pv_caisse_2 of form_details.les_caisse_caisses"
+                        [value]="one_caisse_pv_caisse_2.id_caisse">
+                        {{ one_caisse_pv_caisse_2.libelle }}
+                    </ng-option>
+                </ng-select>
+                <div *ngIf="submitted && f.id_caisse.errors" class="invalid-feedback">
+                    <div *ngIf="f.id_caisse.errors.required">La caisse est obligatoire</div>
+                </div>
+            </div>
+
+            <!-- fond_de_caisse field avec un control de validite -->
+            <div class="form-group col-sm-6">
+                <label for="fond_de_caisse">Fond de caisse <span class="text-danger">*</span>:</label>
+                <p-inputNumber type="" formControlName="fond_de_caisse" id="fond_de_caisse"
+                    placeholder="Fond de caisse"
+                    [ngClass]="{ 'is-invalid': submitted && f.fond_de_caisse.errors }"></p-inputNumber>
+                <div *ngIf="submitted && f.fond_de_caisse.errors" class="invalid-feedback">
+                    <div *ngIf="f.fond_de_caisse.errors.required">Fond de caisse est obligatoire</div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="modal-footer d-flex justify-content-end">
+        <button type="button" class="btn btn-primary m-2"
+            [disabled]="loading_add_caisse_pv_caisse_2 || loading_get_details_add_caisse_pv_caisse_2_form"
+            (click)="form_add_caisse_pv_caisse_2.ngSubmit.emit()">
+            {{ loading_add_caisse_pv_caisse_2 ? "En cours ..." : "Valider" }}
+        </button>
+        <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_caisse_pv_caisse_2()">Vider</button>
+        <button type="button" class="btn btn-outline-danger m-2" (click)="activeModal.close()">Fermer</button>
+    </div>
+</ng-template>

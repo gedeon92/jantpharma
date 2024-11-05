@@ -1,0 +1,79 @@
+<div class="modal-header" data-bs-theme="ligth">
+  <h1 class="modal-title fs-5">Ajustement de stock</h1>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    (click)="activeModal.close()"
+  ></button>
+</div>
+
+<form
+  [formGroup]="reactiveForm_add_ajustement_stock"
+  (ngSubmit)="onSubmit_add_ajustement_stock()"
+  #form_add_ajustement_stock="ngForm"
+  class="row px-4"
+>
+  <!-- created_at field avec un control de validite -->
+  <div class="form-group col-sm-6">
+    <label>Date <span class="text-danger">*</span></label>
+    <input
+      class="form-control"
+      type="date"
+      formControlName="date"
+      placeholder="date"
+      [ngClass]="{ 'is-invalid': submitted && f.date.errors }"
+    />
+    <div *ngIf="submitted && f.date.errors" class="invalid-feedback">
+      <div *ngIf="f.date.errors.required">La date est obligatoire</div>
+    </div>
+  </div>
+  <!-- type field avec un control de validite -->
+  <div class="form-group col-sm-6">
+    <label>Type <span class="text-danger">*</span></label>
+    <select
+      [ngClass]="{ 'is-invalid': submitted && f.type.errors }"
+      class="form-select"
+      formControlName="type"
+    >
+      <option value="augmenter">Augmenter</option>
+      <option value="diminuer">Diminuer</option>
+    </select>
+    <div *ngIf="submitted && f.type.errors" class="invalid-feedback">
+      <div *ngIf="f.type.errors.required">type est obligatoire</div>
+    </div>
+  </div>
+  <!-- quantite field avec un control de validite -->
+  <div class="form-group col-sm-12">
+    <label>Quantité <span class="text-danger">*</span></label>
+    <input
+      class="form-control"
+      type="text"
+      formControlName="quantite"
+      placeholder="quantite"
+      [ngClass]="{ 'is-invalid': submitted && f.quantite.errors }"
+    />
+    <div *ngIf="submitted && f.quantite.errors" class="invalid-feedback">
+      <div *ngIf="f.quantite.errors.required">quantite est obligatoire</div>
+    </div>
+  </div>
+</form>
+<!-- vous pouvez valider votre formulaire n'importe ou -->
+
+<div class="text-center m-2">
+  <button
+    type="button"
+    class="btn btn-primary m-2"
+    [disabled]="loading_add_ajustement_stock"
+    (click)="form_add_ajustement_stock.ngSubmit.emit()"
+  >
+    {{ loading_add_ajustement_stock ? "En cours ..." : "Valider" }}
+  </button>
+  <button
+    class="btn btn-secondary m-2"
+    type="reset"
+    (click)="onReset_add_ajustement_stock()"
+  >
+    Vider
+  </button>
+</div>

@@ -1,0 +1,23 @@
+@if (loading_get_pointage) {
+<h1 class="m-5 p-5 text-center">Chargement en cours ...</h1>
+}@else {
+<div class="d-flex align-items-center wrapper">
+    @for (one_utilisateur of les_utilisateurs; track $index) {
+    <div (click)="clique(one_utilisateur)" class="card border-light mb-3" style="max-width: 18rem">
+        <div class="card-body">
+            <h5 class="card-title text-truncate">
+                {{
+                "U°" +one_utilisateur.id_utilisateur+" - "+
+                one_utilisateur.prenom +" "+one_utilisateur.nom
+                }}
+            </h5>
+            <div class="card-text d-flex align-items-center justify-content-end">
+                <div class="badge" [ngClass]="{'bg-danger': one_utilisateur.les_pointages.length<=3,'bg-warning': one_utilisateur.les_pointages.length==4,'bg-success': one_utilisateur.les_pointages.length>=5}">
+                    {{ one_utilisateur.les_pointages.length + " / 5"}}
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+}

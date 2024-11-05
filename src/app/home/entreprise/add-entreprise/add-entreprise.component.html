@@ -1,0 +1,130 @@
+<div class="modal-header" data-bs-theme="ligth">
+  <h1 class="modal-title fs-5">Ajouter entreprise</h1>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+  <form [formGroup]="reactiveForm_add_entreprise " (ngSubmit)="onSubmit_add_entreprise ()" #form_add_entreprise="ngForm"
+    class="row">
+
+    <!-- nom field avec un control de validite -->
+    <div class="form-group col-sm-12">
+      <label>Nom <span class="text-danger">*</span></label>
+      <input class="form-control" type="text" formControlName="nom" placeholder="Jant Tech"
+        [ngClass]="{ 'is-invalid': submitted && f.nom.errors }" />
+      <div *ngIf="submitted && f.nom.errors" class="invalid-feedback">
+        <div *ngIf="f.nom.errors.required"> nom est obligatoire </div>
+      </div>
+    </div>
+    <!-- champs logo_entreprise avec une gestion de la validité -->
+    <div class="form-group col-sm-12">
+      <label>Logo :</label>
+      <input (change)="file_input_change($event,'logo_entreprise')" class="form-control" type="file"
+        formControlName="logo_entreprise" placeholder="Logo"
+        [ngClass]="{ 'is-invalid': submitted && f.logo_entreprise.errors }" accept="image/*" />
+      <div *ngIf="submitted && f.logo_entreprise.errors" class="invalid-feedback">
+        <div *ngIf="f.logo_entreprise.errors.required"> Logo est obligatoire </div>
+      </div>
+    </div>
+    <!-- nom_entreprise_donneur_ordre field avec un control de validite -->
+    <div class="form-group col-sm-12">
+      <label>Nom entreprise donneur d'ordre</label>
+      <input class="form-control" type="text" formControlName="nom_entreprise_donneur_ordre"
+        placeholder="nom_entreprise_donneur_ordre"
+        [ngClass]="{ 'is-invalid': submitted && f.nom_entreprise_donneur_ordre.errors }" />
+      <div *ngIf="submitted && f.nom_entreprise_donneur_ordre.errors" class="invalid-feedback">
+        <div *ngIf="f.nom_entreprise_donneur_ordre.errors.required"> nom_entreprise_donneur_ordre est obligatoire </div>
+      </div>
+    </div>
+
+    <!-- logo_entreprise_donneur_ordre field avec un control de validite -->
+    <div class="form-group col-sm-12">
+      <label>Logo entreprise donneur d'ordre</label>
+      <input (change)="file_input_change($event,'logo_entreprise_donneur_ordre')" class="form-control" type="file"
+        formControlName="logo_entreprise_donneur_ordre" placeholder="Logo"
+        [ngClass]="{ 'is-invalid': submitted && f.logo_entreprise_donneur_ordre.errors }" accept="image/*" />
+      <div *ngIf="submitted && f.logo_entreprise_donneur_ordre.errors" class="invalid-feedback">
+        <div *ngIf="f.logo_entreprise_donneur_ordre.errors.required"> logo_entreprise_donneur_ordre est obligatoire
+        </div>
+      </div>
+    </div>
+    <!-- ninea field avec un control de validite -->
+    <div class="form-group col-sm-12">
+      <label>NINEA <span class="text-danger">*</span></label>
+      <input class="form-control" type="text" formControlName="ninea" placeholder="N123RF5678"
+        [ngClass]="{ 'is-invalid': submitted && f.ninea.errors }" />
+      <div *ngIf="submitted && f.ninea.errors" class="invalid-feedback">
+        <div *ngIf="f.ninea.errors.required"> ninea est obligatoire </div>
+      </div>
+    </div>
+
+    <!-- adresse field avec un control de validite -->
+    <div class="form-group col-sm-6">
+      <label>Adtresse <span class="text-danger">*</span></label>
+      <input class="form-control" type="text" formControlName="adresse" placeholder="Ouest Foire"
+        [ngClass]="{ 'is-invalid': submitted && f.adresse.errors }" />
+      <div *ngIf="submitted && f.adresse.errors" class="invalid-feedback">
+        <div *ngIf="f.adresse.errors.required"> adresse est obligatoire </div>
+      </div>
+    </div>
+
+    <!-- contact field avec un control de validite -->
+    <div class="form-group col-sm-6">
+      <label>Contact <span class="text-danger">*</span></label>
+      <input class="form-control" type="text" formControlName="contact" placeholder="775468790"
+        [ngClass]="{ 'is-invalid': submitted && f.contact.errors }" />
+      <div *ngIf="submitted && f.contact.errors" class="invalid-feedback">
+        <div *ngIf="f.contact.errors.required"> contact est obligatoire </div>
+      </div>
+    </div>
+    <!-- email field avec un control de validite -->
+    <div class="form-group col-sm-6">
+      <label>Email</label>
+      <input class="form-control" type="email" formControlName="email" placeholder="contact@jant.tech"
+        [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
+      <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+        <div *ngIf="f.email.errors.required"> email est obligatoire </div>
+      </div>
+    </div>
+
+    <!-- registre_commerce field avec un control de validite -->
+    <div class="form-group col-sm-6">
+      <label>Registre de commerce</label>
+      <input class="form-control" type="text" formControlName="registre_commerce" placeholder="B 517 403 572"
+        [ngClass]="{ 'is-invalid': submitted && f.registre_commerce.errors }" />
+      <div *ngIf="submitted && f.registre_commerce.errors" class="invalid-feedback">
+        <div *ngIf="f.registre_commerce.errors.required"> registre_commerce est obligatoire </div>
+      </div>
+    </div>
+    <!-- longitude field avec un control de validite -->
+    <!-- <div class="form-group col-sm-6">
+    <label>Longitude <span class="text-danger">*</span></label>
+    <input class="form-control" type="text" formControlName="longitude" placeholder="longitude"
+      [ngClass]="{ 'is-invalid': submitted && f.longitude.errors }" />
+    <div *ngIf="submitted && f.longitude.errors" class="invalid-feedback">
+      <div *ngIf="f.longitude.errors.required"> longitude est obligatoire </div>
+    </div>
+  </div> -->
+    <!-- latitude field avec un control de validite -->
+    <!-- <div class="form-group col-sm-6">
+    <label>Latitude <span class="text-danger">*</span></label>
+    <input class="form-control" type="text" formControlName="latitude" placeholder="latitude"
+      [ngClass]="{ 'is-invalid': submitted && f.latitude.errors }" />
+    <div *ngIf="submitted && f.latitude.errors" class="invalid-feedback">
+      <div *ngIf="f.latitude.errors.required"> latitude est obligatoire </div>
+    </div>
+  </div>
+  <div class="w-75 m-auto text-center">
+    <button class="btn btn-secondary m-2" type="button" (click)="get_actual_localisation()">Récupérer la localisation
+      actuelle</button>
+  </div> -->
+  </form>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-primary m-2"
+    [disabled]="loading_add_entreprise || loading_get_details_add_entreprise_form"
+    (click)="form_add_entreprise.ngSubmit.emit()">
+    {{ loading_add_entreprise ? "En cours ..." : "Valider" }}
+  </button>
+  <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_entreprise()">Vider</button>
+  <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+</div>

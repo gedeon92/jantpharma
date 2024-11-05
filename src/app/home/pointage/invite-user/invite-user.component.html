@@ -1,0 +1,75 @@
+<div class="modal-header" data-bs-theme="ligth">
+  <h1 class="modal-title fs-5">Inviter utilisateur</h1>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<form [formGroup]="reactiveForm_invite_user" (ngSubmit)="onSubmit_invite_user()" #form_invite_user="ngForm" class="row px-4">
+      <div class="form-group col-sm-4">
+        <label>Saisir l'email<span class="ms-1 text-danger">*</span></label>
+        <input class="form-control" type="email" formControlName="email" placeholder="example@gmail.com"
+          [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
+        <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+          <div *ngIf="f.email.errors.required"> L'email est obligatoire </div>
+        </div>
+      </div>
+
+
+      <div class="form-group col-sm-4 ">
+        <label>Selectionner le privilège <span class="ms-1 text-danger">*</span></label>
+        <select [ngClass]="{ 'is-invalid': submitted && f.id_privilege.errors }" class="form-select"
+          formControlName="id_privilege">
+          <option selected >Sélectionnez un(e) privilège </option>
+          @for (one_privilege of form_details?.les_privileges; track $index) {
+            <option [value]="one_privilege.id_privilege" >{{one_privilege.libelle}} </option>
+          }
+        </select>
+        <div *ngIf="submitted && f.id_privilege.errors " class="invalid-feedback">
+          <div *ngIf="f.id_privilege.errors.required">Ce champ est obligatoire</div>
+        </div>
+      </div>
+      <div class="form-group col-sm-4 ">
+        <label>Selectionner l'entreprise <span class="ms-1 text-danger">*</span></label>
+        <select [ngClass]="{ 'is-invalid': submitted && f.id_entreprise.errors }" class="form-select"
+          formControlName="id_entreprise">
+          <option selected >Sélectionnez un(e) entreprise </option>
+          @for (one_entreprise of form_details?.les_entreprises; track $index) {
+            <option [value]="one_entreprise.id_entreprise" >{{one_entreprise.nom}} </option>
+          }
+        </select>
+        <div *ngIf="submitted && f.id_entreprise.errors " class="invalid-feedback">
+          <div *ngIf="f.id_entreprise.errors.required">Ce champ est obligatoire</div>
+        </div>
+      </div>
+  <!-- <div formArrayName="les_details">
+    <div class="row" *ngFor="let one_user of f; let i = index;let premier=first"
+      [formGroupName]="i">
+
+
+      <div class="form-group col-sm-12">
+        <label>L'email de l'utilisateur<span class="ms-1 text-danger">*</span></label>
+        <input class="form-control" type="number" formControlName="quantite_globale_" placeholder="100"
+          [ngClass]="{ 'is-invalid': submitted && f.one_user.email.errors }" />
+        <div *ngIf="submitted && f.one_user.email.errors" class="invalid-feedback">
+          <div *ngIf="f.one_user.email.errors.required"> Le taux est obligatoire </div>
+        </div>
+      </div>
+
+
+      <div class="form-group col-sm-12">
+        <label>Selectionner un  <span class="ms-1 text-danger">*</span></label>
+        <select [ngClass]="{ 'is-invalid': submitted && one_user.id_entreprise.errors }" class="form-select"
+          formControlName="id_matiere_premiere">
+          <option value="" disabled>Sélectionnez un(e) </option>
+          <option value="" disabled>Sélectionnez un(e) </option>
+        </select>
+        <div *ngIf="submitted && one_user.id_entreprise.errors " class="invalid-feedback">
+          <div *ngIf="one_user.id_entreprise.errors.required">Ce champ est obligatoire</div>
+        </div>
+      </div>
+    </div>
+  </div> -->
+  <div class="text-center m-2">
+    <button type="button" class="btn btn-primary m-2" [disabled]="loading_invite_user "
+      (click)="form_invite_user.ngSubmit.emit()">{{loading_invite_user ?"En cours ...":"Valider"}}</button>
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_formule ()">Vider</button>
+  </div>
+</form>

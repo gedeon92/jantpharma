@@ -1,0 +1,56 @@
+<div class="modal-header" data-bs-theme="ligth">
+    <h1 class="modal-title fs-5">Modifier caisse_espece</h1>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+    <form [formGroup]="reactiveForm_edit_caisse_espece " (ngSubmit)="onSubmit_edit_caisse_espece ()"
+        #form_edit_caisse_espece="ngForm" class="row">
+
+        <!-- champs nom_espece avec une gestion de la validité -->
+        <div class="form-group col-sm-12">
+            <label>Libellé <span class="text-red"> * </span> :</label>
+            <input class="form-control" type="text" formControlName="nom_espece" placeholder="nom_espece"
+                [ngClass]="{ 'is-invalid': submitted && f.nom_espece.errors }" />
+            <div *ngIf="submitted && f.nom_espece.errors" class="invalid-feedback">
+                <div *ngIf="f.nom_espece.errors.required"> ce champ est obligatoire </div>
+            </div>
+        </div>
+      <!-- champs id_devise avec un control de validite : clé étrangère liée à la colonne id_devise de la table caisse_devise -->
+      <div class="form-group col-sm-6">
+        <label>Devise <span class="text-red"> * </span> :</label>
+        <ng-select [ngClass]="{ 'is-invalid': submitted && f.id_devise.errors }" formControlName="id_devise">
+            <ng-option value="">Choisir devise</ng-option>
+            <ng-option [value]="one_caisse_devise.id_devise"
+                *ngFor="let one_caisse_devise of form_details.les_caisse_devises">
+                {{one_caisse_devise.libelle}}</ng-option>
+        </ng-select>
+        <div *ngIf="submitted && f.id_devise.errors" class="invalid-feedback">
+            <div *ngIf="f.id_devise.errors.required">ce champ est obligatoire</div>
+        </div>
+    </div>
+    <!-- champs id_type_espece avec un control de validite : clé étrangère liée à la colonne id_type_espece de la table caisse_type_espece -->
+    <div class="form-group col-sm-6">
+        <label>Type de paiement <span class="text-red"> * </span> :</label>
+        <ng-select [ngClass]="{ 'is-invalid': submitted && f.id_type_espece.errors }"
+            formControlName="id_type_espece">
+            <ng-option value="">Type de paiement</ng-option>
+            <ng-option [value]="one_caisse_type_espece.id_type_espece"
+                *ngFor="let one_caisse_type_espece of form_details.les_caisse_type_especes">{{
+                one_caisse_type_espece.libelle}}</ng-option>
+        </ng-select>
+        <div *ngIf="submitted && f.id_type_espece.errors" class="invalid-feedback">
+            <div *ngIf="f.id_type_espece.errors.required">ce champ est obligatoire</div>
+        </div>
+    </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_caisse_espece ||
+    loading_get_details_edit_caisse_espece_form" (click)="form_edit_caisse_espece.ngSubmit.emit()">
+        {{ loading_edit_caisse_espece ? "En cours ..." : "Valider" }}
+    </button>
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_caisse_espece()">
+        Vider
+    </button>
+    <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+</div>

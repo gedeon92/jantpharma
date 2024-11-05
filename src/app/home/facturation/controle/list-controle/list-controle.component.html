@@ -1,0 +1,43 @@
+<!-- entete -->
+<div class="d-flex align-items-center justify-content-between">
+    <div class="fs-1">Inventaires - {{les_facturation_controles.length}}</div>
+    <div class="d-flex">
+        <button class="btn btn-primary" (click)="openModal_add_facturation_controle()">
+            <i class='bi bi-plus-square-dotted'></i>
+            inventaire</button>
+    </div>
+</div>
+<!-- list -->
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Date</th>
+                <th scope="col">Titre</th>
+                <th scope="col">Commentaire</th>
+                <th scope="col">actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (one_facturation_controle of list | paginate : { itemsPerPage: 10, currentPage: p }; track $index) {
+            <tr>
+                <td>{{one_facturation_controle.id_controle}}</td>
+                <td>
+                    <a class="btn btn-primary" [routerLink]="['/home/facturation/controle',one_facturation_controle.id_controle]">
+                        {{one_facturation_controle.date|date:"dd-MM-YYYY"}}
+                    </a>
+                </td>
+                <td>{{one_facturation_controle.titre}}</td>
+                <td>{{one_facturation_controle.commentaire}}</td>
+                <td>
+                    <a (click)="openModal_edit_facturation_controle(one_facturation_controle)" class="btn btn-outline-warning">
+                        <i class="bi bi-pencil me-1"></i>
+                    </a>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<pagination-controls (pageChange)="p = $event" previousLabel="Précédent" nextLabel="Suivant"></pagination-controls>

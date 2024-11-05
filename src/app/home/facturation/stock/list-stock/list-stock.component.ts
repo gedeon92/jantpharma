@@ -1,0 +1,408 @@
+import { map } from 'rxjs';
+import { Component, ElementRef, ViewChild } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ApiService } from '../../../../service/api/api.service';
+import { AddMatierePremiereComponent } from '../../matiere-premiere/add-matiere-premiere/add-matiere-premiere.component';
+import { EditMatierePremiereComponent } from '../../matiere-premiere/edit-matiere-premiere/edit-matiere-premiere.component';
+import { AddPrixComponent } from '../../prix/add-prix/add-prix.component';
+import { AddAjustementStockComponent } from '../../ajustement-stock/add-ajustement-stock/add-ajustement-stock.component';
+import { AddEntreeSortieComponent } from '../../ajustement-stock/add-entree-sortie/add-entree-sortie.component';
+import { AddTransfertComponent } from '../../transfert/add-transfert/add-transfert.component';
+
+@Component({
+  selector: 'app-list-stock',
+  templateUrl: './list-stock.component.html',
+  styleUrl: './list-stock.component.scss',
+})
+export class ListStockComponent {
+  @ViewChild('closseAddMatierePremiereModal')
+  closseAddMatierePremiereModal!: ElementRef;
+  @ViewChild('closseUpdateMatierePremiereModal')
+  closseUpdateMatierePremiereModal!: ElementRef;
+
+  loading_get_matiere_premiere = false;
+  les_matiere_premieres: any[] = [];
+  list: any[] = [];
+  selected_matiere_premiere: any = undefined;
+  matiere_premiere_to_edit: any = undefined;
+  loading_delete_matiere_premiere = false;
+  loading_add_ajustement_stock = false;
+  switch_choice = '';
+
+  // les_entrepots: any[]=[];
+  filter: any = {
+    text: '',
+    id_entrepot: '',
+    les_entrepots: [],
+    id_type_matiere_premiere: '',
+    les_type_matiere_premieres: [],
+  };
+
+  p: number = 1;
+
+  constructor(public api: ApiService, private modalService: NgbModal) {}
+
+  ngOnInit(): void {
+    this.get_matiere_premiere();
+  }
+
+  get_matiere_premiere() {
+    this.loading_get_matiere_premiere = true;
+    this.api.taf_post(
+      'facturation_matiere_premiere/get_stock',
+      { id_entreprise: this.api.current_entreprise.id_entreprise },
+      (reponse: any) => {
+        if (reponse.status) {
+          this.les_matiere_premieres = reponse.data
+            .reduce((res: any[], actu: any) => {
+              // verifier si
+              actu.quantite_restante =+actu.total_achat -+actu.total_vente +(+actu.total_ajustement)+(+actu.total_entree)-(+actu.total_sortie)+(+actu.total_trans_entree)-(+actu.total_trans_sortie) + (+actu.quantite_reelle);
+              const newEntry = Object.assign({}, actu);
+              let actu_existe_index = res.findIndex((one: any) =>one.id_matiere_premiere == actu.id_matiere_premiere); // -1 s'il n'existe pas
+              if (actu_existe_index !== -1) {
+                res[actu_existe_index].les_details.push(newEntry);
+              } else {
+                newEntry.les_details = [actu];
+                res.push(newEntry);
+              }
+              return res;
+            }, [])
+            .map((one: any) => {
+              one.les_details=one.les_details.reduce((res: any[], actu: any) => {
+                // verifier si
+                // const newEntry = Object.assign({}, actu);
+                let actu_existe_index = res.findIndex((one: any) => one.id_entrepot == actu.id_entrepot); // -1 s'il n'existe pas
+                if (actu_existe_index !== -1) {
+                  // res[actu_existe_index].les_details.push(newEntry);
+                  res[actu_existe_index].quantite_restante+=actu.quantite_restante;
+                } else {
+                  // newEntry.les_details = [actu];
+                  res.push(actu);
+                }
+                return res;
+              }, []);
+              return one;
+            }).map((one: any) => {
+            one.les_details.map((one: any) => {
+              if (!one.quantite_restante ||one.quantite_restante < (one.seuil_de_stock||1)) {
+                one.stock_couleur = 'text-danger';
+              } else if (one.quantite_restante < (one.seuil_de_stock||1) * 2) {
+                one.stock_couleur = 'text-warning';
+              } else if (one.quantite_restante > (one.seuil_de_stock||1) * 2) {
+                one.stock_couleur = 'text-success';
+              }
+              return one;
+            });
+            return one;
+          });
+          this.filter.les_type_matiere_premieres = reponse.data.reduce(
+            (res: any[], actu: any) => {
+              let type_matiere_premiere_existe_index = res.findIndex(
+                (one: any) =>
+                  one.id_type_matiere_premiere == actu.id_type_matiere_premiere
+              );
+              if (type_matiere_premiere_existe_index == -1) {
+                res.push({
+                  id_type_matiere_premiere: actu.id_type_matiere_premiere,
+                  libelle_type_matiere_premiere:
+                    actu.libelle_type_matiere_premiere,
+                });
+              } else {
+              }
+              return res;
+            },
+            []
+          );
+          this.filter.les_entrepots = reponse.data.reduce(
+            (res: any[], actu: any) => {
+              let entrepot_existe_index = res.findIndex(
+                (one: any) => one.id_entrepot == actu.id_entrepot
+              );
+              if (entrepot_existe_index == -1) {
+                res.push({
+                  id_entrepot: actu.id_entrepot,
+                  nom: actu.nom,
+                });
+              } else {
+              }
+              return res;
+            },
+            []
+          );
+          console.log('filter = ', this.filter);
+          // this.get_les_entrepot(this.les_matiere_premieres)
+          this.filter_change();
+          console.log(
+            'Opération effectuée avec succés sur la table matiere_premiere. Réponse= ',
+            reponse
+          );
+        } else {
+          console.log(
+            "L'opération sur la table matiere_premiere a échoué. Réponse= ",
+            reponse
+          );
+          alert("L'opération a echoué");
+        }
+        this.loading_get_matiere_premiere = false;
+      },
+      (error: any) => {
+        this.loading_get_matiere_premiere = false;
+      }
+    );
+  }
+
+  after_add(event: any) {
+    if (event.status) {
+      // this.les_matiere_premieres.unshift(event.matiere_premiere);
+      this.get_matiere_premiere();
+      this.closseAddMatierePremiereModal.nativeElement.click();
+    } else {
+    }
+  }
+
+  after_edit(params: any) {
+    // this.les_matiere_premieres[this.les_matiere_premieres.indexOf(this.matiere_premiere_to_edit)] = params.new_data;
+    this.get_matiere_premiere();
+    this.closseUpdateMatierePremiereModal.nativeElement.click();
+  }
+
+  voir_plus(one_matiere_premiere: any) {
+    this.selected_matiere_premiere = one_matiere_premiere;
+  }
+
+  on_click_edit(one_matiere_premiere: any) {
+    this.matiere_premiere_to_edit = one_matiere_premiere;
+  }
+
+  on_close_modal_edit() {
+    this.matiere_premiere_to_edit = undefined;
+  }
+
+  filter_change() {
+    console.log('filter= ', this.filter);
+    this.list = this.les_matiere_premieres
+      .filter((one_matiere_premiere: any) => {
+        let text =this.filter.text == '' ||JSON.stringify(one_matiere_premiere).toLowerCase().includes(this.filter.text.toLowerCase()); // text
+        let type_matiere_premiere =this.filter.id_type_matiere_premiere == '' ||one_matiere_premiere.id_type_matiere_premiere ==this.filter.id_type_matiere_premiere;
+        let id_entrepot =this.filter.id_entrepot == '' ||one_matiere_premiere.id_entrepot == this.filter.id_entrepot;
+        return text && type_matiere_premiere && id_entrepot;
+      })
+      // .reduce((res: any[], actu: any) => {
+      //   let copy = Object.assign({}, actu);
+      //   let mp_exist_index = res.findIndex(
+      //     (one: any) => one.id_matiere_premiere == actu.id_matiere_premiere
+      //   );
+      //   if (mp_exist_index == -1) {
+      //     // n'existe pas
+      //     copy.les_details = [copy];
+      //     res.push(copy);
+      //   } else {
+      //     res[mp_exist_index].les_details.push(copy);
+      //   }
+      //   return res;
+      // }, []);
+  }
+  get_les_entrepot(les_matiere_premieres: any[]) {
+    this.filter.les_entrepots = les_matiere_premieres.reduce(
+      (res: any[], actu: any) => {
+        let actu_exist = res.find(
+          (one: any) => one.id_entrepot == actu.id_entrepot
+        );
+        if (actu_exist) {
+          // si actu existe deja dans res
+          // rien
+        } else {
+          res.push(actu);
+        }
+        return res;
+      },
+      []
+    );
+  }
+  openModal_add_article() {
+    let options: any = {
+      centered: true,
+      scrollable: true,
+      size: 'xl', //'sm' | 'lg' | 'xl' | string
+    };
+    const modalRef = this.modalService.open(AddMatierePremiereComponent, {
+      ...options,
+      backdrop: 'static',
+    });
+    modalRef.result.then((result: any) => {
+      console.log('Modal closed with:', result);
+      if (result?.status) {
+        this.get_matiere_premiere();
+      } else {
+      }
+    });
+  }
+  openModal_edit_article(data: any) {
+    let options: any = {
+      centered: true,
+      scrollable: true,
+      size: 'xl', //'sm' | 'lg' | 'xl' | string
+    };
+    const modalRef = this.modalService.open(EditMatierePremiereComponent, {
+      ...options,
+      backdrop: 'static',
+    });
+    modalRef.componentInstance.matiere_premiere_to_edit = data;
+    modalRef.result.then((result: any) => {
+      console.log('Modal closed with:', result);
+      if (result?.status) {
+        this.get_matiere_premiere();
+      } else {
+      }
+    });
+  }
+  openModal_edit_prix(data: any) {
+    let options: any = {
+      centered: true,
+      scrollable: true,
+      size: 'xl', //'sm' | 'lg' | 'xl' | string
+    };
+    const modalRef = this.modalService.open(AddPrixComponent, {
+      ...options,
+      backdrop: 'static',
+    });
+    modalRef.componentInstance.matiere_premiere = data;
+    modalRef.result.then((result: any) => {
+      console.log('Modal closed with:', result);
+      if (result?.status) {
+        this.get_matiere_premiere();
+      } else {
+      }
+    });
+  }
+  // ajustement stock
+  openModal_ajustement_stock(data: any) {
+    let options: any = {
+      centered: true,
+      scrollable: true,
+      size: 'xl', //'sm' | 'lg' | 'xl' | string
+    };
+    const modalRef = this.modalService.open(AddAjustementStockComponent, {
+      ...options,
+      backdrop: 'static',
+    });
+    modalRef.componentInstance.matiere_premiere = data;
+    modalRef.result.then((result: any) => {
+      console.log('Modal closed with:', result);
+      if (result?.status) {
+        this.get_matiere_premiere();
+      } else {
+      }
+    });
+  }
+  // entree sortie stock
+  openModal_entree_sortie(data: any) {
+    let options: any = {
+      centered: true,
+      scrollable: true,
+      size: 'xl', //'sm' | 'lg' | 'xl' | string
+    };
+    const modalRef = this.modalService.open(AddEntreeSortieComponent, {
+      ...options,
+      backdrop: 'static',
+    });
+    modalRef.componentInstance.type = data;
+    modalRef.result.then((result: any) => {
+      console.log('Modal closed with:', result);
+      if (result?.status) {
+        this.get_matiere_premiere();
+      } else {
+      }
+    });
+  }
+
+  show_input_label(one: any, one_matiere_premiere: any, type: any) {
+    if (type == 'show') {
+      one_matiere_premiere.is_input = true;
+    } else if (type == 'cancel') {
+      one_matiere_premiere.is_input = false;
+      one_matiere_premiere.ajustement_stock = undefined;
+    } else if (type == 'validate') {
+      if (one_matiere_premiere.ajustement_stock) {
+        // this.api.Swal_success('validate '+one_matiere_premiere.ajustement_stock);
+        let ajustement_stock: any = {};
+        ajustement_stock.id_matiere_premiere =
+          one_matiere_premiere.id_matiere_premiere;
+        ajustement_stock.id_entrepot = one_matiere_premiere.id_entrepot;
+        ajustement_stock.quantite =
+          one_matiere_premiere.ajustement_stock -
+          one_matiere_premiere.quantite_restante;
+        ajustement_stock.date = this.api.format_current_date().jma3;
+        ajustement_stock.id_entreprise =
+          this.api.current_entreprise.id_entreprise;
+        this.add_ajustement_stock(ajustement_stock);
+        one_matiere_premiere.ajustement_stock = undefined;
+        one_matiere_premiere.is_input = false;
+        console.warn('data', ajustement_stock);
+      } else {
+        this.api.Swal_info('Veuillez remplir le champs');
+      }
+    }
+  }
+
+  add_ajustement_stock(ajustement_stock: any) {
+    // console.warn(ajustement_stock);
+    // return;
+    this.loading_add_ajustement_stock = true;
+    this.api.taf_post(
+      'ajustement_stock/add',
+      ajustement_stock,
+      (reponse: any) => {
+        this.loading_add_ajustement_stock = false;
+        if (reponse.status) {
+          console.log(
+            'Opération effectuée avec succés sur la table ajustement_stock. Réponse= ',
+            reponse
+          );
+          // alert('Opération éffectuée avec succés');
+          this.api.Swal_success('Opération éffectuée avec succés');
+          this.get_matiere_premiere();
+        } else {
+          console.log(
+            "L'opération sur la table ajustement_stock a échoué. Réponse= ",
+            reponse
+          );
+          // alert("L'opération a echoué");
+          this.api.Swal_error("L'opération a echoué");
+        }
+      },
+      (error: any) => {
+        this.loading_add_ajustement_stock = false;
+      }
+    );
+  }
+  // add facturation
+  openModal_add_facturation_transfert() {
+    let options: any = {
+      centered: true,
+      scrollable: true,
+      size: 'lg', //'sm' | 'lg' | 'xl' | string
+    };
+    const modalRef = this.modalService.open(AddTransfertComponent, {
+      ...options,
+      backdrop: 'static',
+    });
+    modalRef.result.then((result: any) => {
+      console.log('Modal closed with:', result);
+      if (result?.status) {
+        // this.get_facturation_transfert()
+        this.get_matiere_premiere();
+      } else {
+      }
+    });
+  }
+
+  get_total_stock(one_matiere_premiere: any) {
+    return one_matiere_premiere.reduce((prev = 0, actu: any) => {
+      return prev + +actu.quantite_restante;
+    }, 0);
+  }
+
+  // choice change
+  switch_choice_change() {}
+}

@@ -1,0 +1,59 @@
+<div class="container-xxl">
+    <div class="authentication-wrapper authentication-basic container-p-y">
+        <div class="authentication-inner vh-100 d-flex align-items-center justify-content-center">
+            <!-- Register -->
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <!-- Logo -->
+                    <div class="d-flex justify-content-center mb-4">
+                        <a href="index.html" class="d-flex align-items-center gap-2">
+                            <span class="d-inline-block">
+                                <img src="assets/img/logo_jb.png" alt="JantPharma Logo" class="img-fluid"
+                                    style="max-width: 100px;">
+                            </span>
+                            <span class="fw-bold text-dark">JantPharma</span>
+                        </a>
+                    </div>
+                    <!-- /Logo -->
+                    <hr class="my-4">
+                    <h4 class="text-center mb-4">Bienvenue sur JantPharma!</h4>
+                    <form [formGroup]="reactiveForm_login" (ngSubmit)="onSubmit_login()" #form_login="ngForm"
+                        class="row">
+                        <!-- Champs email avec une gestion de la validité -->
+                        <div class="form-group col-12 mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input id="email" class="form-control" type="text" formControlName="email"
+                                placeholder="xxxx@jant.tech"
+                                [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
+                            <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+                                <div *ngIf="f.email.errors.required">L'email est obligatoire</div>
+                            </div>
+                        </div>
+                        <!-- Champs password avec une gestion de la validité -->
+                        <div class="form-group col-12 mb-3">
+                            <label for="password" class="form-label">Mot de passe</label>
+                            <div class="input-group">
+                                <input id="password" class="form-control" type="password" formControlName="password"
+                                    placeholder="*********" [ngClass]="{ 'is-invalid': submitted && f.password.errors }"
+                                    aria-describedby="passwordToggle" />
+                                <div class="input-group-text" (click)="showPassword()">
+                                    <i class="bi bi-eye-fill"></i>
+                                </div>
+                            </div>
+                            <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
+                                <div *ngIf="f.password.errors.required">Le mot de passe est obligatoire</div>
+                            </div>
+                        </div>
+                        <!-- Submit Button -->
+                        <div class="text-center">
+                            <button type="button" class="btn btn-dark w-100" [disabled]="loading_login"
+                                (click)="form_login.ngSubmit.emit()">{{loading_login ? "En cours ..." : "Me
+                                connecter"}}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- /Register -->
+        </div>
+    </div>
+</div>

@@ -1,0 +1,103 @@
+<div class="vh-100 d-flex align-items-center justify-content-center">
+  <div class="card p-3 w-75">
+    <h1 class="text-center text-primary m-0">JantPharma</h1>
+    <hr>
+    <form [formGroup]="reactiveForm_login" (ngSubmit)="onSubmit_login()" #form_login="ngForm" class="row">
+      <!-- champs nom avec une gestion de la validité -->
+      <div class="form-group col-sm-6">
+        <label>Nom <span class="text-danger">*</span></label>
+        <input class="form-control" type="text" formControlName="nom" placeholder=""
+          [ngClass]="{ 'is-invalid': submitted && f.nom.errors }" />
+        <div *ngIf="submitted && f.nom.errors" class="invalid-feedback">
+          <div *ngIf="f.nom.errors.required"> Le nom est obligatoire </div>
+        </div>
+      </div>
+      <!-- champs prenom avec une gestion de la validité -->
+      <div class="form-group col-sm-6">
+        <label>Prenom <span class="text-danger">*</span></label>
+        <input class="form-control" type="text" formControlName="prenom" placeholder=""
+          [ngClass]="{ 'is-invalid': submitted && f.prenom.errors }" />
+        <div *ngIf="submitted && f.prenom.errors" class="invalid-feedback">
+          <div *ngIf="f.prenom.errors.required"> Le prenom est obligatoire </div>
+        </div>
+      </div>
+      <!-- champs civilite avec un control de validite : clé étrangère liée à la colonne civilite de la table privilege -->
+      <div class="form-group col-sm-12">
+        <label>Civilité <span class="text-danger">*</span></label>
+        <select [ngClass]="{ 'is-invalid': submitted && f.civilite.errors }" class="form-select"
+          formControlName="civilite">
+          <option value="" disabled>Selectionner la civilité</option>
+          <option value="masculin">Masculin</option>
+          <option value="feminin">Feminin</option>
+        </select>
+        <div *ngIf="submitted && f.civilite.errors" class="invalid-feedback">
+          <div *ngIf="f.civilite.errors.required">
+            ce champ est obligatoire
+          </div>
+        </div>
+      </div>
+      <!-- champs email avec une gestion de la validité -->
+      <div class="form-group col-sm-6">
+        <label>Telephone</label>
+        <input class="form-control" type="text" formControlName="telephone" placeholder=""
+          [ngClass]="{ 'is-invalid': submitted && f.telephone.errors }" />
+        <div *ngIf="submitted && f.telephone.errors" class="invalid-feedback">
+          <div *ngIf="f.telephone.errors.required"> Le telephone est obligatoire </div>
+        </div>
+      </div>
+      <!-- champs email avec une gestion de la validité -->
+      <div class="form-group col-sm-6">
+        <label>Adresse</label>
+        <input class="form-control" type="text" formControlName="adresse" placeholder=""
+          [ngClass]="{ 'is-invalid': submitted && f.adresse.errors }" />
+        <div *ngIf="submitted && f.adresse.errors" class="invalid-feedback">
+          <div *ngIf="f.adresse.errors.required"> L'adresse est obligatoire </div>
+        </div>
+      </div>
+      <!-- champs email avec une gestion de la validité -->
+      <div class="form-group col-sm-6">
+        <label>Email <span class="text-danger">*</span></label>
+        <input class="form-control" type="text" formControlName="email" placeholder="xxxx@jant.tech"
+          [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
+        <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+          <div *ngIf="f.email.errors.required"> l'email est obligatoire </div>
+        </div>
+      </div>
+      <!-- champs password avec une gestion de la validité -->
+      <div class="form-group col-sm-6">
+        <label>Mot de passe <span class="text-danger">*</span></label>
+        <div class="input-group">
+          <input class="form-control" type="password" formControlName="password" placeholder="*********"
+            [ngClass]="{ 'is-invalid': submitted && f.password.errors }" id="passwordInput" />
+          <div class="input-group-text" (click)="showPassword()">
+            <i class="bi bi-eye-fill"></i>
+          </div>
+        </div>
+        <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
+          <div *ngIf="f.password.errors.required"> le mot de passe est obligatoire </div>
+        </div>
+      </div>
+      <!-- champs confirm_pass avec une gestion de la validité -->
+      <!-- <div class="form-group col-sm-6">
+        <label>Confimer mot de passe<span class="text-danger">*</span></label>
+        <div class="input-group">
+          <input class="form-control" type="password" formControlName="password" placeholder="*********"
+            [ngClass]="{ 'is-invalid': submitted && f.password.errors }" id="passwordInput" />
+          <div class="input-group-text" (click)="showPassword()">
+            <i class="bi bi-eye-fill"></i>
+          </div>
+        </div>
+        <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
+          <div *ngIf="f.password.errors.required"> le mot de passe est obligatoire </div>
+        </div>
+      </div> -->
+    </form>
+    <!-- vous pouvez valider votre formulaire n\'importe ou -->
+    <div class="text-center mt-2">
+      <!-- <button type="button" class="btn  btn-outline-dark m-2" [disabled]="loading_login"
+        (click)="form_login.ngSubmit.emit()">M'inscrire</button> -->
+      <button type="button" class="btn  btn-outline-dark m-2" [disabled]="loading_login"
+        (click)="form_login .ngSubmit.emit()">{{loading_login ?"En cours ...":"M'inscrire"}}</button>
+    </div>
+  </div>
+</div>

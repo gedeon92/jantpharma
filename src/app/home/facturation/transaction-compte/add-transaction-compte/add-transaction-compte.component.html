@@ -1,0 +1,80 @@
+<div class="modal-header" data-bs-theme="light">
+  <h1 class="modal-title fs-5">Ajouter transaction</h1>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<ng-container *ngIf="loading_get_details_add_transaction_compte_form; else loadedContent">
+  <div class="d-flex justify-content-center align-items-center">
+    <p>Chargement des détails, veuillez patienter...</p>
+    <i class="bx bx-loader bx-spin"></i>
+  </div>
+</ng-container>
+<ng-template #loadedContent>
+  <div class="modal-body">
+    <form [formGroup]="reactiveForm_add_transaction_compte" (ngSubmit)="onSubmit_add_transaction_compte()"
+      #form_add_transaction_compte="ngForm" class="row">
+      <!-- Type field with radio buttons -->
+      <div class="form-group mb-4">
+        <label for="transactionType" class="">Type de transaction <span class="text-danger">*</span> :</label>
+        <div class="d-flex flex-column mt-3">
+          <div class="mb-2">
+            <input [ngClass]="{ 'is-invalid': submitted && f.type.errors }" formControlName="type" type="radio"
+              class="form-check-input me-2" id="depot" value="depot" required>
+            <label class="form-check-label" for="depot">Dépôt</label>
+          </div>
+          <div class="mb-2">
+            <input [ngClass]="{ 'is-invalid': submitted && f.type.errors }" formControlName="type" type="radio"
+              class="form-check-input me-2" id="retrait" value="retrait" required>
+            <label class="form-check-label" for="retrait">Retrait</label>
+          </div>
+          <div *ngIf="submitted && f.type.errors" class="invalid-feedback">
+            <div *ngIf="f.type.errors.required">
+              Type de transaction est requis
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- id_mode_de_paiement field avec un control de validite -->
+      <div class="form-group col-sm-6">
+        <label>Type de transaction <span class="text-red"> * </span> : </label>
+        <ng-select formControlName="id_mode_de_paiement"
+          [ngClass]="{ 'is-invalid': submitted && f.id_mode_de_paiement.errors }">
+          <ng-option value="" disabled> Choisir le mode </ng-option>
+          <ng-option [value]="one.id_mode_de_paiement"
+            *ngFor="let one of form_details.les_facturation_mode_de_paiement">
+            {{one.libelle}}
+          </ng-option>
+        </ng-select>
+        <div *ngIf="submitted && f.id_mode_de_paiement.errors" class="invalid-feedback">
+          <div *ngIf="f.id_mode_de_paiement.errors.required"> type de paiement est obligatoire </div>
+        </div>
+      </div>
+      <div class="form-group col-sm-6">
+        <label class="d-block">Montant <span class="text-danger">*</span> : </label>
+        <p-inputNumber formControlName="montant" placeholder="0"
+          [ngClass]="{ 'is-invalid': submitted && f.montant.errors }" class="" />
+        <div *ngIf="submitted && f.montant.errors" class="invalid-feedback">
+          <div *ngIf="f.montant.errors.required"> Montant est requis </div>
+        </div>
+      </div>
+      <!-- designation field avec un control de validite -->
+      <div class="form-group col-sm-12">
+        <label class="d-block">Désignation : </label>
+        <textarea class="w-100" rows="5" cols="30" pInputTextarea formControlName="designation"
+          [ngClass]="{ 'is-invalid': submitted && f.designation.errors }">
+        </textarea>
+        <div *ngIf="submitted && f.designation.errors" class="invalid-feedback">
+          <div *ngIf="f.designation.errors.required"> designation est obligatoire </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-primary m-2"
+      [disabled]="loading_add_transaction_compte || loading_get_details_add_transaction_compte_form"
+      (click)="form_add_transaction_compte.ngSubmit.emit()">
+      {{ loading_add_transaction_compte ? "En cours ..." : "Valider" }}
+    </button>
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_transaction_compte()">Vider</button>
+    <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+  </div>
+</ng-template>

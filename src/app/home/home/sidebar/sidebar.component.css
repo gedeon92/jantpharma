@@ -1,0 +1,28 @@
+img {
+  height: 100%;
+  margin: auto;
+}
+
+#logo_minoterie_bloc {
+  height: 100px;
+  width: 100%;
+}
+
+#logo_minoterie {
+  height: 100px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.utilisateurs {
+  max-height: 20vh;
+  overflow: auto;
+}
+
+aside {
+  height: 100%;
+  max-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}

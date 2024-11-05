@@ -1,0 +1,124 @@
+<div class="modal-header" data-bs-theme="ligth">
+  <h1 class="modal-title fs-5">Ajouter utilisateur</h1>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+  <form [formGroup]="reactiveForm_add_utilisateur" (ngSubmit)="onSubmit_add_utilisateur()"
+    #form_add_utilisateur="ngForm" class="row">
+    <!-- champs id_entreprise avec un control de validite : clé étrangère liée à la colonne id_privilege de la table privilege -->
+    <div class="form-group col-sm-6">
+      <label>Entreprise <span class="text-danger">*</span></label>
+      <select [ngClass]="{ 'is-invalid': submitted && f.id_entreprise.errors }" class="form-select"
+        formControlName="id_entreprise">
+        <option value="" disabled>Sélectionnez le Type utilisateur</option>
+        <option [value]="one_entreprise.id_entreprise" *ngFor="let one_entreprise of form_details.les_entreprises">
+          {{ one_entreprise.nom }}
+        </option>
+      </select>
+      <div *ngIf="submitted && f.id_entreprise.errors" class="invalid-feedback">
+        <div *ngIf="f.id_entreprise.errors.required">
+          ce champ est obligatoire
+        </div>
+      </div>
+    </div>
+    <!-- champs id_privilege avec un control de validite : clé étrangère liée à la colonne id_privilege de la table privilege -->
+    <div class="form-group col-sm-6">
+      <label>Privilège <span class="text-danger">*</span></label>
+      <select [ngClass]="{ 'is-invalid': submitted && f.id_privilege.errors }" class="form-select"
+        formControlName="id_privilege">
+        <option value="" disabled>Sélectionnez le Type utilisateur</option>
+        <option [value]="one_privilege.id_privilege" *ngFor="let one_privilege of form_details.les_privileges">
+          {{ one_privilege.libelle }}
+        </option>
+      </select>
+      <div *ngIf="submitted && f.id_privilege.errors" class="invalid-feedback">
+        <div *ngIf="f.id_privilege.errors.required">
+          ce champ est obligatoire
+        </div>
+      </div>
+    </div>
+    <!-- prenom field avec un control de validite -->
+    <div class="form-group col-sm-12">
+      <label>Prénom <span class="text-danger">*</span></label>
+      <input class="form-control" type="text" formControlName="prenom" placeholder="Mouhamed"
+        [ngClass]="{ 'is-invalid': submitted && f.prenom.errors }" />
+      <div *ngIf="submitted && f.prenom.errors" class="invalid-feedback">
+        <div *ngIf="f.prenom.errors.required">Prénom est obligatoire</div>
+      </div>
+    </div>
+    <!-- nom field avec un control de validite -->
+    <div class="form-group col-sm-12">
+      <label>Nom <span class="text-danger">*</span></label>
+      <input class="form-control" type="text" formControlName="nom" placeholder="Amar"
+        [ngClass]="{ 'is-invalid': submitted && f.nom.errors }" />
+      <div *ngIf="submitted && f.nom.errors" class="invalid-feedback">
+        <div *ngIf="f.nom.errors.required">Nom est obligatoire</div>
+      </div>
+    </div>
+
+    <!-- champs civilite avec un control de validite : clé étrangère liée à la colonne civilite de la table privilege -->
+    <div class="form-group col-sm-12">
+      <label>Civilité <span class="text-danger">*</span></label>
+      <select [ngClass]="{ 'is-invalid': submitted && f.civilite.errors }" class="form-select"
+        formControlName="civilite">
+        <option value="" disabled>Selectionner la civilité</option>
+        <option value="masculin" >Masculin</option>
+        <option value="feminin" >Feminin</option>
+      </select>
+      <div *ngIf="submitted && f.civilite.errors" class="invalid-feedback">
+        <div *ngIf="f.civilite.errors.required">
+          ce champ est obligatoire
+        </div>
+      </div>
+    </div>
+    <!-- email field avec un control de validite -->
+    <div class="form-group col-sm-12">
+      <label>Email <span class="text-danger">*</span></label>
+      <input class="form-control" type="text" formControlName="email" placeholder="xxxxx@xxxxx.xxx"
+        [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
+      <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+        <div *ngIf="f.email.errors.required">Email est obligatoire</div>
+      </div>
+    </div>
+    <!-- email field avec un control de validite -->
+    <div class="form-group col-sm-12">
+      <label>Mot de passe <span class="text-danger">*</span></label>
+      <input class="form-control" type="password" formControlName="password" placeholder="*****"
+        [ngClass]="{ 'is-invalid': submitted && f.password.errors }" />
+      <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
+        <div *ngIf="f.password.errors.required">Ce champ est obligatoire</div>
+      </div>
+    </div>
+    <!-- telephone field avec un control de validite -->
+    <div class="form-group col-sm-12">
+      <label>Téléphone</label>
+      <input class="form-control" type="text" formControlName="telephone" placeholder="7xxxxxxxx"
+        [ngClass]="{ 'is-invalid': submitted && f.telephone.errors }" />
+      <div *ngIf="submitted && f.telephone.errors" class="invalid-feedback">
+        <div *ngIf="f.telephone.errors.required">Téléphone est obligatoire</div>
+      </div>
+    </div>
+    <!-- adresse field avec un control de validite -->
+    <div class="form-group col-sm-12">
+      <label>Adresse</label>
+      <input class="form-control" type="text" formControlName="adresse" placeholder="Keur massar"
+        [ngClass]="{ 'is-invalid': submitted && f.adresse.errors }" />
+      <div *ngIf="submitted && f.adresse.errors" class="invalid-feedback">
+        <div *ngIf="f.adresse.errors.required">Adresse est obligatoire</div>
+      </div>
+    </div>
+  </form>
+  <!-- vous pouvez valider votre formulaire n'importe ou -->
+
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-primary m-2"
+    [disabled]="loading_add_utilisateur || loading_get_details_add_utilisateur_form"
+    (click)="form_add_utilisateur.ngSubmit.emit()">
+    {{ loading_add_utilisateur ? "En cours ..." : "Valider" }}
+  </button>
+  <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_utilisateur()">
+    Vider
+  </button>
+  <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+</div>

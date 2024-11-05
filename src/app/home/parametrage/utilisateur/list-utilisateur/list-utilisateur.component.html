@@ -1,0 +1,70 @@
+<!-- entete -->
+<div class="fs-1">Utilisateurs - {{ details.les_utilisateurs.length }}</div>
+<div class="d-flex align-items-center justify-content-between">
+  <!-- <div class="d-flex justify-content-between"> -->
+    <div class="d-flex justify-content-between ">
+      <div class="form-group mx-1">
+        <select class="form-select" (change)="filter_change()" [(ngModel)]="filter.id_privilege">
+          <option value="">Toutes les privileges</option>
+          @for (one_privilege of details.les_privileges; track $index) {
+          <option [value]="one_privilege.id_privilege">
+            {{one_privilege.libelle}}
+          </option>
+          }
+        </select>
+      </div>
+      <div class="form-group me-2">
+        <input placeholder="rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
+          (input)="filter_change()" />
+      </div>
+    </div>
+    <div class="d-flex justify-content-between ">
+      <a class="btn btn-secondary me-3" routerLink="/home/privilege">Gestion des privilèges</a>
+      <button class="btn btn-primary me-3" (click)="openModal_add_utilisateur()">Ajouter utilisateur</button>
+      <button class="btn btn-primary" (click)=" openModal_invite_utilisateur() ">Inviter utilisateur</button>
+    </div>
+  <!-- </div> -->
+</div>
+<!-- </div> -->
+@if (loading_get_utilisateur) {
+<h1 class="m-5 p-5 text-center">Chargement en cours ...</h1>
+}@else {
+<!-- list -->
+<div class="table-responsive">
+  <table class="table table-striped table-hover text-nowrap">
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">prenom</th>
+        <th scope="col">nom</th>
+        <th scope="col">telephone</th>
+        <th scope="col">adresse</th>
+        <th scope="col">Identifiant</th>
+        <th scope="col">Role</th>
+        <th scope="col">actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let one_utilisateur of list  | paginate : { itemsPerPage: 10, currentPage: p }">
+        <td>{{ "U°"+one_utilisateur.id_utilisateur }}</td>
+        <td>{{ one_utilisateur.prenom }}</td>
+        <td>{{ one_utilisateur.nom }}</td>
+        <td>{{ one_utilisateur.telephone }}</td>
+        <td>{{ one_utilisateur.adresse }}</td>
+        <td>{{ one_utilisateur.email }}</td>
+        <td>{{ one_utilisateur.privilege }}</td>
+        <td>
+          <ul class="list-unstyled d-flex">
+            <li>
+              <button class="btn btn-sm btn-warning me-3" (click)="openModal_edit_utilisateur(one_utilisateur)">
+                <i class="bi bi-pencil"></i>
+              </button>
+            </li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<pagination-controls (pageChange)="p = $event" previousLabel="Précédent" nextLabel="Suivant"></pagination-controls>
+}

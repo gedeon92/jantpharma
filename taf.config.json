@@ -1,0 +1,156 @@
+{
+  "projectName": "projet1.angular",
+  "decription": "Fichier de configuration de Taf",
+  "taf_base_url": "https://bi.jant.tech/taf/taf_admin/",
+  "les_modules": [
+    {
+      "module": "home",
+      "les_tables": [
+        {
+          "table": "transaction_compte",
+          "description": [
+              "id_transaction_compte",
+              "type",
+              "id_compte",
+              "montant",
+              "created_at"
+          ],
+          "table_descriptions": {
+              "table_name": "transaction_compte",
+              "cle_primaire": {
+                  "Field": "id_transaction_compte",
+                  "Type": "int(11)",
+                  "Null": "NO",
+                  "Key": "PRI",
+                  "Default": null,
+                  "Extra": "auto_increment",
+                  "explications": "clé primaire"
+              },
+              "les_based_table_name": [
+                  "transaction_compte",
+                  "facturation_client_compte"
+              ],
+              "les_referenced_table": [
+                  "facturation_client_compte"
+              ],
+              "les_colonnes": [
+                  {
+                      "Field": "id_transaction_compte",
+                      "Type": "int(11)",
+                      "Null": "NO",
+                      "Key": "PRI",
+                      "Default": null,
+                      "Extra": "auto_increment",
+                      "explications": "clé primaire"
+                  },
+                  {
+                      "Field": "type",
+                      "Type": "varchar(255)",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                  },
+                  {
+                      "Field": "id_compte",
+                      "Type": "int(11)",
+                      "Null": "YES",
+                      "Key": "MUL",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": "clé étrangère liée à la colonne id_compte de la table facturation_client_compte",
+                      "table": {
+                          "TABLE_NAME": "transaction_compte",
+                          "COLUMN_NAME": "id_compte",
+                          "REFERENCED_TABLE_NAME": "facturation_client_compte",
+                          "REFERENCED_COLUMN_NAME": "id_compte"
+                      },
+                      "table_existant": false,
+                      "referenced_table": {
+                          "table_name": "facturation_client_compte",
+                          "cle_primaire": {
+                              "Field": "id_compte",
+                              "Type": "int(11)",
+                              "Null": "NO",
+                              "Key": "PRI",
+                              "Default": null,
+                              "Extra": "auto_increment",
+                              "explications": "clé primaire"
+                          },
+                          "les_based_table_name": [
+                              "transaction_compte",
+                              "facturation_client_compte"
+                          ],
+                          "les_referenced_table": [],
+                          "les_colonnes": [
+                              {
+                                  "Field": "id_compte",
+                                  "Type": "int(11)",
+                                  "Null": "NO",
+                                  "Key": "PRI",
+                                  "Default": null,
+                                  "Extra": "auto_increment",
+                                  "explications": "clé primaire"
+                              },
+                              {
+                                  "Field": "id_client",
+                                  "Type": "int(11)",
+                                  "Null": "YES",
+                                  "Key": "",
+                                  "Default": null,
+                                  "Extra": "",
+                                  "explications": ""
+                              },
+                              {
+                                  "Field": "etat",
+                                  "Type": "int(11)",
+                                  "Null": "YES",
+                                  "Key": "",
+                                  "Default": "1",
+                                  "Extra": "",
+                                  "explications": ""
+                              },
+                              {
+                                  "Field": "created_at",
+                                  "Type": "datetime",
+                                  "Null": "YES",
+                                  "Key": "",
+                                  "Default": "current_timestamp()",
+                                  "Extra": "",
+                                  "explications": ""
+                              }
+                          ]
+                      }
+                  },
+                  {
+                      "Field": "montant",
+                      "Type": "int(11)",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": "0",
+                      "Extra": "",
+                      "explications": ""
+                  },
+                  {
+                      "Field": "created_at",
+                      "Type": "datetime",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": "current_timestamp()",
+                      "Extra": "",
+                      "explications": ""
+                  }
+              ]
+          },
+          "les_types": [
+              "add",
+              "edit",
+              "list",
+              "details"
+          ]
+      }
+      ]
+    }
+  ]
+}

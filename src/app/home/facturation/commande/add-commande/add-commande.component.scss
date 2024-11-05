@@ -1,0 +1,13 @@
+.espace_edition {
+    background-color: #f5f5f9;
+    padding: 10px 10px 10px 10px;
+}
+.table-row {
+    display: flex;
+  }
+  .table-cell {
+    flex: 1; /* permet de répartir l'espace également */
+  }
+  .table-cell.article {
+    flex: 5; /* permet à l'article d'occuper plus d'espace */
+  }

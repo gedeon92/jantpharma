@@ -1,0 +1,34 @@
+<!-- entete -->
+<div class="d-flex align-items-center justify-content-between">
+    <div class="fs-1">Procés verbaux - {{les_caisse_pv_caisse_2s.length}}</div>
+    <div class="d-flex">
+        <button (click)="openModal_add_caisse_pv_caisse_2()" class="btn btn-primary"> Ouverture de caisse </button>
+    </div>
+</div>
+<!-- list -->
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">jour</th>
+                <th scope="col">caisse</th>
+                <th scope="col">fond de caisse</th>
+                <th scope="col">actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (one_caisse_pv_caisse_2 of les_caisse_pv_caisse_2s; track $index) {
+            <tr>
+                <td>{{api.format_date(one_caisse_pv_caisse_2.jour).jma2}}</td>
+                <td>{{one_caisse_pv_caisse_2.libelle}}</td>
+                <td>{{one_caisse_pv_caisse_2.fond_de_caisse}}</td>
+                <td>
+                    <p-toast></p-toast>
+                    <p-splitButton label="Action" icon="pi pi-cog" [model]="getActionsForItem(one_caisse_pv_caisse_2)">
+                    </p-splitButton>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

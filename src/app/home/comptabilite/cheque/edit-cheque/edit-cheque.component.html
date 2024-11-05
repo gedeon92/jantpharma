@@ -1,0 +1,171 @@
+<div class="modal-header bg-light">
+    <h5 class="modal-title">Modifier le cheque</h5>
+    <div>
+        <button type="button" class="btn btn-primary" [disabled]="loading_edit_cheque || !hasChange"
+            (click)="form_edit_cheque.ngSubmit.emit()">{{loading_edit_cheque ?"En cours...":
+            "Valider les modifications"}}</button>
+        <button type="button" class="btn btn-close" (click)="activeModal.close()"></button>
+    </div>
+</div>
+<div class="modal-body">
+    <div *ngIf="alert.show" class="alert text-center"
+        [ngClass]="{'alert-danger':alert.status==-1,'alert-success':alert.status==1,'alert-warning':alert.status==-2}">
+        <h1> {{alert.message}} </h1>
+    </div>
+    <form [formGroup]="reactiveForm_edit_cheque" (ngSubmit)="onSubmit_edit_cheque()" #form_edit_cheque="ngForm"
+        class="row grap">
+        <!-- date field avec un control de validite -->
+        <div class="col-sm-3 mt-2 mb-2">
+            <div class="form-floating">
+                <input (keyup.enter)="input_enter($event,'date')" (keyup)="input_change($event,'date')"
+                    class="form-control" type="text" formControlName="date" placeholder="date"
+                    [ngClass]="{ 'is-invalid': submitted && f.date.errors }" />
+                <label class="">Date <span class="text-danger">*</span> </label>
+                <div *ngIf="submitted && f.date.errors" class="invalid-feedback">
+                    <div *ngIf="f.date.errors.required"> date est obligatoire </div>
+                    <div *ngIf="f.date.errors.pattern"> date incorrect </div>
+                </div>
+            </div>
+        </div>
+        <!-- code field avec un control de validite -->
+        <div class="col-sm-3 mt-2 mb-2">
+            <div class="form-floating">
+                <input (keyup.enter)="input_enter($event,'code')" (keyup)="input_change($event,'code')"
+                    class="form-control" type="text" formControlName="code" placeholder="code"
+                    [ngClass]="{ 'is-invalid': submitted && f.code.errors }" />
+                <label>Code<span class="text-danger">*</span> </label>
+                <div *ngIf="submitted && f.code.errors" class="invalid-feedback">
+                    <div *ngIf="f.code.errors.required"> code est obligatoire </div>
+                    <div *ngIf="f.code.errors.minlength">code incomplet </div>
+                </div>
+            </div>
+        </div>
+        <!-- nom field avec un control de validite -->
+        <div class="col-sm-3 mt-2 mb-2">
+            <div class="form-floating">
+                <input (keyup.enter)="input_enter($event,'nom')" (keyup)="input_change($event,'nom')"
+                    class="form-control" type="text" formControlName="nom" placeholder="nom"
+                    [ngClass]="{ 'is-invalid': submitted && f.nom.errors }" />
+                <label>Nom<span class="text-danger">*</span> </label>
+                <div *ngIf="submitted && f.nom.errors" class="invalid-feedback">
+                    <div *ngIf="f.nom.errors.required"> nom est obligatoire </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- commercial field avec un control de validite -->
+        <div class="col-sm-3 mt-2 mb-2">
+            <div class="form-floating">
+                <input (keyup.enter)="input_enter($event,'commercial')" (keyup)="input_change($event,'commercial')"
+                    class="form-control" type="text" formControlName="commercial" placeholder="commercial"
+                    [ngClass]="{ 'is-invalid': submitted && f.commercial.errors }" />
+                <label>Com.<span class="text-danger">*</span> </label>
+                <div *ngIf="submitted && f.commercial.errors" class="invalid-feedback">
+                    <div *ngIf="f.commercial.errors.required"> commercial est obligatoire </div>
+                </div>
+            </div>
+        </div>
+        <!-- cheque field avec un control de validite -->
+        <div class="col-sm-3 mt-2 mb-2">
+            <div class="form-floating">
+                <input (keyup.enter)="input_enter($event,'cheque')" (keyup)="input_change($event,'cheque')"
+                    class="form-control" type="text" formControlName="cheque" placeholder="cheque"
+                    [ngClass]="{ 'is-invalid': submitted && f.cheque.errors }" />
+                <label>Cheque<span class="text-danger">*</span> </label>
+                <div *ngIf="submitted && f.cheque.errors" class="invalid-feedback">
+                    <div *ngIf="f.cheque.errors.required"> cheque est obligatoire </div>
+                    <div *ngIf="f.cheque.errors.pattern"> format incorrect</div>
+                </div>
+            </div>
+        </div>
+        <!-- banque field avec un control de validite -->
+        <div class="col-sm-3 mt-2 mb-2">
+            <div class="form-floating">
+                <input (keyup.enter)="input_enter($event,'banque')" (keyup)="input_change($event,'banque')"
+                    class="form-control" type="text" formControlName="banque" placeholder="banque"
+                    [ngClass]="{ 'is-invalid': submitted && f.banque.errors }" />
+                <label>Banque<span class="text-danger">*</span> </label>
+                <div *ngIf="submitted && f.banque.errors" class="invalid-feedback">
+                    <div *ngIf="f.banque.errors.required"> banque est obligatoire </div>
+                </div>
+            </div>
+        </div>
+        <!-- echeance field avec un control de validite -->
+        <div class="col-sm-3 mt-2 mb-2">
+            <div class="form-floating">
+                <input (keyup.enter)="input_enter($event,'echeance')" (keyup)="input_change($event,'echeance')"
+                    class="form-control" type="text" formControlName="echeance" placeholder="echeance"
+                    [ngClass]="{ 'is-invalid': submitted && f.echeance.errors }" />
+                <label>Echéance<span class="text-danger">*</span> </label>
+                <div *ngIf="submitted && f.echeance.errors" class="invalid-feedback">
+                    <div *ngIf="f.echeance.errors.required"> echeance est obligatoire </div>
+                    <div *ngIf="f.echeance.errors.pattern"> date incorrecte </div>
+                </div>
+            </div>
+        </div>
+        <!-- produit field avec un control de validite -->
+        <div class="col-sm-3 mt-2 mb-2">
+            <div class="form-floating">
+                <input (keyup.enter)="input_enter($event,'produit')" (keyup)="input_change($event,'produit')"
+                    class="form-control" type="text" formControlName="produit" placeholder="produit"
+                    [ngClass]="{ 'is-invalid': submitted && f.produit.errors }" />
+                <label>Produit </label>
+                <div *ngIf="submitted && f.produit.errors" class="invalid-feedback">
+                    <div *ngIf="f.produit.errors.required"> produit est obligatoire </div>
+                </div>
+            </div>
+        </div>
+        <!-- montant field avec un control de validite -->
+        <div class="col-sm-3 mt-2 mb-2">
+            <div class="form-floating">
+                <input (keyup.enter)="input_enter($event,'montant')" (keyup)="input_change($event,'montant')"
+                    class="form-control" type="text" formControlName="montant" placeholder="montant"
+                    [ngClass]="{ 'is-invalid': submitted && f.montant.errors }" />
+                <label>Montant<span class="text-danger">*</span> </label>
+                <div *ngIf="submitted && f.montant.errors" class="invalid-feedback">
+                    <div *ngIf="f.montant.errors.required"> montant est obligatoire </div>
+                    <div *ngIf="f.montant.errors.pattern"> montant incorrect</div>
+                </div>
+            </div>
+        </div>
+        <!-- facture field avec un control de validite -->
+        <div class="col-sm-3 mt-2 mb-2">
+            <div class="form-floating">
+                <input (keyup.enter)="input_enter($event,'facture')" (keyup)="input_change($event,'facture')"
+                    class="form-control" type="text" formControlName="facture" placeholder="facture"
+                    [ngClass]="{ 'is-invalid': submitted && f.facture.errors }" />
+                <label>Facture<span class="text-danger">*</span> </label>
+                <div *ngIf="submitted && f.facture.errors" class="invalid-feedback">
+                    <div *ngIf="f.facture.errors.required"> facture est obligatoire </div>
+                </div>
+            </div>
+        </div>
+        <!-- date_encaissement field avec un control de validite -->
+        <div class="col-sm-3 mt-2 mb-2">
+            <div class="form-floating">
+                <input (keyup.enter)="input_enter($event,'date_encaissement')"
+                    (keyup)="input_change($event,'date_encaissement')" class="form-control" type="text"
+                    formControlName="date_encaissement" placeholder="date_encaissement"
+                    [ngClass]="{ 'is-invalid': submitted && f.date_encaissement.errors }" />
+                <label>D.encais. </label>
+                <div *ngIf="submitted && f.date_encaissement.errors" class="invalid-feedback">
+                    <div *ngIf="f.date_encaissement.errors.required"> date_encaissement est obligatoire
+                    </div>
+                    <div *ngIf="f.date_encaissement.errors.pattern"> date incorrecte </div>
+                </div>
+            </div>
+        </div>
+        <!-- observation field avec un control de validite -->
+        <div class="col-sm-3 mt-2 mb-2">
+            <div class="form-floating">
+                <input (keyup.enter)="input_enter($event,'observation')" (keyup)="input_change($event,'observation')"
+                    class="form-control" type="text" formControlName="observation" placeholder="observation"
+                    [ngClass]="{ 'is-invalid': submitted && f.observation.errors }" />
+                <label>Obs. </label>
+                <div *ngIf="submitted && f.observation.errors" class="invalid-feedback">
+                    <div *ngIf="f.observation.errors.required"> observation est obligatoire </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

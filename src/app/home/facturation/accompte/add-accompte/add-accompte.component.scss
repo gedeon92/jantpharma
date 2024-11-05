@@ -1,0 +1,8 @@
+.custom-switch .custom-control-input:checked~.custom-control-label::before {
+    background-color: #ff7f50;
+    border-color: #ff7f50;
+}
+
+.custom-switch .custom-control-input:focus~.custom-control-label::before {
+    box-shadow: 0 0 0 0.2rem rgba(255, 127, 80, 0.25);
+}

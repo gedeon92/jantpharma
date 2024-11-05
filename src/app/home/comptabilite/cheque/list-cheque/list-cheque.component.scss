@@ -1,0 +1,18 @@
+.categorie_wrapper{
+    overflow-x: scroll;
+    scrollbar-width: 0.2px!important;
+}
+.categorie_wrapper label{
+  width: auto;
+  text-align: center;
+  padding: 5px;
+}
+
+
+// fixe some columns on table scroll
+.on-scroll-fixed{
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  background-color: #fff;
+}

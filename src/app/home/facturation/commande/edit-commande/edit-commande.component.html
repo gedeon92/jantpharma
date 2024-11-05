@@ -1,0 +1,206 @@
+<div class="modal-header" data-bs-theme="ligth">
+  <h1 class="modal-title fs-5">Ajouter une vente</h1>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body" style="height: 80vh; overflow-y: auto;">
+  <form [formGroup]="reactiveForm_edit_commande" (ngSubmit)="onSubmit_edit_commande()" #form_edit_commande="ngForm"
+    class="row">
+    <!-- champs id_client avec un control de validite : clé étrangère liée à la colonne id_client de la table client -->
+    <!-- champs id_client avec un control de validite : clé étrangère liée à la colonne id_client de la table client -->
+    <div class="form-group col-sm-7">
+      <label> Client </label>
+      <ng-select class="ngs" [ngClass]="{ 'is-invalid': submitted && f.id_client.errors }" class=""
+        formControlName="id_client">
+        <ng-option value="" disabled="true">Rechercher le client </ng-option>
+        <ng-option value="0">Nouveau Client </ng-option>
+        <ng-option [value]="one_client.id_client" *ngFor="let one_client of form_details.les_facturation_clients">
+          {{
+          one_client.prenom +
+          " - " +
+          (one_client.telephone || "") +
+          " - " +
+          (one_client.adresse || "")
+          }}
+        </ng-option>
+      </ng-select>
+      <div *ngIf="submitted && f.id_client.errors" class="invalid-feedback">
+        <div *ngIf="f.id_client.errors.required">ce champ est obligatoire</div>
+      </div>
+    </div>
+
+    <!-- date_heure field avec un control de validite -->
+    <div class="form-group col-sm-3">
+      <label>Date</label>
+      <input class="form-control" type="date" formControlName="date_heure" placeholder="date_heure"
+        [ngClass]="{ 'is-invalid': submitted && f.date_heure.errors }" />
+      <div *ngIf="submitted && f.date_heure.errors" class="invalid-feedback">
+        <div *ngIf="f.date_heure.errors.required">
+          date_heure est obligatoire
+        </div>
+      </div>
+    </div>
+    <!-- TVA field (Switch) -->
+    <div *ngIf="api.can('vente.acompte')" class="form-group col-sm-2">
+      <label class="">TVA : </label>
+      <br>
+      <div class="form-check form-switch p-0 py-2">
+        <input type="checkbox" class="form-control form-check-input" role="switch" id="tva" formControlName="tva">
+        <span for="tva">{{ reactiveForm_edit_commande.controls['tva'].value ? 'Actif' : 'Inactif' }}</span>
+      </div>
+      <div *ngIf="submitted && f.tva.errors" class="invalid-feedback">
+        <div *ngIf="f.tva.errors.required">Ce champ est obligatoire</div>
+      </div>
+    </div>
+
+    <br>
+    <div class="border border-black col-12 p-3" *ngIf="f.id_client.value=='0'">
+      <app-add-client (cb_add_client)="after_add($event)"></app-add-client>
+    </div>
+    <br>
+    <div class="mt-3">
+      <table class="table table-bordered bordered-dark">
+        <thead>
+          <tr>
+            <th class="fw-bold" style="width: 520px;">Article</th>
+            <th class="fw-bold" style="width: 100px;">Entrepot</th> <!-- Reduced width -->
+            <th class="fw-bold text-center" style="width: 120px;">PU</th> <!-- Increased width -->
+            <th class="fw-bold text-center" style="width: 120px;">Qté</th> <!-- Increased width -->
+            <th class="fw-bold text-center" style="width: 150px;">Montant</th> <!-- Increased width -->
+            <th class="fw-bold text-center" style="width: 10px;">Action</th> <!-- Reduced width -->
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="5" class="text-center" *ngIf="f.les_details.controls.length == 0">
+              <button class="btn btn-primary" type="button" (click)="onAddForm()">
+                <i class="bi bi-plus-square-dotted me-1"></i> Ajouter un article
+              </button>
+            </td>
+          </tr>
+          <ng-container formArrayName="les_details">
+            <ng-container *ngFor="
+              let one_detail_control of f.les_details.controls;
+              let i = index;
+              let un = first;
+              let last = last
+            " [formGroupName]="i">
+              <tr>
+                <!-- Article Field -->
+                <td>
+                  <ng-select class="w-100" [ngClass]="{
+                    'is-invalid':
+                      submitted &&
+                      one_detail_control.controls.id_matiere_premiere.errors
+                  }" formControlName="id_matiere_premiere" (change)="on_change(one_detail_control)">
+                    <ng-option value="" disabled="true">Rechercher un article</ng-option>
+                    <ng-option [value]="item.id_matiere_premiere"
+                      *ngFor="let item of form_details.les_facturation_produit_fini">
+                      {{ item.libelle }}
+                    </ng-option>
+                  </ng-select>
+                  <div *ngIf="
+                    submitted &&
+                    one_detail_control.controls.id_matiere_premiere.errors
+                  " class="invalid-feedback">
+                    <div *ngIf="
+                      one_detail_control.controls.id_matiere_premiere.errors
+                        .required
+                    ">
+                      L'article est obligatoire
+                    </div>
+                  </div>
+                  <i *ngIf="last" class="bi bi-plus-square-dotted me-1 text-danger d-flex justify-content-center align-items-center"
+                    (click)="onAddForm()"></i>
+                </td>
+
+                <!-- Entrepot Field -->
+                <td>
+                  <ng-select class="w-100" [ngClass]="{
+                      'is-invalid':
+                        submitted &&
+                        one_detail_control.controls.id_entrepot.errors
+                  }" formControlName="id_entrepot">
+                    <ng-option value="" disabled="true">Choisir un entrepot</ng-option>
+                    <ng-option [value]="item.id_entrepot" *ngFor="let item of les_entrepots">
+                      {{ item.nom }}
+                    </ng-option>
+                  </ng-select>
+                  <div *ngIf="submitted && one_detail_control.controls.id_entrepot.errors" class="invalid-feedback">
+                    <div *ngIf="one_detail_control.controls.id_entrepot.errors.required">
+                      L'entrepot est obligatoire
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Prix Unitaire Field -->
+                <td>
+                  <input class="form-control text-center" type="text" formControlName="prix_ui" placeholder="1000" />
+                </td>
+                <!-- Quantité Field -->
+                <td>
+                  <input class="form-control text-center" type="text" formControlName="quantite" placeholder=""
+                    [ngClass]="{'is-invalid': submitted && one_detail_control.controls.quantite.errors}"
+                    style="width: 100%;" inputmode="numeric" pattern="[0-9]*" digitOnly />
+                  <div *ngIf="submitted && one_detail_control.controls.quantite.errors" class="invalid-feedback">
+                    <div *ngIf="one_detail_control.controls.quantite.errors.required">
+                      Quantité est obligatoire
+                    </div>
+                    <div *ngIf="one_detail_control.controls.quantite.errors.pattern">
+                      Ce champs ne prend que des chiffres supérieurs à 0
+                    </div>
+                  </div>
+                </td>
+                <!-- Montant Field -->
+                <td>
+                  <input class="form-control text-center" type="text"
+                    [value]="one_detail_control.value.prix_ui * one_detail_control.value.quantite" placeholder="1000"
+                    disabled="" />
+                </td>
+
+                <!-- Action Field -->
+                <td class="text-center">
+                  <i class="bx bx-trash me-1 text-danger" style="cursor: pointer;" (click)="onRemoveForm(i)"></i>
+                </td>
+              </tr>
+            </ng-container>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+    <div class="d-flex justify-content-end">
+      <div class="d-flex">
+        <!-- champs telephone avec une gestion de la validité -->
+        <div class="me-2">
+          <label>Etat de la vente</label>
+          <select [ngClass]="{ 'is-invalid': submitted && f.id_etat_commande.errors }" class="form-select"
+            formControlName="id_etat_commande">
+            <option value="" [defaultSelected]="">Choisir l'état de la vente</option>
+            @for (item of form_details.les_facturation_etat_commandes ;track $index) {
+            <option [value]="item.id_etat_commande">{{ item.libelle }}</option>
+            }
+          </select>
+          <div *ngIf="submitted && f.id_etat_commande.errors" class="invalid-feedback">
+            <div *ngIf="f.id_etat_commande.errors.required">ce champ est obligatoire</div>
+          </div>
+        </div>
+        <div class="me-2"> Montant total : <input class="form-control" type="text" [value]="stats.montant_total"
+            disabled="" /></div>
+        <!-- <div>Acompte :
+          <input class="form-control" type="number" formControlName="accompte" placeholder="accompte"
+            [ngClass]="{ 'is-invalid': submitted && f.accompte.errors }" />
+        </div> -->
+      </div>
+    </div>
+  </form>
+</div>
+<!-- vous pouvez valider votre formulaire n'importe ou -->
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-primary m-2" [disabled]="reactiveForm_edit_commande.pristine"
+    (click)="form_edit_commande.ngSubmit.emit()">
+    {{ loading_edit_commande ? "En cours ..." : "Valider" }}
+  </button>
+  <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_commande()">
+    Vider
+  </button>
+</div>

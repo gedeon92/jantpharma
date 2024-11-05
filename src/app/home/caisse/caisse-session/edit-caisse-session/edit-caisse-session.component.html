@@ -1,0 +1,46 @@
+
+<form  [formGroup]="reactiveForm_edit_caisse_session " (ngSubmit)="onSubmit_edit_caisse_session ()" #form_edit_caisse_session ="ngForm" class="row">
+  
+<!-- champs id_utilisateur_entreprise avec un control de validite : clé étrangère liée à la colonne id_utilisateur_entreprise de la table utilisateur_entreprise -->
+        <div class="form-group col-sm-6">
+          <label >utilisateur_entreprise</label>
+          <select [ngClass]="{ 'is-invalid': submitted && f.id_utilisateur_entreprise.errors }" class="form-select" formControlName="id_utilisateur_entreprise">
+            <option value="">Sélectionnez un(e) utilisateur_entreprise</option>
+            <option [value]="one_utilisateur_entreprise.id_utilisateur_entreprise" *ngFor="let one_utilisateur_entreprise of form_details.les_utilisateur_entreprises">{{"utilisateur_entreprise N°"+one_utilisateur_entreprise.id_utilisateur_entreprise}}</option>
+          </select>
+          <div *ngIf="submitted && f.id_utilisateur_entreprise.errors" class="invalid-feedback">
+            <div *ngIf="f.id_utilisateur_entreprise.errors.required">ce champ est obligatoire</div>
+          </div>
+        </div>
+<!-- titre field avec un control de validite -->
+          <div class="form-group col-sm-6">
+          <label >titre</label>
+          <input class="form-control" type="text"  formControlName="titre"  placeholder="titre"  [ngClass]="{ 'is-invalid': submitted && f.titre.errors }"/>
+          <div *ngIf="submitted && f.titre.errors" class="invalid-feedback">
+          <div *ngIf="f.titre.errors.required"> titre est obligatoire </div>
+          </div>
+          </div>  
+<!-- description field avec un control de validite -->
+          <div class="form-group col-sm-6">
+          <label >description</label>
+          <input class="form-control" type="text"  formControlName="description"  placeholder="description"  [ngClass]="{ 'is-invalid': submitted && f.description.errors }"/>
+          <div *ngIf="submitted && f.description.errors" class="invalid-feedback">
+          <div *ngIf="f.description.errors.required"> description est obligatoire </div>
+          </div>
+          </div>  
+<!-- created_at field avec un control de validite -->
+          <div class="form-group col-sm-6">
+          <label >created_at</label>
+          <input class="form-control" type="text"  formControlName="created_at"  placeholder="created_at"  [ngClass]="{ 'is-invalid': submitted && f.created_at.errors }"/>
+          <div *ngIf="submitted && f.created_at.errors" class="invalid-feedback">
+          <div *ngIf="f.created_at.errors.required"> created_at est obligatoire </div>
+          </div>
+          </div>  
+</form>
+<!-- vous pouvez valider votre formulaire n'importe ou -->
+
+<div class="text-center m-2">
+    <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_caisse_session "
+        (click)="form_edit_caisse_session .ngSubmit.emit()">{{loading_edit_caisse_session ?"En cours ...":"Valider"}}</button>
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_caisse_session ()">Vider</button>
+</div>

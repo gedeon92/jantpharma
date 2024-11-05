@@ -1,0 +1,39 @@
+<div class="modal-header" data-bs-theme="ligth">
+  <h1 class="modal-title fs-5">Ajouter un nouveau prix pour cet article</h1>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+  <form [formGroup]="reactiveForm_add_prix " (ngSubmit)="onSubmit_add_prix ()" #form_add_prix="ngForm" class="row">
+    <!-- champs id_matiere_premiere avec un control de validite : clé étrangère liée à la colonne id_matiere_premiere de la table produit_fini -->
+    <div class="form-group col-sm-6">
+      <label>Produit Fini <span class="text-danger">*</span></label>
+      <ng-select [ngClass]="{ 'is-invalid': submitted && f.id_matiere_premiere.errors }"
+        formControlName="id_matiere_premiere">
+        <ng-option value=""> Choisir le produit </ng-option>
+        <ng-option [value]="one_produit_fini.id_matiere_premiere"
+          *ngFor="let one_produit_fini of form_details.les_facturation_matiere_premieres">{{"P°"+one_produit_fini.id_matiere_premiere
+          +" - "
+          +one_produit_fini.libelle}}</ng-option>
+      </ng-select>
+      <div *ngIf="submitted && f.id_matiere_premiere.errors" class="invalid-feedback">
+        <div *ngIf="f.id_matiere_premiere.errors.required">ce champ est obligatoire</div>
+      </div>
+    </div>
+    <!-- prix field avec un control de validite -->
+    <div class="form-group col-sm-6">
+      <label>Prix <span class="text-danger">*</span></label>
+      <input class="form-control" type="text" formControlName="prix" placeholder="prix"
+        [ngClass]="{ 'is-invalid': submitted && f.prix.errors }" inputmode="numeric" pattern="[0-9]*" digitOnly />
+      <div *ngIf="submitted && f.prix.errors" class="invalid-feedback">
+        <div *ngIf="f.prix.errors.required"> prix est obligatoire </div>
+        <div *ngIf="f.prix.errors.pattern">Veuillez saisir un prix valide.</div>
+      </div>
+    </div>
+  </form>
+</div>
+<!-- vous pouvez valider votre formulaire n'importe ou -->
+<div class="modal-footer">
+  <button type="button" class="btn btn-primary m-2" [disabled]="loading_add_prix "
+    (click)="form_add_prix .ngSubmit.emit()">{{loading_add_prix ?"En cours ...":"Valider"}}</button>
+  <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_prix ()">Vider</button>
+</div>

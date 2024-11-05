@@ -1,0 +1,46 @@
+
+<form  [formGroup]="reactiveForm_edit_transaction_compte " (ngSubmit)="onSubmit_edit_transaction_compte ()" #form_edit_transaction_compte ="ngForm" class="row">
+  
+<!-- type field avec un control de validite -->
+          <div class="form-group col-sm-6">
+          <label >type</label>
+          <input class="form-control" type="text"  formControlName="type"  placeholder="type"  [ngClass]="{ 'is-invalid': submitted && f.type.errors }"/>
+          <div *ngIf="submitted && f.type.errors" class="invalid-feedback">
+          <div *ngIf="f.type.errors.required"> type est obligatoire </div>
+          </div>
+          </div>  
+<!-- champs id_compte avec un control de validite : clé étrangère liée à la colonne id_compte de la table facturation_client_compte -->
+        <div class="form-group col-sm-6">
+          <label >facturation_client_compte</label>
+          <select [ngClass]="{ 'is-invalid': submitted && f.id_compte.errors }" class="form-select" formControlName="id_compte">
+            <option value="">Sélectionnez un(e) facturation_client_compte</option>
+            <option [value]="one_facturation_client_compte.id_compte" *ngFor="let one_facturation_client_compte of form_details.les_facturation_client_comptes">{{"facturation_client_compte N°"+one_facturation_client_compte.id_compte}}</option>
+          </select>
+          <div *ngIf="submitted && f.id_compte.errors" class="invalid-feedback">
+            <div *ngIf="f.id_compte.errors.required">ce champ est obligatoire</div>
+          </div>
+        </div>
+<!-- montant field avec un control de validite -->
+          <div class="form-group col-sm-6">
+          <label >montant</label>
+          <input class="form-control" type="text"  formControlName="montant"  placeholder="montant"  [ngClass]="{ 'is-invalid': submitted && f.montant.errors }"/>
+          <div *ngIf="submitted && f.montant.errors" class="invalid-feedback">
+          <div *ngIf="f.montant.errors.required"> montant est obligatoire </div>
+          </div>
+          </div>  
+<!-- created_at field avec un control de validite -->
+          <div class="form-group col-sm-6">
+          <label >created_at</label>
+          <input class="form-control" type="text"  formControlName="created_at"  placeholder="created_at"  [ngClass]="{ 'is-invalid': submitted && f.created_at.errors }"/>
+          <div *ngIf="submitted && f.created_at.errors" class="invalid-feedback">
+          <div *ngIf="f.created_at.errors.required"> created_at est obligatoire </div>
+          </div>
+          </div>  
+</form>
+<!-- vous pouvez valider votre formulaire n'importe ou -->
+
+<div class="text-center m-2">
+    <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_transaction_compte "
+        (click)="form_edit_transaction_compte .ngSubmit.emit()">{{loading_edit_transaction_compte ?"En cours ...":"Valider"}}</button>
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_transaction_compte ()">Vider</button>
+</div>

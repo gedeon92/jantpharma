@@ -1,0 +1,203 @@
+<div class="modal-header" data-bs-theme="ligth">
+    <h1 class="modal-title fs-5">Modifier caisse_pv_caisse</h1>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+    <form [formGroup]="reactiveForm_edit_caisse_pv_caisse " (ngSubmit)="onSubmit_edit_caisse_pv_caisse ()"
+        #form_edit_caisse_pv_caisse="ngForm" class="row">
+
+        <div class="form-group col-sm-6">
+            <label>Date <span [ngStyle]="{'color': 'red'}"> *</span> :</label>
+            <input type="date" formControlName="date_heure" class="form-control"
+                [ngClass]="{ 'is-invalid': submitted && f.date_heure.errors }" />
+            <div *ngIf="submitted && f.date_heure.errors" class="invalid-feedback">
+                <div *ngIf="f.date_heure.errors.required"> Date est obligatoire </div>
+            </div>
+        </div>
+        <!-- champs id_caisse avec un control de validite : clé étrangère liée à la colonne id_caisse de la table caisse -->
+        <div class="form-group col-sm-6">
+            <label>Caisse <span [ngStyle]="{'color': 'red'}"> *</span> :</label>
+            <select [ngClass]="{ 'is-invalid': submitted && f.id_caisse.errors }" class="form-select"
+                formControlName="id_caisse">
+                <option value="" disabled>Sélectionnez une caisse</option>
+                <option [value]="one_caisse.id_caisse" *ngFor="let one_caisse of form_details.les_caisse_caisses">
+                    {{one_caisse.libelle}}</option>
+            </select>
+            <div *ngIf="submitted && f.id_caisse.errors" class="invalid-feedback">
+                <div *ngIf="f.id_caisse.errors.required">ce champ est obligatoire</div>
+            </div>
+        </div>
+        <!-- champs id_employe avec un control de validite : clé étrangère liée à la colonne id_employe de la table employe -->
+
+        <div class="form-group col-sm-6">
+            <label>Session <span [ngStyle]="{'color': 'red'}"> *</span> :</label>
+            <select formControlName="id_session" placeholder="Session"
+                [ngClass]="{ 'is-invalid': submitted && f.id_session.errors }" class="form-select">
+                <option value="" disabled>Sélectionnez une session</option>
+                @for (one_session of form_details.les_caisse_sessions; track $index) {
+                <option [value]="one_session.id_session"> {{one_session.titre}} </option>
+                }
+            </select>
+            <div *ngIf="submitted && f.id_session.errors" class="invalid-feedback">
+                <div *ngIf="f.id_session.errors.required"> Session est obligatoire </div>
+            </div>
+        </div>
+
+        <table class="table mt-3">
+            <tbody>
+                <tr>
+                    <td></td>
+                    <td>Valeur nominale</td>
+                    <td>Nombre </td>
+                    <td>Total</td>
+                </tr>
+                @for (mode_payment of modes_payments; track $index) {
+                @for (item of mode_payment.items; track $index) {
+                @switch (mode_payment.type) {
+                @case ("Billets") {
+                <tr>
+                    @if (item === mode_payment.items[0]) {
+                    <td [attr.rowspan]="mode_payment.items.length" style="vertical-align: middle;padding-right: 8px;">
+                        {{mode_payment.type}}</td>
+                    }
+                    <td><span>{{item.value}}</span></td>
+                    <td>
+                        <div class="" formGroupName="details_espece">
+                            <div formGroupName="{{item.control_name}}">
+                                <input class="form-control" type="number" formControlName="nombre">
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="" formGroupName="details_espece">
+                            <div formGroupName="{{item.control_name}}">
+                                <!-- <input type="text" formControlName="total" class="form-control" [value]="item.value * reactiveForm_add_caisse_pv_caisse.get('pv_caisse')?.get(item.control_name)?.get('nombre')?.value" > -->
+                                <input class="form-control" readonly formControlName="total"
+                                    [value]="item.value * reactiveForm_edit_caisse_pv_caisse.get('details_espece')?.get(item.control_name)?.get('nombre')?.value">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                @if (item === mode_payment.items[mode_payment.items.length - 1]) {
+                <!-- Subtotal line -->
+                <tr>
+                    <td colspan="3" style="text-align: right;">Sous total billet XOF</td>
+                    <td>
+                        <input type="text" disabled class="form-control"
+                            [value]="calculer_sous_total_par_type_espece().sous_total_billet" readonly>
+                    </td>
+                </tr>
+                <br>
+                <br>
+                }
+                }
+                @case ("Pièces") {
+                <tr>
+                    @if (item === mode_payment.items[0]) {
+                    <td [attr.rowspan]="mode_payment.items.length" style="vertical-align: middle;padding-right: 8px;">
+                        {{mode_payment.type}}</td>
+                    }
+                    <td><span>{{item.value}}</span></td>
+                    <td>
+                        <div class="" formGroupName="details_espece">
+                            <div formGroupName="{{item.control_name}}">
+                                <input type="number" class="form-control" formControlName="nombre">
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div formGroupName="details_espece">
+                            <div formGroupName="{{item.control_name}}">
+                                <!-- <input type="text" formControlName="total" class="form-control" [value]="item.value * reactiveForm_add_caisse_pv_caisse.get('pv_caisse')?.get(item.control_name)?.get('nombre')?.value" > -->
+                                <input class="form-control" readonly formControlName="total"
+                                    [value]="item.value * reactiveForm_edit_caisse_pv_caisse.get('details_espece')?.get(item.control_name)?.get('nombre')?.value">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                @if (item === mode_payment.items[mode_payment.items.length - 1]) {
+                <!-- Subtotal piece -->
+                <tr>
+                    <td colspan="3" style="text-align: right;">Sous total pièces XOF</td>
+                    <td>
+                        <input type="text" disabled class="form-control"
+                            [value]="calculer_sous_total_par_type_espece().sous_total_piece"><!-- Calculate subtotal here based on mode_payment.items -->
+                    </td>
+                </tr>
+                <!--total en caisse reel-->
+                <tr>
+                    <td colspan="3" style="text-align: right;">Total en caisse XOF réel</td>
+                    <td>
+                        <input type="text" disabled class="form-control"
+                            [value]="calculer_sous_total_par_type_espece().total_en_caisse_reel">
+                    </td>
+                </tr>
+                <!--total en caisse reel-->
+                <tr>
+                    <td colspan="3" style="text-align: right;">Total en caisse XOF Théorique</td>
+                    <td>
+                       {{caisse_pv_caisse_to_edit.solde_en_caisse_theorique}}
+                    </td>
+                </tr>
+                }
+
+                }
+                @case ("Électroniques") {
+                <tr>
+                    @if (item === mode_payment.items[0]) {
+                    <td [attr.rowspan]="mode_payment.items.length" style="vertical-align: middle;padding-right: 8px;">
+                        {{mode_payment.type}}</td>
+                    }
+                    <td><span>{{item.value}}</span></td>
+                    <td>
+                        <div class="" formGroupName="details_espece">
+                            <div formGroupName="{{item.control_name}}">
+                                <input type="number" class="form-control" formControlName="nombre">
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="" formGroupName="details_espece">
+                            <div formGroupName="{{item.control_name}}">
+                                <!-- <input type="text" formControlName="total" class="form-control" [value]="item.value * reactiveForm_add_caisse_pv_caisse.get('pv_caisse')?.get(item.control_name)?.get('nombre')?.value" > -->
+                                <input readonly class="form-control" formControlName="total"
+                                    [value]="reactiveForm_edit_caisse_pv_caisse.get('details_espece')?.get(item.control_name)?.get('nombre')?.value">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                @if (item === mode_payment.items[mode_payment.items.length - 1]) {
+                <!-- Subtotal piece -->
+                <tr>
+                    <td colspan="3" style="text-align: right;">Sous total électronique</td>
+                    <td>
+                        <input type="text" disabled class="form-control"
+                            [value]="calculer_sous_total_par_type_espece().sous_total_electronique"><!-- Calculate subtotal here based on mode_payment.items -->
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="text-align: right;">Total </td>
+                    <td>
+                        <input type="text" disabled class="form-control"
+                            [value]="calculer_sous_total_par_type_espece().total"><!-- Calculate subtotal here based on mode_payment.items -->
+                    </td>
+                </tr>
+                }
+                }
+                }
+                }
+                }
+            </tbody>
+        </table>
+    </form>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_caisse_pv_caisse ||
+    loading_get_details_edit_caisse_pv_caisse_form" (click)="form_edit_caisse_pv_caisse.ngSubmit.emit()">
+        {{ loading_edit_caisse_pv_caisse ? "En cours ..." : "Valider" }}
+    </button>
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_caisse_pv_caisse()">
+        Vider
+    </button>
+    <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+</div>

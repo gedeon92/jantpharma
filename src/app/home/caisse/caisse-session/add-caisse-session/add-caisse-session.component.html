@@ -1,0 +1,54 @@
+<div class="modal-header" data-bs-theme="ligth">
+  <h1 class="modal-title fs-5">Nouvelle session</h1>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+  <form [formGroup]="reactiveForm_add_caisse_session " (ngSubmit)="onSubmit_add_caisse_session ()"
+    #form_add_caisse_session="ngForm" class="row">
+    <!-- titre field avec un control de validite -->
+    <div class="form-group col-sm-6">
+      <label>Titre <span class="text-red">*</span> : </label>
+      <input class="form-control" type="text" formControlName="titre" placeholder="titre"
+        [ngClass]="{ 'is-invalid': submitted && f.titre.errors }" />
+      <div *ngIf="submitted && f.titre.errors" class="invalid-feedback">
+        <div *ngIf="f.titre.errors.required"> titre est obligatoire </div>
+      </div>
+    </div>
+    <!-- description field avec un control de validite -->
+    <div class="form-group col-sm-6">
+      <label>Description <span class="text-red">*</span> : </label>
+      <input class="form-control" type="text" formControlName="description" placeholder="description"
+        [ngClass]="{ 'is-invalid': submitted && f.description.errors }" />
+      <div *ngIf="submitted && f.description.errors" class="invalid-feedback">
+        <div *ngIf="f.description.errors.required"> description est obligatoire </div>
+      </div>
+    </div>
+    <!-- date_debut field avec un control de validite -->
+    <div class="form-group col-sm-6">
+      <label>Heure debut <span class="text-red">*</span> : </label>
+      <input class="form-control" type="time" formControlName="date_debut" placeholder="date_debut"
+        [ngClass]="{ 'is-invalid': submitted && f.date_debut.errors }" />
+      <div *ngIf="submitted && f.date_debut.errors" class="invalid-feedback">
+        <div *ngIf="f.date_debut.errors.required"> date_debut est obligatoire </div>
+      </div>
+    </div>
+
+    <!-- date_fin field avec un control de validite -->
+    <div class="form-group col-sm-6">
+      <label>Heure fin <span class="text-red">*</span> : </label>
+      <input class="form-control" type="time" formControlName="date_fin" placeholder="date_fin"
+        [ngClass]="{ 'is-invalid': submitted && f.date_fin.errors }" />
+      <div *ngIf="submitted && f.date_fin.errors" class="invalid-feedback">
+        <div *ngIf="f.date_fin.errors.required"> date_fin est obligatoire </div>
+      </div>
+    </div>
+  </form>
+</div>
+<div class="modal-footer">
+  <div class="text-center m-2">
+    <button type="button" class="btn btn-primary m-2" [disabled]="loading_add_caisse_session "
+      (click)="form_add_caisse_session .ngSubmit.emit()">{{loading_add_caisse_session ?"En cours
+      ...":"Valider"}}</button>
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_caisse_session ()">Vider</button>
+    <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+  </div>

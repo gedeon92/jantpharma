@@ -1,0 +1,35 @@
+<!-- entete -->
+<div class="d-flex align-items-center justify-content-between">
+    <div class="fs-1">Comptes - {{les_comptes.length}}</div>
+    <div class="d-flex">
+        <!-- <button class="btn btn-primary" (click)="openModal_add_facturation_client()">Ajouter FacturationClient</button> -->
+    </div>
+</div>
+<!-- list -->
+<div class="table-responsive">
+    <table class="table table-bordered text-nowrap">
+        <thead>
+            <tr>
+                <th scope="col">Prénom et nom</th>
+                <th scope="col">telephone</th>
+                <th scope="col">adresse</th>
+                <th scope="col">actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (one_facturation_client of les_comptes; track $index) {
+            <tr>
+                <td>{{one_facturation_client.prenom}}</td>
+                <td>{{one_facturation_client.telephone}}</td>
+                <td>{{one_facturation_client.adresse}}</td>
+                <td>
+                    <button (click)="openModal_list_transaction_client(one_facturation_client)" class="btn btn-outline-primary">
+                        <i class='bx bx-show ms-2'></i>Voir
+                    </button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<!-- <pagination-controls (pageChange)="p = $event" previousLabel="Précédent" nextLabel="Suivant"></pagination-controls> -->

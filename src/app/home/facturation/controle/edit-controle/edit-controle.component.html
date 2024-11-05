@@ -1,0 +1,46 @@
+<div class="modal-header" data-bs-theme="ligth">
+    <h1 class="modal-title fs-5">Modifier inventaire</h1>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+    <form [formGroup]="reactiveForm_edit_facturation_controle " (ngSubmit)="onSubmit_edit_facturation_controle ()"
+        #form_edit_facturation_controle="ngForm" class="row">
+        <!-- date field avec un control de validite -->
+        <div class="form-group col-sm-6">
+            <label>Date</label>
+            <input class="form-control" type="date" formControlName="date" placeholder="date"
+                [ngClass]="{ 'is-invalid': submitted && f.date.errors }" />
+            <div *ngIf="submitted && f.date.errors" class="invalid-feedback">
+                <div *ngIf="f.date.errors.required"> date est obligatoire </div>
+            </div>
+        </div>
+        <!-- titre field avec un control de validite -->
+        <div class="form-group col-sm-6">
+            <label>Titre</label>
+            <input class="form-control" type="text" formControlName="titre" placeholder="titre"
+                [ngClass]="{ 'is-invalid': submitted && f.titre.errors }" />
+            <div *ngIf="submitted && f.titre.errors" class="invalid-feedback">
+                <div *ngIf="f.titre.errors.required"> titre est obligatoire </div>
+            </div>
+        </div>
+        <!-- commentaire field avec un control de validite -->
+        <div class="form-group col-sm-12">
+            <label>Commentaire</label>
+            <textarea class="form-control" type="text" formControlName="commentaire" placeholder="commentaire"
+                [ngClass]="{ 'is-invalid': submitted && f.commentaire.errors }" ></textarea>
+            <div *ngIf="submitted && f.commentaire.errors" class="invalid-feedback">
+                <div *ngIf="f.commentaire.errors.required"> commentaire est obligatoire </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_facturation_controle ||
+      loading_get_details_edit_facturation_controle_form" (click)="form_edit_facturation_controle.ngSubmit.emit()">
+        {{ loading_edit_facturation_controle ? "En cours ..." : "Valider" }}
+    </button>
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_facturation_controle()">
+        Vider
+    </button>
+    <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+</div>

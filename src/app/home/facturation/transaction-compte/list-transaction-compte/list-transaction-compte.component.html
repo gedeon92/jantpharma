@@ -1,0 +1,81 @@
+<div class="modal-header" data-bs-theme="light">
+  <h1 class="modal-title fs-5">Liste des transactions</h1>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+
+<div class="modal-body">
+  <!-- Total Amount and Date Section -->
+  <div class="text-center py-3">
+    <!-- Adding border width and border class -->
+    <div class="border border-2 border-dark text-white p-3 rounded">
+      <h2 class="fw-bold">{{ compte.solde | number }} F CFA </h2>
+      <small class="text-dark">Mise à jour le {{ les_transaction_comptes[0]?.date_insertion | date:'dd MMM yyyy à HH:mm'
+        }}</small>
+    </div>
+  </div>
+
+  <!-- Add Transaction Button -->
+  <div class="d-flex justify-content-between mt-3">
+    <ul class="nav nav-tabs fs-4">
+      <li class="nav-item" (click)="section_change('')">
+        <a class="nav-link" [ngClass]="{'active':filter.section==''}">Globale</a>
+      </li>
+      <li class="nav-item" (click)="section_change('depot')">
+        <a class="nav-link" [ngClass]="{'active':filter.section=='depot'}">Depot</a>
+      </li>
+      <li class="nav-item" (click)="section_change('retrait')">
+        <a class="nav-link" [ngClass]="{'active':filter.section=='retrait'}">Paiement</a>
+      </li>
+    </ul>
+    <button class="btn btn-primary" (click)="openModal_add_transaction_compte()">
+      <i class='bi bi-plus-square-dotted'></i>Transaction
+    </button>
+  </div>
+
+  <div class="d-flex justify-content-end align-items-center mt-3">
+    <div class="d-flex justify-content-end row w-75">
+      <!-- Select period -->
+      <div class="form-group col-sm-3">
+        <select name="id_etat" class="form-select" [(ngModel)]="filter.date_period_choice" (change)="filter_change()">
+          <option value="1">Aujourd'hui</option>
+          <option value="2">Semaine</option>
+          <option value="3">Mois</option>
+          <option value="4">Autres</option>
+        </select>
+      </div>
+      <div *ngIf="filter.date_period_choice == 4" class="d-flex align-items-center col-sm-6">
+        <div class="input-group me-2">
+          <input [max]="filter.date_fin" type="date" class="form-control" [(ngModel)]="filter.date_debut"
+            (input)="filter_change()" />
+          <span class="input-group-text">au</span>
+          <input [min]="filter.date_debut" type="date" class="form-control" [(ngModel)]="filter.date_fin"
+            (input)="filter_change()" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Transaction List -->
+  <div *ngIf="list.length === 0" class="row mt-3">
+    <div class="col-12 text-center">
+      Pas de transaction pour le moment
+    </div>
+  </div>
+
+  <div *ngIf="list.length > 0" class="row mt-3">
+    <div class="col-12">
+      <div class="list-group">
+        <div *ngFor="let transaction of list" class="list-group-item d-flex justify-content-between align-items-center">
+          <div class="text-dark">
+            {{ transaction.titre || transaction.type }}
+            <div class="d-flex align-items-center">
+              <span>{{ transaction.date_insertion | date:'dd MMM yyyy à HH:mm' }}</span>
+            </div>
+          </div>
+          <span [ngClass]="{'text-success': transaction.type === 'depot', 'text-danger': transaction.type !== 'depot'}">
+            {{ transaction.signe }}{{ transaction.montant | number }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

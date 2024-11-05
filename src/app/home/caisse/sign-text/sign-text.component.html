@@ -1,0 +1,14 @@
+<div class="d-flex align-items-start">
+    <div class="d-flex mb-3">
+        <button class="btn btn-outline-primary me-2" (click)="clear()">
+            Recommencer
+        </button>
+        <button class="btn btn-primary" (click)="onSubmit_edit_employe()">
+            Sauvegarder
+        </button>
+    </div>
+</div>
+<h5 class="text-center mt-4 mb-4">Veuillez signer ci-dessous</h5>
+<div class="justify-content-center">
+    <signature-pad #signature [options]="signaturePadOptions"></signature-pad>
+</div>

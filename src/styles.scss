@@ -1,0 +1,203 @@
+@import url(../node_modules/@ng-select/ng-select/themes/default.theme.css);
+
+html,
+body {
+  height: 100%;
+  --bs-body-font-family: 'Poppins', sans-serif !important
+}
+
+body {
+  margin: 0;
+}
+
+.cliquable {
+  cursor: pointer;
+}
+
+.clique {
+  cursor: pointer;
+}
+
+
+.form-switch .form-check-input {
+  margin: auto !important;
+  width: 4em !important;
+}
+
+.form-check-input {
+  height: 2em !important;
+}
+
+.form-check-input {
+  min-width: 35px !important;
+}
+
+.form-switch {
+  padding-left: unset;
+}
+
+.form-check {
+  display: inline-block !important;
+}
+
+.cdk-overlay-container {
+  z-index: 1091 !important;
+}
+
+.swal2-container {
+  z-index: 1100 !important;
+}
+
+.td {
+  padding: 0 !important;
+}
+
+.full-width-button {
+  width: 125.417px !important;
+  height: 81.2px !important;
+  border: none !important;
+}
+
+.fc-event {
+  cursor: pointer;
+}
+
+.clique {
+  cursor: pointer;
+}
+
+/* Centrage du conteneur de pagination */
+nav .ngx-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1rem;
+  list-style: none;
+  /* Supprime les puces de liste par défaut */
+  padding: 0;
+  /* Supprime le padding par défaut */
+  color: white;
+}
+
+/* Style des éléments de pagination précédents et suivants */
+nav .ngx-pagination .pagination-previous,
+nav .ngx-pagination .pagination-next {
+  color: #422E18;
+  margin: 0 0.5rem;
+  /* Ajoute un espace entre les éléments */
+}
+
+/* Style de l'élément de la page courante */
+nav .ngx-pagination .current {
+  background-color: #422E18;
+  padding: 0.25rem 0.5rem;
+  /* Ajoute du padding léger */
+  border-radius: 0.25rem;
+  /* Ajoute des coins arrondis */
+}
+
+/* Style des liens dans les éléments de liste */
+nav .ngx-pagination li a span {
+  color: #422E18;
+}
+
+/* Style des éléments de liste */
+nav .ngx-pagination li {
+  margin: 0 0.25rem;
+  /* Ajoute un espace entre les éléments */
+}
+
+/* Style des liens de pagination */
+nav .ngx-pagination li a {
+  padding: 0.25rem 0.5rem;
+  /* Ajoute du padding léger */
+  text-decoration: none;
+  /* Supprime la décoration de texte par défaut */
+  color: #007bff;
+  /* Couleur de texte bleue */
+}
+
+/* Style des liens de pagination au survol */
+nav .ngx-pagination li a:hover {
+  color: #0056b3;
+  /* Couleur de texte au survol */
+  text-decoration: underline;
+  /* Souligne le texte au survol */
+}
+
+
+// Style pour les cellules du calendrier
+
+.fc-view-harness a {
+  color: #566A7F;
+}
+
+.fc-view-harness a.fc-event div {
+  overflow-x: hidden !important;
+  font-size: 12px;
+}
+
+.fc-view-harness a.fc-event div span {
+  // color: green;
+  // color: #ffc107;
+  // color: red;
+  font-weight: bold;
+}
+
+.modal-body {
+  min-height: 50vh !important;
+}
+
+.ngs {
+  min-width: 400px !important;
+}
+
+.ngs2 {
+  min-width: 150px !important;
+}
+
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  .content {
+    width: 100%;
+    overflow: visible;
+  }
+}
+
+.ng-dropdown-panel {
+  z-index: 1100 !important;
+  position: absolute !important;
+}
+
+.modal {
+  z-index: 1090;
+}
+
+p-inputNumber {
+  display: block;
+  width: 100%;
+}
+
+.p-inputnumber,
+.p-inputtext {
+  display: block;
+  width: 100%;
+}
+
+:root {
+  --bs-body-font-family: 'Roboto', sans-serif !important
+}
+ol, ul {
+  padding-left: 0!important;
+  padding-bottom: 0!important;
+  margin-bottom: 0!important;
+}
+
+.p-carousel-indicators {
+  display: none!important;
+}
