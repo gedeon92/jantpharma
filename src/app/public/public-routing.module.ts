@@ -7,7 +7,8 @@ import { StartComponent } from './start/start.component';
 import { AccueilComponent } from './accueil/accueil.component';
 
 const routes: Routes = [
-  { path: "", component: AccueilComponent },
+  { path: "", pathMatch: "full", redirectTo: "login" },
+  { path: "accueil", component: AccueilComponent },
   { path: "login", component: LoginComponent },
   { path: "deconnexion", component: DeconnexionComponent },
   { path: "confirm_invitation", component: ConfirmInvitationComponent },

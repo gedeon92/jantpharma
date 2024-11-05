@@ -58,7 +58,7 @@ export class LoginComponent {
         this.api.network.token = reponse.data
         await this.api.update_data_from_token()
         // custom redirection
-        this.router.navigate(["/home/caisse/pv"]);
+        this.router.navigate(["/home/facturation/vente"]);
       } else {
         console.log("L\'opération sur la table log a échoué. Réponse= ", reponse);
         if (reponse.erreur) {

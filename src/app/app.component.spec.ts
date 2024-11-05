@@ -14,16 +14,16 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'bi.jant.tech.angular' title`, () => {
+  it(`should have the 'pharma.jant.tech.angular' title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('bi.jant.tech.angular');
+    expect(app.title).toEqual('pharma.jant.tech.angular');
   });
 
   it('should render title', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, bi.jant.tech.angular');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, pharma.jant.tech.angular');
   });
 });

@@ -11,9 +11,9 @@ import Swal from 'sweetalert2';
   providedIn: 'root'
 })
 export class ApiService {
-  local_storage_prefixe = "bi.jant.tech.";
-  taf_base_url = "https://bi.jant.tech/taf/";
-  files_base_url = "https://bi.jant.tech/logo/";
+  local_storage_prefixe = "pharma.jant.tech.";
+  taf_base_url = "https://pharma.jant.tech/taf/";
+  files_base_url = "https://pharma.jant.tech/logo/";
   network: any = {
     token: undefined,
     status: true,

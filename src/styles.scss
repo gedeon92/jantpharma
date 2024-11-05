@@ -1,5 +1,23 @@
 @import url(../node_modules/@ng-select/ng-select/themes/default.theme.css);
 
+:root {
+  --primary-color: #4CAF50; /* Couleur principale : vert */
+  --secondary-color: #2196f3; /* Couleur secondaire : bleu */
+  --success-color: #66BB6A; /* Vert clair pour les succès */
+  --danger-color: #ef5350; /* Rouge doux pour les alertes */
+  --warning-color: #FFEB3B; /* Jaune doux pour les avertissements */
+  --info-color: #BBDEFB; /* Bleu clair pour les informations */
+  --light-color: #f5f5f5; /* Couleur de fond clair */
+  --dark-color: #233446; /* Couleur de texte foncé */
+
+  --bs-btn-active-bg: #66BB6A;
+}
+.btn-primary:active, .btn-primary:focus {
+  background-color: #3e8e41; /* Couleur de fond au clic */
+  border-color: #3e8e41; /* Assurez-vous que la bordure correspond si nécessaire */
+}
+
+
 html,
 body {
   height: 100%;

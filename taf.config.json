@@ -1,7 +1,7 @@
 {
   "projectName": "projet1.angular",
   "decription": "Fichier de configuration de Taf",
-  "taf_base_url": "https://bi.jant.tech/taf/taf_admin/",
+  "taf_base_url": "https://pharma.jant.tech/taf/taf_admin/",
   "les_modules": [
     {
       "module": "home",
