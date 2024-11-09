@@ -73,6 +73,7 @@ import { ListCompteComponent } from './transaction-compte/list-compte/list-compt
 import { ToggleButtonModule } from 'primeng/togglebutton';
 import { DetailsApprovisionnementComponent } from './approvisionnement/details-approvisionnement/details-approvisionnement.component';
 import { EditAccompteComponent } from './accompte/edit-accompte/edit-accompte.component';
+import { ImportationComponent } from "./approvisionnement/importation/importation.component";
 @NgModule({
   declarations: [
     ListClientComponent,
@@ -133,7 +134,8 @@ import { EditAccompteComponent } from './accompte/edit-accompte/edit-accompte.co
     EditTransactionCompteComponent,
     ListCompteComponent,
     EditAccompteComponent,
-    DetailsApprovisionnementComponent
+    DetailsApprovisionnementComponent,
+    ImportationComponent
   ],
   imports: [
     CommonModule,
