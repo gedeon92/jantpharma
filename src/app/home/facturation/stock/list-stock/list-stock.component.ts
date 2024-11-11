@@ -72,13 +72,15 @@ export class ListStockComponent {
           this.les_matiere_premieres = reponse.data
             .reduce((res: any[], one: any) => {
               let actu = Object.assign({}, one);
-              actu.quantite_restante = +actu.total_achat - +actu.total_vente
+              actu.quantite_restante = actu.total_achat - actu.total_vente
               let actu_existe_index = res.findIndex((one: any) => one.id_matiere_premiere == actu.id_matiere_premiere); // -1 s'il n'existe pas
               if (actu_existe_index !== -1) {
                 res[actu_existe_index].cumul_vente += +actu.total_vente
+                res[actu_existe_index].cumul_achat += +actu.total_achat
                 res[actu_existe_index].les_details.push(actu);
               } else {
                 actu.cumul_vente = +actu.total_vente
+                actu.cumul_achat = +actu.total_achat
                 actu.les_details = [actu];
                 res.push(actu);
               }
@@ -86,6 +88,11 @@ export class ListStockComponent {
             }, [])
             .map((one: any) => {
               one.les_details.map((one: any) => {
+                let duree = moment(this.filter.date_fin).diff(this.filter.date_debut, "d")
+                one.frequence_vente = one.cumul_vente / duree
+                one.jour_restant = one.frequence_vente?((+one.cumul_achat - +one.cumul_vente) / one.frequence_vente):false
+                one.restant_text = one.jour_restant ? moment().add(one.jour_restant, "d").fromNow() : ""
+                one.peremption_text = one.date_peremption ? moment(one.date_peremption).fromNow() : ""
                 if (!one.quantite_restante || one.quantite_restante < (one.seuil_de_stock || 1)) {
                   one.stock_couleur = 'text-danger';
                 } else if (one.quantite_restante < (one.seuil_de_stock || 1) * 2) {

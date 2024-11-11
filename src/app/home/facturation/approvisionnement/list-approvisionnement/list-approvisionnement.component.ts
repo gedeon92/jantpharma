@@ -63,9 +63,12 @@ export class ListApprovisionnementComponent {
           .map((one: any) => {
             if (one.id_etat_approvisionnement == 1) {
               one.couleur_etatapprovisionnement = "bg-success"
+              one.color_text = "text-success"
             } else if (one.id_etat_approvisionnement == 2) {
+              one.color_text = "text-danger"
               one.couleur_etatapprovisionnement = "bg-danger"
             } else {
+              one.color_text = "text-secondary"
               one.couleur_etatapprovisionnement = "bg-secondary"
             }
             one.les_details = one.les_details.map((actu: any) => {

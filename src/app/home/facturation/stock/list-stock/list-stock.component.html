@@ -15,8 +15,7 @@
         (input)="filter_change()" />
     </div>
     <div class="form-group">
-      <ng-select name="type_matiere_premiere" class="ngs2" [(ngModel)]="filter.id_filtre"
-        (change)="filter_change()">
+      <ng-select name="type_matiere_premiere" class="ngs2" [(ngModel)]="filter.id_filtre" (change)="filter_change()">
         <ng-option value="">Filtre</ng-option>
         @for (one of filter.les_filtres; track $index) {
         <ng-option [value]="one.id_filtre">{{ one.libelle }}</ng-option>
@@ -38,12 +37,11 @@
       <tr>
         <th class="fw-bold" scope="col">Code CIP</th>
         <th class="fw-bold" scope="col">Désignation</th>
-        <th class="fw-bold" scope="col">Achat</th>
         <th class="fw-bold" scope="col">Stock</th>
-        <th class="fw-bold" scope="col">Vente</th>
-        <th class="fw-bold" scope="col">%Rotation</th>
-        <th class="fw-bold" scope="col">Rupture</th>
         <th class="fw-bold" scope="col">Péremption</th>
+        <th class="fw-bold" scope="col">Vente</th>
+        <th class="fw-bold" scope="col">Vente /Jr</th>
+        <th class="fw-bold" scope="col">Rupture</th>
       </tr>
     </thead>
     <tbody>
@@ -62,15 +60,16 @@
           <td *ngIf="premier" [attr.rowspan]="one.les_details.length" class="text-start">
             {{one_matiere_premiere.libelle}}</td>
 
-          <td> 
-            <span style="font-size: larger;">{{one_matiere_premiere.total_achat}}</span> <span style="font-size: small;"> le {{(one_matiere_premiere.date_arrivee|date:"dd MMM")}}</span></td>
           <td>
-            <span style="font-size: larger;">{{one_matiere_premiere.quantite_restante||0}}</span>
+            <span style="font-size: larger;">{{one_matiere_premiere.quantite_restante||0}} /
+              {{one_matiere_premiere.total_achat}}</span>
           </td>
-          <td><span style="font-size: larger;">{{one_matiere_premiere.total_vente}}</span></td>
-          <td *ngIf="premier" [attr.rowspan]="one.les_details.length">{{one.cumul_vente}}</td>
-          <td>3 jours</td>
-          <td>{{one_matiere_premiere.date_peremption|date:"dd-MMM"}}</td>
+          <td>{{one_matiere_premiere.peremption_text}}</td>
+          <td *ngIf="premier" [attr.rowspan]="one.les_details.length"><span
+              style="font-size: larger;">{{one_matiere_premiere.cumul_vente}}</span></td>
+          <td *ngIf="premier" [attr.rowspan]="one.les_details.length"> <span
+              style="font-size: larger;">{{one.frequence_vente|number:'1.2-2':'FR-fr'}}</span> </td>
+          <td *ngIf="premier" [attr.rowspan]="one.les_details.length">{{one.restant_text}}</td>
         </tr>
       </ng-container>
     </tbody>

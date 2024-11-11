@@ -18,7 +18,7 @@
     <button class="btn btn-primary text-nowrap" (click)="openModal_add_approvisionnement()">
       <i class="bi bi-plus-square-dotted"></i> Achat
     </button>
-    
+
   </div>
 </div>
 
@@ -31,14 +31,6 @@
       }
     </ng-select>
   </div>
-  <ng-select class="ngs2" [(ngModel)]="filter.id_entrepot" (change)="filter_change()">
-    <ng-option value="">Tous les entrepôts</ng-option>
-    @for (item of filter.les_entrepots; track $index) {
-    <ng-option [value]="item.id_entrepot">
-      {{ item.nom_entrepot }}
-    </ng-option>
-    }
-  </ng-select>
 </div>
 <br>
 <!-- list -->
@@ -68,31 +60,22 @@
       <ng-container
         *ngFor="let one_approvisionnement of list | slice:(pageIndex*pageSize):(pageIndex+1)*pageSize; let odd = odd; let even = even">
         <tr>
-          <td >{{one_approvisionnement.date_arrivee|date:"dd/MM/YYYY"}}</td>
-          <td >{{one_approvisionnement.bon_de_livraison}}</td>
-          <td >{{one_approvisionnement.montant_total}}</td>
-          <td >{{one_approvisionnement.nom_fournisseur}}</td>
-          <!-- <td >
-            <b> A°{{one_approvisionnement.id_approvisionnement}}</b>
-          </td> -->
-          <td  >
+          <td>{{one_approvisionnement.date_arrivee|date:"dd/MM/YYYY"}}</td>
+          <td>{{one_approvisionnement.bon_de_livraison}}</td>
+          <td>{{one_approvisionnement.montant_total}}</td>
+          <td>{{one_approvisionnement.nom_fournisseur}}</td>
+          <td>
             <span class="badge" [ngClass]="one_approvisionnement.couleur_etatapprovisionnement">
               {{one_approvisionnement.titre}}
             </span>
-
-            <i class='bi bi-pencil fs-5 m-0 p-0 clique float-end'(click)="openModal_edit_approvisionnement(one_approvisionnement)"></i>
           </td>
           <td>
-            <span class="badge border border-success text-success" (click)="openModal_datils_approvisionnement(one_approvisionnement)" style="cursor: pointer;">
-              <i class="bi bi-eye-fill fs-5" ></i>
+            <span class="badge border border-success text-success"
+              (click)="openModal_datils_approvisionnement(one_approvisionnement)" style="cursor: pointer;">
+              <i class="bi bi-eye-fill fs-5"></i>
               Détails
             </span>
           </td>
-          <!-- <td>{{"P°"+one_detail.id_detail_approvisionnement+" - "+one_detail.libelle}}</td> -->
-          <!-- <td>{{(one_detail.quantite | number)}}</td> -->
-          <!-- <td>{{(one_detail.prix_unitaire |number:'1.0-0':'FR-fr')}} {{one_detail.prix_unitaire_devise?"( "+(one_detail.prix_unitaire_devise |number:'1.0-0':'FR-fr')+" "+one_detail.symbole+" )":""}}</td> -->
-          <!-- <td>{{(one_detail.prix_unitaire*one_detail.quantite |number:'1.0-0':'FR-fr')}}</td> -->
-          <!-- <td>{{one_detail.nom_entrepot}}</td> -->
         </tr>
       </ng-container>
 

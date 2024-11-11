@@ -11,24 +11,8 @@
     </li>
     <li class="nav-item" (click)="section_change(4)">
       <a class="nav-link" [ngClass]="{'active':filter.section==4}">Annulé</a>
-    </li>
-    <!-- <li class="nav-item dropdown">
-      <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
-        aria-expanded="false">Autres</a>
-      <ul class="dropdown-menu">
-        <li><a class="dropdown-item">Action 1</a></li>
-        <li><a class="dropdown-item">Action 2</a></li>
-        <li><a class="dropdown-item">Action 3</a></li>
-        <li>
-          <hr class="dropdown-divider">
-        </li>
-        <li><a class="dropdown-item">Action 4</a></li>
-      </ul>
-    </li> -->
   </ul>
   <div class="d-flex">
-    <!-- <button class="btn btn-outline-primary mx-1" routerLink="/home/facturation/vente/produit"><i
-        class='bx bx-right-arrow-alt fs-3 lh-0'></i>Produits</button> -->
     <button *ngIf="api.can('vente.add')" class="btn btn-primary text-nowrap" (click)="openModal_add_commande()">
       <i class='bi bi-plus-square-dotted'></i>
       Vente
@@ -151,14 +135,12 @@
           </td>
           <td [title]="get_article_titles(one_commande)" class="text-truncate">{{
             "F°"+one_commande.id_commande.toString().padStart(4,'0') }}</td>
-          <!-- <td [title]="get_article_titles(one_commande)" class="text-truncate">{{ one_commande.les_details.length }}</td> -->
           <td class="d-flex justify-content-between align-items-center fs-5">
             <span class="badge text-black fw-bold">
               <i class="bi bi-circle-fill" [ngClass]="one_commande.etat_paiement_couleur"></i>
               {{ (one_commande.reste_a_payer|number:'1.0-0':'FR-fr') + " / " +
               (one_commande.tva? (one_commande.montant_ttc|number:'1.0-0':'FR-fr') : (one_commande.montant_a_payer|number:'1.0-0':'FR-fr')) }}
             </span>
-            <!-- <i class='bi bi-pencil fs-5 m-0 p-0 clique' (click)="openModal_add_accompte(one_commande)"></i> -->
           </td>
           <td class="">
             <div class="form-check form-switch p-0 ">
@@ -168,8 +150,6 @@
           <td>
             <button class="btn btn-primary btn-sm me-2" (click)="print_bordereau(false,one_commande,false)"><i
                 class="bi bi-printer-fill fs-6 m-0 p-0"></i></button>
-            <!-- <button class="btn btn-outline-primary btn-sm" (click)="print_bordereau(false,one_commande,false)"><i
-                class="bi bi-printer-fill fs-6 m-0 p-0"></i></button> -->
           </td>
           <td class="d-flex align-items-center justify-content-between">
             <!-- Edit Commande Icon -->
@@ -196,39 +176,3 @@
 <br><br>
 <app-bon-de-livraison [selected_commande]="selected_commande" [sans_cadre]="sans_cadre"
   [sans_prix]="sans_prix"></app-bon-de-livraison>
-
-<!-- </ng-container> -->
-<!-- <ng-container *ngFor="let one_commande of list | paginate: { itemsPerPage: 100, currentPage: p }">
-        <ng-container *ngFor="let one_detail of one_commande.les_details;let prem = first ; let last = last">
-          <tr>
-            <td *ngIf="prem" [attr.rowspan]="one_commande.les_details.length">
-              {{ (one_commande.date_heure | date: "dd-MM-yyyy" )+" "+(one_commande.created_at | date: "HH:mm" )}}
-            </td>
-            <td *ngIf="prem" [attr.rowspan]="one_commande.les_details.length">
-              <a class="btn btn-outline btn-link text-primary" (click)="openModal_detail_commande(one_commande)"
-                title="Voir le détail du commande">
-                {{ "CL°" + one_commande.id_client + " - " + one_commande.prenom_client }}
-              </a>
-              <i class='bi bi-pencil fs-5 m-0 p-0 clique' (click)="openModal_edit_commande(one_commande)"></i>
-            </td>
-            <td>{{ one_detail.quantite }}</td>
-            <td [title]="one_detail.reference||one_detail.abreviation" class="text-truncate">{{ "P°"+one_detail.id_matiere_premiere+" - "+one_detail.libelle }}</td>
-            <td *ngIf="prem" [rowSpan]="one_commande.les_details.length">
-              <span class="badge" [ngClass]="one_commande.etat_paiement_couleur">
-                {{ (one_commande.reste_a_payer|number:'1.0-0':'FR-fr') + " / " + (one_commande.montant_a_payer|number:'1.0-0':'FR-fr') }}
-              </span>
-              <i class='bi bi-pencil fs-5 m-0 p-0 clique' (click)="openModal_add_accompte(one_commande)"></i>
-            </td>
-            <td *ngIf="prem" [rowSpan]="one_commande.les_details.length">
-              <span class="badge" [ngClass]="one_commande.etat_commande_couleur">{{
-                one_commande.etat_commande }}</span>
-            </td>
-            <td *ngIf="prem" [rowSpan]="one_commande.les_details.length">
-              <button class="btn btn-primary btn-sm me-2" (click)="print_bordereau(false,one_commande,false)"><i
-                  class="bi bi-printer-fill fs-6 m-0 p-0"></i></button>
-              <button class="btn btn-outline-primary btn-sm" (click)="print_bordereau(false,one_commande,false)"><i
-                  class="bi bi-printer-fill fs-6 m-0 p-0"></i></button>
-            </td>
-          </tr>
-        </ng-container>
-      </ng-container> -->

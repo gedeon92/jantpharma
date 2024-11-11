@@ -24,7 +24,7 @@
     </div>
     <!-- bon_de_livraison field avec un control de validite -->
     <div class="form-group col-sm-3">
-      <label>N°Facture </label>
+      <label>N°Facture <span class="text-danger">*</span></label>
       <input class="form-control" type="text" formControlName="bon_de_livraison" placeholder="Ex: BL0001"
         [ngClass]="{ 'is-invalid': submitted && f.bon_de_livraison.errors }" />
       <div *ngIf="submitted && f.bon_de_livraison.errors" class="invalid-feedback">
@@ -71,12 +71,11 @@
             <th>Quantite</th>
             <th>PU <b class="text-success">en FCFA</b> </th>
             <th>Date <b class="text-danger">Péremption</b> </th>
-            <th>actions</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngIf="loading_get_details_add_approvisionnement_form">
-            <td [attr.colspan]="5" class="text-center p-5">
+            <td [attr.colspan]="4" class="text-center p-5">
               Chargement en cours...
             </td>
           </tr>
@@ -106,9 +105,9 @@
                       Ce champ est obligatoire
                     </div>
                   </div>
-                  <div class="text-center">
-                    <i *ngIf="last" class="bi bi-plus-square-dotted me-1 text-danger" style="cursor: pointer"
-                      (click)="onAddForm()"></i>
+                  <div class="text-center mt-1">
+                    <i *ngIf="last" class="bi bi-plus-square-dotted me-1 text-danger" style="cursor: pointer" (click)="onAddForm()"></i>
+                    <i *ngIf="!un" class="bi bi-trash text-danger" style="cursor: pointer" (click)="onRemoveForm(i)"></i>
                   </div>
                 </td>
                 <td>
@@ -151,9 +150,6 @@
                       Date de péremption obligatoire
                     </div>
                   </div>
-                </td>
-                <td class="text-center">
-                  <i class="bx bx-trash me-1 text-danger" (click)="onRemoveForm(i)" style="cursor: pointer"></i>
                 </td>
               </tr>
             </ng-container>

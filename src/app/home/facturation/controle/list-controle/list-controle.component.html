@@ -12,7 +12,6 @@
     <table class="table table-striped">
         <thead>
             <tr>
-                <th scope="col">ID</th>
                 <th scope="col">Date</th>
                 <th scope="col">Titre</th>
                 <th scope="col">Commentaire</th>
@@ -20,18 +19,30 @@
             </tr>
         </thead>
         <tbody>
+
+            <tr *ngIf="list.length == 0 && !loading_get_facturation_controle">
+                <td class="text-center" colspan="4">
+                    Pas de données
+                </td>
+            </tr>
+            <tr *ngIf="loading_get_facturation_controle">
+                <td class="text-center" colspan="4">
+                    En cours de chargement ...
+                </td>
+            </tr>
             @for (one_facturation_controle of list | paginate : { itemsPerPage: 100, currentPage: p }; track $index) {
             <tr>
-                <td>{{one_facturation_controle.id_controle}}</td>
                 <td>
-                    <a class="btn btn-primary" [routerLink]="['/home/facturation/controle',one_facturation_controle.id_controle]">
+                    <a class="btn btn-primary"
+                        [routerLink]="['/home/facturation/controle',one_facturation_controle.id_controle]">
                         {{one_facturation_controle.date|date:"dd-MM-YYYY"}}
                     </a>
                 </td>
                 <td>{{one_facturation_controle.titre}}</td>
                 <td>{{one_facturation_controle.commentaire}}</td>
                 <td>
-                    <a (click)="openModal_edit_facturation_controle(one_facturation_controle)" class="btn btn-outline-warning">
+                    <a (click)="openModal_edit_facturation_controle(one_facturation_controle)"
+                        class="btn btn-outline-warning">
                         <i class="bi bi-pencil me-1"></i>
                     </a>
                 </td>
