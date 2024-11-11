@@ -6,7 +6,8 @@
 <div class="modal-body">
     <div class="d-flex align-items-center justify-content-between">
         <h3 class="m-0">
-            {{"CL°"+selected_commande?.id_client+"-"+selected_commande?.prenom_client}} -
+            
+            {{ selected_commande.id_client?("CL°" + selected_commande.id_client + " - " + selected_commande.prenom_client):"Anonyme" }} -
             <span class="badge" [ngClass]="selected_commande.etat_paiement_couleur">
                 {{ (selected_commande.reste_a_payer|number:'1.0-0':'FR-fr') + " / " +
                 (selected_commande.montant_a_payer|number:'1.0-0':'FR-fr') }}

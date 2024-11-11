@@ -132,7 +132,7 @@
                     }
                 </td>
             </tr>
-            <ng-container *ngFor="let one_commande of list | paginate: { itemsPerPage: 10, currentPage: p }">
+            <ng-container *ngFor="let one_commande of list | paginate: { itemsPerPage: 100, currentPage: p }">
                 <tr>
                     <td>
                         {{ (one_commande.date_heure | date: "dd-MM-yyyy" )+" "+(one_commande.created_at | date:

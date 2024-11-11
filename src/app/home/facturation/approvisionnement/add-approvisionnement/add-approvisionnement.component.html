@@ -24,7 +24,7 @@
     </div>
     <!-- bon_de_livraison field avec un control de validite -->
     <div class="form-group col-sm-3">
-      <label>Bon de commande </label>
+      <label>N°Facture </label>
       <input class="form-control" type="text" formControlName="bon_de_livraison" placeholder="Ex: BL0001"
         [ngClass]="{ 'is-invalid': submitted && f.bon_de_livraison.errors }" />
       <div *ngIf="submitted && f.bon_de_livraison.errors" class="invalid-feedback">
@@ -59,21 +59,9 @@
       </div>
     </div>
     <!-- champs telephone avec une gestion de la validité -->
-    <div class="form-group col-sm-3">
-      <label>Devise</label>
-      <select [ngClass]="{ 'is-invalid': submitted && f.id_devise.errors }" class="form-select"
-        formControlName="id_devise">
-        <option value="">Choisir la devise</option>
-        @for (item of form_details.les_facturation_devises ;track $index) {
-        <option [value]="item.id_devise">{{ item.titre }}</option>
-        }
-      </select>
-      <div *ngIf="submitted && f.id_devise.errors" class="invalid-feedback">
-        <div *ngIf="f.id_devise.errors.required">ce champ est obligatoire</div>
-      </div>
-    </div>
-    <div class="my-5">
-      <app-importation></app-importation>
+    <div class="form-group col-sm-4">
+      <label>Importez une Facture</label>
+      <input class="form-control" type="file" (change)="onFileChange($event)" accept=".xls, .xlsx" />
     </div>
     <div class="mt-3">
       <table class="table table-bordered border-dark">
@@ -82,14 +70,13 @@
             <th>Produit</th>
             <th>Quantite</th>
             <th>PU <b class="text-success">en FCFA</b> </th>
-            <th *ngIf="f.id_devise.value!='1'">P.Unitaire <b class="text-primary">en {{stats.devise.titre}}</b> </th>
-            <th>Entrepôt</th>
+            <th>Date <b class="text-danger">Péremption</b> </th>
             <th>actions</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td *ngIf="loading_get_details_add_approvisionnement_form" [attr.colspan]="6" class="text-center p-5">
+          <tr *ngIf="loading_get_details_add_approvisionnement_form">
+            <td [attr.colspan]="5" class="text-center p-5">
               Chargement en cours...
             </td>
           </tr>
@@ -105,11 +92,12 @@
                   <ng-select [ngClass]="{
                       'is-invalid': submitted && one_detail_control.controls.id_matiere_premiere.errors
                     }" class="ngs" formControlName="id_matiere_premiere">
-                    <ng-option value="" disabled>Choisir l'Article</ng-option>
+                    <ng-option value="" disabled>Choisir le Produit</ng-option>
+                    <ng-option value="0">Nouveau Produit</ng-option>
                     <ng-option *ngFor="let one of form_details.les_facturation_matiere_premieres"
                       [value]="one.id_matiere_premiere"
                       [disabled]="api.is_already_selected(one.id_matiere_premiere,f?.les_details.value,'id_matiere_premiere')==one.id_matiere_premiere">
-                      {{one.libelle+" - "+one.categorie}}
+                      {{one.libelle}}
                     </ng-option>
                   </ng-select>
                   <div *ngIf="submitted && one_detail_control.controls.id_matiere_premiere.errors"
@@ -154,44 +142,13 @@
                     </div>
                   </div>
                 </td>
-                <td *ngIf="f.id_devise.value!='1'">
-                  <input class="form-control" type="number" formControlName="prix_unitaire_devise" placeholder="10000"
-                    [ngClass]="{
-                    'is-invalid':
-                      submitted &&
-                      one_detail_control.controls.prix_unitaire_devise.errors
-                  }" inputmode="numeric" pattern="^\d+([,\.]\d{1,2})?$" digitOnly />
-                  <div *ngIf="
-                    submitted &&
-                    one_detail_control.controls.prix_unitaire_devise.errors
-                  " class="invalid-feedback">
-                    <div *ngIf="
-                      one_detail_control.controls.prix_unitaire_devise.errors.required
-                    ">
-                      prix est obligatoire
-                    </div>
-                  </div>
-                </td>
                 <td>
-                  <ng-select [ngClass]="{
-                    'is-invalid':
-                      submitted &&
-                      one_detail_control.controls.id_entrepot.errors
-                  }" class="" formControlName="id_entrepot">
-                    <ng-option value="" disabled>Choisir l'entrepot</ng-option>
-                    @for (item of form_details.les_facturation_entrepots; track $index) {
-                    <ng-option [value]="item.id_entrepot">
-                      {{ item.nom }}
-                    </ng-option>
-                    }
-                  </ng-select>
-                  <div *ngIf="
-                    submitted && one_detail_control.controls.id_entrepot.errors
-                  " class="invalid-feedback">
-                    <div *ngIf="
-                      one_detail_control.controls.id_entrepot.errors.required
-                    ">
-                      ce champ est obligatoire
+                  <input (change)="reactiveForm_add_approvisionnement.updateValueAndValidity()" class="form-control" type="date" formControlName="date_peremption" [ngClass]="{
+                    'is-invalid':submitted &&one_detail_control.controls.date_peremption.errors}" />
+                  <div *ngIf=" submitted && one_detail_control.controls.date_peremption.errors"
+                    class="invalid-feedback">
+                    <div *ngIf="one_detail_control.controls.date_peremption.errors.required">
+                      Date de péremption obligatoire
                     </div>
                   </div>
                 </td>
@@ -209,10 +166,6 @@
         <div class="me-2">
           Montant total <b class="text-success">en FCFA</b>
           <input class="form-control" type="text" [value]="stats.montant_total" disabled="" />
-        </div>
-        <div class="me-2" *ngIf="f.id_devise.value!='1'">
-          Montant total <b class="text-primary">en {{stats.devise.titre}}</b>
-          <input class="form-control" type="text" [value]="stats.montant_total_devise" disabled="" />
         </div>
       </div>
     </div>

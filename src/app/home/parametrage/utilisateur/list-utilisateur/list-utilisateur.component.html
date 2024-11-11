@@ -45,7 +45,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let one_utilisateur of list  | paginate : { itemsPerPage: 10, currentPage: p }">
+      <tr *ngFor="let one_utilisateur of list  | paginate : { itemsPerPage: 100, currentPage: p }">
         <td>{{ "U°"+one_utilisateur.id_utilisateur }}</td>
         <td>{{ one_utilisateur.prenom }}</td>
         <td>{{ one_utilisateur.nom }}</td>

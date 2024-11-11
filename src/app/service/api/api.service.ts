@@ -40,8 +40,8 @@ export class ApiService {
       menu_header: "Commerciale",
       items: [
         {
-          text: "Articles",
-          path: "/home/facturation/article",
+          text: "Produits",
+          path: "/home/facturation/produit",
           icone: "bi bi-box-seam",
           privileges: [1, 5, 6],
           items: []
@@ -82,7 +82,7 @@ export class ApiService {
         //   items: []
         // },
         {
-          text: "Mouvement de stock",
+          text: "Stock",
           path: "/home/facturation/stock",
           icone: "bi bi-shop",
           privileges: [1, 5, 6],
@@ -233,8 +233,8 @@ export class ApiService {
 
   les_droits: any = {
     // Gestion de la parti commerciale
-    "article.add": [1, 5],
-    "article.edit": [1, 5],
+    "produit.add": [1, 5],
+    "produit.edit": [1, 5],
     "stock.add": [1, 5],
     "stock.edit": [1, 5],
     "vente.add": [1, 5, 6],

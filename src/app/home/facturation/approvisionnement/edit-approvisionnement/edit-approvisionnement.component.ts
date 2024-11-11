@@ -97,7 +97,7 @@ export class EditApprovisionnementComponent {
     if (this.f.les_details.length > 1) {
       (this.f.les_details as FormArray).removeAt(index);
     } else {
-      this.api.Swal_error('Il faut avoir au moins un article pour effectuer un approvisionnement.')
+      this.api.Swal_error('Il faut avoir au moins un produit pour effectuer un approvisionnement.')
     }
   }
 

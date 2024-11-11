@@ -70,19 +70,17 @@
       <table class="table table-bordered bordered-dark">
         <thead>
           <tr>
-            <th class="fw-bold" style="width: 520px;">Article</th>
-            <th class="fw-bold" style="width: 100px;">Entrepot</th> <!-- Reduced width -->
+            <th class="fw-bold" style="width: 520px;">Produit</th>
             <th class="fw-bold text-center" style="width: 120px;">PU</th> <!-- Increased width -->
             <th class="fw-bold text-center" style="width: 120px;">Qté</th> <!-- Increased width -->
             <th class="fw-bold text-center" style="width: 150px;">Montant</th> <!-- Increased width -->
-            <th class="fw-bold text-center" style="width: 10px;">Action</th> <!-- Reduced width -->
           </tr>
         </thead>
         <tbody>
           <tr>
             <td colspan="5" class="text-center" *ngIf="f.les_details.controls.length == 0">
               <button class="btn btn-primary" type="button" (click)="onAddForm()">
-                <i class="bi bi-plus-square-dotted me-1"></i> Ajouter un article
+                <i class="bi bi-plus-square-dotted me-1"></i> Ajouter un produit
               </button>
             </td>
           </tr>
@@ -91,43 +89,29 @@
               *ngFor="let one_detail_control of f.les_details.controls; let i = index; let un = first; let last = last"
               [formGroupName]="i">
               <tr>
-                <!-- Article Field -->
+                <!-- Produit Field -->
                 <td>
                   <ng-select
-                    [ngClass]="{'is-invalid':submitted && one_detail_control.controls.id_matiere_premiere.errors}"
-                    style="width: 100%;" formControlName="id_matiere_premiere" (change)="on_change(one_detail_control)">
-                    <ng-option value="" disabled="true">Rechercher un article </ng-option>
-                    <ng-option [value]="item.id_matiere_premiere"
+                    [ngClass]="{'is-invalid':submitted && one_detail_control.controls.id_detail_approvisionnementerrors}"
+                    style="width: 100%;" formControlName="id_detail_approvisionnement" (change)="on_change(one_detail_control)">
+                    <ng-option value="" disabled="true">Rechercher un produit </ng-option>
+                    <ng-option [value]="item.id_detail_approvisionnement"
                       *ngFor="let item of form_details.les_facturation_produit_fini"
-                      [disabled]="api.is_already_selected(item.id_matiere_premiere, f?.les_details.value, 'id_matiere_premiere') == item.id_matiere_premiere"
-                      (input)="select_default_entrepot(item)">
-                      {{ item.libelle + ' - ' + (item.reference || '') }}
+                      [disabled]="api.is_already_selected(item.id_detail_approvisionnement, f?.les_details.value, 'id_detail_approvisionnement') == item.id_detail_approvisionnement">
+                      {{ (+item.total_achat - +item.total_vente)+' · ' +item.libelle + ' · ' + ((item.date_peremption|date:"dd MMM")||"")+ ' · ' + ((item.date_arrivee|date:"dd MMM")||"") }}
                     </ng-option>
                   </ng-select>
-                  <div *ngIf="submitted && one_detail_control.controls.id_matiere_premiere.errors"
+                  <div *ngIf="submitted && one_detail_control.controls.id_detail_approvisionnementerrors"
                     class="invalid-feedback">
-                    <div *ngIf="one_detail_control.controls.id_matiere_premiere.errors.required">L'article est
+                    <div *ngIf="one_detail_control.controls.id_detail_approvisionnementerrors.required">L'produit est
                       obligatoire</div>
                   </div>
-                  <i *ngIf="last" class="bi bi-plus-square-dotted me-1 text-danger d-flex justify-content-center align-items-center"
-                    (click)="onAddForm()"></i>
-                </td>
-
-                <!-- Entrepot Field -->
-                <td>
-                  <ng-select [ngClass]="{'is-invalid':submitted && one_detail_control.controls.id_entrepot.errors}"
-                    formControlName="id_entrepot" style="width: 100%;">
-                    <ng-option value="" disabled="true">Choisir un entrepot</ng-option>
-                    <ng-option [value]="item.id_entrepot" *ngFor="let item of les_entrepots">
-                      {{ item.nom }}
-                    </ng-option>
-                  </ng-select>
-                  <div *ngIf="submitted && one_detail_control.controls.id_entrepot.errors" class="invalid-feedback">
-                    <div *ngIf="one_detail_control.controls.id_entrepot.errors.required">L'entrepot est obligatoire
-                    </div>
+                  <div class="text-center mt-1">
+                    <i *ngIf="last" class="bi bi-plus-square-dotted me-1 text-danger" style="cursor: pointer" (click)="onAddForm()"></i>
+                    <i *ngIf="!un" class="bi bi-trash text-danger" style="cursor: pointer" (click)="onRemoveForm(i)"></i>
                   </div>
-                </td>
 
+                </td>
                 <!-- Prix Unitaire Field -->
                 <td class="text-center">
                   <input [ngClass]="{'is-invalid': submitted && one_detail_control.controls.prix_ui.errors}"
@@ -150,17 +134,11 @@
                       chiffres supérieurs à 0</div>
                   </div>
                 </td>
-
                 <!-- Montant Field -->
                 <td>
                   <input class="form-control text-center" type="text" [value]="
                         one_detail_control.value.prix_ui * one_detail_control.value.quantite" placeholder="1000"
                     style="width: 100%;" disabled="" />
-                </td>
-
-                <!-- Action Field -->
-                <td class="text-center" style="width: 100M;">
-                  <i class="bx bx-trash text-danger" style="cursor: pointer" (click)="onRemoveForm(i)"></i>
                 </td>
               </tr>
             </ng-container>
@@ -178,8 +156,7 @@
             <option value="" [defaultSelected]="">
               Choisir l'état de la vente
             </option>
-            <option *ngFor="let item of form_details.les_facturation_etat_commandes"
-              [value]="item.id_etat_commande">
+            <option *ngFor="let item of form_details.les_facturation_etat_commandes" [value]="item.id_etat_commande">
               {{ item.libelle }}
             </option>
           </select>
@@ -216,14 +193,14 @@
         </div>
         <div>
           Acompte :
-          <input class="form-control" type="number" formControlName="accompte" placeholder="10000"
-            [ngClass]="{ 'is-invalid': submitted && f.accompte.errors }" />
+          <input class="form-control" type="number" [(ngModel)]="stats.accompte" placeholder="10000"
+            [ngModelOptions]="{standalone: true}" />
         </div>
       </div>
     </div>
   </form>
 </div>
-  <!-- vous pouvez valider votre formulaire n'importe ou -->
+<!-- vous pouvez valider votre formulaire n'importe ou -->
 <div class="modal-footer">
   <button type="button" class="btn btn-primary m-2" [disabled]="loading_add_commande"
     (click)="form_add_commande.ngSubmit.emit()">

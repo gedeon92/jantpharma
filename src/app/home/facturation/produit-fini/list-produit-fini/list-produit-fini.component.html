@@ -43,7 +43,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let one_produit_fini of list| paginate : { itemsPerPage: 10, currentPage: p }">
+      <tr *ngFor="let one_produit_fini of list| paginate : { itemsPerPage: 100, currentPage: p }">
         <td>
           {{"PF°" +one_produit_fini.id_produit_fini}}
         </td>

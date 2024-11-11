@@ -37,9 +37,9 @@
 </div>
 <div class="d-flex justify-content-between mb-2">
   <div class="fs-3">
-    Les commandes : {{ list.length+"/"+les_commandes.length }}
+    {{ list.length+"/"+les_commandes.length }}
   </div>
-  <div class="d-flex justify-content-between row w-75">
+  <div class="d-flex justify-content-between w-75">
     @if (date_period_choice!=4) {
     <div class="form-group col-sm-6">
       <select name="id_etat" class="form-select" [(ngModel)]="date_period_choice"
@@ -138,7 +138,7 @@
           }
         </td>
       </tr>
-      <ng-container *ngFor="let one_commande of list | paginate: { itemsPerPage: 10, currentPage: p }">
+      <ng-container *ngFor="let one_commande of list | paginate: { itemsPerPage: 100, currentPage: p }">
         <tr>
           <td>
             {{ (one_commande.date_heure | date: "dd-MM-yyyy" )+" "+(one_commande.created_at | date: "HH:mm" )}}
@@ -146,7 +146,7 @@
           <td class="d-flex justify-content-between align-items-center">
             <a class="btn btn-outline btn-link text-primary" (click)="openModal_detail_commande(one_commande)"
               title="Voir le détail de la commande">
-              {{ "CL°" + one_commande.id_client + " - " + one_commande.prenom_client }}
+              {{ one_commande.id_client?("CL°" + one_commande.id_client + " - " + one_commande.prenom_client):"Anonyme" }}
             </a>
           </td>
           <td [title]="get_article_titles(one_commande)" class="text-truncate">{{
@@ -179,8 +179,8 @@
 
             <!-- Régler la facture Button -->
             <button *ngIf="api.can('vente.acompte')" class="btn btn-light"
-              [class.disabled]="one_commande.reste_a_payer === 0"
-              [attr.disabled]="one_commande.reste_a_payer === 0 ? true : null"
+              [class.disabled]="one_commande.reste_a_payer <= 0"
+              [attr.disabled]="one_commande.reste_a_payer <= 0 ? true : null"
               (click)="one_commande.reste_a_payer > 0 && openModal_add_accompte(one_commande)">
               Régler la facture
             </button>
@@ -198,7 +198,7 @@
   [sans_prix]="sans_prix"></app-bon-de-livraison>
 
 <!-- </ng-container> -->
-<!-- <ng-container *ngFor="let one_commande of list | paginate: { itemsPerPage: 10, currentPage: p }">
+<!-- <ng-container *ngFor="let one_commande of list | paginate: { itemsPerPage: 100, currentPage: p }">
         <ng-container *ngFor="let one_detail of one_commande.les_details;let prem = first ; let last = last">
           <tr>
             <td *ngIf="prem" [attr.rowspan]="one_commande.les_details.length">

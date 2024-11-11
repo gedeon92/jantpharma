@@ -78,7 +78,7 @@
       </thead>
       }
       <tbody>
-        @for (pv_caisse of list | paginate : { itemsPerPage: 10, currentPage: p }; track $index) {
+        @for (pv_caisse of list | paginate : { itemsPerPage: 100, currentPage: p }; track $index) {
         @if (user.id_type_employe !=2 || pv_caisse.id_etat_pv_caisse != 3) {
         <tr>
           <td>{{pv_caisse.date_heure|date:"dd-MM-YYYY" }}</td>

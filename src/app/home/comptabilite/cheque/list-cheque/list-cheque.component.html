@@ -66,7 +66,7 @@
         </td>
       </tr>
       <tr [ngClass]="{'is_ene':is_ene(un_cheque)}"
-        *ngFor="let un_cheque of selection.les_cheques| paginate : { itemsPerPage: 10, currentPage: p }">
+        *ngFor="let un_cheque of selection.les_cheques| paginate : { itemsPerPage: 100, currentPage: p }">
 
         <td class="text-dark fs-5" *ngFor="let une_colone of api.settings.cheque.column.selected">
           <span>{{un_cheque[une_colone.key]}}</span>

@@ -293,7 +293,7 @@ export class ListCommandeComponent implements OnChanges {
     let options: any = {
       centered: true,
       scrollable: true,
-      fullscreen : true 
+      size: "xl"//'sm' | 'lg' | 'xl' | string
     }
     const modalRef = this.modalService.open(AddCommandeComponent, { ...options, backdrop: 'static', })
     modalRef.componentInstance.select_date = this.select_date;
@@ -317,7 +317,7 @@ export class ListCommandeComponent implements OnChanges {
     let options: any = {
       centered: true,
       scrollable: true,
-      fullscreen : true
+      size: "xl"//'sm' | 'lg' | 'xl' | string
     }
     const modalRef = this.modalService.open(EditCommandeComponent, { ...options, backdrop: 'static', })
     modalRef.componentInstance.commande_to_edit = commande_to_edit

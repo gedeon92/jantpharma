@@ -26,7 +26,7 @@ const routes: Routes = [
   { path: '', redirectTo: 'client', pathMatch: 'full'},
   { path: 'client', component: ListClientComponent , canActivate :[routeGuardGuard] },
   { path: 'client/:id_client', component: DetailClientComponent , canActivate :[routeGuardGuard] },
-  { path: 'article', component: ListMatierePremiereComponent , canActivate :[routeGuardGuard] },
+  { path: 'produit', component: ListMatierePremiereComponent , canActivate :[routeGuardGuard] },
   { path: 'approvisionnement', component: ListApprovisionnementComponent , canActivate :[routeGuardGuard] },
   { path: 'produit', component: ListMatierePremiereComponent , canActivate :[routeGuardGuard] },
   { path: 'produit/type_produit', component: ListTypeMatierePremiereComponent , canActivate :[routeGuardGuard] },

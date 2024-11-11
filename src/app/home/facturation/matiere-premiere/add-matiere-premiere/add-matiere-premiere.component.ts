@@ -32,17 +32,14 @@ export class AddMatierePremiereComponent {
 
   init_form() {
     this.reactiveForm_add_matiere_premiere = this.formBuilder.group({
-      id_type_matiere_premiere: ["", Validators.required],
+      id_type_matiere_premiere: [""],
       libelle: ["", Validators.required],
-      unite_de_mesure: ["Unité", Validators.required],
+      unite_de_mesure: ["Unité"],
       prix_defaut: ["", Validators.required],
-      id_devise: ["1", Validators.required],
-      id_entrepot: ["", Validators.required],
-      prix_achat: [""],
-      prix_achat_devise: [""],
-      abreviation: [""],
+      id_entrepot: [""],
+      prix_achat: ["", Validators.required],
+      code_cip: [""],
       marque: [""],
-      reference: [""],
     });
     this.reactiveForm_add_matiere_premiere.valueChanges.subscribe((data: any) => {
       // mettre = jour la devise

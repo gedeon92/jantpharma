@@ -45,7 +45,7 @@ export class AddDetailControleComponent {
   // Supprimer un formulaire de matière première du tableau
   onRemoveForm(index: number) {
     if (this.f.les_details.length==1) {
-      this.api.Swal_info('Minimum un article')
+      this.api.Swal_info('Minimum un produit')
       return;
     }
     (this.f.les_details as FormArray).removeAt(index);

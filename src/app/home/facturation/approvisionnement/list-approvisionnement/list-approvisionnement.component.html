@@ -47,25 +47,21 @@
     <thead class="header">
       <tr class="header1">
         <th scope="col">Date</th>
+        <th scope="col">N°Facture</th>
+        <th scope="col">Montant.Total</th>
         <th scope="col">Fournisseur</th>
-        <!-- <th scope="col" class="frozen-column" ng->ID</th> -->
         <th scope="col">Etat</th>
-        <!-- <th scope="col" class="frozen-column2" ng->Produit</th> -->
-        <!-- <th scope="col">Quantité</th> -->
-        <!-- <th scope="col">Prix.Unitaire</th> -->
-        <!-- <th scope="col">Montant.Total</th> -->
         <th scope="col">Action</th>
-        <!-- <th scope="col" class="text-nowrap">Entrepôt</th> -->
       </tr>
     </thead>
     <tbody>
       <tr *ngIf="list.length == 0 && !loading_get_approvisionnement">
-        <td class="text-center" colspan="9">
+        <td class="text-center" colspan="4">
           Pas de données
         </td>
       </tr>
       <tr *ngIf="loading_get_approvisionnement">
-        <td class="text-center" colspan="9">
+        <td class="text-center" colspan="4">
           En cours de chargement
         </td>
       </tr>
@@ -73,6 +69,8 @@
         *ngFor="let one_approvisionnement of list | slice:(pageIndex*pageSize):(pageIndex+1)*pageSize; let odd = odd; let even = even">
         <tr>
           <td >{{one_approvisionnement.date_arrivee|date:"dd/MM/YYYY"}}</td>
+          <td >{{one_approvisionnement.bon_de_livraison}}</td>
+          <td >{{one_approvisionnement.montant_total}}</td>
           <td >{{one_approvisionnement.nom_fournisseur}}</td>
           <!-- <td >
             <b> A°{{one_approvisionnement.id_approvisionnement}}</b>

@@ -36,7 +36,7 @@
             </tr>
         </thead>
         <tbody>
-            @for (one_caisse_espece of list | paginate : { itemsPerPage: 10, currentPage: p }; track $index) {
+            @for (one_caisse_espece of list | paginate : { itemsPerPage: 100, currentPage: p }; track $index) {
             <tr>
                 <td>{{ one_caisse_espece.nom_espece }}</td>
                 <td>{{ one_caisse_espece.libelle_type_espece }}</td>

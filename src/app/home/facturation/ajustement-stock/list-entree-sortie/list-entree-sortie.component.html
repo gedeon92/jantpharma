@@ -15,7 +15,7 @@
           </tr>
       </thead>
       <tbody>
-          @for (one_facturation_transfert of list | paginate : { itemsPerPage: 10, currentPage: p }; track $index) {
+          @for (one_facturation_transfert of list | paginate : { itemsPerPage: 100, currentPage: p }; track $index) {
           <tr>
               <td>{{api.format_date(one_facturation_transfert.created_at).jma2}}</td>
               <!-- <td>{{one_facturation_transfert.id_transfert}}</td> -->

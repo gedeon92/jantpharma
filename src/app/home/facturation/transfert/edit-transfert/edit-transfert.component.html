@@ -7,10 +7,10 @@
         #form_edit_facturation_transfert="ngForm" class="row">
         <!-- id_matiere_premiere field avec un control de validite -->
         <div class="form-group col-sm-8">
-            <label>Article <span class="text-danger">*</span></label>
+            <label>Produit <span class="text-danger">*</span></label>
             <ng-select class="form-ng-select" formControlName="id_matiere_premiere"
                 [ngClass]="{ 'is-invalid': submitted && f.id_matiere_premiere.errors }">
-                <ng-option value="">Choisir article</ng-option>
+                <ng-option value="">Choisir produit</ng-option>
                 <ng-option *ngFor="let one_matiere_premiere of form_details.les_facturation_matiere_premieres"
                     [value]="one_matiere_premiere.id_matiere_premiere">
                     {{one_matiere_premiere.libelle+" - "+one_matiere_premiere.reference}}

@@ -34,7 +34,7 @@
           }
         </td>
       </tr>
-      <tr *ngFor="let one_client of list| paginate : { itemsPerPage: 10, currentPage: p }">
+      <tr *ngFor="let one_client of list| paginate : { itemsPerPage: 100, currentPage: p }">
         <td>
           <i class="bi bi-pencil ms-2" data-bs-toggle="modal" data-bs-target="#modal_edit_client" title="Modifier"
             (click)="on_click_edit(one_client)" style="cursor: pointer;"></i>

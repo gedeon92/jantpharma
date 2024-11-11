@@ -453,7 +453,7 @@ export class AccueilComponent implements OnInit {
                         label: actu.categorie,
                         items: actu.les_articles.slice(0,5).map((one_article: any) => {
                             return {
-                                label: one_article.article,
+                                label: one_article.produit,
                                 items: []
                             }
                         })

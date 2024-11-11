@@ -49,7 +49,7 @@
           <table class="table table-bordered bordered-dark">
             <thead>
               <tr>
-                <th class="fw-bold">Article</th>
+                <th class="fw-bold">Produit</th>
                 <th class="fw-bold">Quantité</th>
                 <th class="fw-bold">Action</th>
               </tr>
@@ -69,7 +69,7 @@
                           submitted &&
                           one_detail_control.controls.id_matiere_premiere.errors
                       }" formControlName="id_matiere_premiere" >
-                        <ng-option value="" disabled="true"> Rechercher un article</ng-option>
+                        <ng-option value="" disabled="true"> Rechercher un produit</ng-option>
                         <ng-option [value]="item.id_matiere_premiere"
                           *ngFor="let item of form_details.les_facturation_matiere_premieres" [disabled]="api.is_already_selected(item.id_matiere_premiere,f?.les_details.value,'id_matiere_premiere')==item.id_matiere_premiere">
                           {{ item.libelle+" - "+(item.reference||"") }}
@@ -83,7 +83,7 @@
                           one_detail_control.controls.id_matiere_premiere.errors
                             .required
                         ">
-                          L'article est obligatoire
+                          L'produit est obligatoire
                         </div>
                       </div>
                       <i *ngIf="last" class="bi bi-plus-square-dotted me-1 text-danger d-flex justify-content-center align-items-center"

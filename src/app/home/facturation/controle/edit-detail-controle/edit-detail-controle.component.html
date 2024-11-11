@@ -8,10 +8,10 @@
         class="row">
         <!-- id_matiere_premiere field avec un control de validite -->
         <div class="form-group col-sm-12">
-            <label>Article</label>
+            <label>Produit</label>
             <ng-select class="ngs" [ngClass]="{'is-invalid':submitted &&f.id_matiere_premiere.errors}"
                 formControlName="id_matiere_premiere">
-                <ng-option value="" disabled="true"> Rechercher un article</ng-option>
+                <ng-option value="" disabled="true"> Rechercher un produit</ng-option>
                 <ng-option [value]="item.id_matiere_premiere"
                     *ngFor="let item of form_details.les_facturation_produit_fini">
                     {{ item.libelle+" - "+(item.reference||"") }}

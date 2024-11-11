@@ -53,7 +53,7 @@
       </tr>
       <tr *ngFor="
           let one_entrepot of list
-            | paginate : { itemsPerPage: 10, currentPage: p }
+            | paginate : { itemsPerPage: 100, currentPage: p }
         ">
         <td>{{ "E°" + one_entrepot.id_entrepot }}</td>
         <td>{{ one_entrepot.nom }}</td>

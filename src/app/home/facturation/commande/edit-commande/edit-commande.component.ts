@@ -68,7 +68,7 @@ export class EditCommandeComponent implements OnInit {
   // mise à jour du formulaire
   update_form() {
     this.reactiveForm_edit_commande = this.formBuilder.group({
-      id_client: [this.commande_to_edit.id_client, Validators.required],
+      id_client: [this.commande_to_edit.id_client],
       tva: [this.commande_to_edit.tva],
       // accompte: [this.commande_to_edit.accompte],
       id_etat_commande: [
@@ -119,7 +119,7 @@ export class EditCommandeComponent implements OnInit {
     // this.get_matiere_premiere_entrepots(detail)
     return this.formBuilder.group({
       id_matiere_premiere: [detail?.id_matiere_premiere || '', Validators.required],
-      id_entrepot: [detail?.id_entrepot, Validators.required],
+      id_entrepot: [detail?.id_entrepot],
       quantite: [detail?.quantite || '1'],
       prix_ui: [detail?.prix_ui || ''],
       created_at: [detail?.created_at || this.api.format_current_date().jma3_hour],
@@ -136,7 +136,7 @@ export class EditCommandeComponent implements OnInit {
     if (this.f.les_details.length > 1) {
       (this.f.les_details as FormArray).removeAt(index);
     } else {
-      this.api.Swal_error('Il faut avoir au moins un article pour effectuer une commande.')
+      this.api.Swal_error('Il faut avoir au moins un produit pour effectuer une commande.')
     }
   }
 
@@ -233,11 +233,10 @@ export class EditCommandeComponent implements OnInit {
       console.log('dernier_prix', dernier_prix);
       if (dernier_prix) {
         one_detail_control.patchValue({
-          prix_ui: dernier_prix.prix || dernier_prix.prix_defaut,
+          prix_ui: dernier_prix.prix_unitaire || dernier_prix.prix_defaut,
         });
       }
       console.log('one_detail_control', one_detail_control);
-      this.get_matiere_premiere_entrepots(one_detail_control);
     }
   }
   after_add(event: any) {

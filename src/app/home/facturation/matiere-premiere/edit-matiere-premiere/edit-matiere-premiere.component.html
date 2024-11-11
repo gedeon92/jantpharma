@@ -1,13 +1,31 @@
 <div class="modal-header" data-bs-theme="ligth">
-  <h1 class="modal-title fs-5">Ajouter un article</h1>
+  <h1 class="modal-title fs-5">Ajouter un produit</h1>
   <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
 </div>
 <div class="modal-body">
   <form [formGroup]="reactiveForm_edit_matiere_premiere" (ngSubmit)="onSubmit_edit_matiere_premiere()"
     #form_edit_matiere_premiere="ngForm" class="row">
+    <!-- champs libelle avec une gestion de la validité -->
+    <div class="form-group col-sm-8">
+      <label>Désignation <span class="text-danger">*</span></label>
+      <input class="form-control" type="text" formControlName="libelle" placeholder="Produit 1"
+        [ngClass]="{ 'is-invalid': submitted && f.libelle.errors }" />
+      <div *ngIf="submitted && f.libelle.errors" class="invalid-feedback">
+        <div *ngIf="f.libelle.errors.required"> Désignation est obligatoire </div>
+      </div>
+    </div>
+    <!-- champs code_cip avec une gestion de la validité -->
+    <div class="form-group col-sm-4">
+      <label>Code CIP</label>
+      <input class="form-control" type="text" formControlName="code_cip" placeholder="P1"
+        [ngClass]="{ 'is-invalid': submitted && f.code_cip.errors }" />
+      <div *ngIf="submitted && f.code_cip.errors" class="invalid-feedback">
+        <div *ngIf="f.code_cip.errors.required"> abréviation est obligatoire </div>
+      </div>
+    </div>
     <!-- champs id_type_matiere_premiere avec un control de validite : clé étrangère liée à la colonne id_type_matiere_premiere de la table type_matiere_premiere -->
-    <div class="form-group col-sm-12">
-      <label>Catégorie<span class="text-danger">*</span></label>
+    <div class="form-group col-sm-6">
+      <label>Catégorie</label>
       <ng-select [ngClass]="{ 'is-invalid': submitted && f.id_type_matiere_premiere.errors }"
         formControlName="id_type_matiere_premiere">
         <ng-option value="">Sélectionnez une catégorie</ng-option>
@@ -19,37 +37,31 @@
         <div *ngIf="f.id_type_matiere_premiere.errors.required">ce champ est obligatoire</div>
       </div>
     </div>
-    <!-- champs libelle avec une gestion de la validité -->
-    <div class="form-group col-sm-8">
-      <label>Désignation <span class="text-danger">*</span></label>
-      <input class="form-control" type="text" formControlName="libelle" placeholder="Produit 1"
-        [ngClass]="{ 'is-invalid': submitted && f.libelle.errors }" />
-      <div *ngIf="submitted && f.libelle.errors" class="invalid-feedback">
-        <div *ngIf="f.libelle.errors.required"> Désignation est obligatoire </div>
-      </div>
-    </div>
-    <!-- champs abreviation avec une gestion de la validité -->
-    <div class="form-group col-sm-4">
-      <label>Abréviation</label>
-      <input class="form-control" type="text" formControlName="abreviation" placeholder="P1"
-        [ngClass]="{ 'is-invalid': submitted && f.abreviation.errors }" />
-      <div *ngIf="submitted && f.abreviation.errors" class="invalid-feedback">
-        <div *ngIf="f.abreviation.errors.required"> abréviation est obligatoire </div>
+    <div class="form-group col-sm-6">
+      <label>Entrepot par défaut</label>
+      <ng-select [ngClass]="{ 'is-invalid': submitted && f.id_entrepot.errors }" formControlName="id_entrepot">
+        <ng-option value="">Sélectionnez un entrepot</ng-option>
+        <ng-option [value]="one_entrepot.id_entrepot"
+          *ngFor="let one_entrepot of form_details.les_facturation_entrepots">{{
+          one_entrepot.nom+" "+one_entrepot.type_entrepot}}</ng-option>
+      </ng-select>
+      <div *ngIf="submitted && f.id_entrepot.errors" class="invalid-feedback">
+        <div *ngIf="f.id_entrepot.errors.required">ce champ est obligatoire</div>
       </div>
     </div>
     <!-- champs prix_defaut avec une gestion de la validité -->
     <div class="form-group col-sm-6">
-      <label>Prix de vente par défaut <span class="text-danger">*</span></label>
+      <label>Prix de vente <span class="text-danger">*</span></label>
       <input class="form-control" type="text" formControlName="prix_defaut" placeholder="1000"
-        [ngClass]="{ 'is-invalid': submitted && f.prix_defaut.errors }" inputmode="numeric" pattern="^\d+([,\.]\d{1,2})?$"
-        digitOnly />
+        [ngClass]="{ 'is-invalid': submitted && f.prix_defaut.errors }" inputmode="numeric"
+        pattern="^\d+([,\.]\d{1,2})?$" digitOnly />
       <div *ngIf="submitted && f.prix_defaut.errors" class="invalid-feedback">
         <div *ngIf="f.prix_defaut.errors.required"> ce champ est obligatoire </div>
       </div>
     </div>
     <!-- champs unite_de_mesure avec une gestion de la validité -->
     <div class="form-group col-sm-6">
-      <label>Unité de mesure <span class="text-danger">*</span></label>
+      <label>Unité de mesure</label>
       <select formControlName="unite_de_mesure" class="form-select"
         [ngClass]="{ 'is-invalid': submitted && f.unite_de_mesure.errors }">
         <option value="">Sélectionnez l'unité</option>
@@ -66,36 +78,12 @@
     </div>
     <!-- champs prix_achat avec une gestion de la validité -->
     <div class="form-group col-sm-6">
-      <label>Prix d'achat par défaut <b class="text-success">en FCFA</b> <span class="text-danger">*</span></label>
+      <label>Prix d'achat <b class="text-success">en FCFA</b> <span class="text-danger">*</span></label>
       <input class="form-control" type="text" formControlName="prix_achat" placeholder="1000"
-        [ngClass]="{ 'is-invalid': submitted && f.prix_achat.errors }" inputmode="numeric" pattern="^\d+([,\.]\d{1,2})?$"
-        digitOnly />
+        [ngClass]="{ 'is-invalid': submitted && f.prix_achat.errors }" inputmode="numeric"
+        pattern="^\d+([,\.]\d{1,2})?$" digitOnly />
       <div *ngIf="submitted && f.prix_achat.errors" class="invalid-feedback">
         <div *ngIf="f.prix_achat.errors.required"> ce champ est obligatoire </div>
-      </div>
-    </div>
-    <!-- champs id_devise avec une gestion de la validité -->
-    <div class="form-group col-sm-3">
-      <label>Devise</label>
-      <select [ngClass]="{ 'is-invalid': submitted && f.id_devise.errors }" class="form-select"
-        formControlName="id_devise">
-        <option value="" >Choisir la devise</option>
-        @for (item of form_details.les_facturation_devises ;track $index) {
-        <option [value]="item.id_devise">{{ item.titre }}</option>
-        }
-      </select>
-      <div *ngIf="submitted && f.id_devise.errors" class="invalid-feedback">
-        <div *ngIf="f.id_devise.errors.required">ce champ est obligatoire</div>
-      </div>
-    </div>
-    <!-- champs prix_achat_devise avec une gestion de la validité -->
-    <div class="form-group col-sm-3" *ngIf="f.id_devise.value!='1'">
-      <label>Prix d'achat par défaut <b class="text-primary">en {{stats?.devise?.titre}}</b> <span class="text-danger">*</span></label>
-      <input class="form-control" type="text" formControlName="prix_achat_devise" placeholder="1000"
-        [ngClass]="{ 'is-invalid': submitted && f.prix_achat_devise.errors }" inputmode="numeric" pattern="^\d+([,\.]\d{1,2})?$"
-        digitOnly />
-      <div *ngIf="submitted && f.prix_achat_devise.errors" class="invalid-feedback">
-        <div *ngIf="f.prix_achat_devise.errors.required"> ce champ est obligatoire </div>
       </div>
     </div>
     <div class="col-12 form-check form-switch mt-3">
@@ -111,15 +99,6 @@
           [ngClass]="{ 'is-invalid': submitted && f.marque.errors }" />
         <div *ngIf="submitted && f.marque.errors" class="invalid-feedback">
           <div *ngIf="f.marque.errors.required"> marque est obligatoire </div>
-        </div>
-      </div>
-      <!-- champs reference avec une gestion de la validité -->
-      <div class="form-group col-sm-6">
-        <label>Référence</label>
-        <input class="form-control" type="text" formControlName="reference" placeholder="Refxxxxx"
-          [ngClass]="{ 'is-invalid': submitted && f.reference.errors }" />
-        <div *ngIf="submitted && f.reference.errors" class="invalid-feedback">
-          <div *ngIf="f.reference.errors.required"> reference est obligatoire </div>
         </div>
       </div>
     </ng-container>

@@ -44,7 +44,7 @@ export class ListMatierePremiereComponent {
 
   ngOnInit(): void {
     this.get_matiere_premiere();
-    this.print_titre = 'JantPharma.Commercial.Articles' + moment().format("Do_MMMM_YYYY_h_mm_ss")
+    this.print_titre = 'JantPharma.Commercial.Produits' + moment().format("Do_MMMM_YYYY_h_mm_ss")
   }
 
   get_matiere_premiere() {
@@ -197,13 +197,13 @@ export class ListMatierePremiereComponent {
     let data_to_export = this.list
       .map((one_matiere_premiere: any) => {
         return {
-          ID: "A°" + one_matiere_premiere.id_matiere_premiere,
+          // ID: "A°" + one_matiere_premiere.id_matiere_premiere,
           "Libellé": one_matiere_premiere.libelle,
-          "Référence": one_matiere_premiere.reference,
+          "Code CIP": one_matiere_premiere.code_cip,
           "Catégorie": one_matiere_premiere.libelle_type_matiere_premiere,
           // "Prix.Achat": (one_matiere_premiere.prix_achat || "") +
           //   (one_matiere_premiere.prix_achat_devise ? "( " + (one_matiere_premiere.prix_achat_devise) + " " + one_matiere_premiere.symbole + " )" : ""),
-          "Prix.Vente": (one_matiere_premiere.prix || one_matiere_premiere.prix_defaut || "")
+          "Prix de Vente": (one_matiere_premiere.prix || one_matiere_premiere.prix_defaut || "")
         }
       })
     const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(data_to_export, {});
@@ -213,7 +213,7 @@ export class ListMatierePremiereComponent {
 
     console.log("Exporting data", worksheet)
     /* save to file */
-    let filename = "JantPharma.Commercial.Articles " + (moment().format("Do_MMMM_YYYY_h_mm_ss")) + '.xlsx'
+    let filename = "JantPharma.Commercial.Produits " + (moment().format("Do_MMMM_YYYY_h_mm_ss")) + '.xlsx'
     await XLSX.writeFile(wb, filename);
     this.loading_export_data = false
   }
@@ -226,7 +226,7 @@ export class ListMatierePremiereComponent {
       const customPrintOptions: PrintOptions = new PrintOptions({
         printSectionId: 'print-section',
         useExistingCss: true,
-        printTitle: 'JantPharma.Commercial.Articles' + moment().format("Do_MMMM_YYYY_h_mm_ss")
+        printTitle: 'JantPharma.Commercial.Produits' + moment().format("Do_MMMM_YYYY_h_mm_ss")
       });
       this.printService.print(customPrintOptions)
       this.api.hide_on_print = false
@@ -240,7 +240,7 @@ export class ListMatierePremiereComponent {
     var attribut_status:number=0;
     if (type=='archiver') {
       attribut_status=0;
-      if (!await this.api.Swal_confirm('Êtes vous sûr de vouloir archiver','L\'article ne pourra plus être commandé')) {
+      if (!await this.api.Swal_confirm('Êtes vous sûr de vouloir archiver','L\'produit ne pourra plus être commandé')) {
         return;
       }
     }else if (type=='desarchiver') {

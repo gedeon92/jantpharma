@@ -4,6 +4,7 @@ import { FormGroup, FormBuilder, Validators, FormArray } from '@angular/forms';
 import { ApiService } from '../../../../service/api/api.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import moment from 'moment';
+import * as XLSX from 'xlsx';
 @Component({
   selector: 'app-add-approvisionnement',
   templateUrl: './add-approvisionnement.component.html',
@@ -26,6 +27,8 @@ export class AddApprovisionnementComponent {
     }
   }
 
+  csvData: any = [];
+  excelData: any = [];
   constructor(private formBuilder: FormBuilder, public api: ApiService, public activeModal: NgbActiveModal) { }
 
 
@@ -38,11 +41,10 @@ export class AddApprovisionnementComponent {
   init_form() {
     this.reactiveForm_add_approvisionnement = this.formBuilder.group({
       // id_type_approvisionnement: ["", Validators.required],
-      bon_de_livraison: [""],
+      bon_de_livraison: ["", Validators.required],
       date_arrivee: [moment().format("YYYY-MM-DD"), Validators.required],
       id_fournisseur: ["", Validators.required],
       id_etat_approvisionnement: ["1", Validators.required],
-      id_devise: ["1", Validators.required],
       les_details: this.formBuilder.array([this.createForm()])
     });
     this.reactiveForm_add_approvisionnement.valueChanges.subscribe((data: any) => {
@@ -55,26 +57,26 @@ export class AddApprovisionnementComponent {
         res += actu.prix_unitaire_devise * actu.quantite
         return res
       }, 0)
-      // mettre = jour la devise
-      if (data.id_devise == '1') {
-        this.stats.devise = {
-          titre: "FCFA",
-          symbole: "f"
-        }
-      } else {
-        this.stats.devise = this.form_details.les_facturation_devises.find((one: any) => one.id_devise == data.id_devise)
-      }
     })
   }
   // Fonction pour créer un nouveau formulaire de matière premiere
-  createForm(): FormGroup {
+  createForm(one?: any): FormGroup {
     return this.formBuilder.group({
-      id_matiere_premiere: ["", Validators.required],
-      id_entrepot: ["", Validators.required],
-      id_fournisseur: [""],
-      quantite: ["", Validators.required],
-      prix_unitaire: [""],
-      prix_unitaire_devise: [""],
+      id_matiere_premiere: [one?.id_matiere_premiere || "", Validators.required],
+      quantite: [one?.quantite || "", Validators.required],
+      prix_unitaire: [one?.prix_unitaire || ""],
+      date_peremption: [one?.date_peremption || "",Validators.required],
+      mp: this.formBuilder.group({
+        id_type_matiere_premiere: one?.mp?.id_type_matiere_premiere,
+        libelle: one?.mp?.libelle,
+        prix_defaut: one?.mp?.prix_defaut,
+        prix_achat: one?.mp?.prix_achat,
+        unite_de_mesure: one?.mp?.unite_de_mesure,
+        code_cip: one?.mp?.code_cip,
+        marque: one?.mp?.marque,
+        id_entreprise: this.api.current_entreprise.id_entreprise,
+        id_utilisateur: this.api.current_entreprise.id_utilisateur,
+      })
     });
   }
 
@@ -88,7 +90,7 @@ export class AddApprovisionnementComponent {
     if (this.f.les_details.length > 1) {
       (this.f.les_details as FormArray).removeAt(index);
     } else {
-      this.api.Swal_error('Il faut avoir au moins un article pour effectuer un approvisionnement.')
+      this.api.Swal_error('Il faut avoir au moins un produit pour effectuer un approvisionnement.')
     }
   }
 
@@ -104,9 +106,11 @@ export class AddApprovisionnementComponent {
   onSubmit_add_approvisionnement() {
     this.submitted = true;
     if (this.reactiveForm_add_approvisionnement.invalid) {
+      this.api.Swal_error("Formulaire incomplet")
       return;
     }
     var approvisionnement = this.reactiveForm_add_approvisionnement.value;
+    approvisionnement.montant_total = this.stats.montant_total
     approvisionnement.id_entreprise = this.api.current_entreprise.id_entreprise
     console.log("approvisionnement", approvisionnement)
     this.add_approvisionnement(approvisionnement);
@@ -152,4 +156,80 @@ export class AddApprovisionnementComponent {
       this.loading_get_details_add_approvisionnement_form = false;
     })
   }
+  onFileChange(event: any) {
+    const file = event.target.files[0];
+    const fileExtension = file.name.split('.').pop();
+
+    if (fileExtension === 'csv') {
+      // this.parseCSV(file);
+      alert('Essayez avec un fichier excel');
+    } else if (fileExtension === 'xls' || fileExtension === 'xlsx') {
+      this.parseExcel(file);
+      // alert('Excel.');
+    } else {
+      alert('Veuillez importer un fichier Excel.');
+    }
+  }
+
+
+  parseExcel(file: File) {
+    const reader = new FileReader();
+    reader.onload = (e: any) => {
+      const data = new Uint8Array(e.target.result);
+      const workbook = XLSX.read(data, { type: 'array' });
+      console.log("workbook ", workbook)
+      const sheetName = workbook.SheetNames[0];
+      const worksheet = workbook.Sheets[sheetName];
+
+      // Convertir en format clé-valeur, en utilisant la première ligne comme entêtes
+      this.excelData = XLSX.utils.sheet_to_json(worksheet, {});
+      console.log('file = ', file);
+      "jjj".toLowerCase
+      // Fournisseur
+      let laborex = this.form_details.les_facturation_fournisseurs.find((f: any) => f.nom.toLowerCase().includes("laborex"))
+      console.log("laborex = ", laborex)
+      if (file.name.includes("invoices") && laborex) {
+        this.reactiveForm_add_approvisionnement.patchValue({
+          id_fournisseur: laborex?.id_fournisseur
+        })
+      }
+      // N° facture et date de commande
+      this.reactiveForm_add_approvisionnement.patchValue({
+        date_arrivee: moment(this.excelData[0]["Date"], "DD/MM/YYYY").format("YYYY-MM-DD"),
+        bon_de_livraison: this.excelData[0]["Numero Facture"]
+      })
+      // remplir les detais commande
+      this.f.les_details = (this.formBuilder.array(this.excelData.map((one_detail_commande: any) => {
+        let mp = this.form_details.les_facturation_matiere_premieres.find((o: any) => o.libelle === one_detail_commande['Description'])
+        if (mp) {// le produit existe deja
+          return this.createForm({
+            id_matiere_premiere: mp?.id_matiere_premiere || "0",
+            id_entrepot: mp?.id_entrepot || "",
+            quantite: one_detail_commande['Quantitee livree'] || "1",
+            prix_unitaire: one_detail_commande['Prix TTC'] || "",
+          })
+        } else {// le produit n'existe pas encore et il faut le créer
+          return this.createForm({
+            id_matiere_premiere: "0",
+            id_entrepot: mp?.id_entrepot || "",
+            quantite: one_detail_commande['Quantitee livree'] || "1",
+            prix_unitaire: one_detail_commande['Prix TTC'] || "",
+            mp: {
+              id_type_matiere_premiere: "",
+              libelle: one_detail_commande["Description"],
+              prix_defaut: one_detail_commande["Prix public"],
+              prix_achat: one_detail_commande["Prix TTC"],
+              unite_de_mesure: "Unité",
+              id_entrepot: "",
+              code_cip: one_detail_commande["Code Cip"],
+              marque: ""
+            }
+          })
+        }
+      })) as FormArray);
+      this.reactiveForm_add_approvisionnement.updateValueAndValidity()
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
 }

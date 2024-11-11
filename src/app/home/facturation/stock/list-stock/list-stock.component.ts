@@ -8,6 +8,7 @@ import { AddPrixComponent } from '../../prix/add-prix/add-prix.component';
 import { AddAjustementStockComponent } from '../../ajustement-stock/add-ajustement-stock/add-ajustement-stock.component';
 import { AddEntreeSortieComponent } from '../../ajustement-stock/add-entree-sortie/add-entree-sortie.component';
 import { AddTransfertComponent } from '../../transfert/add-transfert/add-transfert.component';
+import moment from 'moment';
 
 @Component({
   selector: 'app-list-stock',
@@ -32,69 +33,71 @@ export class ListStockComponent {
   // les_entrepots: any[]=[];
   filter: any = {
     text: '',
+    date_debut: moment().subtract(30, "d").format("YYYY-MM-DD"),
+    date_fin: moment().format("YYYY-MM-DD"),
     id_entrepot: '',
     les_entrepots: [],
     id_type_matiere_premiere: '',
     les_type_matiere_premieres: [],
+    id_filtre: '',
+    les_filtres: [
+      { id_filtre: 1, libelle: "Expiré" },
+      { id_filtre: 2, libelle: "Forte rotation" },
+      { id_filtre: 3, libelle: "Dormant" },
+      { id_filtre: 4, libelle: "A" },
+      { id_filtre: 5, libelle: "B" },
+      { id_filtre: 6, libelle: "C" },
+      { id_filtre: 7, libelle: "Meilleurs vente" },
+      { id_filtre: 8, libelle: "Plus cher" },
+      { id_filtre: 9, libelle: "Faible rotation" },
+      { id_filtre: 10, libelle: "20% Produit 80% Chiffre d'affaire" },
+      { id_filtre: 11, libelle: "80% Produit 20% Chiffre d'affaire" },
+    ]
   };
 
   p: number = 1;
 
-  constructor(public api: ApiService, private modalService: NgbModal) {}
+  constructor(public api: ApiService, private modalService: NgbModal) { }
 
   ngOnInit(): void {
+    this.filter.id_entreprise = this.api.current_entreprise.id_entreprise
     this.get_matiere_premiere();
   }
 
   get_matiere_premiere() {
     this.loading_get_matiere_premiere = true;
     this.api.taf_post(
-      'facturation_matiere_premiere/get_stock',
-      { id_entreprise: this.api.current_entreprise.id_entreprise },
-      (reponse: any) => {
+      'facturation_matiere_premiere/get_stock_2', this.filter, (reponse: any) => {
         if (reponse.status) {
           this.les_matiere_premieres = reponse.data
-            .reduce((res: any[], actu: any) => {
-              // verifier si
-              actu.quantite_restante =+actu.total_achat -+actu.total_vente +(+actu.total_ajustement)+(+actu.total_entree)-(+actu.total_sortie)+(+actu.total_trans_entree)-(+actu.total_trans_sortie) + (+actu.quantite_reelle);
-              const newEntry = Object.assign({}, actu);
-              let actu_existe_index = res.findIndex((one: any) =>one.id_matiere_premiere == actu.id_matiere_premiere); // -1 s'il n'existe pas
+            .reduce((res: any[], one: any) => {
+              let actu = Object.assign({}, one);
+              actu.quantite_restante = +actu.total_achat - +actu.total_vente
+              let actu_existe_index = res.findIndex((one: any) => one.id_matiere_premiere == actu.id_matiere_premiere); // -1 s'il n'existe pas
               if (actu_existe_index !== -1) {
-                res[actu_existe_index].les_details.push(newEntry);
+                res[actu_existe_index].cumul_vente += +actu.total_vente
+                res[actu_existe_index].les_details.push(actu);
               } else {
-                newEntry.les_details = [actu];
-                res.push(newEntry);
+                actu.cumul_vente = +actu.total_vente
+                actu.les_details = [actu];
+                res.push(actu);
               }
               return res;
             }, [])
             .map((one: any) => {
-              one.les_details=one.les_details.reduce((res: any[], actu: any) => {
-                // verifier si
-                // const newEntry = Object.assign({}, actu);
-                let actu_existe_index = res.findIndex((one: any) => one.id_entrepot == actu.id_entrepot); // -1 s'il n'existe pas
-                if (actu_existe_index !== -1) {
-                  // res[actu_existe_index].les_details.push(newEntry);
-                  res[actu_existe_index].quantite_restante+=actu.quantite_restante;
-                } else {
-                  // newEntry.les_details = [actu];
-                  res.push(actu);
+              one.les_details.map((one: any) => {
+                if (!one.quantite_restante || one.quantite_restante < (one.seuil_de_stock || 1)) {
+                  one.stock_couleur = 'text-danger';
+                } else if (one.quantite_restante < (one.seuil_de_stock || 1) * 2) {
+                  one.stock_couleur = 'text-warning';
+                } else if (one.quantite_restante > (one.seuil_de_stock || 1) * 2) {
+                  one.stock_couleur = 'text-success';
                 }
-                return res;
-              }, []);
-              return one;
-            }).map((one: any) => {
-            one.les_details.map((one: any) => {
-              if (!one.quantite_restante ||one.quantite_restante < (one.seuil_de_stock||1)) {
-                one.stock_couleur = 'text-danger';
-              } else if (one.quantite_restante < (one.seuil_de_stock||1) * 2) {
-                one.stock_couleur = 'text-warning';
-              } else if (one.quantite_restante > (one.seuil_de_stock||1) * 2) {
-                one.stock_couleur = 'text-success';
-              }
+                return one;
+              });
               return one;
             });
-            return one;
-          });
+          console.log("les_matiere_premieres = ", this.les_matiere_premieres);
           this.filter.les_type_matiere_premieres = reponse.data.reduce(
             (res: any[], actu: any) => {
               let type_matiere_premiere_existe_index = res.findIndex(
@@ -178,29 +181,19 @@ export class ListStockComponent {
     this.matiere_premiere_to_edit = undefined;
   }
 
-  filter_change() {
+  filter_change(type?: string) {
     console.log('filter= ', this.filter);
-    this.list = this.les_matiere_premieres
-      .filter((one_matiere_premiere: any) => {
-        let text =this.filter.text == '' ||JSON.stringify(one_matiere_premiere).toLowerCase().includes(this.filter.text.toLowerCase()); // text
-        let type_matiere_premiere =this.filter.id_type_matiere_premiere == '' ||one_matiere_premiere.id_type_matiere_premiere ==this.filter.id_type_matiere_premiere;
-        let id_entrepot =this.filter.id_entrepot == '' ||one_matiere_premiere.id_entrepot == this.filter.id_entrepot;
-        return text && type_matiere_premiere && id_entrepot;
-      })
-      // .reduce((res: any[], actu: any) => {
-      //   let copy = Object.assign({}, actu);
-      //   let mp_exist_index = res.findIndex(
-      //     (one: any) => one.id_matiere_premiere == actu.id_matiere_premiere
-      //   );
-      //   if (mp_exist_index == -1) {
-      //     // n'existe pas
-      //     copy.les_details = [copy];
-      //     res.push(copy);
-      //   } else {
-      //     res[mp_exist_index].les_details.push(copy);
-      //   }
-      //   return res;
-      // }, []);
+    if (type == "date") {
+      this.get_matiere_premiere()
+    } else {
+      this.list = this.les_matiere_premieres
+        .filter((one_matiere_premiere: any) => {
+          let text = this.filter.text == '' || JSON.stringify(one_matiere_premiere).toLowerCase().includes(this.filter.text.toLowerCase()); // text
+          let type_matiere_premiere = this.filter.id_type_matiere_premiere == '' || one_matiere_premiere.id_type_matiere_premiere == this.filter.id_type_matiere_premiere;
+          let id_entrepot = this.filter.id_entrepot == '' || one_matiere_premiere.id_entrepot == this.filter.id_entrepot;
+          return text && type_matiere_premiere && id_entrepot;
+        })
+    }
   }
   get_les_entrepot(les_matiere_premieres: any[]) {
     this.filter.les_entrepots = les_matiere_premieres.reduce(
@@ -404,5 +397,5 @@ export class ListStockComponent {
   }
 
   // choice change
-  switch_choice_change() {}
+  switch_choice_change() { }
 }

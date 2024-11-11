@@ -35,16 +35,14 @@ export class EditMatierePremiereComponent {
   // mise à jour du formulaire
   update_form(matiere_premiere_to_edit: any) {
     this.reactiveForm_edit_matiere_premiere = this.formBuilder.group({
-      id_type_matiere_premiere: [matiere_premiere_to_edit.id_type_matiere_premiere, Validators.required],
+      id_type_matiere_premiere: [matiere_premiere_to_edit.id_type_matiere_premiere||"", Validators.required],
+      id_entrepot: [matiere_premiere_to_edit.id_entrepot||""],
       libelle: [matiere_premiere_to_edit.libelle, Validators.required],
-      unite_de_mesure: [matiere_premiere_to_edit.unite_de_mesure, Validators.required],
+      unite_de_mesure: [matiere_premiere_to_edit.unite_de_mesure||"Unité"],
       prix_defaut: [matiere_premiere_to_edit.prix_defaut, Validators.required],
-      id_devise: [matiere_premiere_to_edit.id_devise || "1", Validators.required],
-      prix_achat: [matiere_premiere_to_edit.prix_achat],
-      prix_achat_devise: [matiere_premiere_to_edit.prix_achat_devise],
-      abreviation: [matiere_premiere_to_edit.abreviation],
+      prix_achat: [matiere_premiere_to_edit.prix_achat, Validators.required],
+      code_cip: [matiere_premiere_to_edit.code_cip],
       marque: [matiere_premiere_to_edit.marque],
-      reference: [matiere_premiere_to_edit.reference],
     });
     this.reactiveForm_edit_matiere_premiere.valueChanges.subscribe((data: any) => {
       // mettre = jour la devise
@@ -129,7 +127,7 @@ export class EditMatierePremiereComponent {
           libelle: this.f.libelle.value,
           seuil_de_stock: this.f.seuil_de_stock.value,
           unite_de_mesure: this.f.unite_de_mesure.value,
-          abreviation: this.f.abreviation.value,
+          code_cip: this.f.code_cip.value,
           id_entrepot: this.f.id_entrepot.value,
           marque: this.f.marque.value,
           reference: this.f.reference.value,

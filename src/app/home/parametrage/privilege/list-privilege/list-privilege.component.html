@@ -27,7 +27,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let one_privilege of list  | paginate : { itemsPerPage: 10, currentPage: p }">
+      <tr *ngFor="let one_privilege of list  | paginate : { itemsPerPage: 100, currentPage: p }">
         <td>{{ one_privilege.id_privilege }}</td>
         <td>{{ one_privilege.libelle }}</td>
         <td>{{ one_privilege.description }}</td>

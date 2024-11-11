@@ -1,7 +1,7 @@
 <!-- entete -->
 <div class="d-flex align-items-center justify-content-between mb-4">
   <div class="fs-1">
-    <a routerLink="/home/facturation/article"><i class="bi bi-arrow-left me-4 text-primary fs-3"></i>
+    <a routerLink="/home/facturation/produit"><i class="bi bi-arrow-left me-4 text-primary fs-3"></i>
 </a>
     Prix - {{les_prixs.length}}
   </div>
@@ -26,7 +26,7 @@
     </thead>
     <tbody>
       @if (list.length>0) {
-      <tr *ngFor="let one_prix of list  | paginate : { itemsPerPage: 10, currentPage: p }">
+      <tr *ngFor="let one_prix of list  | paginate : { itemsPerPage: 100, currentPage: p }">
         <td>{{"P° " +one_prix.id_produit_fini_commercial +" - " +one_prix.libelle}}</td>
         <td>{{one_prix.prix}}</td>
         <td>{{one_prix.created_at|date:"dd-MM-YYYY"}}</td>

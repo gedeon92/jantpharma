@@ -17,8 +17,6 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   submitted: boolean = false
   loading_add_commande: boolean = false
   form_details: any = {}
-  les_entrepots: any = [];
-  loading_get_les_entrepots = false;
   loading_get_details_add_commande_form = false
   @Input()
   select_date: any
@@ -26,7 +24,8 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   @Input()
   id_etat_commande: string = "1"
   stats: any = {
-    montant_total: 0
+    montant_total: 0,
+    accompte: 0
   }
   prix_achat = 0;
   un_client: any
@@ -54,10 +53,9 @@ export class AddCommandeComponent implements OnInit, OnChanges {
 
   init_form() {
     this.reactiveForm_add_commande = this.formBuilder.group({
-      id_client: ["", Validators.required],
-      accompte: [""],
-      id_mode_de_paiement: [""],
-      id_etat_commande: [1, Validators.required],
+      id_client: [""],
+      id_mode_de_paiement: ["1"],
+      id_etat_commande: [4, Validators.required],
       tva: [""],
       date_heure: [moment(this.select_date).format("YYYY-MM-DD"), Validators.required],
       les_details: this.formBuilder.array([this.createForm()]),
@@ -70,21 +68,23 @@ export class AddCommandeComponent implements OnInit, OnChanges {
           return res
         }, 0)
         this.stats.montant_total = +montant_hors_taxe + (+montant_hors_taxe * 0.18)
-      } else[
+      } else {
         this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
           res += actu.prix_ui * actu.quantite
           return res
         }, 0)
-      ]
+      }
+      // remplire l'accompte par defaut
+      this.stats.accompte = this.stats.montant_total
     })
   }
 
   createForm(): FormGroup {
     return this.formBuilder.group({
-      id_matiere_premiere: ["", Validators.required],
-      id_entrepot: ["", Validators.required],
+      id_detail_approvisionnement: ["", Validators.required],
       quantite: [1, Validators.required],
       prix_ui: ["", Validators.pattern(/^\d+$/)],
+      id_approvisionnement: [""],
     });
   }
 
@@ -102,7 +102,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     if (this.f.les_details.length > 1) {
       (this.f.les_details as FormArray).removeAt(index);
     } else {
-      this.api.Swal_error('Il faut avoir au moins un article pour effectuer une commande.')
+      this.api.Swal_error('Il faut avoir au moins un produit pour effectuer une commande.')
     }
   }
 
@@ -113,13 +113,14 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     if (this.reactiveForm_add_commande.invalid) {
       this.api.Swal_error("Formulaire incomplet")
       return console.log('not valid form');
-    } else if (this.stats.montant_total < this.f.accompte.value) {
+    } else if (this.stats.montant_total < this.stats.accompte.value) {
       this.api.Swal_info("L'acompte est supérieur à la somme dûe");
       return;
     }
     var commande = this.reactiveForm_add_commande.value;
+    commande.accompte = this.stats.accompte
     commande.id_entreprise = this.api.current_entreprise.id_entreprise
-    commande.les_details = commande.les_details.filter((one: any) => one.id_matiere_premiere != "" && one.id_matiere_premiere != null && +one.quantite > 0)
+    commande.les_details = commande.les_details.filter((one: any) => one.id_detail_approvisionnement != "" && one.id_detail_approvisionnement != null && +one.quantite > 0)
     if (commande.les_details.length == 0) {
       this.api.Swal_error("Formulaire incomplet")
       return console.log('not valid form');
@@ -143,7 +144,6 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.submitted = false;
     // this.reactiveForm_add_commande.reset();
     this.init_form()
-    this.les_entrepots = [];
   }
   add_commande(commande: any) {
     // commande.id_etat_commande = 1;
@@ -187,15 +187,14 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     })
   }
   on_change(one_detail_control: any) {
-    if (one_detail_control.value.id_matiere_premiere) {
-      let dernier_prix = this.form_details.les_facturation_produit_fini.find((one: any) => one.id_matiere_premiere == one_detail_control.value.id_matiere_premiere);
+    if (one_detail_control.value.id_detail_approvisionnement) {
+      let dernier_prix = this.form_details.les_facturation_produit_fini.find((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement);
       console.log("dernier_prix", dernier_prix);
       if (dernier_prix) {
-        one_detail_control.patchValue({ prix_ui: dernier_prix.prix || dernier_prix.prix_defaut });
+        one_detail_control.patchValue({ prix_ui: dernier_prix.prix_unitaire || dernier_prix.prix_defaut, id_approvisionnement: dernier_prix.id_approvisionnement });
       }
       console.log("one_detail_control", one_detail_control);
     }
-    this.get_matiere_premiere_entrepots(one_detail_control);
   }
   after_add(event: any) {
     if (event.status) {
@@ -223,35 +222,8 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   }
 
   is_prix_achat_smaller(one_detail_control: any) {
-    console.warn('hilal', this.form_details.les_facturation_produit_fini.find((one: any) => one.id_matiere_premiere == one_detail_control.value.id_matiere_premiere).prix_achat)
-    this.prix_achat = this.form_details.les_facturation_produit_fini.find((one: any) => one.id_matiere_premiere == one_detail_control.value.id_matiere_premiere).prix_achat
-  }
-
-  get_matiere_premiere_entrepots(one_detail_control: any) {
-    // one_detail_control.value.id_entrepot=null;
-    this.loading_get_les_entrepots = true
-    if (one_detail_control.value.id_matiere_premiere) {
-      // alert(id_matiere_premiere)
-      this.api.taf_post("facturation_matiere_premiere/get_entrepots", { id_entreprise: this.api.current_entreprise.id_entreprise, id_matiere_premiere: one_detail_control.value.id_matiere_premiere }, (reponse: any) => {
-        if (reponse.status) {
-          this.les_entrepots = reponse.data
-          let id_entrepot_defaut = this.les_entrepots[0].id_entrepot
-          one_detail_control.patchValue({ id_entrepot: id_entrepot_defaut });
-          console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
-        } else {
-          console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
-          alert("L'opération a echoué")
-        }
-        this.loading_get_les_entrepots = false;
-      }, (error: any) => {
-        this.loading_get_les_entrepots = false;
-      })
-    }
-  }
-
-  select_default_entrepot(id_entrepot: any) {
-    console.log("dada", id_entrepot)
-
+    console.warn('hilal', this.form_details.les_facturation_produit_fini.find((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement).prix_achat)
+    this.prix_achat = this.form_details.les_facturation_produit_fini.find((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement).prix_achat
   }
   selected_client() {
     console.log("id_client", this.reactiveForm_add_commande.value.id_client)
