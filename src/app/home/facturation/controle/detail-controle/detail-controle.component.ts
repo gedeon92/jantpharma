@@ -63,12 +63,12 @@ export class DetailControleComponent implements OnInit {
 
   constructor(public api: ApiService, public modalService: NgbModal, public a_route: ActivatedRoute) { }
   ngOnInit(): void {
-    this.get_matiere_premiere();
+    // this.get_matiere_premiere();
     this.a_route.params.subscribe((params: any) => {
       if (params["id_controle"]) {
         this.id_controle = params["id_controle"]
-        this.get_controle(this.id_controle)
-        this.get_facturation_detail_controle()
+        // this.get_controle(this.id_controle)
+        // this.get_facturation_detail_controle()
       }
     })
   }

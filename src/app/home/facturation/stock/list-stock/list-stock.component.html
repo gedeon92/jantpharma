@@ -1,6 +1,7 @@
 <div class="d-flex align-items-center justify-content-between">
   <div class="fs-1">
-    Stock
+    {{list.length==les_matiere_premieres.length?list.length:list.length
+      +" / "+les_matiere_premieres.length}}
   </div>
   <div class="d-flex justify-content-end mb-3">
     <div class="input-group">
@@ -14,14 +15,25 @@
       <input placeholder="Rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
         (input)="filter_change()" />
     </div>
-    <div class="form-group">
-      <ng-select name="type_matiere_premiere" class="ngs2" [(ngModel)]="filter.id_filtre" (change)="filter_change()">
-        <ng-option value="">Filtre</ng-option>
-        @for (one of filter.les_filtres; track $index) {
-        <ng-option [value]="one.id_filtre">{{ one.libelle }}</ng-option>
-        }
-      </ng-select>
-    </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-end mb-3">
+  <div class="form-group" style="min-width: 25%;">
+    <ng-select name="type_matiere_premiere" class="ngs2" [(ngModel)]="filter.id_filtre" (change)="filter_change()">
+      <ng-option value="">Tous les produits sans filtre</ng-option>
+      @for (one of filter.les_filtres; track $index) {
+      <ng-option [value]="one.id_filtre">{{ one.libelle }}</ng-option>
+      }
+    </ng-select>
+  </div>
+  <div class="form-group" style="min-width: 25%;">
+    <ng-select name="type_matiere_premiere" class="ngs2" [(ngModel)]="filter.id_ordre" (change)="filter_change()">
+      <ng-option value="">Tous les produits sans ordre</ng-option>
+      @for (one of filter.les_ordres; track $index) {
+      <ng-option [value]="one.id_filtre">{{ one.libelle }}</ng-option>
+      }
+    </ng-select>
   </div>
 </div>
 
@@ -38,7 +50,6 @@
         <th class="fw-bold" scope="col">Code CIP</th>
         <th class="fw-bold" scope="col">Désignation</th>
         <th class="fw-bold" scope="col">Stock</th>
-        <th class="fw-bold" scope="col">Péremption</th>
         <th class="fw-bold" scope="col">Vente</th>
         <th class="fw-bold" scope="col">Vente /Jr</th>
         <th class="fw-bold" scope="col">Rupture</th>
@@ -46,7 +57,7 @@
     </thead>
     <tbody>
       <tr *ngIf="list.length === 0 || loading_get_matiere_premiere ">
-        <td [attr.colspan]="4" class="text-center my-5 py-5">
+        <td [attr.colspan]="6" class="text-center my-5 py-5">
           @if (loading_get_matiere_premiere) {
           Chargement en cours ...
           }@else if (list.length==0) {
@@ -61,15 +72,15 @@
             {{one_matiere_premiere.libelle}}</td>
 
           <td>
-            <span style="font-size: larger;">{{one_matiere_premiere.quantite_restante||0}} /
-              {{one_matiere_premiere.total_achat}}</span>
+            <span style="font-size: xx-large;">{{one_matiere_premiere.quantite_restante||0}}</span>
+            <span style="font-size: x-small;"> / {{one_matiere_premiere.total_achat}}</span>
+            <span style="font-size: x-small;" [ngClass]="{'text-danger':+one_matiere_premiere.jour_restant_peremption<10}"> exp {{one_matiere_premiere.peremption_text}}</span>
           </td>
-          <td>{{one_matiere_premiere.peremption_text}}</td>
           <td *ngIf="premier" [attr.rowspan]="one.les_details.length"><span
               style="font-size: larger;">{{one_matiere_premiere.cumul_vente}}</span></td>
           <td *ngIf="premier" [attr.rowspan]="one.les_details.length"> <span
               style="font-size: larger;">{{one.frequence_vente|number:'1.2-2':'FR-fr'}}</span> </td>
-          <td *ngIf="premier" [attr.rowspan]="one.les_details.length">{{one.restant_text}}</td>
+          <td *ngIf="premier" [attr.rowspan]="one.les_details.length" [ngClass]="{'text-danger':+one_matiere_premiere.jour_restant<10}">{{one.restant_text}}</td>
         </tr>
       </ng-container>
     </tbody>

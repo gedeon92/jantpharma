@@ -5,7 +5,7 @@
             <div class="card shadow-sm border-0">
                 <div class="card-body">
                     <!-- Logo -->
-                    <div class="d-flex justify-content-center mb-4 fs-1">
+                    <div class="d-flex justify-content-center mb-4 fs-1 text-primary">
                         JantPharma
                     </div>
                     <!-- /Logo -->
@@ -14,9 +14,9 @@
                         class="row">
                         <!-- Champs email avec une gestion de la validité -->
                         <div class="form-group col-12 mb-3">
-                            <label for="email" class="form-label">Email</label>
+                            <label for="email" class="form-label">Email ou Téléphone</label>
                             <input id="email" class="form-control" type="text" formControlName="email"
-                                placeholder="xxxx@jant.tech"
+                                placeholder="xxxx@xxxx.xxx"
                                 [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
                             <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
                                 <div *ngIf="f.email.errors.required">L'email est obligatoire</div>

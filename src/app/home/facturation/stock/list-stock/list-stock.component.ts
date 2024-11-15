@@ -33,30 +33,77 @@ export class ListStockComponent {
   // les_entrepots: any[]=[];
   filter: any = {
     text: '',
-    date_debut: moment().subtract(30, "d").format("YYYY-MM-DD"),
+    date_debut: moment().subtract(15, "d").format("YYYY-MM-DD"),
     date_fin: moment().format("YYYY-MM-DD"),
     id_entrepot: '',
     les_entrepots: [],
     id_type_matiere_premiere: '',
     les_type_matiere_premieres: [],
-    id_filtre: '',
+    id_filtre: "",
     les_filtres: [
       { id_filtre: 1, libelle: "Expiré" },
-      { id_filtre: 2, libelle: "Forte rotation" },
+      { id_filtre: 2, libelle: "En Rupture" },
+      { id_filtre: 3, libelle: "En Rupture dans 10 jours" },
+      { id_filtre: 4, libelle: "En Rupture dans 1 mois" },
+    ],
+    id_ordre: 1,
+    les_ordres: [
+      { id_filtre: 1, libelle: "Plus forte rotation" },
+      { id_filtre: 2, libelle: "Plus faible rotation" },
+      { id_filtre: 3, libelle: "Expiration proche" },
       { id_filtre: 3, libelle: "Dormant" },
-      { id_filtre: 4, libelle: "A" },
-      { id_filtre: 5, libelle: "B" },
-      { id_filtre: 6, libelle: "C" },
-      { id_filtre: 7, libelle: "Meilleurs vente" },
-      { id_filtre: 8, libelle: "Plus cher" },
-      { id_filtre: 9, libelle: "Faible rotation" },
-      { id_filtre: 10, libelle: "20% Produit 80% Chiffre d'affaire" },
-      { id_filtre: 11, libelle: "80% Produit 20% Chiffre d'affaire" },
+      { id_filtre: 4, libelle: "Plus cher" },
+      { id_filtre: 5, libelle: "Moins cher" },
     ]
   };
 
   p: number = 1;
 
+  filter_change(type?: string) {
+    console.log('filter= ', this.filter);
+    if (type == "date") {
+      this.get_matiere_premiere()
+    } else {
+      this.list = this.les_matiere_premieres.filter((one_matiere_premiere: any) => {
+        let text = this.filter.text == '' || JSON.stringify(one_matiere_premiere).toLowerCase().includes(this.filter.text.toLowerCase()); // text
+        let order: any = true;
+        switch (this.filter.id_filtre) {
+          case 1:// Expirés
+            order = moment().isAfter(one_matiere_premiere.date_peremption);
+            break;
+          case 2:// Rupture
+            order = one_matiere_premiere.restant <= 0;
+            break;
+          case 3:// Rupture dans 10 jours
+            order = one_matiere_premiere.jour_restant <= 10;
+            break;
+          case 4:// Rupture dans 1 mois
+            order = one_matiere_premiere.jour_restant <= 30;
+            break;
+          default:
+            order = true
+            break;
+        }
+        return text && order
+      })
+        .sort((a: any, b: any) => {
+          switch (this.filter.id_ordre) {
+            case 1: // Plus forte rotation
+              return b.frequence_vente - a.frequence_vente;
+            case 2: // Plus faible rotation
+              return a.frequence_vente - b.frequence_vente;
+            case 3: // Expiration proche
+              return moment(a.date_peremption).diff(b.date_peremption);
+            case 4: // Rupture dans 1 mois
+              return a.jour_restant - b.jour_restant;
+            default:
+              return 0;
+          }
+        });
+      console.log("filter = ", this.filter)
+
+    }
+  }
   constructor(public api: ApiService, private modalService: NgbModal) { }
 
   ngOnInit(): void {
@@ -89,8 +136,10 @@ export class ListStockComponent {
             .map((one: any) => {
               one.les_details.map((one: any) => {
                 let duree = moment(this.filter.date_fin).diff(this.filter.date_debut, "d")
+                one.restant = +one.cumul_achat - +one.cumul_vente
                 one.frequence_vente = one.cumul_vente / duree
-                one.jour_restant = one.frequence_vente?((+one.cumul_achat - +one.cumul_vente) / one.frequence_vente):false
+                one.jour_restant = one.frequence_vente ? ((+one.cumul_achat - +one.cumul_vente) / one.frequence_vente) : false
+                one.jour_restant_peremption = moment(one.date_peremption).diff(moment(), "d")
                 one.restant_text = one.jour_restant ? moment().add(one.jour_restant, "d").fromNow() : ""
                 one.peremption_text = one.date_peremption ? moment(one.date_peremption).fromNow() : ""
                 if (!one.quantite_restante || one.quantite_restante < (one.seuil_de_stock || 1)) {
@@ -188,20 +237,6 @@ export class ListStockComponent {
     this.matiere_premiere_to_edit = undefined;
   }
 
-  filter_change(type?: string) {
-    console.log('filter= ', this.filter);
-    if (type == "date") {
-      this.get_matiere_premiere()
-    } else {
-      this.list = this.les_matiere_premieres
-        .filter((one_matiere_premiere: any) => {
-          let text = this.filter.text == '' || JSON.stringify(one_matiere_premiere).toLowerCase().includes(this.filter.text.toLowerCase()); // text
-          let type_matiere_premiere = this.filter.id_type_matiere_premiere == '' || one_matiere_premiere.id_type_matiere_premiere == this.filter.id_type_matiere_premiere;
-          let id_entrepot = this.filter.id_entrepot == '' || one_matiere_premiere.id_entrepot == this.filter.id_entrepot;
-          return text && type_matiere_premiere && id_entrepot;
-        })
-    }
-  }
   get_les_entrepot(les_matiere_premieres: any[]) {
     this.filter.les_entrepots = les_matiere_premieres.reduce(
       (res: any[], actu: any) => {
