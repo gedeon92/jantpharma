@@ -9,6 +9,7 @@ import { AddAjustementStockComponent } from '../../ajustement-stock/add-ajusteme
 import { AddEntreeSortieComponent } from '../../ajustement-stock/add-entree-sortie/add-entree-sortie.component';
 import { AddTransfertComponent } from '../../transfert/add-transfert/add-transfert.component';
 import moment from 'moment';
+import { DetailStockComponent } from '../detail-stock/detail-stock.component';
 
 @Component({
   selector: 'app-list-stock',
@@ -33,7 +34,7 @@ export class ListStockComponent {
   // les_entrepots: any[]=[];
   filter: any = {
     text: '',
-    date_debut: moment().subtract(15, "d").format("YYYY-MM-DD"),
+    date_debut: moment().subtract(1, "M").format("YYYY-MM-DD"),
     date_fin: moment().format("YYYY-MM-DD"),
     id_entrepot: '',
     les_entrepots: [],
@@ -119,7 +120,7 @@ export class ListStockComponent {
           this.les_matiere_premieres = reponse.data
             .reduce((res: any[], one: any) => {
               let actu = Object.assign({}, one);
-              actu.quantite_restante = actu.total_achat - actu.total_vente
+              actu.quantite_restante = +(actu.total_achat||0) - +(actu.total_vente||0)
               let actu_existe_index = res.findIndex((one: any) => one.id_matiere_premiere == actu.id_matiere_premiere); // -1 s'il n'existe pas
               if (actu_existe_index !== -1) {
                 res[actu_existe_index].cumul_vente += +actu.total_vente
@@ -128,13 +129,16 @@ export class ListStockComponent {
               } else {
                 actu.cumul_vente = +actu.total_vente
                 actu.cumul_achat = +actu.total_achat
-                actu.les_details = [actu];
-                res.push(actu);
+                let actu2 = Object.assign({}, actu);
+                actu2.les_details = [actu];
+                res.push(actu2);
               }
               return res;
             }, [])
-            .map((one: any) => {
-              one.les_details.map((one: any) => {
+            .map((o1: any) => {
+              let o = Object.assign({}, o1);
+              o.restant = +o.cumul_achat - +o.cumul_vente
+              o.les_details.map((one: any) => {
                 let duree = moment(this.filter.date_fin).diff(this.filter.date_debut, "d")
                 one.restant = +one.cumul_achat - +one.cumul_vente
                 one.frequence_vente = one.cumul_vente / duree
@@ -151,7 +155,24 @@ export class ListStockComponent {
                 }
                 return one;
               });
-              return one;
+              o.les_details_2 = o.les_details.reduce((res: any[], actu: any) => {
+                let a = Object.assign({}, actu);
+                let date_existe_index = res.findIndex((one: any) => (one.date_peremption == a.date_peremption) || moment(one.date_peremption).isSame(a.date_peremption, "D")); // -1 s'il n'existe pas
+                if (date_existe_index != -1) {
+                  res[date_existe_index].quantite_restante = +res[date_existe_index].quantite_restante + +a.quantite_restante
+                  res[date_existe_index].total_achat = +res[date_existe_index].total_achat + +a.total_achat
+                } else {
+                  res.push(a)
+                  // res.push({
+                  //   quantite_restante: a.quantite_restante,
+                  //   total_achat: a.total_achat,
+                  //   date_peremption: a.date_peremption,
+                  //   peremption_text: a.peremption_text,
+                  // })
+                }
+                return res
+              }, [])
+              return o;
             });
           console.log("les_matiere_premieres = ", this.les_matiere_premieres);
           this.filter.les_type_matiere_premieres = reponse.data.reduce(
@@ -254,179 +275,20 @@ export class ListStockComponent {
       []
     );
   }
-  openModal_add_article() {
+  openModal_detail_stock(one_matiere_premiere: any) {
     let options: any = {
       centered: true,
       scrollable: true,
       size: 'xl', //'sm' | 'lg' | 'xl' | string
     };
-    const modalRef = this.modalService.open(AddMatierePremiereComponent, {
+    const modalRef = this.modalService.open(DetailStockComponent, {
       ...options,
       backdrop: 'static',
     });
+    modalRef.componentInstance.one_matiere_premiere = one_matiere_premiere
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {
-        this.get_matiere_premiere();
-      } else {
-      }
-    });
-  }
-  openModal_edit_article(data: any) {
-    let options: any = {
-      centered: true,
-      scrollable: true,
-      size: 'xl', //'sm' | 'lg' | 'xl' | string
-    };
-    const modalRef = this.modalService.open(EditMatierePremiereComponent, {
-      ...options,
-      backdrop: 'static',
-    });
-    modalRef.componentInstance.matiere_premiere_to_edit = data;
-    modalRef.result.then((result: any) => {
-      console.log('Modal closed with:', result);
-      if (result?.status) {
-        this.get_matiere_premiere();
-      } else {
-      }
-    });
-  }
-  openModal_edit_prix(data: any) {
-    let options: any = {
-      centered: true,
-      scrollable: true,
-      size: 'xl', //'sm' | 'lg' | 'xl' | string
-    };
-    const modalRef = this.modalService.open(AddPrixComponent, {
-      ...options,
-      backdrop: 'static',
-    });
-    modalRef.componentInstance.matiere_premiere = data;
-    modalRef.result.then((result: any) => {
-      console.log('Modal closed with:', result);
-      if (result?.status) {
-        this.get_matiere_premiere();
-      } else {
-      }
-    });
-  }
-  // ajustement stock
-  openModal_ajustement_stock(data: any) {
-    let options: any = {
-      centered: true,
-      scrollable: true,
-      size: 'xl', //'sm' | 'lg' | 'xl' | string
-    };
-    const modalRef = this.modalService.open(AddAjustementStockComponent, {
-      ...options,
-      backdrop: 'static',
-    });
-    modalRef.componentInstance.matiere_premiere = data;
-    modalRef.result.then((result: any) => {
-      console.log('Modal closed with:', result);
-      if (result?.status) {
-        this.get_matiere_premiere();
-      } else {
-      }
-    });
-  }
-  // entree sortie stock
-  openModal_entree_sortie(data: any) {
-    let options: any = {
-      centered: true,
-      scrollable: true,
-      size: 'xl', //'sm' | 'lg' | 'xl' | string
-    };
-    const modalRef = this.modalService.open(AddEntreeSortieComponent, {
-      ...options,
-      backdrop: 'static',
-    });
-    modalRef.componentInstance.type = data;
-    modalRef.result.then((result: any) => {
-      console.log('Modal closed with:', result);
-      if (result?.status) {
-        this.get_matiere_premiere();
-      } else {
-      }
-    });
-  }
-
-  show_input_label(one: any, one_matiere_premiere: any, type: any) {
-    if (type == 'show') {
-      one_matiere_premiere.is_input = true;
-    } else if (type == 'cancel') {
-      one_matiere_premiere.is_input = false;
-      one_matiere_premiere.ajustement_stock = undefined;
-    } else if (type == 'validate') {
-      if (one_matiere_premiere.ajustement_stock) {
-        // this.api.Swal_success('validate '+one_matiere_premiere.ajustement_stock);
-        let ajustement_stock: any = {};
-        ajustement_stock.id_matiere_premiere =
-          one_matiere_premiere.id_matiere_premiere;
-        ajustement_stock.id_entrepot = one_matiere_premiere.id_entrepot;
-        ajustement_stock.quantite =
-          one_matiere_premiere.ajustement_stock -
-          one_matiere_premiere.quantite_restante;
-        ajustement_stock.date = this.api.format_current_date().jma3;
-        ajustement_stock.id_entreprise =
-          this.api.current_entreprise.id_entreprise;
-        this.add_ajustement_stock(ajustement_stock);
-        one_matiere_premiere.ajustement_stock = undefined;
-        one_matiere_premiere.is_input = false;
-        console.warn('data', ajustement_stock);
-      } else {
-        this.api.Swal_info('Veuillez remplir le champs');
-      }
-    }
-  }
-
-  add_ajustement_stock(ajustement_stock: any) {
-    // console.warn(ajustement_stock);
-    // return;
-    this.loading_add_ajustement_stock = true;
-    this.api.taf_post(
-      'ajustement_stock/add',
-      ajustement_stock,
-      (reponse: any) => {
-        this.loading_add_ajustement_stock = false;
-        if (reponse.status) {
-          console.log(
-            'Opération effectuée avec succés sur la table ajustement_stock. Réponse= ',
-            reponse
-          );
-          // alert('Opération éffectuée avec succés');
-          this.api.Swal_success('Opération éffectuée avec succés');
-          this.get_matiere_premiere();
-        } else {
-          console.log(
-            "L'opération sur la table ajustement_stock a échoué. Réponse= ",
-            reponse
-          );
-          // alert("L'opération a echoué");
-          this.api.Swal_error("L'opération a echoué");
-        }
-      },
-      (error: any) => {
-        this.loading_add_ajustement_stock = false;
-      }
-    );
-  }
-  // add facturation
-  openModal_add_facturation_transfert() {
-    let options: any = {
-      centered: true,
-      scrollable: true,
-      size: 'lg', //'sm' | 'lg' | 'xl' | string
-    };
-    const modalRef = this.modalService.open(AddTransfertComponent, {
-      ...options,
-      backdrop: 'static',
-    });
-    modalRef.result.then((result: any) => {
-      console.log('Modal closed with:', result);
-      if (result?.status) {
-        // this.get_facturation_transfert()
-        this.get_matiere_premiere();
       } else {
       }
     });

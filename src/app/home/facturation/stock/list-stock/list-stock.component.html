@@ -1,9 +1,9 @@
 <div class="d-flex align-items-center justify-content-between">
   <div class="fs-1">
     {{list.length==les_matiere_premieres.length?list.length:list.length
-      +" / "+les_matiere_premieres.length}}
+    +" / "+les_matiere_premieres.length}}
   </div>
-  <div class="d-flex justify-content-end mb-3">
+  <div class="d-flex justify-content-end">
     <div class="input-group">
       <input [max]="filter.date_fin" type="date" class="form-control" [(ngModel)]="filter.date_debut"
         (change)="filter_change('date')">
@@ -11,15 +11,15 @@
       <input [min]="filter.date_debut" type="date" class="form-control" [(ngModel)]="filter.date_fin"
         (change)="filter_change('date')">
     </div>
-    <div class="form-group mx-2">
-      <input placeholder="Rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
-        (input)="filter_change()" />
-    </div>
   </div>
 </div>
 
 <div class="d-flex justify-content-end mb-3">
-  <div class="form-group" style="min-width: 25%;">
+  <div class="form-group me-1" style="min-width: 25%;">
+    <input placeholder="Rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
+      (input)="filter_change()" />
+  </div>
+  <div class="form-group me-1" style="min-width: 25%;">
     <ng-select name="type_matiere_premiere" class="ngs2" [(ngModel)]="filter.id_filtre" (change)="filter_change()">
       <ng-option value="">Tous les produits sans filtre</ng-option>
       @for (one of filter.les_filtres; track $index) {
@@ -66,21 +66,28 @@
         </td>
       </tr>
       <ng-container *ngFor="let one of list | paginate : { itemsPerPage: 100, currentPage: p }">
-        <tr *ngFor="let one_matiere_premiere of one.les_details;let premier=first">
-          <td *ngIf="premier" [attr.rowspan]="one.les_details.length">{{ one_matiere_premiere.code_cip }}</td>
-          <td *ngIf="premier" [attr.rowspan]="one.les_details.length" class="text-start">
-            {{one_matiere_premiere.libelle}}</td>
+        <tr>
+          <td>{{ one.code_cip +" - "+one.id_matiere_premiere }}</td>
+          <td class="text-start">
+            <a class="btn-link btn text-primary" (click)="openModal_detail_stock(one)">
+              {{one.libelle}}
+            </a>
+          </td>
 
           <td>
-            <span style="font-size: xx-large;">{{one_matiere_premiere.quantite_restante||0}}</span>
-            <span style="font-size: x-small;"> / {{one_matiere_premiere.total_achat}}</span>
-            <span style="font-size: x-small;" [ngClass]="{'text-danger':+one_matiere_premiere.jour_restant_peremption<10}"> exp {{one_matiere_premiere.peremption_text}}</span>
+            <span style="font-size: xx-large;">{{one.restant}}</span>
+            <span style="font-size: small;">
+              @for (one_achat of one.les_details_2; track $index;let premier=$first) {
+              @if (!premier) { · }
+              {{one_achat.quantite_restante||0}}/{{one_achat.total_achat}}
+              <span style="font-size: small;" [ngClass]="{'text-danger':+one_achat.jour_restant_peremption<10}"
+                *ngIf="one_achat.peremption_text"> exp {{one_achat.peremption_text}}</span>
+              }
+            </span>
           </td>
-          <td *ngIf="premier" [attr.rowspan]="one.les_details.length"><span
-              style="font-size: larger;">{{one_matiere_premiere.cumul_vente}}</span></td>
-          <td *ngIf="premier" [attr.rowspan]="one.les_details.length"> <span
-              style="font-size: larger;">{{one.frequence_vente|number:'1.2-2':'FR-fr'}}</span> </td>
-          <td *ngIf="premier" [attr.rowspan]="one.les_details.length" [ngClass]="{'text-danger':+one_matiere_premiere.jour_restant<10}">{{one.restant_text}}</td>
+          <td><span style="font-size: larger;">{{one.cumul_vente}}</span></td>
+          <td> <span style="font-size: larger;">{{one.frequence_vente|number:'1.2-2':'FR-fr'}}</span> </td>
+          <td [ngClass]="{'text-danger':+one.jour_restant<10}">{{one.restant_text}}</td>
         </tr>
       </ng-container>
     </tbody>

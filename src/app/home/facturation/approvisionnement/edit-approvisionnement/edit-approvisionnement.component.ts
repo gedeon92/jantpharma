@@ -42,8 +42,8 @@ export class EditApprovisionnementComponent {
       date_arrivee: [moment(this.approvisionnement_to_edit.date_arrivee).format("YYYY-MM-DD"), Validators.required],
       id_fournisseur: [this.approvisionnement_to_edit.id_fournisseur, Validators.required],
       id_etat_approvisionnement: [this.approvisionnement_to_edit.id_etat_approvisionnement, Validators.required],
-      id_devise: [this.approvisionnement_to_edit.id_devise||"1", Validators.required],
-      les_details: this.formBuilder.array(this.approvisionnement_to_edit.les_details.map((one: any) => this.createForm(one)))
+      // id_devise: [this.approvisionnement_to_edit.id_devise||"1", Validators.required],
+      // les_details: this.formBuilder.array(this.approvisionnement_to_edit.les_details.map((one: any) => this.createForm(one)))
     });
     this.stats.montant_total = this.f.les_details.value.reduce((res: number, actu: any) => {
       res += actu.prix_unitaire * actu.quantite

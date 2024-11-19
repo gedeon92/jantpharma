@@ -80,8 +80,8 @@
             {{(one_matiere_premiere.prix_achat||"")|number:'1.0-2':'FR-fr' }}
           </td>
           <td class="">{{(one_matiere_premiere.prix||one_matiere_premiere.prix_defaut||"")|number:'1.0-2':'FR-fr' }}
-            <i class="bi bi-pencil float-end" (click)="openModal_edit_prix(one_matiere_premiere)"
-              [hidden]="api.hide_on_print" *ngIf="api.can('produit.add')"></i>
+            <!-- <i class="bi bi-pencil float-end" (click)="openModal_edit_prix(one_matiere_premiere)"
+              [hidden]="api.hide_on_print" *ngIf="api.can('produit.add')"></i> -->
           </td>
           <td class="" [hidden]="api.hide_on_print" *ngIf="api.can('produit.add')">
             <button class="btn btn-sm btn-warning" title="Modifier"

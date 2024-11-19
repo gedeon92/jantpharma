@@ -37,7 +37,6 @@ export class ListCommandeComponent implements OnChanges {
   }
   les_statistiques: any[] = []
   p: number = 1;
-  les_etats_commande: any[] = [];
   loading_get_etat_commande = false;
 
   CT_MOI = false;
@@ -61,8 +60,6 @@ export class ListCommandeComponent implements OnChanges {
     if (this.api.current_entreprise?.id_privilege == 7) this.filter.section = 3
     this.filter.date_debut = moment().format("YYYY-MM-DD")
     this.filter.date_fin = moment().format("YYYY-MM-DD")
-    this.get_commande();
-    this.get_etats_commande();
     this.date_period_choice_change();
   }
 
@@ -182,7 +179,7 @@ export class ListCommandeComponent implements OnChanges {
         return one_detail.les_details[one_detail.les_details.length - 1].cumul_acompte
       }, 0)
       res.benefice += actu.les_details.reduce((prev: number, actu: any) => {
-        return prev + (actu.prix_achat ? (+actu.prix_ui - actu.prix_achat) * actu.quantite : 0)
+        return prev + ((actu.prix_achat && actu.prix_defaut) ? (+actu.prix_defaut - actu.prix_achat) * actu.quantite : 0)
       }, 0)
       return res
     }, {
@@ -215,11 +212,11 @@ export class ListCommandeComponent implements OnChanges {
     this.les_commandes = this.api.les_commandes.filter((one: any) => {
       switch (this.filter.section) {
         case 1:// vente
-          return [1 ,2, 4, 5].indexOf(one.id_etat_commande) != -1 && +one.total_accompte > 0
+          return [1, 2, 4, 5].indexOf(one.id_etat_commande) != -1 && +one.total_accompte > 0
         case 2:// devis
           return [6].indexOf(one.id_etat_commande) != -1
         case 3:// commande
-        return [1 ,2, 4, 5].indexOf(one.id_etat_commande) != -1 && +one.total_accompte == 0
+          return [1, 2, 4, 5].indexOf(one.id_etat_commande) != -1 && +one.total_accompte == 0
         case 4:// commande
           return [3].indexOf(one.id_etat_commande) != -1
         default:// vente incorrect
@@ -233,23 +230,6 @@ export class ListCommandeComponent implements OnChanges {
     this.select_date = enent.dateStr
     console.log("select_date", this.select_date)
     $('#modal_add_commande').modal('show');
-  }
-
-  // les etats commandes
-  get_etats_commande() {
-    this.loading_get_etat_commande = true;
-    this.api.taf_post("facturation_commande/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
-      if (reponse.status) {
-        this.les_etats_commande = reponse.data.les_facturation_etat_commandes;
-        console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
-      } else {
-        console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
-        alert("L'opération a echoué")
-      }
-      this.loading_get_etat_commande = false;
-    }, (error: any) => {
-      this.loading_get_etat_commande = false;
-    })
   }
 
   // print

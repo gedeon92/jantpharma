@@ -191,7 +191,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       let dernier_prix = this.form_details.les_facturation_produit_fini.find((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement);
       console.log("dernier_prix", dernier_prix);
       if (dernier_prix) {
-        one_detail_control.patchValue({ prix_ui: dernier_prix.prix_unitaire || dernier_prix.prix_defaut, id_approvisionnement: dernier_prix.id_approvisionnement });
+        one_detail_control.patchValue({ prix_ui: dernier_prix.prix_defaut, id_approvisionnement: dernier_prix.id_approvisionnement });
       }
       console.log("one_detail_control", one_detail_control);
     }

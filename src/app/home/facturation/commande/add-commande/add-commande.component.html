@@ -34,7 +34,7 @@
       </div>
     </div>
     <!-- TVA field (Switch) -->
-    <div *ngIf="api.can('vente.acompte')" class="form-group col-sm-2">
+    <!-- <div *ngIf="api.can('vente.acompte')" class="form-group col-sm-2">
       <label class="">TVA : </label>
       <br>
       <div class="form-check form-switch p-0 py-2">
@@ -44,7 +44,7 @@
       <div *ngIf="submitted && f.tva.errors" class="invalid-feedback">
         <div *ngIf="f.tva.errors.required">Ce champ est obligatoire</div>
       </div>
-    </div>
+    </div> -->
     <!-- <ng-container class="px-2" *ngIf="reactiveForm_add_commande?.value.tva == true">
         <div class="form-group col-sm-6">
           <label>Montant de TVA</label>
@@ -98,12 +98,12 @@
                     <ng-option [value]="item.id_detail_approvisionnement"
                       *ngFor="let item of form_details.les_facturation_produit_fini"
                       [disabled]="api.is_already_selected(item.id_detail_approvisionnement, f?.les_details.value, 'id_detail_approvisionnement') == item.id_detail_approvisionnement">
-                      {{ (+item.total_achat - +item.total_vente)+' · ' +item.libelle + ' · ' + ((item.date_peremption|date:"dd MMM")||"")+ ' · ' + ((item.date_arrivee|date:"dd MMM")||"") }}
+                      {{ (+item.total_achat - +item.total_vente)+' · ' +item.libelle + ' · ' +(item.prix_defaut|number:'1.0-0':'FR-fr') + ' f · exp'+ ((item.date_peremption|date:"dd MMM")||"----")+ ' · reçu le ' + ((item.date_arrivee|date:"dd MMM")||"") }}
                     </ng-option>
                   </ng-select>
                   <div *ngIf="submitted && one_detail_control.controls.id_detail_approvisionnementerrors"
                     class="invalid-feedback">
-                    <div *ngIf="one_detail_control.controls.id_detail_approvisionnementerrors.required">L'produit est
+                    <div *ngIf="one_detail_control.controls.id_detail_approvisionnementerrors.required">Le produit est
                       obligatoire</div>
                   </div>
                   <div class="text-center mt-1">

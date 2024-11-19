@@ -22,6 +22,8 @@ import { EditEntrepriseComponent } from './entreprise/edit-entreprise/edit-entre
 import { ListEntrepriseComponent } from './entreprise/list-entreprise/list-entreprise.component';
 import { HttpClientModule } from '@angular/common/http';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
 const config: SocketIoConfig = { url: '', options: { reconnection: false } };
 
 
@@ -49,8 +51,9 @@ const config: SocketIoConfig = { url: '', options: { reconnection: false } };
     NgxPrintModule,
     ReactiveFormsModule,
     FormsModule,
-    NgSelectModule
+    NgSelectModule,
+    ToastModule
   ],
-  providers: [NgbActiveModal]
+  providers: [NgbActiveModal,MessageService]
 })
 export class HomeModule { }

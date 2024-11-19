@@ -5,6 +5,7 @@ import { JwtHelperService } from '@auth0/angular-jwt';
 import moment from 'moment';
 import 'moment/locale/fr';
 import Swal from 'sweetalert2';
+import { MessageService } from 'primeng/api';
 
 
 @Injectable({
@@ -240,7 +241,7 @@ export class ApiService {
     "vente.add": [1, 5, 6],
     "vente.edit": [1, 5, 6],
     "vente.chiffrage": [1, 5],
-    "vente.acompte": [1, 7, 5 , 6],
+    "vente.acompte": [1, 7, 5, 6],
 
     // gestion des utilisateurs
     "utilisateur.edit": [1],
@@ -463,33 +464,14 @@ export class ApiService {
     on_error(error)
   }
   async taf_post(path: string, data_to_send: any, on_success: Function, on_error: Function) {
-    if (!this.mode.status) {// on est pas en ligne
-
-      let segments = path.split("/")
-      let dernier = segments[segments.length - 1]
-      if (dernier.includes("get")) {// reception
-        let reponse_offline = await this.get_from_local_storage(path)
-        if (reponse_offline == null) {
-          reponse_offline = {
-            status: true,
-            data: []
-          }
-        }
-        console.log("on est pas en ligne et reponse_offline= ", reponse_offline)
+    let segments = path.split("/")
+    let dernier = segments[segments.length - 1]
+    if (dernier.includes("get")) {// reception
+      let reponse_offline = await this.get_from_local_storage(path)
+      if (reponse_offline != null) {
         on_success(reponse_offline)
-      } else if (dernier.includes("add")) {// ajout
-        // LS recuperer
-        let data_offline = (await this.get_from_local_storage(path)) || []
-        data_offline.push(data_to_send)
-        await this.save_on_local_storage(path, data_offline)
-
-        console.log("on est pas en ligne et taf_post_add")
-        on_success({ status: true })
-      } else {
-        alert("requete impossible en mode hors ligne")
-        on_error({ status: false })
+        console.log("On charge les données locales en attendant = ", reponse_offline)
       }
-      return
     }
 
     let api_url = this.taf_base_url + path;
@@ -741,7 +723,7 @@ export class ApiService {
           return res
         }, [])
         one.montant_a_payer = data_grouped_by_details_commande.reduce((prev: number, actu: any) => {
-          return prev + +(actu.prix_ui * actu.quantite)
+          return prev + +(actu.prix_defaut * actu.quantite)
         }, 0)
         one.total_accompte = one.les_details[0].les_details.reduce((prev: number, actu: any) => {
           return prev + +actu.v_accompte
@@ -841,4 +823,7 @@ export class ApiService {
       full_datetime: moment().locale("fr").format("dddd Do MMMM YYYY à HH:mm"),// 27 février 2023
     }
   }
+  // toast(message: string, summary: string = 'Alert', severity: string = 'secondary') {
+  //   this.messageService.add({ detail: message, severity: severity, summary: summary });
+  // }
 }

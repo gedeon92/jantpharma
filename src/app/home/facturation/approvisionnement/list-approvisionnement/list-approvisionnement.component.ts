@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
-import moment from 'moment';
+import moment, { months } from 'moment';
 import { ApiService } from '../../../../service/api/api.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AddApprovisionnementComponent } from '../add-approvisionnement/add-approvisionnement.component';
@@ -27,13 +27,15 @@ export class ListApprovisionnementComponent {
   // pageEvent!: PageEvent;
   list: any[] = []
   filter: any = {
-    date_debut: this.api.format_current_date().jma3,
-    date_fin: this.api.format_current_date().jma3,
-    recherche: "",
+    date_debut: moment().subtract(1, "M").format("YYYY-MM-DD"),
+    date_fin: moment().format("YYYY-MM-DD"),
+    text: "",
     id_entrepot: "",
     les_entrepots: [],
-    id_etat_approvisionnement:"",
-    les_etat_approvisionnements: []
+    id_etat_approvisionnement: 1,
+    les_etat_approvisionnements: [],
+    id_fournisseur: "",
+    les_fournisseurs: [],
   }
   constructor(public api: ApiService, private modalService: NgbModal) {
 
@@ -110,6 +112,16 @@ export class ListApprovisionnementComponent {
           }
           return res
         }, [])
+        this.filter.les_fournisseurs = this.les_approvisionnements.reduce((res: any, actu: any) => {
+          let entrepot_existe_index = res.findIndex((one: any) => one.id_fournisseur == actu.id_fournisseur)
+          if (entrepot_existe_index == -1) {
+            res.push({
+              id_fournisseur: actu.id_fournisseur,
+              titre: actu.nom_fournisseur,
+            })
+          }
+          return res
+        }, [])
         this.filter_change()
       } else {
         console.log("L'opération sur la table approvisionnement a échoué. Réponse= ", reponse);
@@ -157,26 +169,12 @@ export class ListApprovisionnementComponent {
   }
   filter_change() {
     this.list = this.les_approvisionnements.filter((un_appro: any) => {
-      let les_details = un_appro.les_details.filter((un_appro: any) => {
-        let debut = !this.filter.date_debut || moment(un_appro.date_arrive).isSameOrAfter(this.filter.date_debut, 'day')
-        let fin = !this.filter.date_fin || moment(un_appro.date_arrive).isSameOrBefore(this.filter.date_fin, 'day')
-        let recherche = JSON.stringify(un_appro).toLowerCase().replace(/\s/g, '')
-          .includes(this.filter.recherche.toLowerCase().replace(/\s/g, ''))
-        let id_entrepot = !this.filter.id_entrepot || this.filter.id_entrepot == un_appro.id_entrepot
-        return debut && fin && recherche && id_entrepot
-      })
-      return les_details.length > 0
-    }).map((one: any) => {
-      let un_appro = Object.assign({}, one)
-      un_appro.les_details = un_appro.les_details.filter((un_appro: any) => {
-        let debut = !this.filter.date_debut || moment(un_appro.date_arrive).isSameOrAfter(this.filter.date_debut, 'day')
-        let fin = !this.filter.date_fin || moment(un_appro.date_arrive).isSameOrBefore(this.filter.date_fin, 'day')
-        let recherche = JSON.stringify(un_appro).toLowerCase().replace(/\s/g, '')
-          .includes(this.filter.recherche.toLowerCase().replace(/\s/g, ''))
-        let id_entrepot = !this.filter.id_entrepot || this.filter.id_entrepot == un_appro.id_entrepot
-        return debut && fin && recherche && id_entrepot
-      })
-      return un_appro
+      let debut = !this.filter.date_debut || moment(un_appro.date_arrivee).isSameOrAfter(this.filter.date_debut, 'day')
+      let fin = !this.filter.date_fin || moment(un_appro.date_arrivee).isSameOrBefore(this.filter.date_fin, 'day')
+      let text = JSON.stringify(un_appro).toLowerCase().replace(/\s/g, '')
+        .includes(this.filter.text.toLowerCase().replace(/\s/g, ''))
+      let id_etat_approvisionnement = !this.filter.id_etat_approvisionnement || un_appro.id_etat_approvisionnement == this.filter.id_etat_approvisionnement
+      return debut && fin && text && id_etat_approvisionnement
     })
     console.log("list = ", this.list)
     this.pagination()
