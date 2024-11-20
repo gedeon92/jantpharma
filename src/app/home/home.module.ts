@@ -20,7 +20,6 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AddEntrepriseComponent } from './entreprise/add-entreprise/add-entreprise.component';
 import { EditEntrepriseComponent } from './entreprise/edit-entreprise/edit-entreprise.component';
 import { ListEntrepriseComponent } from './entreprise/list-entreprise/list-entreprise.component';
-import { HttpClientModule } from '@angular/common/http';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
@@ -46,7 +45,7 @@ const config: SocketIoConfig = { url: '', options: { reconnection: false } };
   imports: [
     CommonModule,
     HomeRoutingModule,
-    // SocketIoModule.forRoot(config)
+    SocketIoModule.forRoot(config),
     NgxPaginationModule,
     NgxPrintModule,
     ReactiveFormsModule,

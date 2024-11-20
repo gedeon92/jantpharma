@@ -67,7 +67,7 @@
       </tr>
       <ng-container *ngFor="let one of list | paginate : { itemsPerPage: 100, currentPage: p }">
         <tr>
-          <td>{{ one.code_cip +" - "+one.id_matiere_premiere }}</td>
+          <td>{{ one.code_cip }}</td>
           <td class="text-start">
             <a class="btn-link btn text-primary" (click)="openModal_detail_stock(one)">
               {{one.libelle}}
@@ -85,8 +85,9 @@
               }
             </span>
           </td>
-          <td><span style="font-size: larger;">{{one.cumul_vente}}</span></td>
-          <td> <span style="font-size: larger;">{{one.frequence_vente|number:'1.2-2':'FR-fr'}}</span> </td>
+          <td><span style="font-size: larger;">{{one.cumul_vente?one.cumul_vente:""}}</span></td>
+          <td> <span style="font-size: larger;">{{one.cumul_vente?(one.frequence_vente|number:'1.2-2':'FR-fr'):""}}</span>
+          </td>
           <td [ngClass]="{'text-danger':+one.jour_restant<10}">{{one.restant_text}}</td>
         </tr>
       </ng-container>

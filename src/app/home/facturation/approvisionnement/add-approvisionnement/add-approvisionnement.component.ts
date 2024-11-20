@@ -454,7 +454,7 @@ export class AddApprovisionnementComponent {
         this.onReset_add_approvisionnement()
         this.api.Swal_success("Opération éffectuée avec succés")
         this.form_details.les_facturation_matiere_premieres = reponse.data.les_facturation_matiere_premieres
-        this.activeModal.close(reponse.params)
+        this.activeModal.close({ status: true })
       } else {
         console.log("L'opération sur la table approvisionnement a échoué. Réponse= ", reponse);
         this.api.Swal_error("L'opération a echoué")

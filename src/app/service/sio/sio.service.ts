@@ -9,8 +9,8 @@ import { ApiService } from '../api/api.service';
 export class SioService extends Socket {
 
   constructor(public socket: Socket, public api: ApiService) {
-    super({ url: '', options: { reconnection: false } });
-    // super({ url: 'https://notification.couvoiramar.tech/', options: { extraHeaders: { token: api.token.token_key } } });
+    // super({ url: '', options: { reconnection: false } });
+    super({ url: 'https://sio.jant.tech', options: { extraHeaders: { token: api.token.token_key } } });
 
   }
   update(data: any) {
