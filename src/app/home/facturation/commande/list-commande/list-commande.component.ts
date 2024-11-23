@@ -10,6 +10,7 @@ import { DetailsCommandeComponent } from '../details-commande/details-commande.c
 import { AddCommandeComponent } from '../add-commande/add-commande.component';
 import { EditCommandeComponent } from '../edit-commande/edit-commande.component';
 import { AddAccompteComponent } from '../../accompte/add-accompte/add-accompte.component';
+import { SioService } from '../../../../service/sio/sio.service';
 
 @Component({
   selector: 'app-list-commande',
@@ -53,7 +54,7 @@ export class ListCommandeComponent implements OnChanges {
     benefice: 0
   }
   date_period_choice = 1;
-  constructor(public api: ApiService, private printService: NgxPrintService, private modalService: NgbModal) { }
+  constructor(public api: ApiService, private printService: NgxPrintService, private modalService: NgbModal,private sio:SioService) { }
 
 
   ngOnInit(): void {
@@ -118,6 +119,8 @@ export class ListCommandeComponent implements OnChanges {
       this.CT_MOI = true;
       // this.sio.emit("message", { type: "after_add_commande", token: this.api.token.token_key })
       this.closseAddCommandeModal.nativeElement.click();
+
+      this.sio.emit("message", { type: "after_add_commande", token: this.api.token.token_key })
       this.get_commande();
     } else {
 

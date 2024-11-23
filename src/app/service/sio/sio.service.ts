@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { Socket } from 'ngx-socket-io';
-import { map } from 'rxjs';
 import { ApiService } from '../api/api.service';
 
 @Injectable({
@@ -8,28 +7,30 @@ import { ApiService } from '../api/api.service';
 })
 export class SioService extends Socket {
 
-  constructor(public socket: Socket, public api: ApiService) {
-    // super({ url: '', options: { reconnection: false } });
-    super({ url: 'https://sio.jant.tech', options: { extraHeaders: { token: api.token.token_key } } });
-
+  constructor(public api: ApiService) {
+    let params = {
+      hote: "pharma.jant.tech",
+      roomid: api.current_entreprise.id_entreprise,
+      token: api.token.token_key,
+      data: JSON.stringify({ user: api.infos.utilisateur })
+    }
+    console.log("initialisation de sio, params = ", params)
+    super({ url: 'https://sio.jant.tech', options: { extraHeaders: params } });
   }
   update(data: any) {
     console.log("send: ", data)
     this.emit('update', data);
-  }
-  ecouteurs() {
-    this.fromEvent('update').pipe(map((data: any) => console.log("update : ", data)));
-    this.fromEvent('getUsers').pipe(map((data: any) => console.log("getUsers : ", data)));
   }
   getSocket(): any {
     return this
   }
   on_change(message_add: any, message_edit: any, callback: (data: any) => void) {
     this.on('connect', async (data: any) => {
-      //console.log("connect = ", data);
+      // console.log("connect = ", data);
       this.on('message', (data: any) => {
+        console.log("message = ", data);
         if (data.type == message_add || data.type == message_edit) {
-          //console.log("message = ", data);
+          // console.log("message = ", data);
           callback(data); // Exécuter la fonction de rappel fournie
         }
       });
@@ -39,14 +40,14 @@ export class SioService extends Socket {
     this.on('connect', async (data: any) => {
       //console.log("connect = ", data);
       this.on('update', (data: any) => {
-        //console.log("update = ", data);
+        console.log("update = ", data);
         callback(data); // Exécuter la fonction de rappel fournie
       });
     });
   }
   on_change_details(message: any, callback: () => void) {
     this.on('connect', async (data: any) => {
-      //console.log("connect = ", data);
+      console.log("connect = ", data);
       this.on('message', (data: any) => {
         if (data.type == message) {
           //console.log("message = ", data);

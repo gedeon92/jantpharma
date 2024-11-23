@@ -24,24 +24,12 @@
         </ng-container>
     </ul>
     <!-- utilisateurs en ligne -->
-    <!-- <ul class="utilisateurs">
-        <li class="menu-header small text-uppercase text-primary">
-            <span class="menu-header-text">Utilisateurs en ligne</span>
-        </li>
-        <li *ngFor="let un_utilisateur of api.les_utilisateurs" class="menu-item clique">
-            <a class="menu-link">
-                <i class="menu-icon tf-icons bx text-primary" [class]="un_utilisateur.icone"></i>
-                <div data-i18n="Analytics">{{un_utilisateur?.titre}}</div>
-            </a>
-        </li>
-    </ul> -->
     <li class="menu-item" style="background-color: #f5f5f9;">
         <a href="javascript:void(0);" class="menu-link menu-toggle">
             <img src="../assets/img/our/avatar.png" alt class="w-px-40 h-auto rounded-circle" />
             <div class="text-truncate ms-2" data-i18n="Layouts"> {{api.les_utilisateurs.length}} utilisateur(s) en ligne
             </div>
         </a>
-
         <ul class="menu-sub">
             <li *ngFor="let un_utilisateur of api.les_utilisateurs" class="menu-item clique">
                 <a class="menu-link">

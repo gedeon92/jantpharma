@@ -410,6 +410,10 @@ export class ApiService {
   les_commandes: any[] = []
 
   hide_on_print = false
+
+  version: any = {
+    id: "1.0.0"
+  }
   constructor(private http: HttpClient, private route: Router) { }
   // sauvegardes
   get_from_local_storage(key: string): any {

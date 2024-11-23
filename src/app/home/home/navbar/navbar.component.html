@@ -26,6 +26,12 @@
                     }
                 </select>
             </li>
+            <li class="nav-item clique">
+                <a class="dropdown-item clique" (click)="checkForUpdates()">
+                  <i class="bx bx-download me-2"></i>
+                  <span class="align-middle">{{loading_update?"En cours ...":api.version.id}}</span>
+                </a>
+              </li>
             <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                     <div class="avatar avatar-online">
@@ -65,6 +71,13 @@
                             <span class="align-middle">Ajouter une signature</span>
                         </a>
                     </li>
+                    <li *ngIf="!granted">
+                        <!-- <a class="dropdown-item" (click)="not.showNotification('titre','contenu')"> -->
+                        <a class="dropdown-item" (click)="not.requestPermission()">
+                          <i class="bx bx-bell me-2"></i>
+                          <span class="align-middle">Activer la notification</span>
+                        </a>
+                      </li>
                     <li>
                         <a class="dropdown-item clique" (click)="checkForUpdates()">
                             <i class="bi bi-download me-2"></i>

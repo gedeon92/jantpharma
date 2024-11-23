@@ -5,6 +5,7 @@ import moment from 'moment';
 import { ApiService } from '../../../../service/api/api.service';
 import { NgxPrintService, PrintOptions } from 'ngx-print';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { SioService } from '../../../../service/sio/sio.service';
 @Component({
   selector: 'app-add-commande',
   templateUrl: './add-commande.component.html',
@@ -29,7 +30,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   }
   prix_achat = 0;
   un_client: any
-  constructor(private formBuilder: FormBuilder, public api: ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal) { }
+  constructor(private formBuilder: FormBuilder, public api: ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal,private sio:SioService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log("changes= ", changes)
@@ -151,6 +152,8 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.api.taf_post("facturation_commande/add3", commande, (reponse: any) => {
       this.loading_add_commande = false;
       if (reponse.status) {
+
+        this.sio.emit("message", { type: "after_add_commande", token: this.api.token.token_key })
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         this.onReset_add_commande()
         this.api.Swal_success("Opération éffectuée avec succés")
