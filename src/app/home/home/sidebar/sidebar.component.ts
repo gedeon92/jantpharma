@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from '../../../service/api/api.service';
 import { SioService } from '../../../service/sio/sio.service';
+import { NotificationService } from '../../../service/notification/notification.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -9,7 +10,7 @@ import { SioService } from '../../../service/sio/sio.service';
 })
 export class SidebarComponent implements OnInit {
   // constructor(public api: ApiService) {
-  constructor(public api: ApiService, public sio: SioService) {
+  constructor(public api: ApiService, public sio: SioService, private not: NotificationService) {
 
   }
   ngOnInit(): void {
@@ -24,6 +25,15 @@ export class SidebarComponent implements OnInit {
         }
         return un_utilisateur
       })
+    });
+
+    // afficher une notification apres ajout ou modification de commande
+    this.sio.on_change("after_add_commande", "after_edit_commande", (data: any) => {
+      this.not.showNotification("Vente", "Du nouveau dans les ventes")
+    });
+    // afficher une notification apres ajout ou modification de livraison
+    this.sio.on_change("after_add_livraison", "after_edit_livraison", (data: any) => {
+      this.not.showNotification("Livraison", "Du nouveau dans les livraisons")
     });
   }
 
