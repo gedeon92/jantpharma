@@ -3,7 +3,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { ConfirmInvitationComponent } from './confirm-invitation/confirm-invitation.component';
 import { DeconnexionComponent } from './deconnexion/deconnexion.component';
 import { LoginComponent } from './login/login.component';
-import { StartComponent } from './start/start.component';
 import { AccueilComponent } from './accueil/accueil.component';
 
 const routes: Routes = [
