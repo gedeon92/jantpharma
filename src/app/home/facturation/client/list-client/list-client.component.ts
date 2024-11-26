@@ -62,6 +62,7 @@ export class ListClientComponent {
 
     }
   }
+  
   after_edit(params: any) {
     this.CT_MOI = true;
     this.closseEditClientModal.nativeElement.click();
