@@ -4,6 +4,12 @@
 }
 
 .card {
-    background: #fffc;
+    background: rgba(255, 255, 255, 0.116);
+    backdrop-filter: blur(5px);
     border: 2px white solid !important;
+}
+
+.form-img{
+  height: 100px;
+  width: 100px;
 }
