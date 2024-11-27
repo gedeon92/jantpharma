@@ -5,22 +5,38 @@
             <i class="bx bx-chevron-left bx-sm align-middle"></i>
         </a>
     </div>
-
     <div class="menu-inner-shadow"></div>
 
     <ul class="menu-inner py-1">
+        <li class="menu-header small text-uppercase">
+        </li>
         <ng-container *ngFor="let un_menu of api.menu">
-            <li class="menu-header small text-uppercase">
-                <span class="menu-header-text">{{un_menu.menu_header}}</span>
-            </li>
             <!-- Dashboard -->
-            <li *ngFor="let un_item of un_menu.items" class="menu-item" [routerLinkActive]="'active'"
-                [routerLinkActiveOptions]="{exact:true}">
-                <a [routerLink]="[un_item.path]" class="menu-link">
-                    <i class="menu-icon tf-icons bx" [class]="un_item.icone"></i>
-                    <div data-i18n="Analytics">{{un_item.text}}</div>
-                </a>
-            </li>
+            <ng-container *ngFor="let un_item of un_menu.items">
+                <li *ngIf="un_item.items.length == 0" class="menu-item" [routerLinkActive]="'active'"
+                    [routerLinkActiveOptions]="{exact:true}">
+                    <a [routerLink]="[un_item.path]" class="menu-link">
+                        <i class="menu-icon tf-icons bx" [class]="un_item.icone"></i>
+                        <div data-i18n="Analytics">{{un_item.text}}</div>
+                    </a>
+                </li>
+                <li *ngIf="un_item.items.length > 0" class="menu-item" [class.menu-toggle]="un_item.items.length > 0">
+                    <a href="javascript:void(0);" class="menu-link menu-toggle">
+                        <i class="menu-icon tf-icons bx" [class]="un_item.icone"></i>
+                        <div class="text-truncate" data-i18n="Dashboards">{{un_item.text}}</div>
+                    </a>
+
+                    <ul *ngIf="un_item.items && un_item.items.length > 0" class="menu-sub">
+                        <li *ngFor="let sous_item of un_item.items" class="menu-item">
+                            <a [routerLink]="[sous_item.path]" class="menu-link" [routerLinkActive]="'active'"
+                                [routerLinkActiveOptions]="{ exact: true }">
+                                <i class="menu-icon tf-icons bx" [class]="sous_item.icone"></i>
+                                <div data-i18n="Analytics">{{ sous_item.text }}</div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ng-container>
         </ng-container>
     </ul>
     <!-- utilisateurs en ligne -->

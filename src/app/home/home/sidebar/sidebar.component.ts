@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ApiService } from '../../../service/api/api.service';
 import { SioService } from '../../../service/sio/sio.service';
 import { NotificationService } from '../../../service/notification/notification.service';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-sidebar',
@@ -10,7 +11,7 @@ import { NotificationService } from '../../../service/notification/notification.
 })
 export class SidebarComponent implements OnInit {
   // constructor(public api: ApiService) {
-  constructor(public api: ApiService, public sio: SioService, private not: NotificationService) {
+  constructor(public api: ApiService, public sio: SioService, private not: NotificationService ,private router: Router, private route: ActivatedRoute) {
 
   }
   ngOnInit(): void {
@@ -36,5 +37,4 @@ export class SidebarComponent implements OnInit {
       this.not.showNotification("Livraison", "Du nouveau dans les livraisons")
     });
   }
-
 }

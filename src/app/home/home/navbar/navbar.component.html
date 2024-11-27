@@ -1,8 +1,8 @@
-<nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme"
+<nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme fixed-top"
     id="layout-navbar">
     <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
         <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
-            <i class="bx bx-menu bx-sm"></i>
+            <i class="bi bi-list"></i>
         </a>
     </div>
 
@@ -28,10 +28,10 @@
             </li>
             <li class="nav-item clique">
                 <a class="dropdown-item clique" (click)="checkForUpdates()">
-                  <i class="bx bx-download me-2"></i>
-                  <span class="align-middle">{{loading_update?"En cours ...":api.version.id}}</span>
+                    <i class="bx bx-download me-2"></i>
+                    <span class="align-middle">{{loading_update?"En cours ...":api.version.id}}</span>
                 </a>
-              </li>
+            </li>
             <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                     <div class="avatar avatar-online">
@@ -74,10 +74,10 @@
                     <li *ngIf="!granted">
                         <!-- <a class="dropdown-item" (click)="not.showNotification('titre','contenu')"> -->
                         <a class="dropdown-item" (click)="not.requestPermission()">
-                          <i class="bx bx-bell me-2"></i>
-                          <span class="align-middle">Activer la notification</span>
+                            <i class="bx bx-bell me-2"></i>
+                            <span class="align-middle">Activer la notification</span>
                         </a>
-                      </li>
+                    </li>
                     <li>
                         <a class="dropdown-item clique" (click)="checkForUpdates()">
                             <i class="bi bi-download me-2"></i>
@@ -93,7 +93,7 @@
                             <span class="align-middle">Déconnexion</span>
                         </a>
                     </li>
-                    
+
                 </ul>
             </li>
             <!--/ User -->

@@ -41,61 +41,55 @@ export class ApiService {
       menu_header: "Commerciale",
       items: [
         {
-          text: "Produits",
-          path: "/home/facturation/produit",
-          icone: "bi bi-box-seam",
+          text: "Facturation",
+          icone: "bi bi-cash",
           privileges: [1, 5, 6],
-          items: []
+          items: [
+            {
+              text: "Produits",
+              path: "/home/facturation/produit",
+              icone: "bi bi-box-seam",
+              privileges: [1, 5, 6]
+            },
+            {
+              text: "Clients",
+              path: "/home/facturation/client",
+              icone: "bi bi-people",
+              privileges: [1, 5, 6]
+            },
+            {
+              text: "Achats",
+              path: "/home/facturation/approvisionnement",
+              icone: "bi bi-box-arrow-in-down",
+              privileges: [1, 5]
+            },
+            {
+              text: "Vente",
+              path: "/home/facturation/vente",
+              icone: "bi bi-cart",
+              privileges: [1, 5, 6, 7]
+            }
+          ]
         },
         {
-          text: "Clients",
-          path: "/home/facturation/client",
-          icone: "bi bi-people",
+          text: "Inventaire & Stock",
+          icone: "bi bi-archive",
           privileges: [1, 5, 6],
-          items: []
-        },
-        // {
-        //   text: "Comptes",
-        //   path: "/home/facturation/compte",
-        //   icone: "bi bi-person-circle",
-        //   privileges: [1, 5, 6],
-        //   items: []
-        // },
-        {
-          text: "Achats",
-          path: "/home/facturation/approvisionnement",
-          icone: "bi bi-box-arrow-in-down",
-          privileges: [1, 5],
-          items: []
-        },
-        {
-          text: "Inventaire",
-          path: "/home/facturation/controle",
-          icone: "bi bi-lock",
-          privileges: [1],
-          items: []
-        },
-        // {
-        //   text: "Transfert",
-        //   path: "/home/facturation/transfert",
-        //   icone: "bi bi-graph-up-arrow",
-        //   privileges: [1, 5],
-        //   items: []
-        // },
-        {
-          text: "Stock",
-          path: "/home/facturation/stock",
-          icone: "bi bi-shop",
-          privileges: [1, 5, 6],
-          items: []
-        },
-        {
-          text: "Vente",
-          path: "/home/facturation/vente",
-          icone: "bi bi-cart",
-          privileges: [1, 5, 6, 7],
-          items: []
-        },
+          items: [
+            {
+              text: "Inventaire",
+              path: "/home/facturation/controle",
+              icone: "bi bi-lock",
+              privileges: [1]
+            },
+            {
+              text: "Stock",
+              path: "/home/facturation/stock",
+              icone: "bi bi-shop",
+              privileges: [1, 5, 6]
+            }
+          ]
+        }
       ]
     },
     {
@@ -106,39 +100,37 @@ export class ApiService {
           path: "/home/entreprise",
           icone: "bi bi-bank",
           privileges: [1],
-          items: []
+          items : []
         },
         {
-          text: "Utilisateurs",
-          path: "/home/utilisateur",
-          icone: "bi bi-person",
-          privileges: [1],
-          items: []
-        },
-        {
-          text: "Mon profil",
-          path: "/home/profil",
-          icone: "bi bi-person-circle",
-          privileges: [],
-          items: []
-        },
-        // {
-        //   text: "Abonnement",
-        //   path: "/home/abonnement",
-        //   icone: "bi bi-heart",
-        //   privileges: [],
-        //   items: []
-        // },
-        // {
-        //   text: "Service client JantPharma",
-        //   path: "/home/service_client",
-        //   icone: "bi bi-diagram-3",
-        //   privileges: [],
-        //   items: []
-        // },
+          text: "Gestion des utilisateurs",
+          privileges: [1, 5, 6],
+          icone: "bi bi-person-gear",
+          items: [
+            {
+              text: "Entreprises",
+              path: "/home/entreprise",
+              icone: "bi bi-bank",
+              privileges: [1]
+            },
+            {
+              text: "Utilisateurs",
+              path: "/home/utilisateur",
+              icone: "bi bi-person",
+              privileges: [1]
+            },
+            {
+              text: "Mon profil",
+              path: "/home/profil",
+              icone: "bi bi-person-circle",
+              privileges: []
+            }
+          ]
+        }
       ]
-    },
+    }
   ];
+
 
   les_droits: any = {
     // Gestion de la parti commerciale
