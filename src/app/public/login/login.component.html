@@ -2,11 +2,12 @@
     <div class="authentication-wrapper authentication-basic container-p-y">
         <div class="authentication-inner vh-100 d-flex align-items-center justify-content-center">
             <!-- Register -->
-            <div class="card shadow-sm border-0">
+            <div class="card shadow-sm border-0" id="card">
                 <div class="card-body">
                     <!-- Logo -->
-                    <div class="d-flex justify-content-center mb-4 fs-1 text-primary">
-                        JantPharma
+                    <div class="text-center">
+                        <!-- JantPharma -->
+                         <img src="assets/logo_name.png" class="img-fluid form-img rounded-2" alt="">
                     </div>
                     <!-- /Logo -->
                     <hr class="my-4">
@@ -14,7 +15,7 @@
                         class="row">
                         <!-- Champs email avec une gestion de la validité -->
                         <div class="form-group col-12 mb-3">
-                            <label for="email" class="form-label">Email ou Téléphone</label>
+                            <label for="email" class="form-label text-white">Email ou Téléphone</label>
                             <input id="email" class="form-control" type="text" formControlName="email"
                                 placeholder="xxxx@xxxx.xxx"
                                 [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
@@ -24,7 +25,7 @@
                         </div>
                         <!-- Champs password avec une gestion de la validité -->
                         <div class="form-group col-12 mb-3">
-                            <label for="password" class="form-label">Mot de passe</label>
+                            <label for="password" class="form-label text-white">Mot de passe</label>
                             <div class="input-group">
                                 <input id="password" class="form-control" type="password" formControlName="password"
                                     placeholder="*********" [ngClass]="{ 'is-invalid': submitted && f.password.errors }"
@@ -40,7 +41,7 @@
                         <!-- Submit Button -->
                         <div class="text-center">
                             <button type="button" class="btn btn-primary w-100" [disabled]="loading_login"
-                                (click)="form_login.ngSubmit.emit()">{{loading_login ? "En cours ..." : 
+                                (click)="form_login.ngSubmit.emit()">{{loading_login ? "En cours ..." :
                                 "Me connecter"}}</button>
                         </div>
                     </form>
