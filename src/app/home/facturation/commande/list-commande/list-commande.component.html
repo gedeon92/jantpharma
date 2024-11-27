@@ -25,7 +25,7 @@
   </div>
   <div class="d-flex justify-content-between w-75">
     @if (date_period_choice!=4) {
-    <div class="form-group col-sm-6">
+    <div class="form-group col-sm-6 me-2">
       <select name="id_etat" class="form-select" [(ngModel)]="date_period_choice"
         (change)="date_period_choice_change()">
         <option value="1">Aujourd'hui</option>
@@ -47,7 +47,7 @@
       </div>
     </div>
     }
-    <div class="form-group col-sm-3" *ngIf="filter.section==1">
+    <div class="form-group col-sm-3 me-2" *ngIf="filter.section==1">
       <select name="id_etat" class="form-select" [(ngModel)]="filter.id_etat" (change)="filter_change()">
         <option value="">Tous les états</option>
         <option value="1">Dette</option>
