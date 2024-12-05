@@ -6,14 +6,14 @@
   <form [formGroup]="reactiveForm_add_commande" (ngSubmit)="onSubmit_add_commande()" #form_add_commande="ngForm"
     class="row">
     <!-- champs id_client avec un control de validite : clé étrangère liée à la colonne id_client de la table client -->
-    <div class="form-group col-sm-7">
+    <div class="form-group col-sm-8">
       <label> Client </label>
       <ng-select (ngModelChange)="selected_client()" class="ngs"
         [ngClass]="{ 'is-invalid': submitted && f.id_client.errors }" class="" formControlName="id_client">
         <ng-option value="" disabled="true">Rechercher le client </ng-option>
         <ng-option value="0">Nouveau Client </ng-option>
         <ng-option [value]="one_client.id_client" *ngFor="let one_client of form_details.les_facturation_clients">
-          {{one_client.prenom +" - " +(one_client.telephone || "") +" - " +(one_client.adresse || "")}}
+          {{one_client.prenom +"  " +(one_client.nom || "") +" - " +(one_client.nom_assurance|| "")+" - " +(one_client.id_carte_assurance  || "")+" - " +(one_client.taux_couverture+'%' || "")}}
         </ng-option>
       </ng-select>
       <div *ngIf="submitted && f.id_client.errors" class="invalid-feedback">
@@ -23,7 +23,7 @@
     </div>
 
     <!-- date_heure field avec un control de validite -->
-    <div class="form-group col-sm-3">
+    <div class="form-group col-sm-4">
       <label>Date</label>
       <input class="form-control" type="date" formControlName="date_heure" placeholder="date_heure"
         [ngClass]="{ 'is-invalid': submitted && f.date_heure.errors }" />
