@@ -118,7 +118,7 @@ export class ListCommandeComponent implements OnChanges {
       // this.api.les_commandes.unshift(event.commande)
       this.CT_MOI = true;
       // this.sio.emit("message", { type: "after_add_commande", token: this.api.token.token_key })
-      this.closseAddCommandeModal.nativeElement.click();
+      // this.closseAddCommandeModal.nativeElement.click();
 
       this.sio.emit("message", { type: "after_add_commande", token: this.api.token.token_key })
       this.get_commande();
