@@ -249,7 +249,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   handleKeyboardEvent(event: KeyboardEvent) {
     const char = event.key;
     if (char === 'Enter') {
-      console.log('Code scanné complet :', this.scannedCode);
+      // console.log('Code scanné complet :', this.scannedCode);
       this.onBarcodeScanned(this.scannedCode);
       this.scannedCode = '';
     } else {
