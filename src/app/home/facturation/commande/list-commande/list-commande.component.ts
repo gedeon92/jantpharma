@@ -125,6 +125,7 @@ export class ListCommandeComponent implements OnChanges {
     } else {
 
     }
+
   }
   after_edit(event: any) {
     alert('zeee')
@@ -294,6 +295,7 @@ export class ListCommandeComponent implements OnChanges {
       } else {
         this.section_change(this.filter.section || 1)
       }
+      this.get_commande();
     })
   }
   openModal_edit_commande(commande_to_edit: any) {

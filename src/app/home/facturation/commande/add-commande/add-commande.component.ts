@@ -161,7 +161,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         this.onReset_add_commande()
         this.api.Swal_success("Opération éffectuée avec succés")
-        this.activeModal.close(reponse)
+        // this.activeModal.close(reponse)
       } else {
         console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
         this.api.Swal_error("L'opération a echoué")
