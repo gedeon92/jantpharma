@@ -98,25 +98,25 @@ export class ApiService {
         },
       ]
     },
-    {
-      menu_header: "Comptabilité",
-      items: [
-        // {
-        //   text: "Tableau de bord",
-        //   path: "/home/comptabilite/dashboard",
-        //   icone: "bi bi-speedometer2",
-        //   privileges: [],
-        //   items: []
-        // },
-        {
-          text: "Chèque",
-          path: "/home/comptabilite/cheque",
-          icone: "bi bi-wallet2",
-          privileges: [1],
-          items: []
-        },
-      ]
-    },
+    // {
+    //   menu_header: "Comptabilité",
+    //   items: [
+    //     // {
+    //     //   text: "Tableau de bord",
+    //     //   path: "/home/comptabilite/dashboard",
+    //     //   icone: "bi bi-speedometer2",
+    //     //   privileges: [],
+    //     //   items: []
+    //     // },
+    //     {
+    //       text: "Chèque",
+    //       path: "/home/comptabilite/cheque",
+    //       icone: "bi bi-wallet2",
+    //       privileges: [1],
+    //       items: []
+    //     },
+    //   ]
+    // },
     {
       menu_header: "Caisse",
       items: [
