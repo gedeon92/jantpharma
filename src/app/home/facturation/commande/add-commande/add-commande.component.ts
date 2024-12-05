@@ -76,7 +76,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
         }, 0)
       }
       if (this.f.id_client.value) {
-        let taux_couverture=this.form_details.les_facturation_clients.filter((one:any)=>one.id_client==this.f.id_client.value)[0].taux_couverture
+        let taux_couverture=this.form_details.les_facturation_clients.filter((one:any)=>one.id_client==this.f.id_client.value)[0]?.taux_couverture
         this.stats.montant_total-=Math.floor(this.stats.montant_total*(taux_couverture/100))
       }
       // remplire l'accompte par defaut
@@ -205,7 +205,12 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   }
   after_add(event: any) {
     if (event.status) {
-      this.get_details_add_commande_form(event.client.id_facturation_client)
+      event.client.id_client=event.client.id_facturation_client;
+      this.form_details.les_facturation_clients.push(event.client)
+      this.reactiveForm_add_commande.patchValue({
+        id_client: event.client.id_client
+      })
+      // this.get_details_add_commande_form(event.client.id_facturation_client)
     } else {
 
     }
