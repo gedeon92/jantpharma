@@ -60,7 +60,8 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       id_etat_commande: [4, Validators.required],
       tva: [""],
       date_heure: [moment(this.select_date).format("YYYY-MM-DD"), Validators.required],
-      les_details: this.formBuilder.array([this.createForm()]),
+      les_details: this.formBuilder.array([]),
+      // les_details: this.formBuilder.array([this.createForm()]),
     });
     this.reactiveForm_add_commande.valueChanges.subscribe((data: any) => {
       console.log("data = ", data)
@@ -292,6 +293,13 @@ export class AddCommandeComponent implements OnInit, OnChanges {
         quantite: currentQuantite+1
       });
     } else {
+      // if (this.f.les_details.value.length==1) {
+      //   const detailFormGroup = (this.reactiveForm_add_commande.get('les_details') as FormArray).at(0) as FormGroup;
+      //   // detailFormGroup.patchValue({ prix_ui: one_detail_control.prix_defaut, id_approvisionnement: one_detail_control.id_approvisionnement, id_detail_approvisionnement: one_detail_control.id_detail_approvisionnement });
+      //   detailFormGroup.patchValue({ prix_ui: 2345, id_approvisionnement: 160, id_detail_approvisionnement: 1451 });
+      // }else{
+      //   (this.f.les_details as FormArray).push(one_detail_control);
+      // }
       (this.f.les_details as FormArray).push(one_detail_control);
     }
   }
