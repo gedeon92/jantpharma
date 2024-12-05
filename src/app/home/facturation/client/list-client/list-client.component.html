@@ -14,14 +14,14 @@
 </div>
 <!-- list -->
 <div class="table-responsive">
-  <table class="table table-striped text-nowrap">
+  <table class="table table-striped text-nowrap table-bordered">
     <thead>
       <tr>
-        <th class="fw-bold" scope="col">Indetifiant</th>
-        <th class="fw-bold" scope="col">Nom complet</th>
-        <th class="fw-bold" scope="col">Téléphone</th>
-        <th class="fw-bold" scope="col">Adresse</th>
-        <th class="fw-bold text-center" scope="col">actions</th>
+        <th class="fw-bold text-center" scope="col">Indetifiant</th>
+        <th class="fw-bold text-center" scope="col">Nom complet</th>
+        <th class="fw-bold text-center" scope="col">Assureur</th>
+        <th class="fw-bold text-center" scope="col">Taux de couverture</th>
+        <!-- <th class="fw-bold text-center" scope="col">actions</th> -->
       </tr>
     </thead>
     <tbody>
@@ -42,13 +42,13 @@
         </td>
         <td>
           <button (click)="clique_client(one_client)" class="btn btn-outline-primary">
-            {{ one_client.prenom }}
+            {{ one_client.prenom +' '+one_client.nom}}
           </button>
         </td>
-        <td>{{ one_client.telephone || "-" }}</td>
-        <td>{{ one_client.adresse || "-" }}</td>
-        <td class="text-center">
-        </td>
+        <td>{{ one_client.nom_assurance  || "-" }}</td>
+        <td>{{ one_client.taux_couverture +'%'  || "-" }}</td>
+        <!-- <td class="text-center">
+        </td> -->
       </tr>
     </tbody>
   </table>
