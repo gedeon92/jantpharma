@@ -9,7 +9,7 @@
     </div>
   </div>
   <!-- champs nom avec une gestion de la validité -->
-  <div class="form-group col-sm-6 mt-2">
+  <div class="form-group col-sm-6">
     <label>Nom<span class="text-danger">*</span></label>
     <input class="form-control" type="text" formControlName="nom" placeholder="ex : diop"
       [ngClass]="{ 'is-invalid': submitted && f.nom.errors }" />
@@ -20,28 +20,28 @@
   <!-- champs Date naissance avec une gestion de la validité -->
   <div class="form-group col-sm-6 mt-2">
     <label>Date de naissance<span class="text-danger">*</span></label>
-    <input class="form-control" type="date" formControlName="date_naissane" placeholder="ex : "
-      [ngClass]="{ 'is-invalid': submitted && f.date_naissane.errors }" />
-    <div *ngIf="submitted && f.date_naissane.errors" class="invalid-feedback">
-      <div *ngIf="f.date_naissane.errors.required">Date de naissance est obligatoire</div>
+    <input class="form-control" type="date" formControlName="date_naissance" placeholder="ex : "
+      [ngClass]="{ 'is-invalid': submitted && f.date_naissance.errors }" />
+    <div *ngIf="submitted && f.date_naissance.errors" class="invalid-feedback">
+      <div *ngIf="f.date_naissance.errors.required">Date de naissance est obligatoire</div>
     </div>
   </div>
   <!-- champs Nom assureur(ou mutuel) avec une gestion de la validité -->
   <div class="form-group col-sm-6 mt-2">
     <label>Nom assureur(ou mutuel)<span class="text-danger">*</span></label>
-    <input class="form-control" type="text" formControlName="assureur" placeholder="ex : "
-      [ngClass]="{ 'is-invalid': submitted && f.assureur.errors }" />
-    <div *ngIf="submitted && f.assureur.errors" class="invalid-feedback">
-      <div *ngIf="f.assureur.errors.required">Nom assureur(ou mutuel) est obligatoire</div>
+    <input class="form-control" type="text" formControlName="nom_assurance" placeholder="ex : "
+      [ngClass]="{ 'is-invalid': submitted && f.nom_assurance.errors }" />
+    <div *ngIf="submitted && f.nom_assurance.errors" class="invalid-feedback">
+      <div *ngIf="f.nom_assurance.errors.required">Nom assureur(ou mutuel) est obligatoire</div>
     </div>
   </div>
   <!-- champs Id carte avec une gestion de la validité -->
   <div class="form-group col-sm-6 mt-2">
     <label>L'identifiant de la carte assurance<span class="text-danger">*</span></label>
-    <input class="form-control" type="text" formControlName="id_carte_assureur" placeholder="ex : "
-      [ngClass]="{ 'is-invalid': submitted && f.id_carte_assureur.errors }" />
-    <div *ngIf="submitted && f.id_carte_assureur.errors" class="invalid-feedback">
-      <div *ngIf="f.id_carte_assureur.errors.required">L'identifiant de la carte assureur est obligatoire</div>
+    <input class="form-control" type="text" formControlName="id_carte_assurance" placeholder="ex : "
+      [ngClass]="{ 'is-invalid': submitted && f.id_carte_assurance.errors }" />
+    <div *ngIf="submitted && f.id_carte_assurance.errors" class="invalid-feedback">
+      <div *ngIf="f.id_carte_assurance.errors.required">L'identifiant de la carte assureur est obligatoire</div>
     </div>
   </div>
   <!-- champs Id carte avec une gestion de la validité -->

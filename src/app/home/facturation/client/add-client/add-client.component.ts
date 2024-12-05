@@ -29,8 +29,13 @@ export class AddClientComponent {
   init_form() {
     this.reactiveForm_add_client = this.formBuilder.group({
       prenom: ["", Validators.required],
-      telephone: [""],
-      adresse: [""],
+      nom: ["", Validators.required],
+      date_naissance: ["", Validators.required],
+      nom_assurance: ["", Validators.required],
+      id_carte_assurance: ["", Validators.required],
+      taux_couverture: ["", Validators.required],
+      // telephone: [""],
+      // adresse: [""],
     });
   }
 
