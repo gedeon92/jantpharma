@@ -30,7 +30,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   }
   prix_achat = 0;
   un_client: any
-  constructor(private formBuilder: FormBuilder, public api: ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal,private sio:SioService) { }
+  constructor(private formBuilder: FormBuilder, public api: ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal, private sio: SioService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log("changes= ", changes)
@@ -76,8 +76,8 @@ export class AddCommandeComponent implements OnInit, OnChanges {
         }, 0)
       }
       if (this.f.id_client.value) {
-        let taux_couverture=this.form_details.les_facturation_clients.filter((one:any)=>one.id_client==this.f.id_client.value)[0]?.taux_couverture
-        this.stats.montant_total-=Math.floor(this.stats.montant_total*(taux_couverture/100))
+        let taux_couverture = this.form_details.les_facturation_clients.filter((one: any) => one.id_client == this.f.id_client.value)[0]?.taux_couverture
+        this.stats.montant_total -= Math.floor(this.stats.montant_total * (taux_couverture / 100))
       }
       // remplire l'accompte par defaut
       this.stats.accompte = this.stats.montant_total
@@ -205,7 +205,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   }
   after_add(event: any) {
     if (event.status) {
-      event.client.id_client=event.client.id_facturation_client;
+      event.client.id_client = event.client.id_facturation_client;
       this.form_details.les_facturation_clients.push(event.client)
       this.reactiveForm_add_commande.patchValue({
         id_client: event.client.id_client
@@ -242,4 +242,53 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.un_client = this.form_details.les_facturation_clients.find((un: any) => un.id_client == this.reactiveForm_add_commande.value.id_client)
     console.log("one", this.un_client)
   }
+
+  // code bar
+
+  // @HostListener('document:keypress', ['$event'])
+  // handleKeyboardEvent(event: KeyboardEvent) {
+  //   const char = event.key;
+  //   if (char === 'Enter') {
+  //     console.log('Code scanné complet :', this.scannedCode);
+  //     this.onBarcodeScanned(this.scannedCode);
+  //     this.scannedCode = '';
+  //   } else {
+  // Ajoutez chaque caractère au code en cours de construction
+  //     this.scannedCode += char;
+  //   }
+  // }
+
+  onBarcodeScanned(code: string) {
+    console.log('Code reçu :', code);
+    // return this.formBuilder.group({
+    //   id_matiere_premiere: [code, Validators.required],
+    //   id_entrepot: ["", Validators.required],
+    //   quantite: [1, Validators.required],
+    //   prix_ui: ["", Validators.pattern(/^\d+$/)],
+    // });
+    let one = this.form_details.les_facturation_produit_fini.find((one: any) => one.id_matiere_premiere == +code)
+    if (one) {
+      // this.on_change2(this.createFormScanner(code));
+    } else {
+      this.api.Swal_error("Cet article n'existe pas")
+    }
+    // (this.f.les_details as FormArray).push(this.createFormScanner(code));
+
+    // Ajouter un nouveau formulaire de matière première au tableau
+    // Traitez le code scanné ici
+  }
+
+  // on_change2(one_detail_control: any) {
+  //   console.log("one_detail_control change2", one_detail_control);
+  //   if (one_detail_control.value.id_matiere_premiere) {
+  //     let dernier_prix = this.form_details.les_facturation_produit_fini.find((one: any) => one.id_matiere_premiere == one_detail_control.value.id_matiere_premiere);
+  //     console.log("dernier_prix change2", dernier_prix);
+  //     if (dernier_prix) {
+  //       one_detail_control.patchValue({ prix_ui: dernier_prix.prix || dernier_prix.prix_defaut });
+  //     }
+  //     console.log("one_detail_control change2", one_detail_control);
+  //   }
+  //   this.get_matiere_premiere_entrepots(one_detail_control);
+  //   (this.f.les_details as FormArray).push(one_detail_control);
+  // }
 }

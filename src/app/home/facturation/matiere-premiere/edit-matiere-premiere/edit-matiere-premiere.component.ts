@@ -1,5 +1,5 @@
 
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, Output } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { ApiService } from '../../../../service/api/api.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -24,6 +24,7 @@ export class EditMatierePremiereComponent {
       symbole: "f"
     }
   }
+  scannedCode="";
   constructor(private formBuilder: FormBuilder, public api: ApiService, public activeModal: NgbActiveModal) {
 
   }
@@ -35,13 +36,14 @@ export class EditMatierePremiereComponent {
   // mise à jour du formulaire
   update_form(matiere_premiere_to_edit: any) {
     this.reactiveForm_edit_matiere_premiere = this.formBuilder.group({
-      id_type_matiere_premiere: [matiere_premiere_to_edit.id_type_matiere_premiere||""],
-      id_entrepot: [matiere_premiere_to_edit.id_entrepot||""],
+      id_type_matiere_premiere: [matiere_premiere_to_edit.id_type_matiere_premiere || ""],
+      id_entrepot: [matiere_premiere_to_edit.id_entrepot || ""],
       libelle: [matiere_premiere_to_edit.libelle, Validators.required],
-      unite_de_mesure: [matiere_premiere_to_edit.unite_de_mesure||"Unité"],
+      unite_de_mesure: [matiere_premiere_to_edit.unite_de_mesure || "Unité"],
       prix_defaut: [matiere_premiere_to_edit.prix_defaut, Validators.required],
       prix_achat: [matiere_premiere_to_edit.prix_achat, Validators.required],
       code_cip: [matiere_premiere_to_edit.code_cip],
+      code_bar: [matiere_premiere_to_edit.code_bar],
       marque: [matiere_premiere_to_edit.marque],
     });
     this.reactiveForm_edit_matiere_premiere.valueChanges.subscribe((data: any) => {
@@ -101,7 +103,7 @@ export class EditMatierePremiereComponent {
       if (reponse.status) {
         this.form_details = reponse.data
 
-        if (this.f.id_devise.value == '1') {
+        if (this.f.id_devise?.value == '1') {
           this.stats.devise = {
             titre: "FCFA",
             symbole: "f"
@@ -135,5 +137,28 @@ export class EditMatierePremiereComponent {
         }
       })
     }
+  }
+
+
+  // code bar
+
+  @HostListener('document:keypress', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent) {
+    const char = event.key;
+    if (char === 'Enter') {
+      console.log('Code scanné complet :', this.scannedCode);
+      this.onBarcodeScanned(this.scannedCode);
+      this.scannedCode = '';
+    } else {
+      // Ajoutez chaque caractère au code en cours de construction
+      this.scannedCode += char;
+    }
+  }
+
+  onBarcodeScanned(code: string) {
+    console.log('Code reçu :', code);
+    this.reactiveForm_edit_matiere_premiere.patchValue({
+      code_bar:code
+    });
   }
 }
