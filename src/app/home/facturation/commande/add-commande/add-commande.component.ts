@@ -1,5 +1,5 @@
 
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormArray } from '@angular/forms';
 import moment from 'moment';
 import { ApiService } from '../../../../service/api/api.service';
@@ -30,6 +30,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   }
   prix_achat = 0;
   un_client: any
+  scannedCode = "";
   constructor(private formBuilder: FormBuilder, public api: ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal, private sio: SioService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -244,51 +245,54 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   }
 
   // code bar
-
-  // @HostListener('document:keypress', ['$event'])
-  // handleKeyboardEvent(event: KeyboardEvent) {
-  //   const char = event.key;
-  //   if (char === 'Enter') {
-  //     console.log('Code scanné complet :', this.scannedCode);
-  //     this.onBarcodeScanned(this.scannedCode);
-  //     this.scannedCode = '';
-  //   } else {
-  // Ajoutez chaque caractère au code en cours de construction
-  //     this.scannedCode += char;
-  //   }
-  // }
+  @HostListener('document:keypress', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent) {
+    const char = event.key;
+    if (char === 'Enter') {
+      console.log('Code scanné complet :', this.scannedCode);
+      this.onBarcodeScanned(this.scannedCode);
+      this.scannedCode = '';
+    } else {
+      this.scannedCode += char;
+    }
+  }
 
   onBarcodeScanned(code: string) {
     console.log('Code reçu :', code);
-    // return this.formBuilder.group({
-    //   id_matiere_premiere: [code, Validators.required],
-    //   id_entrepot: ["", Validators.required],
-    //   quantite: [1, Validators.required],
-    //   prix_ui: ["", Validators.pattern(/^\d+$/)],
-    // });
-    let one = this.form_details.les_facturation_produit_fini.find((one: any) => one.id_matiere_premiere == +code)
+    let one = this.form_details.les_facturation_produit_fini.find((one: any) => one.code_bar == code)
     if (one) {
-      // this.on_change2(this.createFormScanner(code));
+      this.on_change2(this.createFormScanner(code));
     } else {
       this.api.Swal_error("Cet article n'existe pas")
     }
-    // (this.f.les_details as FormArray).push(this.createFormScanner(code));
-
-    // Ajouter un nouveau formulaire de matière première au tableau
-    // Traitez le code scanné ici
   }
 
-  // on_change2(one_detail_control: any) {
-  //   console.log("one_detail_control change2", one_detail_control);
-  //   if (one_detail_control.value.id_matiere_premiere) {
-  //     let dernier_prix = this.form_details.les_facturation_produit_fini.find((one: any) => one.id_matiere_premiere == one_detail_control.value.id_matiere_premiere);
-  //     console.log("dernier_prix change2", dernier_prix);
-  //     if (dernier_prix) {
-  //       one_detail_control.patchValue({ prix_ui: dernier_prix.prix || dernier_prix.prix_defaut });
-  //     }
-  //     console.log("one_detail_control change2", one_detail_control);
-  //   }
-  //   this.get_matiere_premiere_entrepots(one_detail_control);
-  //   (this.f.les_details as FormArray).push(one_detail_control);
-  // }
+  createFormScanner(code: any): FormGroup {
+    return this.formBuilder.group({
+      code_bar: [code, Validators.required],
+      id_detail_approvisionnement: ["", Validators.required],
+      quantite: [1, Validators.required],
+      prix_ui: ["", Validators.pattern(/^\d+$/)],
+      id_approvisionnement: [""],
+    });
+  }
+
+  on_change2(one_detail_control: any) {
+    if (one_detail_control.value.code_bar) {
+      let dernier_prix = this.form_details.les_facturation_produit_fini.find((one: any) => one.code_bar == one_detail_control.value.code_bar);
+      if (dernier_prix) {
+        one_detail_control.patchValue({ prix_ui: dernier_prix.prix_defaut, id_approvisionnement: dernier_prix.id_approvisionnement, id_detail_approvisionnement: dernier_prix.id_detail_approvisionnement });
+      }
+    }
+    let is_added = this.f.les_details.value.findIndex((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement);
+    if (is_added !== -1) {
+      const detailFormGroup = (this.reactiveForm_add_commande.get('les_details') as FormArray).at(is_added) as FormGroup;
+      const currentQuantite = detailFormGroup.get('quantite')?.value || 0;
+      detailFormGroup.patchValue({
+        quantite: currentQuantite+1
+      });
+    } else {
+      (this.f.les_details as FormArray).push(one_detail_control);
+    }
+  }
 }
