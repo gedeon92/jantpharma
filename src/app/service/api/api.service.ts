@@ -234,8 +234,8 @@ export class ApiService {
 
   les_droits: any = {
     // Gestion de la parti commerciale
-    "produit.add": [1, 5],
-    "produit.edit": [1, 5],
+    "produit.add": [1, 5,6],
+    "produit.edit": [1, 5,6],
     "stock.add": [1, 5],
     "stock.edit": [1, 5],
     "vente.add": [1, 5, 6],
