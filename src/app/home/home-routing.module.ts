@@ -4,8 +4,7 @@ import { ListutilisateurComponent } from './parametrage/utilisateur/list-utilisa
 import { ProfilComponent } from './parametrage/utilisateur/profil/profil.component';
 import { ListPrivilegeComponent } from './parametrage/privilege/list-privilege/list-privilege.component';
 import { ListEntrepriseComponent } from './entreprise/list-entreprise/list-entreprise.component';
-import { routeGuardGuard } from '../guard/route/route-guard.guard';
-import { AuthGuard } from '../guard/auth/auth.guard';
+import { ListRappelComponent } from './parametrage/rappel/list-rappel/list-rappel.component';
 
 const routes: Routes = [
   { path: "", pathMatch: "full", redirectTo: "utilisateur" },
@@ -13,6 +12,7 @@ const routes: Routes = [
   { path: "profil", component: ProfilComponent },
   { path: "privilege", component: ListPrivilegeComponent },
   { path: "entreprise", component: ListEntrepriseComponent },
+  { path: "rappel", component: ListRappelComponent },
   {
       path: "pointage",
       children: [

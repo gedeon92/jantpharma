@@ -1,0 +1,93 @@
+<div class="modal-header" data-bs-theme="ligth">
+  <h1 class="modal-title fs-5">Ajouter rappel</h1>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+  <form [formGroup]="reactiveForm_add_rappel" (ngSubmit)="onSubmit_add_rappel()" #form_add_rappel="ngForm" class="row">
+    <!-- titre field avec un control de validite -->
+    <div class="form-group col-sm-6">
+      <label>Rappel</label>
+      <input class="form-control" type="text" formControlName="titre" placeholder="titre"
+        [ngClass]="{ 'is-invalid': submitted && f.titre.errors }" />
+      <div *ngIf="submitted && f.titre.errors" class="invalid-feedback">
+        <div *ngIf="f.titre.errors.required"> Ce champ est obligatoire </div>
+      </div>
+    </div>
+
+    <!-- description field avec un control de validite -->
+    <div class="form-group col-sm-12">
+      <label>Description</label>
+      <textarea class="form-control" formControlName="description" placeholder="description"
+        [ngClass]="{ 'is-invalid': submitted && f.description.errors }"></textarea>
+      <div *ngIf="submitted && f.description.errors" class="invalid-feedback">
+        <div *ngIf="f.description.errors.required"> La description est obligatoire </div>
+      </div>
+    </div>
+
+    <!-- date_rappel field avec un control de validite -->
+    <div class="form-group col-sm-6">
+      <label>Date de rappel</label>
+      <input class="form-control" type="datetime-local" formControlName="date_rappel" placeholder="date_rappel"
+        [ngClass]="{ 'is-invalid': submitted && f.date_rappel.errors }" />
+      <div *ngIf="submitted && f.date_rappel.errors" class="invalid-feedback">
+        <div *ngIf="f.date_rappel.errors.required"> La date de rappel est obligatoire </div>
+      </div>
+    </div>
+  </form>
+  @if (data.length>0) {
+  <hr>
+  <!-- entete -->
+  <div class="d-flex align-items-center justify-content-between">
+    <div class="fs-1">Rappels du jour - {{data.length}}</div>
+  </div>
+  <!-- list -->
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col">Rappel</th>
+          <th scope="col">Date</th>
+          <th scope="col">Type</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (one_rappel of data; track $index) {
+        <tr>
+          <td>
+            <div class="fs-4">{{one_rappel.titre}}</div>
+            @if (one_rappel.description) {
+            <p>{{one_rappel.description}}</p>
+            }
+          </td>
+          <td>{{one_rappel.date_rappel|date:"dd-MM-YYYY à HH:mm"}}</td>
+          <td>{{one_rappel.type_rappel}}</td>
+          <td>
+            <div class="dropdown">
+              <button type="button" class="btn p-0 dropdown-toggle hide-arrow"
+                data-bs-toggle="dropdown">actions</button>
+              <div class="dropdown-menu">
+                <a (click)="openModal_edit_rappel(one_rappel)" class="dropdown-item">
+                  <i class="bx bx-edit-alt me-1"></i>
+                  Modifier
+                </a>
+                <a class="dropdown-item" href="javascript:void(0);"><i class="bx bx-trash me-1"></i>Voir plus</a>
+                <a class="dropdown-item" href="javascript:void(0);"><i class="bx bx-trash me-1"></i>Supprimer</a>
+              </div>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-primary m-2"
+    [disabled]="loading_add_rappel || loading_get_details_add_rappel_form" (click)="form_add_rappel.ngSubmit.emit()">
+    {{ loading_add_rappel ? "En cours ..." : "Valider" }}
+  </button>
+  <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_rappel()">Vider</button>
+  <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+</div>

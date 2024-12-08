@@ -194,6 +194,13 @@ export class ApiService {
       menu_header: "Paramétrages",
       items: [
         {
+          text: "Rappel",
+          path: "/home/rappel",
+          icone: "bi bi-bell",
+          privileges: [],
+          items: []
+        },
+        {
           text: "Entreprises",
           path: "/home/entreprise",
           icone: "bi bi-bank",

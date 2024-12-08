@@ -1,0 +1,12 @@
+<!-- entete -->
+<div class="d-flex align-items-center justify-content-between">
+    <div class="fs-1">Les Rappels - {{les_rappels.length}}</div>
+    <div class="d-flex">
+        <button class="btn btn-primary" (click)="openModal_add_rappel()">Ajouter Rappel</button>
+    </div>
+</div>
+<full-calendar defaultView="month" [events]="events" [options]="calendarOptions">
+    <ng-template #eventContent let-arg>
+        <p class="title">{{ arg.event.title}}</p>
+    </ng-template>
+</full-calendar>
