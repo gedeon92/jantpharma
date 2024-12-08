@@ -39,7 +39,7 @@ export class AddRappelComponent {
   // acces facile au champs de votre formulaire
   get f(): any { return this.reactiveForm_add_rappel.controls; }
   // validation du formulaire
-  onSubmit_add_rappel() {
+  async onSubmit_add_rappel() {
     this.submitted = true;
     console.log(this.reactiveForm_add_rappel.value)
     // stop here if form is invalid
@@ -49,8 +49,10 @@ export class AddRappelComponent {
     var rappel = this.reactiveForm_add_rappel.value
     rappel.id_entreprise = this.api.current_entreprise.id_entreprise
     rappel.id_utilisateur = this.api.current_entreprise.id_utilisateur
-    rappel.token = this.api.get_token()
+    rappel.token = await this.api.get_token()
     rappel.type_rappel = "socketio"
+    rappel.roomid = "1"
+    rappel.hote = "pharma.jant.tech"
     // let rappel = { "id_reminder": 2, "execution_time": "2024-12-08 17:06:00", "description": "Test task" }
     console.log("rappel = ", rappel);
 

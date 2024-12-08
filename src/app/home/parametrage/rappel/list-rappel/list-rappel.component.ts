@@ -12,6 +12,7 @@ import interactionPlugin from '@fullcalendar/interaction';
 import { DetailRappelComponent } from '../detail-rappel/detail-rappel.component';
 import { FullCalendarModule } from '@fullcalendar/angular';
 import { CronService } from '../../../../service/cron/cron.service';
+import { NotificationService } from '../../../../service/notification/notification.service';
 
 @Component({
   selector: 'app-list-rappel',
@@ -62,7 +63,7 @@ export class ListRappelComponent {
 
   calendarApi: any;
   dayOf: any[] = [];
-  constructor(public cron: CronService, private modalService: NgbModal, public api: ApiService) { }
+  constructor(public cron: CronService, private modalService: NgbModal, public api: ApiService,private not:NotificationService) { }
   ngOnInit(): void {
     this.get_rappel()
   }
@@ -192,5 +193,8 @@ export class ListRappelComponent {
   // Fonction pour changer l'arrière-plan d'un jour spécifique
   colorizeDay(info: any) {
     // info.el.style.backgroundColor = 'yellow';
+  }
+  tester(){
+    this.not.showNotification("Rappel", "Rappel ...")
   }
 }
