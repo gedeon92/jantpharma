@@ -128,10 +128,11 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     if (this.reactiveForm_add_commande.invalid) {
       this.api.Swal_error("Formulaire incomplet")
       return console.log('not valid form');
-    } else if (this.stats.montant_total < this.stats.accompte.value) {
-      this.api.Swal_info("L'acompte est supérieur à la somme dûe");
-      return;
     }
+    // else if (this.stats.montant_total < this.stats.accompte.value) {
+    //   this.api.Swal_info("L'acompte est supérieur à la somme dûe");
+    //   return;
+    // }
     var commande = this.reactiveForm_add_commande.value;
     commande.accompte = this.stats.accompte
     commande.id_entreprise = this.api.current_entreprise.id_entreprise
