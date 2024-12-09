@@ -1,9 +1,9 @@
 <form [formGroup]="reactiveForm_add_client" (ngSubmit)="onSubmit_add_client()" #form_add_client="ngForm" class="row">
   <div class=" col-sm-12 mb-3">
     <div class="tabs-choises d-flex justify-content-between w-50 p-3 m-auto">
-      <button (click)="tabs_choice=1" [ngClass]="{'tabs-choises_button_active':tabs_choice==1}"
+      <button (click)="tabs_choice=1;updateValidators()" [ngClass]="{'tabs-choises_button_active':tabs_choice==1}"
         type="button">Carnet</button>
-      <button (click)="tabs_choice=2" [ngClass]="{'tabs-choises_button_active':tabs_choice==2}"
+      <button (click)="tabs_choice=2;updateValidators()" [ngClass]="{'tabs-choises_button_active':tabs_choice==2}"
         type="button">Assurance</button>
     </div>
   </div>
@@ -27,7 +27,7 @@
   </div>
   <!-- champs Date naissance avec une gestion de la validité -->
   <div class="form-group col-sm-6 mt-2">
-    <label>Date de naissance<span class="text-danger">*</span></label>
+    <label>Date de naissance</label>
     <input class="form-control" type="date" formControlName="date_naissance" placeholder="ex : "
       [ngClass]="{ 'is-invalid': submitted && f.date_naissance.errors }" />
     <div *ngIf="submitted && f.date_naissance.errors" class="invalid-feedback">

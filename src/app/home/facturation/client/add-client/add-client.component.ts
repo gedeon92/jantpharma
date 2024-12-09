@@ -26,16 +26,17 @@ export class AddClientComponent {
   ngOnInit(): void {
     this.get_details_add_client_form()
     this.init_form()
+    this.updateValidators();
   }
   init_form() {
     this.reactiveForm_add_client = this.formBuilder.group({
       prenom: ["", Validators.required],
       nom: ["", Validators.required],
-      date_naissance: ["", Validators.required],
-      id_carte_assurance: ["", Validators.required],
+      date_naissance: [""],
+      id_carte_assurance: [""],
       telephone: [""],
-      id_assurance: ["", Validators.required],
-      taux_couverture: ["", Validators.required],
+      id_assurance: [""],
+      taux_couverture: [""],
     });
   }
 
@@ -101,5 +102,24 @@ export class AddClientComponent {
 
   onSelectZone(zoneId: number) {
     this.listVilleByzone = this.form_details.les_facturation_villes.filter((ville: any) => ville.id_zone === zoneId);
+  }
+
+  //
+  updateValidators() {
+    const taux_couverture = this.reactiveForm_add_client.get('taux_couverture');
+    const id_carte_assurance = this.reactiveForm_add_client.get('id_carte_assurance');
+    const id_assurance = this.reactiveForm_add_client.get('id_assurance');
+    if (this.tabs_choice === 2) {
+      taux_couverture?.setValidators([Validators.required]);
+      id_carte_assurance?.setValidators([Validators.required]);
+      id_assurance?.setValidators([Validators.required]);
+    } else {
+      taux_couverture?.clearValidators();
+      id_carte_assurance?.clearValidators();
+      id_assurance?.clearValidators();
+    }
+    taux_couverture?.updateValueAndValidity(); // Nécessaire pour appliquer les changements
+    id_carte_assurance?.updateValueAndValidity(); // Nécessaire pour appliquer les changements
+    id_assurance?.updateValueAndValidity(); // Nécessaire pour appliquer les changements
   }
 }
