@@ -19,6 +19,7 @@
       <tr>
         <th class="fw-bold text-center" scope="col">Indetifiant</th>
         <th class="fw-bold text-center" scope="col">Nom complet</th>
+        <th class="fw-bold text-center" scope="col">Telephone</th>
         <th class="fw-bold text-center" scope="col">Type</th>
       </tr>
     </thead>
@@ -43,6 +44,7 @@
             {{ one_client.prenom +' '+one_client.nom}}
           </button>
         </td>
+        <td>{{ (one_client.telephone)}}</td>
         <td>{{ (one_client.libelle)?one_client.libelle+' ('+one_client.taux_couverture+'%)':'Carnet'}}</td>
       </tr>
     </tbody>

@@ -50,8 +50,8 @@
       </div>
       <div class="form-group col-sm-6">
         <label class="d-block">Montant <span class="text-danger">*</span> : </label>
-        <p-inputNumber formControlName="montant" placeholder="0"
-          [ngClass]="{ 'is-invalid': submitted && f.montant.errors }" class="" />
+        <input formControlName="montant" placeholder="0"
+          [ngClass]="{ 'is-invalid': submitted && f.montant.errors }" class="form-control" />
         <div *ngIf="submitted && f.montant.errors" class="invalid-feedback">
           <div *ngIf="f.montant.errors.required"> Montant est requis </div>
         </div>
