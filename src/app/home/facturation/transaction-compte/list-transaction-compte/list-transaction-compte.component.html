@@ -8,7 +8,7 @@
   <div class="text-center py-3">
     <!-- Adding border width and border class -->
     <div class="border border-2 border-dark text-white p-3 rounded">
-      <h2 class="fw-bold">{{ compte.solde | number }} F CFA </h2>
+      <h2 class="fw-bold"><span [ngClass]="{'text-danger':compte.solde<0,'text-success':compte.solde>0}"> {{ compte.solde | number:'1.0-0':'FR-fr' }}</span> F CFA </h2>
       <small class="text-dark">Mise à jour le {{ les_transaction_comptes[0]?.date_insertion | date:'dd MMM yyyy à HH:mm'
         }}</small>
     </div>

@@ -173,8 +173,14 @@ export class DetailClientComponent implements OnInit {
       scrollable: true,
       size: "xl"//'sm' | 'lg' | 'xl' | string
     }
+    let data:any={};
+    data.montant_total_commande=this.les_commandes.reduce((res:any,actu:any)=>{
+      return res+ actu.montant_total;
+    },0);
+    data.id_compte= one_facturation_client.id_compte
+    console.warn('hello pass',data)
     const modalRef = this.modalService.open(ListTransactionCompteComponent, { ...options, backdrop: 'static', })
-    modalRef.componentInstance.id_compte = one_facturation_client.id_compte
+    modalRef.componentInstance.data =data
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {

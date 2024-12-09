@@ -10,7 +10,7 @@ import moment from 'moment';
 })
 export class ListTransactionCompteComponent {
   @Input()
-  id_compte: any
+  data: any
   list: any[] = []
   loading_get_transaction_compte = false
   les_transaction_comptes: any[] = []
@@ -39,7 +39,7 @@ export class ListTransactionCompteComponent {
   }
   get_transaction_compte() {
     this.loading_get_transaction_compte = true;
-    this.api.taf_post("transaction_compte/get", { id_compte: this.id_compte }, (reponse: any) => {
+    this.api.taf_post("transaction_compte/get", { id_compte: this.data.id_compte }, (reponse: any) => {
       if (reponse.status) {
         this.les_transaction_comptes = reponse.data?.map((one: any) => {
           one.titre = ""
@@ -114,13 +114,13 @@ export class ListTransactionCompteComponent {
 
     // Ouvrir le nouveau modal
     const newModal = this.modalService.open(AddTransactionCompteComponent, options);
-    newModal.componentInstance.id_compte = this.id_compte;
+    newModal.componentInstance.id_compte = this.data.id_compte;
      // Fermer le modal actif s'il existe
      if (this.activeModal) {
       this.activeModal.close();
     }
     // const modalRef = this.modalService.open(AddTransactionCompteComponent, { ...options, backdrop: 'static' })
-    // modalRef.componentInstance.id_compte = this.id_compte;
+    // modalRef.componentInstance.id_compte = this.data.id_compte;
     // modalRef.result.then((result: any) => {
     //   console.log('Modal closed with:', result);
     //   if (result?.status) {
@@ -130,7 +130,7 @@ export class ListTransactionCompteComponent {
     //   }
     //   // this.activeModal.close();
     //   const modalRef = this.modalService.open(ListTransactionCompteComponent, { ...options, backdrop: 'static' })
-    //   modalRef.componentInstance.id_compte = this.id_compte;
+    //   modalRef.componentInstance.id_compte = this.data.id_compte;
     //   modalRef.result.then((result: any) => {
     //     console.log('Modal closed with:', result);
     //     if (result?.status) {
@@ -229,7 +229,8 @@ export class ListTransactionCompteComponent {
 
       return one;
     });
-    this.compte.solde = this.compte.total_depot - this.compte.total_payes - this.compte.total_retrait;
+    // this.compte.solde = this.compte.total_depot - this.compte.total_payes - this.compte.total_retrait;
+    this.compte.solde = this.compte.total_depot - this.data.montant_total_commande;
 
     console.log("filtered list = ", this.list);
     console.log("compte details = ", this.compte); // Pour vérifier le calcul final
