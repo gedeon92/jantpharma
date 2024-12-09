@@ -26,7 +26,6 @@
                     <th scope="col">PU</th>
                     <th scope="col">Qté</th>
                     <th scope="col">Montant Total</th>
-                    <!-- <th scope="col">Date</th> -->
                 </tr>
             </thead>
             <tbody>
@@ -45,48 +44,8 @@
                         <td>
                             {{(one_q.quantite*one_q.prix_ui)|number:'1.0-0':'FR-fr'}}
                         </td>
-                        <!-- <td>
-                            {{one_q.created_at|date:"dd-MM-YYYY HH:mm"}}
-                        </td> -->
                     </tr>
                 </ng-container>
             </tbody>
         </table>
     </div>
-    <!-- <h1>
-        Acomptes
-    </h1>
-
-    <div class="table-responsive table-pagination mt-3">
-        <table class="table text-center table-bordered "
-            style="border-style: solid; border-color: rgba(0, 0, 0, 0.144);">
-            <thead>
-                <tr>
-                    <th scope="col">Date</th>
-                    <th scope="col">Mode de paiement </th>
-                    <th scope="col">Net à payer </th>
-                    <th scope="col">Montant versé</th>
-                    <th scope="col">Reste à payer</th>
-                </tr>
-            </thead>
-            <tbody>
-                <ng-container *ngIf="selected_commande.les_details[0].les_details.length > 0">
-                    <tr
-                        *ngFor="let one_q of selected_commande.les_details[0].les_details; let i = index; let prem = first ; let last = last ">
-                        @if (one_q.v_accompte>0) {
-                        <td>
-                            {{ (one_q.date_accompte | date: "dd-MM-yyyy") + " " + one_q.heure_acompte }}
-                            <i (click)="openModal_edit_commande(one_q)" class="bx bx-edit ms-2"></i>
-                        </td>
-
-                        <td>{{one_q.mode_de_paiement||"Compte"}}</td>
-                        <td>{{one_q.dette_avant_acompte|number:'1.0-0':'FR-fr'}}</td>
-                        <td>{{(one_q.v_accompte||0)|number:'1.0-0':'FR-fr'}}</td>
-                        <td>{{(one_q.dette_apres_acompte||0)|number:'1.0-0':'FR-fr'}}</td>
-                        }
-                    </tr>
-                </ng-container>
-            </tbody>
-        </table>
-    </div>
-</div> -->
