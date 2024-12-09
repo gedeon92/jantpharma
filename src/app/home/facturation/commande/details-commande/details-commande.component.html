@@ -1,6 +1,6 @@
 <div class="modal-header" data-bs-theme="ligth">
     <h1 class="modal-title fs-5">Détails : <i class="bi bi-calendar3"></i>
-        {{selected_commande.date_heure|date:"dd-MM-YYYY"}}</h1>
+        {{selected_commande.date_heure|date:"dd-MM-YYYY" }} {{" - "+ (selected_commande.montant_total|number:'1.0-0':'FR-fr') +' f cfa'}}</h1>
     <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close({one_com : selected_commande})"></button>
 </div>
 <div class="modal-body">
@@ -9,10 +9,9 @@
 
             <!-- {{ selected_commande.id_client?(selected_commande.prenom +"  " +(selected_commande.nom || "") +" - " +(selected_commande.nom_assurance|| "")+" - " +(selected_commande.id_carte_assurance  || "")+" - " +(selected_commande.taux_couverture+'%' || "")):"Anonyme" }} - -->
             {{ selected_commande.id_client?(selected_commande.prenom_client +"  " +(selected_commande.nom_client || "")):"Anonyme" }} -
-            <span class="badge" [ngClass]="selected_commande.etat_paiement_couleur">
-                {{ (selected_commande.reste_a_payer|number:'1.0-0':'FR-fr') + " / " +
-                (selected_commande.montant_a_payer|number:'1.0-0':'FR-fr') }}
-            </span>
+            <!-- <span class="badge" [ngClass]="selected_commande.etat_paiement_couleur">
+                {{ selected_commande.montant_total }}
+            </span> -->
         </h3>
         <!-- <button class="btn btn-secondary text-nowrap ms-2" (click)="on_click_edit(selected_commande)">
             <i class='bx bx-edit fs-3 lh-0'></i>Modifier </button> -->
@@ -50,7 +49,7 @@
             </tbody>
         </table>
     </div>
-    <h1>
+    <!-- <h1>
         Acomptes
     </h1>
 
@@ -86,4 +85,4 @@
             </tbody>
         </table>
     </div>
-</div>
+</div> -->
