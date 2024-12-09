@@ -25,8 +25,8 @@ export class ListTransactionCompteComponent {
     solde: 0
   }
   filter: any = {
-    date_debut: "",
-    date_fin: "",
+    date_debut: this.api.format_current_date().jma3,
+    date_fin: this.api.format_current_date().jma3,
     section: "",
     date_period_choice: 1
 

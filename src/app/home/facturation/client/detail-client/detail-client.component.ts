@@ -35,8 +35,8 @@ export class DetailClientComponent implements OnInit {
   filter: any = {
     text: "",
     client: "",
-    date_debut: "",
-    date_fin: "",
+    date_debut: this.api.format_current_date().jma3,
+    date_fin: this.api.format_current_date().jma3,
     id_etat_commande: "2",
     section: 1,
     id_etat: ""
