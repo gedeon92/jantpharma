@@ -709,7 +709,9 @@ export class ApiService {
           // verifier si
           const newEntry = Object.assign({}, actu)
           let actu_existe_index = res.findIndex((one2: any) => one2.id_detail_commande == actu.id_detail_commande)// -1 s'il n'existe pas
+          one.montant_totale=0;
           if (actu_existe_index !== -1) {
+            one.montant_total+=(actu.quantite*actu.prix_ui)||0;
             res[actu_existe_index].les_details.push({
               id_accompte: one.id_accompte,
               v_accompte: actu.v_accompte,
@@ -720,6 +722,7 @@ export class ApiService {
               id_compte: actu.id_compte_accompte
             });
           } else {
+            one.montant_total=(actu.quantite*actu.prix_ui)||0;
             newEntry.les_details = [{
               id_accompte: one.id_accompte,
               v_accompte: actu.v_accompte,

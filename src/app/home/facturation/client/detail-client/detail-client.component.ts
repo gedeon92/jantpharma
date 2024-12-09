@@ -59,8 +59,8 @@ export class DetailClientComponent implements OnInit {
     this.loading_get_client = true;
     this.api.taf_post("facturation_client/get_profil", this.filter, (reponse: any) => {
       if (reponse.status) {
-        console.warn('fff',reponse.data)
         this.les_commandes = this.api.transformer_commande(reponse.data)
+        console.warn('fff',this.les_commandes)
         this.selected_client = reponse.info_client[0]
         this.filter_change()
         console.log("Opération effectuée avec succés sur la table client. Réponse= ", reponse);
