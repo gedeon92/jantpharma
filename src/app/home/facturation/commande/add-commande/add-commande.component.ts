@@ -79,11 +79,18 @@ export class AddCommandeComponent implements OnInit, OnChanges {
         }, 0)
       }
       if (this.f.id_client.value) {
-        let taux_couverture = this.form_details.les_facturation_clients.filter((one: any) => one.id_client == this.f.id_client.value)[0]?.taux_couverture
-        this.stats.montant_total -= Math.floor(this.stats.montant_total * (taux_couverture / 100))
+        let client = this.form_details.les_facturation_clients.filter((one: any) => one.id_client == this.f.id_client.value)[0];
+        if (client.id_assurance) {
+          this.stats.montant_total -= Math.floor(this.stats.montant_total * (client.taux_couverture / 100)||0);
+          this.stats.accompte = this.stats.montant_total
+        }else{
+          this.stats.accompte = 0;
+        }
+      }else{
+        this.stats.accompte = this.stats.montant_total
       }
       // remplire l'accompte par defaut
-      this.stats.accompte = this.stats.montant_total
+      // this.stats.accompte = this.stats.montant_total
     })
   }
 
