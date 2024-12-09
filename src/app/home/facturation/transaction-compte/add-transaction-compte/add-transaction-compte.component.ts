@@ -26,7 +26,7 @@ export class AddTransactionCompteComponent {
   }
   init_form() {
     this.reactiveForm_add_transaction_compte = this.formBuilder.group({
-      type: [null, Validators.required],
+      type: ["depot", Validators.required],
       id_compte: [this.id_compte],
       montant: ["", Validators.required],
       id_mode_de_paiement: ["", Validators.required],

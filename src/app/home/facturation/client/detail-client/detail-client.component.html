@@ -6,12 +6,12 @@
             </div>
         </div>
         <div class="d-flex">
-            <ng-container *ngIf="!selected_client?.id_compte">
+            <!-- <ng-container *ngIf="!selected_client?.id_compte">
                 <button class="btn btn-outline-warning" dise
                     (click)="add_facturation_client_compte()">
                     Créer son compte
                 </button>
-            </ng-container>
+            </ng-container> -->
             <ng-container *ngIf="selected_client?.id_compte">
                 <button class="btn btn-outline-warning" dise
                     (click)="openModal_list_transaction_client(selected_client)">
