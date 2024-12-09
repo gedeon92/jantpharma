@@ -13,7 +13,7 @@
         <ng-option value="" disabled="true">Rechercher le client </ng-option>
         <ng-option value="0">Nouveau Client </ng-option>
         <ng-option [value]="one_client.id_client" *ngFor="let one_client of form_details.les_facturation_clients">
-          {{one_client.prenom +"  " +(one_client.nom || "") +" - " +(one_client.nom_assurance|| "")+" - " +(one_client.id_carte_assurance  || "")+" - " +(one_client.taux_couverture+'%' || "")}}
+          {{(one_client.libelle)? one_client.prenom +"  " +(one_client.nom || "") +" - " +(one_client.libelle|| "")+" - " +(one_client.id_carte_assurance  || "")+" - " +(one_client.taux_couverture+'%' || ""):one_client.prenom +"  " +(one_client.nom || "")}}
         </ng-option>
       </ng-select>
       <div *ngIf="submitted && f.id_client.errors" class="invalid-feedback">
