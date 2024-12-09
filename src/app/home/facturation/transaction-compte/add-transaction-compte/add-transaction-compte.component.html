@@ -37,7 +37,7 @@
       <div class="form-group col-sm-6">
         <label>Type de transaction <span class="text-red"> * </span> : </label>
         <ng-select formControlName="id_mode_de_paiement"
-          [ngClass]="{ 'is-invalid': submitted && f.id_mode_de_paiement.errors }">
+          [ngClass]="{ 'is-invalid': submitted && f.id_mode_de_paiement.errors }" [(ngModel)]="paiement">
           <ng-option value="" disabled> Choisir le mode </ng-option>
           <ng-option [value]="one.id_mode_de_paiement"
             *ngFor="let one of form_details.les_facturation_mode_de_paiement">

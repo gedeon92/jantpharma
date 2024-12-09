@@ -18,6 +18,7 @@ export class AddTransactionCompteComponent {
   form_details: any = {}
   loading_get_details_add_transaction_compte_form = false
   transactionType: string | null = null;
+  paiement=1;
   constructor(private formBuilder: FormBuilder, public api: ApiService, public activeModal: NgbActiveModal) { }
 
   ngOnInit(): void {
