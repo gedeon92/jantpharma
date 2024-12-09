@@ -4,17 +4,8 @@
     <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close({one_com : selected_commande})"></button>
 </div>
 <div class="modal-body">
-    <div class="d-flex align-items-center justify-content-between">
-        <h3 class="m-0 fs-4">
-
-            <!-- {{ selected_commande.id_client?(selected_commande.prenom +"  " +(selected_commande.nom || "") +" - " +(selected_commande.nom_assurance|| "")+" - " +(selected_commande.id_carte_assurance  || "")+" - " +(selected_commande.taux_couverture+'%' || "")):"Anonyme" }} - -->
-            {{ selected_commande.id_client?(selected_commande.prenom_client +"  " +(selected_commande.nom_client || "")):"Anonyme" }} -
-            <!-- <span class="badge" [ngClass]="selected_commande.etat_paiement_couleur">
-                {{ selected_commande.montant_total }}
-            </span> -->
-        </h3>
-        <!-- <button class="btn btn-secondary text-nowrap ms-2" (click)="on_click_edit(selected_commande)">
-            <i class='bx bx-edit fs-3 lh-0'></i>Modifier </button> -->
+    <div class="w-50 m-auto border-1 border-secondary rounded-2 shadow-sm p-4">
+        <h3 class="m-0 fs-4 text-uppercase text-center">{{ selected_commande.id_client?(selected_commande.prenom_client +"  " +(selected_commande.nom_client || "")):"Anonyme" }} </h3>
     </div>
 
     <div class="table-responsive table-pagination mt-3">
