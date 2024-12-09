@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ApiService } from '../../../../service/api/api.service';
 import { AddTransactionCompteComponent } from '../add-transaction-compte/add-transaction-compte.component';
-import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import moment from 'moment';
 @Component({
   selector: 'app-list-transaction-compte',
@@ -17,6 +17,7 @@ export class ListTransactionCompteComponent {
   selected_transaction_compte: any = undefined
   transaction_compte_to_edit: any = undefined
   loading_delete_transaction_compte = false
+  private modalStack: NgbModalRef[] = [];
   compte = {
     total_depot: 0,
     total_retrait: 0,
@@ -110,16 +111,38 @@ export class ListTransactionCompteComponent {
       scrollable: true,
       size: "lg"//'sm' | 'lg' | 'xl' | string
     }
-    const modalRef = this.modalService.open(AddTransactionCompteComponent, { ...options, backdrop: 'static' })
-    modalRef.componentInstance.id_compte = this.id_compte;
-    modalRef.result.then((result: any) => {
-      console.log('Modal closed with:', result);
-      if (result?.status) {
-        this.get_transaction_compte()
-      } else {
 
-      }
-    })
+    // Ouvrir le nouveau modal
+    const newModal = this.modalService.open(AddTransactionCompteComponent, options);
+    newModal.componentInstance.id_compte = this.id_compte;
+     // Fermer le modal actif s'il existe
+     if (this.activeModal) {
+      this.activeModal.close();
+    }
+    // const modalRef = this.modalService.open(AddTransactionCompteComponent, { ...options, backdrop: 'static' })
+    // modalRef.componentInstance.id_compte = this.id_compte;
+    // modalRef.result.then((result: any) => {
+    //   console.log('Modal closed with:', result);
+    //   if (result?.status) {
+    //     this.get_transaction_compte()
+    //   } else {
+
+    //   }
+    //   // this.activeModal.close();
+    //   const modalRef = this.modalService.open(ListTransactionCompteComponent, { ...options, backdrop: 'static' })
+    //   modalRef.componentInstance.id_compte = this.id_compte;
+    //   modalRef.result.then((result: any) => {
+    //     console.log('Modal closed with:', result);
+    //     if (result?.status) {
+    //       this.get_transaction_compte()
+    //     } else {
+
+    //     }
+    //     // alert('hello')
+
+    //   })
+
+    // })
   }
   section_change(type: string) {
     this.filter.section = type;
