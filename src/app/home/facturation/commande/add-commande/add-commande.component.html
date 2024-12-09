@@ -7,13 +7,29 @@
     class="row">
     <!-- champs id_client avec un control de validite : clé étrangère liée à la colonne id_client de la table client -->
     <div class="form-group col-sm-8">
-      <label> Client </label>
+      <div class="d-flex ">
+        <label> Client : </label>
+        <!-- <div class="d-flex align-items-center ms-4">
+          <input class="form-check-input" type="checkbox" [(ngModel)]="chekbox_value" value="anonyme" id="flexCheckChecked1"  checked>
+          <label class="ms-1" for="flexCheckChecked1">Anonyme</label>
+        </div>
+        <div class="d-flex align-items-center ms-4">
+          <input class="form-check-input" type="checkbox" [(ngModel)]="chekbox_value" value="carnet" id="flexCheckChecked2" >
+          <label class="ms-1" for="flexCheckChecked2">Carnet</label>
+        </div>
+        <div class="d-flex align-items-center ms-4">
+          <input class="form-check-input" type="checkbox" [(ngModel)]="chekbox_value" value="assurance" id="flexCheckChecked3" >
+          <label class="ms-1" for="flexCheckChecked3">Assurance</label>
+        </div> -->
+      </div>
       <ng-select (ngModelChange)="selected_client()" class="ngs"
         [ngClass]="{ 'is-invalid': submitted && f.id_client.errors }" class="" formControlName="id_client">
         <ng-option value="" disabled="true">Rechercher le client </ng-option>
         <ng-option value="0">Nouveau Client </ng-option>
         <ng-option [value]="one_client.id_client" *ngFor="let one_client of form_details.les_facturation_clients">
-          {{(one_client.libelle)? one_client.prenom +"  " +(one_client.nom || "") +" - " +(one_client.libelle|| "")+" - " +(one_client.id_carte_assurance  || "")+" - " +(one_client.taux_couverture+'%' || ""):one_client.prenom +"  " +(one_client.nom || "")}}
+          {{(one_client.libelle)? one_client.prenom +" " +(one_client.nom || "") +" - " +(one_client.libelle|| "")+" - "
+          +(one_client.id_carte_assurance || "")+" - " +(one_client.taux_couverture+'%' || ""):one_client.prenom +" "
+          +(one_client.nom || "")+' - Carnet'}}
         </ng-option>
       </ng-select>
       <div *ngIf="submitted && f.id_client.errors" class="invalid-feedback">
@@ -93,12 +109,15 @@
                 <td>
                   <ng-select
                     [ngClass]="{'is-invalid':submitted && one_detail_control.controls.id_detail_approvisionnementerrors}"
-                    style="width: 100%;" formControlName="id_detail_approvisionnement" (change)="on_change(one_detail_control)">
+                    style="width: 100%;" formControlName="id_detail_approvisionnement"
+                    (change)="on_change(one_detail_control)">
                     <ng-option value="" disabled="true">Rechercher un produit </ng-option>
                     <ng-option [value]="item.id_detail_approvisionnement"
                       *ngFor="let item of form_details.les_facturation_produit_fini"
                       [disabled]="api.is_already_selected(item.id_detail_approvisionnement, f?.les_details.value, 'id_detail_approvisionnement') == item.id_detail_approvisionnement">
-                      {{ (+item.total_achat - +item.total_vente)+' · ' +item.libelle + ' · ' +(item.prix_defaut|number:'1.0-0':'FR-fr') + ' f · exp'+ ((item.date_peremption|date:"dd MMM")||"----")+ ' · reçu le ' + ((item.date_arrivee|date:"dd MMM")||"") }}
+                      {{ (+item.total_achat - +item.total_vente)+' · ' +item.libelle + ' · '
+                      +(item.prix_defaut|number:'1.0-0':'FR-fr') + ' f · exp'+ ((item.date_peremption|date:"dd
+                      MMM")||"----")+ ' · reçu le ' + ((item.date_arrivee|date:"dd MMM")||"") }}
                     </ng-option>
                   </ng-select>
                   <div *ngIf="submitted && one_detail_control.controls.id_detail_approvisionnementerrors"
@@ -107,8 +126,10 @@
                       obligatoire</div>
                   </div>
                   <div class="text-center mt-1">
-                    <i *ngIf="last" class="bi bi-plus-square-dotted me-1 text-danger" style="cursor: pointer" (click)="onAddForm()"></i>
-                    <i *ngIf="!un" class="bi bi-trash text-danger" style="cursor: pointer" (click)="onRemoveForm(i)"></i>
+                    <i *ngIf="last" class="bi bi-plus-square-dotted me-1 text-danger" style="cursor: pointer"
+                      (click)="onAddForm()"></i>
+                    <i *ngIf="!un" class="bi bi-trash text-danger" style="cursor: pointer"
+                      (click)="onRemoveForm(i)"></i>
                   </div>
 
                 </td>

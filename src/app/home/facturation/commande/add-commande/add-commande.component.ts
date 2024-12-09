@@ -31,6 +31,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   prix_achat = 0;
   un_client: any
   scannedCode = "";
+  chekbox_value="anonyme";
   constructor(private formBuilder: FormBuilder, public api: ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal, private sio: SioService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
