@@ -105,6 +105,8 @@ export class ListTransactionCompteComponent {
         this.loading_delete_transaction_compte = false;
       })
   }
+
+
   openModal_add_transaction_compte() {
     let options: any = {
       centered: true,
@@ -119,31 +121,31 @@ export class ListTransactionCompteComponent {
      if (this.activeModal) {
       this.activeModal.close();
     }
-    // const modalRef = this.modalService.open(AddTransactionCompteComponent, { ...options, backdrop: 'static' })
-    // modalRef.componentInstance.id_compte = this.data.id_compte;
-    // modalRef.result.then((result: any) => {
-    //   console.log('Modal closed with:', result);
-    //   if (result?.status) {
-    //     this.get_transaction_compte()
-    //   } else {
+    newModal.result.then((result: any) => {
+      console.log('Modal closed with:', result);
+      if (result?.status) {
+        this.get_transaction_compte()
+      } else {
 
-    //   }
-    //   // this.activeModal.close();
-    //   const modalRef = this.modalService.open(ListTransactionCompteComponent, { ...options, backdrop: 'static' })
-    //   modalRef.componentInstance.id_compte = this.data.id_compte;
-    //   modalRef.result.then((result: any) => {
-    //     console.log('Modal closed with:', result);
-    //     if (result?.status) {
-    //       this.get_transaction_compte()
-    //     } else {
+      }
+      let options2: any = {
+        centered: true,
+        scrollable: true,
+        size: "xl"//'sm' | 'lg' | 'xl' | string
+      }
+      const modalRef = this.modalService.open(ListTransactionCompteComponent, { ...options2, backdrop: 'static' })
+      modalRef.componentInstance.data = this.data;
+      modalRef.result.then((result: any) => {
+        console.log('Modal closed with:', result);
+        if (result?.status) {
+          this.get_transaction_compte()
+        } else {
 
-    //     }
-    //     // alert('hello')
-
-    //   })
-
-    // })
+        }
+      })
+    })
   }
+
   section_change(type: string) {
     this.filter.section = type;
     this.list = this.les_transaction_comptes.filter((one: any) => {
