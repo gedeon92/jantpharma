@@ -25,7 +25,8 @@
                     <th scope="col">Désignation </th>
                     <th scope="col">PU</th>
                     <th scope="col">Qté</th>
-                    <th scope="col">Date</th>
+                    <th scope="col">Montant Total</th>
+                    <!-- <th scope="col">Date</th> -->
                 </tr>
             </thead>
             <tbody>
@@ -42,8 +43,11 @@
                             {{one_q.quantite}}
                         </td>
                         <td>
-                            {{one_q.created_at|date:"dd-MM-YYYY HH:mm"}}
+                            {{(one_q.quantite*one_q.prix_ui)|number:'1.0-0':'FR-fr'}}
                         </td>
+                        <!-- <td>
+                            {{one_q.created_at|date:"dd-MM-YYYY HH:mm"}}
+                        </td> -->
                     </tr>
                 </ng-container>
             </tbody>
