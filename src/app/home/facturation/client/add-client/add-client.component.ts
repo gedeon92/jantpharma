@@ -19,6 +19,7 @@ export class AddClientComponent {
   form_details: any = {}
   loading_get_details_add_client_form = false
   showHidePassword: any;
+  tabs_choice=1;
 
   constructor(private formBuilder: FormBuilder, public api: ApiService) { }
 
@@ -31,12 +32,10 @@ export class AddClientComponent {
       prenom: ["", Validators.required],
       nom: ["", Validators.required],
       date_naissance: ["", Validators.required],
-      // nom_assurance: ["", Validators.required],
       id_carte_assurance: ["", Validators.required],
+      telephone: [""],
       id_assurance: ["", Validators.required],
       taux_couverture: ["", Validators.required],
-      // telephone: [""],
-      // adresse: [""],
     });
   }
 
