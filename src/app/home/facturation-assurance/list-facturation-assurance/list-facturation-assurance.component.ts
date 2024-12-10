@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ApiService } from '../../../../service/api/api.service';
+import { ApiService } from '../../../service/api/api.service';
 @Component({
   selector: 'app-list-facturation-assurance',
   templateUrl: './list-facturation-assurance.component.html',
@@ -72,4 +72,20 @@ export class ListFacturationAssuranceComponent {
         this.loading_delete_facturation_assurance = false;
       })
   }
+
+  // openModal_add_commande(selected_client:any) {
+  //   let options: any = {
+  //     centered: true,
+  //     scrollable: true,
+  //     size: "xl"//'sm' | 'lg' | 'xl' | string
+  //   }
+  //   const modalRef = this.modalService.open(DetailClientComponent, { ...options, backdrop: 'static', })
+  //   modalRef.componentInstance.selected_client = selected_client;
+  //   modalRef.result.then((result: any) => {
+  //     console.log('Modal closed with:', result);
+  //     if (result?.status) {
+  //     } else {
+  //     }
+  //   })
+  // }
 }

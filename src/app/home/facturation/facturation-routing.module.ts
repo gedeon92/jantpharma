@@ -21,7 +21,7 @@ import { ListEntreeSortieComponent } from './ajustement-stock/list-entree-sortie
 import { DetailClientComponent } from './client/detail-client/detail-client.component';
 import { ListTransactionCompteComponent } from './transaction-compte/list-transaction-compte/list-transaction-compte.component';
 import { ListCompteComponent } from './transaction-compte/list-compte/list-compte.component';
-import { ListFacturationAssuranceComponent } from './facturation-assurance/list-facturation-assurance/list-facturation-assurance.component';
+import { ListFacturationAssuranceComponent } from '../facturation-assurance/list-facturation-assurance/list-facturation-assurance.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'client', pathMatch: 'full'},

@@ -1,7 +1,7 @@
 
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { ApiService } from '../../../../service/api/api.service';
+import { ApiService } from '../../../service/api/api.service';
 @Component({
   selector: 'app-add-facturation-assurance',
   templateUrl: './add-facturation-assurance.component.html',
