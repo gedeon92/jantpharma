@@ -1,6 +1,6 @@
 <!-- entete -->
 <div class="d-flex align-items-center justify-content-between">
-  <h3><i class="bi bi-arrow-left me-2 text-primary fs-3" style="cursor: pointer;" (click)="goBack()"></i> {{selected_assurance?.libelle}} </h3>
+  <h3><i class="bi bi-arrow-left me-2 text-primary fs-3" style="cursor: pointer;" (click)="goBack()"></i> {{selected_assurance?.libelle+' ('+(stats.somme_assurance_mensuelle |number:'1.0-1':'FR-fr' )+' f cfa)'}} </h3>
 
 </div>
 <!-- <div class="d-flex justify-content-between mb-2">
@@ -96,10 +96,14 @@
           </tr>
           <ng-container *ngFor="let one_commande of list | paginate: { itemsPerPage: 100, currentPage: p }">
               <tr>
-                  <td>
-                      {{ (one_commande.date_heure | date: "dd-MM-yyyy" )+" "+(one_commande.created_at | date:
-                      "HH:mm"
-                      )}}
+                  <td class="text-secondary">
+                    <span class="fs-5">
+                      {{one_commande.prenom_client+' '+one_commande.nom_client +' - '+one_commande.id_carte_assurance}}
+                    </span> <br>
+                    <span class="" style="font-size: 12px;">
+                      {{ (one_commande.date_heure | date: "dd-MM-yyyy" )+" "+(one_commande.created_at | date:"HH:mm")}}
+                    </span>
+
                   </td>
                   <td class="text-truncate">{{ "F°"+one_commande.id_commande.toString().padStart(4,'0') }}</td>
                   <td class="text-truncate">{{one_commande.montant_total|number:'1.0-0':'FR-fr' }}</td>

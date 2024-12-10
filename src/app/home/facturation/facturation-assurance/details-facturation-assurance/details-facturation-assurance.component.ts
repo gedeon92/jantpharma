@@ -101,6 +101,7 @@ export class DetailsFacturationAssuranceComponent {
     })
     this.stats = this.list.reduce((res: any, actu: any) => {
       if (actu.id_etat_commande != 3) {
+        res.somme_assurance_mensuelle+=actu.montant_total
         res.chiffre_affaire += actu.montant_a_payer
         res.dette_assurance += +actu.reste_a_payer
         // res.chiffre_affaire_encaisse += actu.accompte
@@ -118,7 +119,8 @@ export class DetailsFacturationAssuranceComponent {
       nombre_vente: 0,
       dette_assurance: 0,
       chiffre_affaire_encaisse: 0,
-      benefice: 0
+      benefice: 0,
+      somme_assurance_mensuelle: 0
     })
 
   }
