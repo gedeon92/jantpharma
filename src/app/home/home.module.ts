@@ -26,6 +26,10 @@ import { ToastModule } from 'primeng/toast';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
 import { BrowserModule } from '@angular/platform-browser';
+import { AddFacturationAssuranceComponent } from './facturation-assurance/add-facturation-assurance/add-facturation-assurance.component';
+import { EditFacturationAssuranceComponent } from './facturation-assurance/edit-facturation-assurance/edit-facturation-assurance.component';
+import { ListFacturationAssuranceComponent } from './facturation-assurance/list-facturation-assurance/list-facturation-assurance.component';
+
 
 const config: SocketIoConfig = { url: '', options: { reconnection: false } };
 
@@ -44,7 +48,11 @@ const config: SocketIoConfig = { url: '', options: { reconnection: false } };
     EditPrivilegeComponent,
     AddEntrepriseComponent,
     EditEntrepriseComponent,
-    ListEntrepriseComponent
+    ListEntrepriseComponent,
+    AddFacturationAssuranceComponent,
+    EditFacturationAssuranceComponent,
+    ListFacturationAssuranceComponent,
+
   ],
   imports: [
     CommonModule,

@@ -7,149 +7,239 @@
       "module": "home",
       "les_tables": [
         {
-          "table": "transaction_compte",
+          "table": "facturation_assurance",
           "description": [
-              "id_transaction_compte",
-              "type",
-              "id_compte",
-              "montant",
-              "created_at"
+            "id_assurance",
+            "libelle",
+            "id_entreprise"
           ],
           "table_descriptions": {
-              "table_name": "transaction_compte",
-              "cle_primaire": {
-                  "Field": "id_transaction_compte",
-                  "Type": "int(11)",
-                  "Null": "NO",
-                  "Key": "PRI",
-                  "Default": null,
-                  "Extra": "auto_increment",
-                  "explications": "clé primaire"
+            "table_name": "facturation_assurance",
+            "cle_primaire": {
+              "Field": "id_assurance",
+              "Type": "int(11)",
+              "Null": "NO",
+              "Key": "PRI",
+              "Default": null,
+              "Extra": "auto_increment",
+              "explications": "clé primaire"
+            },
+            "les_based_table_name": [
+              "facturation_assurance",
+              "entreprise"
+            ],
+            "les_referenced_table": [
+              "entreprise"
+            ],
+            "les_colonnes": [
+              {
+                "Field": "id_assurance",
+                "Type": "int(11)",
+                "Null": "NO",
+                "Key": "PRI",
+                "Default": null,
+                "Extra": "auto_increment",
+                "explications": "clé primaire"
               },
-              "les_based_table_name": [
-                  "transaction_compte",
-                  "facturation_client_compte"
-              ],
-              "les_referenced_table": [
-                  "facturation_client_compte"
-              ],
-              "les_colonnes": [
-                  {
-                      "Field": "id_transaction_compte",
+              {
+                "Field": "libelle",
+                "Type": "varchar(255)",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": "",
+                "explications": ""
+              },
+              {
+                "Field": "id_entreprise",
+                "Type": "int(11)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": "",
+                "explications": "clé étrangère liée à la colonne id_entreprise de la table entreprise",
+                "table": {
+                  "TABLE_NAME": "facturation_assurance",
+                  "COLUMN_NAME": "id_entreprise",
+                  "REFERENCED_TABLE_NAME": "entreprise",
+                  "REFERENCED_COLUMN_NAME": "id_entreprise"
+                },
+                "table_existant": false,
+                "referenced_table": {
+                  "table_name": "entreprise",
+                  "cle_primaire": {
+                    "Field": "id_entreprise",
+                    "Type": "int(11)",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment",
+                    "explications": "clé primaire"
+                  },
+                  "les_based_table_name": [
+                    "facturation_assurance",
+                    "entreprise"
+                  ],
+                  "les_referenced_table": [],
+                  "les_colonnes": [
+                    {
+                      "Field": "id_entreprise",
                       "Type": "int(11)",
                       "Null": "NO",
                       "Key": "PRI",
                       "Default": null,
                       "Extra": "auto_increment",
                       "explications": "clé primaire"
-                  },
-                  {
-                      "Field": "type",
+                    },
+                    {
+                      "Field": "created_by",
+                      "Type": "int(11)",
+                      "Null": "YES",
+                      "Key": "MUL",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": "clé étrangère liée à la colonne  de la table ",
+                      "table": false,
+                      "table_existant": false
+                    },
+                    {
+                      "Field": "nom",
                       "Type": "varchar(255)",
                       "Null": "YES",
                       "Key": "",
                       "Default": null,
                       "Extra": "",
                       "explications": ""
-                  },
-                  {
-                      "Field": "id_compte",
-                      "Type": "int(11)",
+                    },
+                    {
+                      "Field": "longitude",
+                      "Type": "varchar(255)",
                       "Null": "YES",
-                      "Key": "MUL",
+                      "Key": "",
                       "Default": null,
                       "Extra": "",
-                      "explications": "clé étrangère liée à la colonne id_compte de la table facturation_client_compte",
-                      "table": {
-                          "TABLE_NAME": "transaction_compte",
-                          "COLUMN_NAME": "id_compte",
-                          "REFERENCED_TABLE_NAME": "facturation_client_compte",
-                          "REFERENCED_COLUMN_NAME": "id_compte"
-                      },
-                      "table_existant": false,
-                      "referenced_table": {
-                          "table_name": "facturation_client_compte",
-                          "cle_primaire": {
-                              "Field": "id_compte",
-                              "Type": "int(11)",
-                              "Null": "NO",
-                              "Key": "PRI",
-                              "Default": null,
-                              "Extra": "auto_increment",
-                              "explications": "clé primaire"
-                          },
-                          "les_based_table_name": [
-                              "transaction_compte",
-                              "facturation_client_compte"
-                          ],
-                          "les_referenced_table": [],
-                          "les_colonnes": [
-                              {
-                                  "Field": "id_compte",
-                                  "Type": "int(11)",
-                                  "Null": "NO",
-                                  "Key": "PRI",
-                                  "Default": null,
-                                  "Extra": "auto_increment",
-                                  "explications": "clé primaire"
-                              },
-                              {
-                                  "Field": "id_client",
-                                  "Type": "int(11)",
-                                  "Null": "YES",
-                                  "Key": "",
-                                  "Default": null,
-                                  "Extra": "",
-                                  "explications": ""
-                              },
-                              {
-                                  "Field": "etat",
-                                  "Type": "int(11)",
-                                  "Null": "YES",
-                                  "Key": "",
-                                  "Default": "1",
-                                  "Extra": "",
-                                  "explications": ""
-                              },
-                              {
-                                  "Field": "created_at",
-                                  "Type": "datetime",
-                                  "Null": "YES",
-                                  "Key": "",
-                                  "Default": "current_timestamp()",
-                                  "Extra": "",
-                                  "explications": ""
-                              }
-                          ]
-                      }
-                  },
-                  {
-                      "Field": "montant",
-                      "Type": "int(11)",
+                      "explications": ""
+                    },
+                    {
+                      "Field": "latitude",
+                      "Type": "varchar(255)",
                       "Null": "YES",
                       "Key": "",
-                      "Default": "0",
+                      "Default": null,
                       "Extra": "",
                       "explications": ""
-                  },
-                  {
-                      "Field": "created_at",
-                      "Type": "datetime",
+                    },
+                    {
+                      "Field": "logo_entreprise",
+                      "Type": "varchar(255)",
                       "Null": "YES",
                       "Key": "",
-                      "Default": "current_timestamp()",
+                      "Default": null,
                       "Extra": "",
                       "explications": ""
-                  }
-              ]
+                    },
+                    {
+                      "Field": "ninea",
+                      "Type": "varchar(255)",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    },
+                    {
+                      "Field": "adresse",
+                      "Type": "varchar(255)",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    },
+                    {
+                      "Field": "contact",
+                      "Type": "varchar(255)",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    },
+                    {
+                      "Field": "contact_whatsapp",
+                      "Type": "varchar(50)",
+                      "Null": "NO",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    },
+                    {
+                      "Field": "email",
+                      "Type": "varchar(255)",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    },
+                    {
+                      "Field": "registre_commerce",
+                      "Type": "varchar(255)",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    },
+                    {
+                      "Field": "slogan",
+                      "Type": "varchar(255)",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    },
+                    {
+                      "Field": "nb",
+                      "Type": "varchar(255)",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    },
+                    {
+                      "Field": "nom_entreprise_donneur_ordre",
+                      "Type": "text",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    },
+                    {
+                      "Field": "logo_entreprise_donneur_ordre",
+                      "Type": "text",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    }
+                  ]
+                }
+              }
+            ]
           },
           "les_types": [
-              "add",
-              "edit",
-              "list",
-              "details"
+            "add",
+            "edit",
+            "list",
+            "details"
           ]
-      }
+        }
       ]
     }
   ]

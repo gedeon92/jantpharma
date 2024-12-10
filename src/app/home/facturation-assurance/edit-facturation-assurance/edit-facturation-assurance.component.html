@@ -1,0 +1,30 @@
+
+<form  [formGroup]="reactiveForm_edit_facturation_assurance " (ngSubmit)="onSubmit_edit_facturation_assurance ()" #form_edit_facturation_assurance ="ngForm" class="row">
+  
+<!-- libelle field avec un control de validite -->
+          <div class="form-group col-sm-6">
+          <label >libelle</label>
+          <input class="form-control" type="text"  formControlName="libelle"  placeholder="libelle"  [ngClass]="{ 'is-invalid': submitted && f.libelle.errors }"/>
+          <div *ngIf="submitted && f.libelle.errors" class="invalid-feedback">
+          <div *ngIf="f.libelle.errors.required"> libelle est obligatoire </div>
+          </div>
+          </div>  
+<!-- champs id_entreprise avec un control de validite : clé étrangère liée à la colonne id_entreprise de la table entreprise -->
+        <div class="form-group col-sm-6">
+          <label >entreprise</label>
+          <select [ngClass]="{ 'is-invalid': submitted && f.id_entreprise.errors }" class="form-select" formControlName="id_entreprise">
+            <option value="">Sélectionnez un(e) entreprise</option>
+            <option [value]="one_entreprise.id_entreprise" *ngFor="let one_entreprise of form_details.les_entreprises">{{"entreprise N°"+one_entreprise.id_entreprise}}</option>
+          </select>
+          <div *ngIf="submitted && f.id_entreprise.errors" class="invalid-feedback">
+            <div *ngIf="f.id_entreprise.errors.required">ce champ est obligatoire</div>
+          </div>
+        </div>
+</form>
+<!-- vous pouvez valider votre formulaire n'importe ou -->
+
+<div class="text-center m-2">
+    <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_facturation_assurance "
+        (click)="form_edit_facturation_assurance .ngSubmit.emit()">{{loading_edit_facturation_assurance ?"En cours ...":"Valider"}}</button>
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_facturation_assurance ()">Vider</button>
+</div>
