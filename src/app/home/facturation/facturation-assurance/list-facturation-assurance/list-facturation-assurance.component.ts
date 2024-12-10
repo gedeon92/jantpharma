@@ -3,6 +3,7 @@ import { ApiService } from '../../../../service/api/api.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DetailsFacturationAssuranceComponent } from '../details-facturation-assurance/details-facturation-assurance.component';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 @Component({
   selector: 'app-list-facturation-assurance',
   templateUrl: './list-facturation-assurance.component.html',
@@ -14,7 +15,7 @@ export class ListFacturationAssuranceComponent {
   selected_facturation_assurance: any = undefined
   facturation_assurance_to_edit: any = undefined
   loading_delete_facturation_assurance = false
-  constructor(public api: ApiService, private modalService: NgbModal ,public router: Router) {
+  constructor(public api: ApiService, private modalService: NgbModal ,public router: Router,private location:Location) {
 
   }
   ngOnInit(): void {
@@ -90,5 +91,9 @@ export class ListFacturationAssuranceComponent {
       } else {
       }
     })
+  }
+
+  goBack() {
+    this.location.back();
   }
 }

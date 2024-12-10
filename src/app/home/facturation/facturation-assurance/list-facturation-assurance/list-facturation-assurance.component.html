@@ -1,6 +1,6 @@
 <!-- entete -->
 <div class="d-flex align-items-center justify-content-between">
-    <h3>Assurance - {{ les_facturation_assurances.length }}</h3>
+  <h3><i class="bi bi-arrow-left me-2 text-primary fs-3" style="cursor: pointer;" (click)="goBack()"></i> Assurance - {{ les_facturation_assurances.length }}</h3>
   <div class="d-flex">
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_facturation_assurance"><i class='bi bi-plus-square-dotted'></i> Assurance</button>
   </div>
