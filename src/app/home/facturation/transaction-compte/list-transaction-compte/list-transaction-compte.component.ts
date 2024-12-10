@@ -28,7 +28,7 @@ export class ListTransactionCompteComponent {
     date_debut: this.api.format_current_date().jma3,
     date_fin: this.api.format_current_date().jma3,
     section: "",
-    date_period_choice: 1
+    date_period_choice: 3
 
   }
   constructor(public api: ApiService, private modalService: NgbModal, public activeModal: NgbActiveModal) {
@@ -163,54 +163,55 @@ export class ListTransactionCompteComponent {
   }
 
   filter_change() {
-    let today = moment();
-    let date_debut, date_fin;
-    switch (this.filter.date_period_choice) {
-      case 1: // Today
-        date_debut = today.clone().startOf('day')
-        date_fin = today.clone().endOf('day')
-        break;
-      case 2: // This week
-        date_debut = today.clone().startOf('week')
-        date_fin = today.clone().endOf('week')
-        break;
-      case 3: // This month
-        date_debut = today.clone().startOf('month')
-        date_fin = today.clone().endOf('month')
-        break;
-      case 4: // Custom dates
-        date_debut = ""
-        date_fin = ""
-        break;
-      default:
-        date_debut = ""
-        date_fin = ""
-    }
-    this.list = this.les_transaction_comptes.filter((one_transaction: any) => {
-      let is_within_date_range = true;
-      if (date_debut) {
-        is_within_date_range = moment(one_transaction.date_insertion).isSameOrAfter(date_debut, 'day');
-      }
-      if (date_fin) {
-        is_within_date_range = is_within_date_range && moment(one_transaction.date_insertion).isSameOrBefore(date_fin, 'day');
-      }
-      let date_debut_f = !this.filter.date_debut || moment(one_transaction.date_insertion).isSameOrAfter(this.filter.date_debut, 'day');
-      let date_fin_f = !this.filter.date_fin || moment(one_transaction.date_insertion).isSameOrBefore(this.filter.date_fin, 'day');
-      let matches_section = true;
-      if (this.filter.section) {
-        switch (this.filter.section) {
-          case 'depot':
-            matches_section = one_transaction.type === 'depot';
-            break;
-          case 'retrait':
-            matches_section = one_transaction.type === 'retrait' || one_transaction.type.includes('Paiement');
-            break;
-          default:
-            matches_section = true;
-        }
-      }
-      return is_within_date_range && matches_section && date_debut_f && date_fin_f
-    });
+    // let today = moment();
+    // let date_debut, date_fin;
+    // switch (this.filter.date_period_choice) {
+    //   case 1: // Today
+    //     date_debut = this.api.format_current_date().jma3
+    //     date_fin = this.api.format_current_date().jma3
+    //     break;
+    //   case 2: // This week
+    //     date_debut = moment(this.api.format_current_date().jma3).subtract(1,'w')
+    //     date_fin = this.api.format_current_date().jma3
+    //     break;
+    //   case 3: // This month
+    //     date_debut = moment(this.api.format_current_date().jma3).subtract(1,'M')
+    //     date_fin = this.api.format_current_date().jma3
+    //     break;
+    //   case 4: // Custom dates
+    //     date_debut = ""
+    //     date_fin = ""
+    //     break;
+    //   default:
+    //     date_debut = ""
+    //     date_fin = ""
+    // }
+    this.list = this.les_transaction_comptes;
+    // this.list = this.les_transaction_comptes.filter((one_transaction: any) => {
+    //   let is_within_date_range = true;
+    //   if (date_debut) {
+    //     is_within_date_range = moment(one_transaction.date_insertion).isSameOrAfter(date_debut, 'day');
+    //   }
+    //   if (date_fin) {
+    //     is_within_date_range = is_within_date_range && moment(one_transaction.date_insertion).isSameOrBefore(date_fin, 'day');
+    //   }
+    //   let date_debut_f = !this.filter.date_debut || moment(one_transaction.date_insertion).isSameOrAfter(this.filter.date_debut, 'day');
+    //   let date_fin_f = !this.filter.date_fin || moment(one_transaction.date_insertion).isSameOrBefore(this.filter.date_fin, 'day');
+    //   let matches_section = true;
+    //   if (this.filter.section) {
+    //     switch (this.filter.section) {
+    //       case 'depot':
+    //         matches_section = one_transaction.type === 'depot';
+    //         break;
+    //       case 'retrait':
+    //         matches_section = one_transaction.type === 'retrait' || one_transaction.type.includes('Paiement');
+    //         break;
+    //       default:
+    //         matches_section = true;
+    //     }
+    //   }
+    //   return is_within_date_range && matches_section && date_debut_f && date_fin_f
+    // });
     this.compte = {
       total_depot: 0,
       total_retrait: 0,
