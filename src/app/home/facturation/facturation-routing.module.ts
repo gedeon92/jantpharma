@@ -47,6 +47,7 @@ const routes: Routes = [
   { path: 'entree_sortie', component: AddEntreeSortieComponent , canActivate :[routeGuardGuard] },
   { path: 'assurance', component: ListFacturationAssuranceComponent , canActivate :[routeGuardGuard] },
   { path: 'assurance/:id_assurance', component: DetailsFacturationAssuranceComponent , canActivate :[routeGuardGuard] },
+  // { path: 'assurance/:id_assurance', component: DetailsFacturationAssuranceComponent , canActivate :[routeGuardGuard] },
   // { path: 'list_entree_sortie', component: ListEntreeSortieComponent , canActivate :[routeGuardGuard] },
 ];
 
