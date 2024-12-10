@@ -10,19 +10,7 @@
       <div *ngIf="f.libelle.errors.required"> libelle est obligatoire </div>
     </div>
   </div>
-  <!-- champs id_entreprise avec un control de validite : clé étrangère liée à la colonne id_entreprise de la table entreprise -->
-  <div class="form-group col-sm-6">
-    <label>entreprise</label>
-    <select [ngClass]="{ 'is-invalid': submitted && f.id_entreprise.errors }" class="form-select"
-      formControlName="id_entreprise">
-      <option value="">Sélectionnez un(e) entreprise</option>
-      <option [value]="one_entreprise.id_entreprise" *ngFor="let one_entreprise of form_details.les_entreprises">
-        {{"entreprise N°"+one_entreprise.id_entreprise}}</option>
-    </select>
-    <div *ngIf="submitted && f.id_entreprise.errors" class="invalid-feedback">
-      <div *ngIf="f.id_entreprise.errors.required">ce champ est obligatoire</div>
-    </div>
-  </div>
+
 </form>
 <!-- vous pouvez valider votre formulaire n'importe ou -->
 
