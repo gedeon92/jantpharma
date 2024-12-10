@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ApiService } from '../../../service/api/api.service';
+import { ApiService } from '../../../../service/api/api.service';
 @Component({
   selector: 'app-list-facturation-assurance',
   templateUrl: './list-facturation-assurance.component.html',
