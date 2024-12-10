@@ -58,7 +58,7 @@ export class DetailsFacturationAssuranceComponent {
     this.loading_get_assurance = true;
     this.api.taf_post("facturation_assurance/get_profil", this.filter, (reponse: any) => {
       if (reponse.status) {
-        // this.les_commandes = this.api.transformer_commande(reponse.data)
+        this.les_commandes = this.api.transformer_commande(reponse.data)
         console.warn('fff',this.les_commandes)
         this.selected_assurance = reponse.info_assurance[0]
         this.filter_change()
@@ -91,35 +91,35 @@ export class DetailsFacturationAssuranceComponent {
     }, 700);
   }
   filter_change() {
-    // this.p = 1
-    // this.list = this.les_commandes.filter((one_commande: any) => {
-    //   let text = this.filter.text == "" || JSON.stringify(one_commande).toLowerCase().includes(this.filter.text.toLowerCase())// text
-    //   let id_etat = this.filter.id_etat == "" || (this.filter.id_etat == '1' && + one_commande.reste_a_payer > 0) || (this.filter.id_etat == '2' && + one_commande.reste_a_payer <= 0)
-    //   let date_debut = !this.filter.date_debut || moment(one_commande.date_heure).isSameOrAfter(this.filter.date_debut, 'day');
-    //   let date_fin = !this.filter.date_fin || moment(one_commande.date_heure).isSameOrBefore(this.filter.date_fin, 'day');
-    //   return text && date_debut && date_fin && id_etat
-    // })
-    // this.stats = this.list.reduce((res: any, actu: any) => {
-    //   if (actu.id_etat_commande != 3) {
-    //     res.chiffre_affaire += actu.montant_a_payer
-    //     res.dette_assurance += +actu.reste_a_payer
-    //     // res.chiffre_affaire_encaisse += actu.accompte
-    //     res.chiffre_affaire_encaisse += actu.les_details.reduce((sum: number, one_detail: any) => {
-    //       return one_detail.les_details[one_detail.les_details.length - 1].cumul_acompte
-    //     }, 0)
-    //     res.benefice += actu.les_details.reduce((prev: number, actu: any) => {
-    //       return prev + (actu.prix_achat ? (+actu.prix_ui - actu.prix_achat) * actu.quantite : 0)
-    //     }, 0)
-    //   }
-    //   return res
-    // }, {
-    //   chiffre_affaire: 0,
-    //   nombre_produit: 0,
-    //   nombre_vente: 0,
-    //   dette_assurance: 0,
-    //   chiffre_affaire_encaisse: 0,
-    //   benefice: 0
-    // })
+    this.p = 1
+    this.list = this.les_commandes.filter((one_commande: any) => {
+      let text = this.filter.text == "" || JSON.stringify(one_commande).toLowerCase().includes(this.filter.text.toLowerCase())// text
+      let id_etat = this.filter.id_etat == "" || (this.filter.id_etat == '1' && + one_commande.reste_a_payer > 0) || (this.filter.id_etat == '2' && + one_commande.reste_a_payer <= 0)
+      let date_debut = !this.filter.date_debut || moment(one_commande.date_heure).isSameOrAfter(this.filter.date_debut, 'day');
+      let date_fin = !this.filter.date_fin || moment(one_commande.date_heure).isSameOrBefore(this.filter.date_fin, 'day');
+      return text && date_debut && date_fin && id_etat
+    })
+    this.stats = this.list.reduce((res: any, actu: any) => {
+      if (actu.id_etat_commande != 3) {
+        res.chiffre_affaire += actu.montant_a_payer
+        res.dette_assurance += +actu.reste_a_payer
+        // res.chiffre_affaire_encaisse += actu.accompte
+        res.chiffre_affaire_encaisse += actu.les_details.reduce((sum: number, one_detail: any) => {
+          return one_detail.les_details[one_detail.les_details.length - 1].cumul_acompte
+        }, 0)
+        res.benefice += actu.les_details.reduce((prev: number, actu: any) => {
+          return prev + (actu.prix_achat ? (+actu.prix_ui - actu.prix_achat) * actu.quantite : 0)
+        }, 0)
+      }
+      return res
+    }, {
+      chiffre_affaire: 0,
+      nombre_produit: 0,
+      nombre_vente: 0,
+      dette_assurance: 0,
+      chiffre_affaire_encaisse: 0,
+      benefice: 0
+    })
 
   }
   date_change() {
