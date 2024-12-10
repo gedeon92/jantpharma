@@ -74,10 +74,10 @@ import { ToggleButtonModule } from 'primeng/togglebutton';
 import { DetailsApprovisionnementComponent } from './approvisionnement/details-approvisionnement/details-approvisionnement.component';
 import { EditAccompteComponent } from './accompte/edit-accompte/edit-accompte.component';
 import { ImportationComponent } from "./approvisionnement/importation/importation.component";
-import { ListFacturationAssuranceComponent } from '../facturation-assurance/list-facturation-assurance/list-facturation-assurance.component';
-import { AddFacturationAssuranceComponent } from '../facturation-assurance/add-facturation-assurance/add-facturation-assurance.component';
-import { EditFacturationAssuranceComponent } from '../facturation-assurance/edit-facturation-assurance/edit-facturation-assurance.component';
-import { DetailsFacturationAssuranceComponent } from '../facturation-assurance/details-facturation-assurance/details-facturation-assurance.component';
+import { ListFacturationAssuranceComponent } from './facturation-assurance/list-facturation-assurance/list-facturation-assurance.component';
+import { AddFacturationAssuranceComponent } from './facturation-assurance/add-facturation-assurance/add-facturation-assurance.component';
+import { EditFacturationAssuranceComponent } from './facturation-assurance/edit-facturation-assurance/edit-facturation-assurance.component';
+import { DetailsFacturationAssuranceComponent } from './facturation-assurance/details-facturation-assurance/details-facturation-assurance.component';
 @NgModule({
   declarations: [
     ListClientComponent,

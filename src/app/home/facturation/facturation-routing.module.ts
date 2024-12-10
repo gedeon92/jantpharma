@@ -21,7 +21,8 @@ import { ListEntreeSortieComponent } from './ajustement-stock/list-entree-sortie
 import { DetailClientComponent } from './client/detail-client/detail-client.component';
 import { ListTransactionCompteComponent } from './transaction-compte/list-transaction-compte/list-transaction-compte.component';
 import { ListCompteComponent } from './transaction-compte/list-compte/list-compte.component';
-import { ListFacturationAssuranceComponent } from '../facturation-assurance/list-facturation-assurance/list-facturation-assurance.component';
+import { ListFacturationAssuranceComponent } from './facturation-assurance/list-facturation-assurance/list-facturation-assurance.component';
+import { DetailsFacturationAssuranceComponent } from './facturation-assurance/details-facturation-assurance/details-facturation-assurance.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'client', pathMatch: 'full'},
@@ -45,7 +46,7 @@ const routes: Routes = [
   { path: 'compte', component: ListCompteComponent , canActivate :[routeGuardGuard] },
   { path: 'entree_sortie', component: AddEntreeSortieComponent , canActivate :[routeGuardGuard] },
   { path: 'assurance', component: ListFacturationAssuranceComponent , canActivate :[routeGuardGuard] },
-  { path: 'assurance/:id_assurance', component: ListFacturationAssuranceComponent , canActivate :[routeGuardGuard] },
+  { path: 'assurance/:id_assurance', component: DetailsFacturationAssuranceComponent , canActivate :[routeGuardGuard] },
   // { path: 'list_entree_sortie', component: ListEntreeSortieComponent , canActivate :[routeGuardGuard] },
 ];
 

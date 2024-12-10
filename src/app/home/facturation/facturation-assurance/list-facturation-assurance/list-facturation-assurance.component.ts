@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
-import { ApiService } from '../../../service/api/api.service';
+import { ApiService } from '../../../../service/api/api.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { DetailsFacturationAssuranceComponent } from '../details-facturation-assurance/details-facturation-assurance.component';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-list-facturation-assurance',
   templateUrl: './list-facturation-assurance.component.html',
@@ -11,7 +14,7 @@ export class ListFacturationAssuranceComponent {
   selected_facturation_assurance: any = undefined
   facturation_assurance_to_edit: any = undefined
   loading_delete_facturation_assurance = false
-  constructor(public api: ApiService,) {
+  constructor(public api: ApiService, private modalService: NgbModal ,public router: Router) {
 
   }
   ngOnInit(): void {
@@ -73,19 +76,19 @@ export class ListFacturationAssuranceComponent {
       })
   }
 
-  // openModal_add_commande(selected_client:any) {
-  //   let options: any = {
-  //     centered: true,
-  //     scrollable: true,
-  //     size: "xl"//'sm' | 'lg' | 'xl' | string
-  //   }
-  //   const modalRef = this.modalService.open(DetailClientComponent, { ...options, backdrop: 'static', })
-  //   modalRef.componentInstance.selected_client = selected_client;
-  //   modalRef.result.then((result: any) => {
-  //     console.log('Modal closed with:', result);
-  //     if (result?.status) {
-  //     } else {
-  //     }
-  //   })
-  // }
+  openModal_assurance_details(selected_client:any) {
+    let options: any = {
+      centered: true,
+      scrollable: true,
+      size: "xl"//'sm' | 'lg' | 'xl' | string
+    }
+    const modalRef = this.modalService.open(DetailsFacturationAssuranceComponent, { ...options, backdrop: 'static', })
+    modalRef.componentInstance.selected_client = selected_client;
+    modalRef.result.then((result: any) => {
+      console.log('Modal closed with:', result);
+      if (result?.status) {
+      } else {
+      }
+    })
+  }
 }
