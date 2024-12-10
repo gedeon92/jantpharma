@@ -116,8 +116,7 @@
                       *ngFor="let item of form_details.les_facturation_produit_fini"
                       [disabled]="api.is_already_selected(item.id_detail_approvisionnement, f?.les_details.value, 'id_detail_approvisionnement') == item.id_detail_approvisionnement">
                       {{ (+item.total_achat - +item.total_vente)+' · ' +item.libelle + ' · '
-                      +(item.prix_defaut|number:'1.0-0':'FR-fr') + ' f · exp'+ ((item.date_peremption|date:"dd
-                      MMM")||"----")+ ' · reçu le ' + ((item.date_arrivee|date:"dd MMM")||"") }}
+                      +(item.prix_defaut|number:'1.0-0':'FR-fr') + ' f · exp'+ ((item.date_peremption|date:"dd MMM")||"----")+ ' · reçu le ' + ((item.date_arrivee|date:"dd MMM")||"") }}
                     </ng-option>
                   </ng-select>
                   <div *ngIf="submitted && one_detail_control.controls.id_detail_approvisionnementerrors"
@@ -199,7 +198,7 @@
                 'is-invalid': submitted && f.id_mode_de_paiement.errors
               }">
             <option value="" disabled> Choisir le mode </option>
-            <option *ngIf="un_client?.id_compte" value="true"> Payer via son compte</option>
+            <!-- <option *ngIf="un_client?.id_compte" value="true"> Payer via son compte</option> -->
             @for (item of form_details.les_mode_de_paiements; track $index) {
             <option [value]="item.id_mode_de_paiement">
               {{ item.libelle }}
