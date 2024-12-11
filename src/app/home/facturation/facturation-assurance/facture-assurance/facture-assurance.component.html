@@ -51,21 +51,26 @@
     <table class="table-articles mt-2">
       <thead>
         <tr>
-          <th class="fw-bold border-2" scope="col">N<sup>o</sup> </th>
-          <th class="fw-bold border-2" scope="col">Désignation</th>
-          <th class="fw-bold border-2" scope="col">PU</th>
-          <th class="fw-bold border-2" scope="col">Qté</th>
-          <th class="fw-bold border-2" scope="col">Montant HT</th>
+          <th class="fw-bold border-2" scope="col">Client</th>
+          <!-- <th class="fw-bold border-2" scope="col">Désignation</th> -->
+          <th class="fw-bold border-2" scope="col">Montant total</th>
+          <!-- <th class="fw-bold border-2" scope="col">Qté</th> -->
+          <!-- <th class="fw-bold border-2" scope="col">Montant HT</th> -->
         </tr>
       </thead>
       <tbody>
         @for (une_com of list; track $index) {
         <tr class="border-2">
-          <td class="border-2 center-it">{{$index+1}}</td>
-          <td class="border-2">{{(une_com.data)}}</td>
-          <td class="border-2 center-it">{{une_com.prix_ui}} </td>
-          <td class="border-2 center-it"> {{une_com.quantite}} </td>
-          <td class="border-2 center-it">{{(une_com.prix_ui*une_com.quantite)}}</td>
+          <!-- <td class="border-2 center-it">{{$index+1}}</td> -->
+          <td class="border-2"><span class="fs-5">
+            {{une_com.prenom_client+' '+une_com.nom_client +' - '+une_com.id_carte_assurance}}
+          </span> <br>
+          <span class="" style="font-size: 12px;">
+            {{ (une_com.date_heure | date: "dd-MM-yyyy" )+" "+(une_com.created_at | date:"HH:mm")}}
+          </span></td>
+          <!-- <td class="border-2 center-it">{{une_com.prix_ui}} </td> -->
+          <!-- <td class="border-2 center-it"> {{une_com.quantite}} </td> -->
+          <td class="border-2 center-it">{{(une_com.montant_total)}}</td>
         </tr>
         }
       </tbody>
