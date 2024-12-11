@@ -74,15 +74,10 @@ export class DetailsFacturationAssuranceComponent {
   }
 
   // print
-  async print_bordereau(sans_cadre: boolean, one_commande: any, sans_prix: boolean) {
-    this.sans_cadre = sans_cadre || false
-    this.sans_prix = sans_prix || false
-    this.selected_commande = one_commande
-    console.log("selected_commande= ", this.selected_commande)
+  async print_bordereau() {
     setTimeout(() => {
-
       const customPrintOptions: PrintOptions = new PrintOptions({
-        printSectionId: 'print-bordereau',
+        printSectionId: 'assurance_facture',
         useExistingCss: true,
         openNewTab: false,
         printTitle: "Facture"
@@ -149,5 +144,7 @@ export class DetailsFacturationAssuranceComponent {
   goBack() {
     this.location.back();
   }
+
+
 
 }

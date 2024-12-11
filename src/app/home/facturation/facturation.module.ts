@@ -78,6 +78,7 @@ import { ListFacturationAssuranceComponent } from './facturation-assurance/list-
 import { AddFacturationAssuranceComponent } from './facturation-assurance/add-facturation-assurance/add-facturation-assurance.component';
 import { EditFacturationAssuranceComponent } from './facturation-assurance/edit-facturation-assurance/edit-facturation-assurance.component';
 import { DetailsFacturationAssuranceComponent } from './facturation-assurance/details-facturation-assurance/details-facturation-assurance.component';
+import { FactureAssuranceComponent } from "./facturation-assurance/facture-assurance/facture-assurance.component";
 @NgModule({
   declarations: [
     ListClientComponent,
@@ -143,7 +144,8 @@ import { DetailsFacturationAssuranceComponent } from './facturation-assurance/de
     ListFacturationAssuranceComponent,
     AddFacturationAssuranceComponent,
     EditFacturationAssuranceComponent,
-    DetailsFacturationAssuranceComponent
+    DetailsFacturationAssuranceComponent,
+    FactureAssuranceComponent
   ],
   imports: [
     CommonModule,
@@ -160,7 +162,8 @@ import { DetailsFacturationAssuranceComponent } from './facturation-assurance/de
     InputNumberModule,
     PickListModule,
     ToggleButtonModule,
-    NgxPrintModule
-  ]
+    NgxPrintModule,
+
+]
 })
 export class FacturationModule { }
