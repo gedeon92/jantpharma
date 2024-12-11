@@ -199,11 +199,11 @@ export class ListCommandeComponent implements OnChanges {
     return data.filter((one: any) => {
       switch (this.filter.section) {
         case 1:// vente
-          return [2, 4, 5].indexOf(one.id_etat_commande) != -1 && +one.total_accompte > 0
+          return [2, 4, 5].indexOf(one.id_etat_commande) != -1
         case 2:// devis
           return [6].indexOf(one.id_etat_commande) != -1
-        case 3:// commande
-          return [1].indexOf(one.id_etat_commande) != -1 && +one.total_accompte == 0
+        // case 3:// commande
+        //   return [1].indexOf(one.id_etat_commande) != -1 && +one.total_accompte == 0
         case 4:// commande
           return [3].indexOf(one.id_etat_commande) != -1
         default:// vente incorrect
@@ -216,11 +216,11 @@ export class ListCommandeComponent implements OnChanges {
     this.les_commandes = this.api.les_commandes.filter((one: any) => {
       switch (this.filter.section) {
         case 1:// vente
-          return [1, 2, 4, 5].indexOf(one.id_etat_commande) != -1 && +one.total_accompte > 0
+          return [1, 2, 4, 5].indexOf(one.id_etat_commande) != -1
         case 2:// devis
           return [6].indexOf(one.id_etat_commande) != -1
-        case 3:// commande
-          return [1, 2, 4, 5].indexOf(one.id_etat_commande) != -1 && +one.total_accompte == 0
+        // case 3:// commande
+        //   return [1, 2, 4, 5].indexOf(one.id_etat_commande) != -1 && +one.total_accompte == 0
         case 4:// commande
           return [3].indexOf(one.id_etat_commande) != -1
         default:// vente incorrect
