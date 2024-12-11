@@ -1,6 +1,6 @@
 <div class="px-4 mt-4 all-to-print" id="assurance_facture">
   <!-- entete -->
-  @if (selected_commande) {
+  @if (list) {
 
   <div class="d-flex justify-content-between entete">
     <div class="entete-left">
@@ -9,18 +9,10 @@
         <span><i class=""></i>
           {{api.current_entreprise.nom||'...'}}
         </span> <br>
-        <span><i class="bi bi-shop"></i> {{api.current_entreprise.slogan?.toUpperCase() ||'...'}}</span> <br>
         <span><i class="bi bi-geo-alt-fill"></i>
            {{api.current_entreprise.adresse||'...'}}
           </span> <br>
-        <span><i class="bi bi-telephone-fill"></i> {{(api.current_entreprise.contact ||'...')+' - '}}</span> <span> <i
-            class="bi bi-whatsapp"></i> {{(api.current_entreprise.contact_whatsapp ||'...')}}</span> <br>
-        <span><i class="bi bi-envelope-fill"></i> {{api.current_entreprise.email||'...'}}</span> <br>
-        <ng-container *ngIf="selected_commande.tva">
-          <span><i class="bi bi-person-badge"></i> {{api.current_entreprise.ninea||'...'}}</span> <br>
-          <span><i class="bi bi-file-earmark-text"></i>{{api.current_entreprise.registre_commerce||'...'}}</span> <br>
           <!-- <span>Ninea : 100010001</span> <br> pas obligatoire-->
-        </ng-container>
       </div>
     </div>
     <div class="entete-right">
@@ -67,13 +59,13 @@
         </tr>
       </thead>
       <tbody>
-        @for (une_com of selected_commande.les_details; track $index) {
+        @for (une_com of list; track $index) {
         <tr class="border-2">
           <td class="border-2 center-it">{{$index+1}}</td>
-          <td class="border-2">{{(une_com.libelle||une_com.abreviation)}}</td>
-          <td class="border-2 center-it">{{une_com.prix_ui|number:'1.0-0':'FR-fr'}} </td>
-          <td class="border-2 center-it"> {{une_com.quantite|number:'1.0-0':'FR-fr'}} </td>
-          <td class="border-2 center-it">{{(une_com.prix_ui*une_com.quantite)|number:'1.0-0':'FR-fr'}}</td>
+          <td class="border-2">{{(une_com.data)}}</td>
+          <td class="border-2 center-it">{{une_com.prix_ui}} </td>
+          <td class="border-2 center-it"> {{une_com.quantite}} </td>
+          <td class="border-2 center-it">{{(une_com.prix_ui*une_com.quantite)}}</td>
         </tr>
         }
       </tbody>
@@ -93,7 +85,7 @@
           <td class="border-2 center-it">
             120
           </td>
-          <ng-container *ngIf="selected_commande.tva">
+          <ng-container >
             <td class="border-2 center-it">
               12
             </td>
@@ -107,11 +99,11 @@
 
   </div>
 
-  <p class="bottom-facture">Arrêté à la présente somme de : <span
+  <!-- <p class="bottom-facture">Arrêté à la présente somme de : <span
       class="fw-bold">{{number_to_words(selected_commande.montant_ttc||selected_commande.montant_a_payer)}} F CFA</span></p>
   <div class="text-left">
     <span style="font-size: 12px">{{api.current_entreprise.nb ||''}}</span> <br>
-  </div>
+  </div> -->
   <!-- <p class="bottom-facture">Représentant :  <span class="fw-bold">{{selected_commande.prenom+' '+selected_commande.nom}}</span></p> -->
   }
 
