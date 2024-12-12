@@ -80,7 +80,7 @@ export class DetailsFacturationAssuranceComponent {
         printSectionId: 'assurance_facture',
         useExistingCss: true,
         openNewTab: false,
-        printTitle: "Facture"
+        printTitle: "Facture_"+this.stats.somme_assurance_mensuelle+'_'+this.api.format_current_date().jma2
       });
       this.printService.print(customPrintOptions);
     }, 700);
