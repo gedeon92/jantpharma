@@ -10,6 +10,8 @@ import { ToWords } from 'to-words';
 export class FactureAssuranceComponent implements OnInit,OnChanges{
   @Input() list!: any;
   @Input() assurance_infos!: any;
+  @Input() stats!: any;
+  @Input() filter!: any;
 
   selected_commande: any
   constructor(private renderer: Renderer2, public api: ApiService) { }
@@ -24,6 +26,10 @@ export class FactureAssuranceComponent implements OnInit,OnChanges{
       if (changes.assurance_infos.currentValue) {
         this.assurance_infos=changes.assurance_infos.currentValue;
         console.log("assurance = ", this.assurance_infos)
+      }
+      if (changes.stats.currentValue) {
+        this.stats=changes.stats.currentValue;
+        console.log("stats = ", this.stats)
       }
   }
 

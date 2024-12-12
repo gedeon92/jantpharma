@@ -10,9 +10,9 @@
           {{api.current_entreprise.nom||'...'}}
         </span> <br>
         <span><i class="bi bi-geo-alt-fill"></i>
-           {{api.current_entreprise.adresse||'...'}}
-          </span> <br>
-          <!-- <span>Ninea : 100010001</span> <br> pas obligatoire-->
+          {{api.current_entreprise.adresse||'...'}}
+        </span> <br>
+        <!-- <span>Ninea : 100010001</span> <br> pas obligatoire-->
       </div>
     </div>
     <div class="entete-right">
@@ -31,7 +31,7 @@
             <tbody>
               <tr class="border-2">
                 <td class="border-2 center-it">122</td>
-                <td class="border-2 center-it">33</td>
+                <td class="border-2 center-it">{{api.format_current_date().jma2}}</td>
               </tr>
             </tbody>
           </table>
@@ -45,15 +45,16 @@
       <!-- <p>Vente matériels audiovisuel informatique multimédia accessoires</p> -->
     </div>
   </div>
-
   <!-- corps -->
   <div class="table-container">
-    <table class="table-articles mt-2">
+    <!-- Période de facturation -->
+    <p class="mt-2 text-center">Cette facture est pour la période du {{filter.date_debut|date:'dd-MM-yyyy' }} au {{filter.date_fin|date:'dd-MM-yyyy'}}, elle s'éleve à {{stats.somme_assurance_mensuelle|number:'1.0-0':'FR-fr'}} f cfa</p>
+    <table class="table-articles">
       <thead>
         <tr>
           <th class="fw-bold border-2" scope="col">Client</th>
           <!-- <th class="fw-bold border-2" scope="col">Désignation</th> -->
-          <th class="fw-bold border-2" scope="col">Montant total</th>
+          <th class="fw-bold border-2" scope="col">Montant total (f cfa)</th>
           <!-- <th class="fw-bold border-2" scope="col">Qté</th> -->
           <!-- <th class="fw-bold border-2" scope="col">Montant HT</th> -->
         </tr>
@@ -63,14 +64,15 @@
         <tr class="border-2">
           <!-- <td class="border-2 center-it">{{$index+1}}</td> -->
           <td class="border-2"><span class="fs-5">
-            {{une_com.prenom_client+' '+une_com.nom_client +' - '+une_com.id_carte_assurance}}
-          </span> <br>
-          <span class="" style="font-size: 12px;">
-            {{ (une_com.date_heure | date: "dd-MM-yyyy" )+" "+(une_com.created_at | date:"HH:mm")}}
-          </span></td>
+              {{une_com.prenom_client+' '+une_com.nom_client +' - '+une_com.id_carte_assurance}}
+            </span> <br>
+            <span class="" style="font-size: 12px;">
+              {{ (une_com.date_heure | date: "dd-MM-yyyy" )+" "+(une_com.created_at | date:"HH:mm")}}
+            </span>
+          </td>
           <!-- <td class="border-2 center-it">{{une_com.prix_ui}} </td> -->
           <!-- <td class="border-2 center-it"> {{une_com.quantite}} </td> -->
-          <td class="border-2 center-it">{{(une_com.montant_total)}}</td>
+          <td class="border-2 center-it">{{(une_com.montant_total|number:'1.0-1':'FR-fr')}}</td>
         </tr>
         }
       </tbody>
@@ -88,14 +90,14 @@
       <tbody>
         <tr class="border-2">
           <td class="border-2 center-it">
-            120
+            {{stats.somme_assurance_mensuelle|number:'1.0-0':'FR-fr'}}
           </td>
-          <ng-container >
+          <ng-container>
             <td class="border-2 center-it">
-              12
+              0
             </td>
             <td class="border-2 center-it">
-              12
+              {{stats.somme_assurance_mensuelle|number:'1.0-0':'FR-fr'}}
             </td>
           </ng-container>
         </tr>
@@ -104,9 +106,9 @@
 
   </div>
 
-  <!-- <p class="bottom-facture">Arrêté à la présente somme de : <span
-      class="fw-bold">{{number_to_words(selected_commande.montant_ttc||selected_commande.montant_a_payer)}} F CFA</span></p>
-  <div class="text-left">
+  <p class="bottom-facture">Arrêté à la présente somme de : <span
+      class="fw-bold">{{number_to_words(stats.somme_assurance_mensuelle)}} F CFA</span></p>
+  <!-- <div class="text-left">
     <span style="font-size: 12px">{{api.current_entreprise.nb ||''}}</span> <br>
   </div> -->
   <!-- <p class="bottom-facture">Représentant :  <span class="fw-bold">{{selected_commande.prenom+' '+selected_commande.nom}}</span></p> -->
