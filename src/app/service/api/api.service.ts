@@ -65,7 +65,7 @@ export class ApiService {
           text: "Achats",
           path: "/home/facturation/approvisionnement",
           icone: "bi bi-box-arrow-in-down",
-          privileges: [1, 5],
+          privileges: [1, 5,6],
           items: []
         },
         {
