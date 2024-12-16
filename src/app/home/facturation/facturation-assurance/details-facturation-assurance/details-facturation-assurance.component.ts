@@ -87,37 +87,38 @@ export class DetailsFacturationAssuranceComponent {
   }
   filter_change() {
     this.p = 1
-    // this.list = this.les_commandes.filter((one_commande: any) => {
-    //   let text = this.filter.text == "" || JSON.stringify(one_commande).toLowerCase().includes(this.filter.text.toLowerCase())// text
-    //   let id_etat = this.filter.id_etat == "" || (this.filter.id_etat == '1' && + one_commande.reste_a_payer > 0) || (this.filter.id_etat == '2' && + one_commande.reste_a_payer <= 0)
-    //   let date_debut = !this.filter.date_debut || moment(one_commande.date_heure).isSameOrAfter(this.filter.date_debut, 'day');
-    //   let date_fin = !this.filter.date_fin || moment(one_commande.date_heure).isSameOrBefore(this.filter.date_fin, 'day');
-    //   return text && date_debut && date_fin && id_etat
-    // })
+    this.list = this.les_commandes.filter((one_commande: any) => {
+      let text = this.filter.text == "" || JSON.stringify(one_commande).toLowerCase().includes(this.filter.text.toLowerCase())// text
+      let id_etat = this.filter.id_etat == "" || (this.filter.id_etat == '1' && + one_commande.reste_a_payer > 0) || (this.filter.id_etat == '2' && + one_commande.reste_a_payer <= 0)
+      // let date_debut = !this.filter.date_debut || moment(one_commande.date_heure).isSameOrAfter(this.filter.date_debut, 'day');
+      // let date_fin = !this.filter.date_fin || moment(one_commande.date_heure).isSameOrBefore(this.filter.date_fin, 'day');
+      // return text && date_debut && date_fin && id_etat
+      return text && id_etat
+    });
     // this.get_assurance();
-    // this.stats = this.list.reduce((res: any, actu: any) => {
-    //   if (actu.id_etat_commande != 3) {
-    //     res.somme_assurance_mensuelle += actu.montant_total
-    //     res.chiffre_affaire += actu.montant_a_payer
-    //     res.dette_assurance += +actu.reste_a_payer
-    //     // res.chiffre_affaire_encaisse += actu.accompte
-    //     res.chiffre_affaire_encaisse += actu.les_details.reduce((sum: number, one_detail: any) => {
-    //       return one_detail.les_details[one_detail.les_details.length - 1].cumul_acompte
-    //     }, 0)
-    //     res.benefice += actu.les_details.reduce((prev: number, actu: any) => {
-    //       return prev + (actu.prix_achat ? (+actu.prix_ui - actu.prix_achat) * actu.quantite : 0)
-    //     }, 0)
-    //   }
-    //   return res
-    // }, {
-    //   chiffre_affaire: 0,
-    //   nombre_produit: 0,
-    //   nombre_vente: 0,
-    //   dette_assurance: 0,
-    //   chiffre_affaire_encaisse: 0,
-    //   benefice: 0,
-    //   somme_assurance_mensuelle: 0
-    // })
+    this.stats = this.list.reduce((res: any, actu: any) => {
+      if (actu.id_etat_commande != 3) {
+        res.somme_assurance_mensuelle += actu.montant_total
+        res.chiffre_affaire += actu.montant_a_payer
+        res.dette_assurance += +actu.reste_a_payer
+        // res.chiffre_affaire_encaisse += actu.accompte
+        res.chiffre_affaire_encaisse += actu.les_details.reduce((sum: number, one_detail: any) => {
+          return one_detail.les_details[one_detail.les_details.length - 1].cumul_acompte
+        }, 0)
+        res.benefice += actu.les_details.reduce((prev: number, actu: any) => {
+          return prev + (actu.prix_achat ? (+actu.prix_ui - actu.prix_achat) * actu.quantite : 0)
+        }, 0)
+      }
+      return res
+    }, {
+      chiffre_affaire: 0,
+      nombre_produit: 0,
+      nombre_vente: 0,
+      dette_assurance: 0,
+      chiffre_affaire_encaisse: 0,
+      benefice: 0,
+      somme_assurance_mensuelle: 0
+    })
 
   }
   date_change() {
@@ -149,7 +150,7 @@ export class DetailsFacturationAssuranceComponent {
   next_month() {
     this.filter.date_debut = moment(this.filter.date_debut).add(1, 'month').startOf('month').format("YYYY-MM-DD");
     this.filter.date_fin = moment(this.filter.date_debut).endOf('month').format("YYYY-MM-DD");
-    console.warn('filter',this.filter)
+    console.warn('filter', this.filter)
     this.filter_change();
   }
 
