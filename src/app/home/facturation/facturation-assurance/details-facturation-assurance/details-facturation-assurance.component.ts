@@ -44,8 +44,8 @@ export class DetailsFacturationAssuranceComponent {
   constructor(public api: ApiService, private printService: NgxPrintService, private modalService: NgbModal, public a_route: ActivatedRoute, private route: Router, private location: Location) {
   }
   ngOnInit(): void {
-    this.filter.date_debut = moment().subtract(1, "M").format("YYYY-MM-DD")
-    this.filter.date_fin = moment().format("YYYY-MM-DD")
+    this.filter.date_debut = moment().startOf('month').format("YYYY-MM-DD")
+    this.filter.date_fin = moment().endOf('month').format("YYYY-MM-DD")
     this.a_route.params.subscribe((params: any) => {
       console.log("params= ", params)
       this.id_assurance = params["id_assurance"]
