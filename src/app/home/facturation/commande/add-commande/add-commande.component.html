@@ -3,7 +3,7 @@
   <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
 </div>
 <div class="modal-body" style="height: 80vh; overflow-y: auto;">
-  <app-ticket-caisse [list]="form_details.les_facturation_produit_fini" [commande]="this.reactiveForm_add_commande.value"></app-ticket-caisse>
+  <app-ticket-caisse [ticket_data]="ticket_data"></app-ticket-caisse>
   <form [formGroup]="reactiveForm_add_commande" (ngSubmit)="onSubmit_add_commande()" #form_add_commande="ngForm"
     class="row">
     <!-- champs id_client avec un control de validite : clé étrangère liée à la colonne id_client de la table client -->
