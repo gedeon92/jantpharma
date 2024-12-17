@@ -23,7 +23,7 @@ export class FactureAssuranceComponent implements OnInit,OnChanges{
         this.list=changes.list.currentValue;
         console.log("list = ", this.list)
       }
-      if (changes.assurance_infos.currentValue) {
+      if (changes.assurance_infos?.currentValue) {
         this.assurance_infos=changes.assurance_infos.currentValue;
         console.log("assurance = ", this.assurance_infos)
       }
