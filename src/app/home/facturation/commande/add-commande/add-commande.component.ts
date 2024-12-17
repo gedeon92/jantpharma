@@ -167,7 +167,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.api.taf_post("facturation_commande/add3", commande, (reponse: any) => {
       this.loading_add_commande = false;
       if (reponse.status) {
-
+        this.print_ticket();
         this.sio.emit("message", { type: "after_add_commande", token: this.api.token.token_key })
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         this.onReset_add_commande()

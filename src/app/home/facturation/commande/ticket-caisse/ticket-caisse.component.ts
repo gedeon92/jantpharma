@@ -9,6 +9,7 @@ import { ApiService } from '../../../../service/api/api.service';
 export class TicketCaisseComponent implements OnInit, OnChanges {
   selected_vente: any;
   les_articles: any;
+  total_montant=0;
   @Input() list: any;
   @Input() commande: any;
   constructor(public api: ApiService) {
@@ -25,6 +26,9 @@ export class TicketCaisseComponent implements OnInit, OnChanges {
       this.les_articles = [];
       this.les_articles = this.commande.les_details.map((one_detail: any) => {
         let current_data = this.list.filter((detail: any) => detail.id_detail_approvisionnement == one_detail.id_detail_approvisionnement)[0];
+        if (one_detail?.quantite&&one_detail?.prix_ui) {
+          this.total_montant+=+one_detail?.quantite*+one_detail?.prix_ui;
+        }
         return {
           libelle: current_data?.libelle,
           quantite: one_detail?.quantite,
