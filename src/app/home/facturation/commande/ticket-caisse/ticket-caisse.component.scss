@@ -1,7 +1,7 @@
-:host {
+
 
  .articles{
-  font-size: 10px;
+  font-size: 14px;
  }
 
   body {
@@ -22,9 +22,9 @@
     }
   }
 
-  // .all-to-print {
-  //   display: none;
-  // }
+  .all-to-print {
+    display: none;
+  }
 
   .receipt {
     width: 300px;
@@ -40,15 +40,15 @@
     text-align: center;
   }
   .receipt h1 {
-    font-size: 1.2em;
+    font-size: 14px;
     margin-bottom: 5px;
   }
   .receipt h2 {
-    font-size: 1em;
+    font-size: 14px;
     margin-bottom: 10px;
   }
   .receipt p {
-    font-size: 0.8em;
+    font-size: 14px;
     color: #555;
   }
   .details,
@@ -67,7 +67,7 @@
   .items th,
   .items td {
     text-align: right;
-    padding: 4px 0;
+    // padding: 4px 0;
   }
   .items th {
     text-align: left;
@@ -78,12 +78,15 @@
     text-align: right;
   }
   .total strong {
-    font-size: 1em;
+    font-size: 14px;
   }
   .footer {
     margin-top: 10px;
     text-align: center;
-    font-size: 0.7em;
+    font-size: 14px;
     color: #888;
   }
-}
+
+  .footer p{
+    font-size: 14px;
+  }

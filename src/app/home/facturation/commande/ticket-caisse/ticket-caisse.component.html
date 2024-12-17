@@ -12,24 +12,12 @@
     </div>
 
     @for (une_vente of ticket_data.les_articles; track $index) {
-      <div class="d-flex justify-content-between articles">
+      <div class="d-flex justify-content-between articles px-2">
         <span>{{une_vente?.quantite +' x '+une_vente?.libelle?.slice(0,10)}}</span>
         <span>{{une_vente?.prix_ui|number:'1.0-0':'FR-fr'}}</span>
         <span>{{(une_vente?.prix_ui * une_vente?.quantite)|number:'1.0-0':'FR-fr'}}</span>
       </div>
     }
-    <!-- <div class="items">
-          <table>
-            @for (une_vente of les_articles; track $index) {
-              <tr>
-                  <td>{{ une_vente.quantite | number : "1.0-0" : "FR-fr" }}x {{ une_vente.libelle }}</td>
-                  <td>{{ une_vente.prix_ui | number : "1.0-0" : "FR-fr" }}</td>
-                  <td>{{ une_vente.prix_ui * une_vente.quantite | number : "1.0-0" : "FR-fr" }}</td>
-              </tr>
-            }
-          </table>
-      </div> -->
-
     <div class="total">
       <p>Total : <strong>{{ ticket_data.total_montant|number:'1.0-0':'FR-fr' }} FCFA</strong></p>
     </div>
