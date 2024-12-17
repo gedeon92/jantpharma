@@ -12,12 +12,12 @@
     </div>
 
     @for (une_vente of les_articles; track $index) {
-        <div class="d-flex justify-content-between articles">
+      <div class="d-flex justify-content-between articles">
         <span>{{une_vente?.quantite +' x '+une_vente?.libelle?.slice(0,10)}}</span>
         <span>{{une_vente?.prix_ui|number:'1.0-0':'FR-fr'}}</span>
         <span>{{(une_vente?.prix_ui * une_vente?.quantite)|number:'1.0-0':'FR-fr'}}</span>
       </div>
-      }
+    }
     <!-- <div class="items">
           <table>
             @for (une_vente of les_articles; track $index) {

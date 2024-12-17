@@ -24,7 +24,8 @@ export class TicketCaisseComponent implements OnInit, OnChanges {
       this.commande = changes.commande.currentValue;
       console.warn("commande", this.commande);
       this.les_articles = [];
-      this.les_articles = this.commande.les_details.map((one_detail: any) => {
+      let commande_details=Object.assign([],this.commande.les_details)
+      this.les_articles = commande_details.map((one_detail: any) => {
         let current_data = this.list.filter((detail: any) => detail.id_detail_approvisionnement == one_detail.id_detail_approvisionnement)[0];
         if (one_detail?.quantite&&one_detail?.prix_ui) {
           this.total_montant+=+one_detail?.quantite*+one_detail?.prix_ui;
