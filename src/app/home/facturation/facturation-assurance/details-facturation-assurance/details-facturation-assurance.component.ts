@@ -59,7 +59,7 @@ export class DetailsFacturationAssuranceComponent {
     this.api.taf_post("facturation_assurance/get_profil", this.filter, (reponse: any) => {
       if (reponse.status) {
         this.les_commandes = this.api.transformer_commande(reponse.data)
-        console.warn('fff', this.les_commandes)
+        // console.warn('fff', this.les_commandes)
         this.selected_assurance = reponse.info_assurance[0]
         this.filter_change()
         console.log("Opération effectuée avec succés sur la table assurance. Réponse= ", reponse);
@@ -150,14 +150,16 @@ export class DetailsFacturationAssuranceComponent {
   next_month() {
     this.filter.date_debut = moment(this.filter.date_debut).add(1, 'month').startOf('month').format("YYYY-MM-DD");
     this.filter.date_fin = moment(this.filter.date_debut).endOf('month').format("YYYY-MM-DD");
-    console.warn('filter', this.filter)
-    this.filter_change();
+    // console.warn('filter', this.filter)
+    // this.filter_change();
+    this.get_assurance();
   }
 
   prec_month() {
     this.filter.date_debut = moment(this.filter.date_debut).subtract(1, 'month').startOf('month').format("YYYY-MM-DD");
     this.filter.date_fin = moment(this.filter.date_debut).endOf('month').format("YYYY-MM-DD");
-    this.filter_change();
+    // this.filter_change();
+    this.get_assurance();
   }
 
 
