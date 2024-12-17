@@ -22,6 +22,7 @@ export class TicketCaisseComponent implements OnInit,OnChanges{
       console.warn("list",this.list);
     }
     if (changes.commande?.currentValue) {
+      this.selected_vente=Object.assign({},this.commande);
       this.commande=changes.commande.currentValue;
       console.warn("commande",this.commande);
     }

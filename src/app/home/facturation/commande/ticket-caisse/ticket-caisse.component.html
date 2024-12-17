@@ -11,8 +11,8 @@
       </div>
       <!-- <h1>Volaile d'or</h1> -->
       <div class="details">
-          <p><strong>Date:</strong> {{ selected_vente?.date | date : "dd-MM-yyyy" }}</p>
-          <p><strong> {{ selected_vente?.client_prenom + selected_vente.client_nom || "..." }}</strong></p>
+          <p><strong>Date:</strong> {{ selected_vente?.date_heure | date : "dd-MM-yyyy" }}</p>
+          <p><strong> {{ selected_vente?.client_prenom + selected_vente.client_nom || "Anomyne" }}</strong></p>
       </div>
 
       <div class="items">
