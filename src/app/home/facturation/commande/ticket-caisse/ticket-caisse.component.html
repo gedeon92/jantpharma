@@ -1,0 +1,40 @@
+
+<div class="px-4 mt-4 all-to-print" id="print-bordereau">
+  <!-- entete -->
+  @if (selected_vente) {
+    <div class="receipt">
+      <div class="brand">
+        <img
+        [src]="api.files_base_url + api.current_entreprise.logo_entreprise"
+        alt=""
+        />
+      </div>
+      <!-- <h1>Volaile d'or</h1> -->
+      <div class="details">
+          <p><strong>Date:</strong> {{ selected_vente?.date | date : "dd-MM-yyyy" }}</p>
+          <p><strong> {{ selected_vente?.client_prenom + selected_vente.client_nom || "..." }}</strong></p>
+      </div>
+
+      <div class="items">
+          <table>
+            @for (une_vente of selected_vente.les_details; track $index) {
+              <tr>
+                  <th>{{ une_vente.quantite | number : "1.0-0" : "FR-fr" }}x {{ une_vente.produit || une_vente.abreviation }}</th>
+                  <td>{{ une_vente.prix | number : "1.0-0" : "FR-fr" }}</td>
+                  <td>{{ une_vente.prix * une_vente.quantite | number : "1.0-0" : "FR-fr" }}</td>
+              </tr>
+            }
+          </table>
+      </div>
+
+      <div class="total">
+          <p>Total : <strong>{{ selected_vente.total_montant }} FCFA</strong></p>
+      </div>
+
+      <div class="footer">
+          <p>{{ api.current_entreprise.adresse || "..." }}</p>
+           <p>  {{ (api.current_entreprise.contact || "...") + " - " }}</p>
+      </div>
+  </div>
+  }@else {  }
+</div>
