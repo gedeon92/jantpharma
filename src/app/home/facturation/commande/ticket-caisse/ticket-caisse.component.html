@@ -17,11 +17,11 @@
 
       <div class="items">
           <table>
-            @for (une_vente of selected_vente.les_details; track $index) {
+            @for (une_vente of les_articles; track $index) {
               <tr>
                   <th>{{ une_vente.quantite | number : "1.0-0" : "FR-fr" }}x {{ une_vente.produit || une_vente.abreviation }}</th>
-                  <td>{{ une_vente.prix | number : "1.0-0" : "FR-fr" }}</td>
-                  <td>{{ une_vente.prix * une_vente.quantite | number : "1.0-0" : "FR-fr" }}</td>
+                  <td>{{ une_vente.prix_ui | number : "1.0-0" : "FR-fr" }}</td>
+                  <td>{{ une_vente.prix_ui * une_vente.quantite | number : "1.0-0" : "FR-fr" }}</td>
               </tr>
             }
           </table>

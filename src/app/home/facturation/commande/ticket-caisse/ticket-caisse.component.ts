@@ -6,10 +6,11 @@ import { ApiService } from '../../../../service/api/api.service';
   templateUrl: './ticket-caisse.component.html',
   styleUrl: './ticket-caisse.component.scss'
 })
-export class TicketCaisseComponent implements OnInit,OnChanges{
-  selected_vente:any;
-  @Input() list:any;
-  @Input() commande:any;
+export class TicketCaisseComponent implements OnInit, OnChanges {
+  selected_vente: any;
+  les_articles: any;
+  @Input() list: any;
+  @Input() commande: any;
   constructor(public api: ApiService) {
 
   }
@@ -17,14 +18,24 @@ export class TicketCaisseComponent implements OnInit,OnChanges{
 
   }
   ngOnChanges(changes: any): void {
-    if (changes.list?.currentValue) {
-      this.list=changes.list.currentValue;
-      console.warn("list",this.list);
-    }
     if (changes.commande?.currentValue) {
-      this.selected_vente=Object.assign({},this.commande);
-      this.commande=changes.commande.currentValue;
-      console.warn("commande",this.commande);
+      this.selected_vente = Object.assign({}, this.commande);
+      this.commande = changes.commande.currentValue;
+      console.warn("commande", this.commande);
+      this.les_articles = [];
+      this.les_articles = this.commande.les_details.map((one_detail: any) => {
+        let current_data = this.list.filter((detail: any) => detail.id_detail_approvisionnement == one_detail.id_detail_approvisionnement)[0];
+        return {
+          libelle: current_data?.libelle,
+          quantite: one_detail?.quantite,
+          prix_ui: one_detail?.prix_ui
+        }
+      });
+      console.warn('details',this.les_articles)
+    }
+    if (changes.list?.currentValue) {
+      this.list = changes.list.currentValue;
+      console.warn("list", this.list);
     }
   }
 }
