@@ -227,15 +227,14 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     }
   }
   // print
-  async print_bordereau(sans_cadre: boolean, sans_prix: boolean) {
+  async print_ticket() {
     // this.sans_cadre = sans_cadre || false
     // this.sans_prix = sans_prix || false
     // this.selected_commande = one_commande
     // console.log("selected_commande= ", this.selected_commande)
     setTimeout(() => {
-
       const customPrintOptions: PrintOptions = new PrintOptions({
-        printSectionId: 'print-bordereau',
+        printSectionId: 'print-ticket',
         useExistingCss: true,
         openNewTab: false,
         printTitle: "Facture"
@@ -312,4 +311,5 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       (this.f.les_details as FormArray).push(one_detail_control);
     }
   }
+
 }
