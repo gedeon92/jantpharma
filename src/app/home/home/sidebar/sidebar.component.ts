@@ -36,5 +36,9 @@ export class SidebarComponent implements OnInit {
     this.sio.on_change("after_add_livraison", "after_edit_livraison", (data: any) => {
       this.not.showNotification("Livraison", "Du nouveau dans les livraisons")
     });
+    // les rappels cron
+    this.sio.on_change("cron", "cron", (data: any) => {
+      this.not.showNotification((data.data.titre||'Rappel'),(data.data.description||'Cliquez pour en savoir plus'))
+    });
   }
 }

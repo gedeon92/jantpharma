@@ -15,7 +15,7 @@
                         class="row">
                         <!-- Champs email avec une gestion de la validité -->
                         <div class="form-group col-12 mb-3">
-                            <label for="email" class="form-label text-white">Email ou Téléphone</label>
+                            <label for="email" class="form-label text-white fw-bold">Email ou Téléphone</label>
                             <input id="email" class="form-control" type="text" formControlName="email"
                                 placeholder="xxxx@xxxx.xxx"
                                 [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
@@ -25,7 +25,7 @@
                         </div>
                         <!-- Champs password avec une gestion de la validité -->
                         <div class="form-group col-12 mb-3">
-                            <label for="password" class="form-label text-white">Mot de passe</label>
+                            <label for="password" class="form-label text-white fw-bold">Mot de passe</label>
                             <div class="input-group">
                                 <input id="password" class="form-control" type="password" formControlName="password"
                                     placeholder="*********" [ngClass]="{ 'is-invalid': submitted && f.password.errors }"

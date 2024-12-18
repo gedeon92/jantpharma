@@ -15,7 +15,8 @@ export class SioService extends Socket {
       data: JSON.stringify({ user: api.infos.utilisateur })
     }
     console.log("initialisation de sio, params = ", params)
-    super({ url: 'https://sio.jant.tech', options: { extraHeaders: params } });
+    super({ url: 'https://sio.sentech.tech', options: { extraHeaders: params } });
+    // super({ url: 'https://sio.jant.tech', options: { extraHeaders: params } });
   }
   update(data: any) {
     console.log("send: ", data)

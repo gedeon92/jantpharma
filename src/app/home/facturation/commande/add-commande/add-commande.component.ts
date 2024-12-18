@@ -1,5 +1,5 @@
 
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormArray } from '@angular/forms';
 import moment from 'moment';
 import { ApiService } from '../../../../service/api/api.service';
@@ -19,6 +19,11 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   loading_add_commande: boolean = false
   form_details: any = {}
   loading_get_details_add_commande_form = false
+  // les_articles:any=[];
+  ticket_data:any={
+    les_articles:[],
+    total_montant:0
+  }
   @Input()
   select_date: any
   userConneceted: any;
@@ -30,7 +35,9 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   }
   prix_achat = 0;
   un_client: any
-  constructor(private formBuilder: FormBuilder, public api: ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal,private sio:SioService) { }
+  scannedCode = "";
+  chekbox_value="anonyme";
+  constructor(private formBuilder: FormBuilder, public api: ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal, private sio: SioService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log("changes= ", changes)
@@ -59,7 +66,8 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       id_etat_commande: [4, Validators.required],
       tva: [""],
       date_heure: [moment(this.select_date).format("YYYY-MM-DD"), Validators.required],
-      les_details: this.formBuilder.array([this.createForm()]),
+      les_details: this.formBuilder.array([]),
+      // les_details: this.formBuilder.array([this.createForm()]),
     });
     this.reactiveForm_add_commande.valueChanges.subscribe((data: any) => {
       console.log("data = ", data)
@@ -75,8 +83,19 @@ export class AddCommandeComponent implements OnInit, OnChanges {
           return res
         }, 0)
       }
+      if (this.f.id_client.value) {
+        let client = this.form_details.les_facturation_clients.filter((one: any) => one.id_client == this.f.id_client.value)[0];
+        if (client.id_assurance) {
+          this.stats.montant_total -= Math.floor(this.stats.montant_total * (client.taux_couverture / 100)||0);
+          this.stats.accompte = this.stats.montant_total
+        }else{
+          this.stats.accompte = 0;
+        }
+      }else{
+        this.stats.accompte = this.stats.montant_total
+      }
       // remplire l'accompte par defaut
-      this.stats.accompte = this.stats.montant_total
+      // this.stats.accompte = this.stats.montant_total
     })
   }
 
@@ -114,10 +133,11 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     if (this.reactiveForm_add_commande.invalid) {
       this.api.Swal_error("Formulaire incomplet")
       return console.log('not valid form');
-    } else if (this.stats.montant_total < this.stats.accompte.value) {
-      this.api.Swal_info("L'acompte est supérieur à la somme dûe");
-      return;
     }
+    // else if (this.stats.montant_total < this.stats.accompte.value) {
+    //   this.api.Swal_info("L'acompte est supérieur à la somme dûe");
+    //   return;
+    // }
     var commande = this.reactiveForm_add_commande.value;
     commande.accompte = this.stats.accompte
     commande.id_entreprise = this.api.current_entreprise.id_entreprise
@@ -152,12 +172,12 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.api.taf_post("facturation_commande/add3", commande, (reponse: any) => {
       this.loading_add_commande = false;
       if (reponse.status) {
-
+        this.print_ticket();
         this.sio.emit("message", { type: "after_add_commande", token: this.api.token.token_key })
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         this.onReset_add_commande()
         this.api.Swal_success("Opération éffectuée avec succés")
-        this.activeModal.close(reponse)
+        // this.activeModal.close(reponse)
       } else {
         console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
         this.api.Swal_error("L'opération a echoué")
@@ -201,21 +221,36 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   }
   after_add(event: any) {
     if (event.status) {
-      this.get_details_add_commande_form(event.client.id_facturation_client)
+      event.client.id_client = event.client.id_facturation_client;
+      this.form_details.les_facturation_clients.push(event.client)
+      this.reactiveForm_add_commande.patchValue({
+        id_client: event.client.id_client
+      })
+      // this.get_details_add_commande_form(event.client.id_facturation_client)
     } else {
 
     }
   }
   // print
-  async print_bordereau(sans_cadre: boolean, sans_prix: boolean) {
+  async print_ticket() {
     // this.sans_cadre = sans_cadre || false
     // this.sans_prix = sans_prix || false
     // this.selected_commande = one_commande
     // console.log("selected_commande= ", this.selected_commande)
+    this.ticket_data.les_articles = this.reactiveForm_add_commande.value.les_details.map((one_detail: any) => {
+      let current_data = this.form_details.les_facturation_produit_fini.filter((detail: any) => detail.id_detail_approvisionnement == one_detail.id_detail_approvisionnement)[0];
+      if (one_detail?.quantite&&one_detail?.prix_ui) {
+        this.ticket_data.total_montant+=+one_detail?.quantite*+one_detail?.prix_ui;
+      }
+      return {
+        libelle: current_data?.libelle,
+        quantite: one_detail?.quantite,
+        prix_ui: one_detail?.prix_ui
+      }
+    });
     setTimeout(() => {
-
       const customPrintOptions: PrintOptions = new PrintOptions({
-        printSectionId: 'print-bordereau',
+        printSectionId: 'print-ticket',
         useExistingCss: true,
         openNewTab: false,
         printTitle: "Facture"
@@ -233,4 +268,64 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.un_client = this.form_details.les_facturation_clients.find((un: any) => un.id_client == this.reactiveForm_add_commande.value.id_client)
     console.log("one", this.un_client)
   }
+
+  // code bar
+  @HostListener('document:keypress', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent) {
+    const char = event.key;
+    if (char === 'Enter') {
+      // console.log('Code scanné complet :', this.scannedCode);
+      this.onBarcodeScanned(this.scannedCode);
+      this.scannedCode = '';
+    } else {
+      this.scannedCode += char;
+    }
+  }
+
+  onBarcodeScanned(code: string) {
+    console.log('Code reçu :', code);
+    let one = this.form_details.les_facturation_produit_fini.find((one: any) => one.code_bar == code)
+    if (one) {
+      this.on_change2(this.createFormScanner(code));
+    } else {
+      this.api.Swal_error("Cet article n'existe pas")
+    }
+  }
+
+  createFormScanner(code: any): FormGroup {
+    return this.formBuilder.group({
+      code_bar: [code, Validators.required],
+      id_detail_approvisionnement: ["", Validators.required],
+      quantite: [1, Validators.required],
+      prix_ui: ["", Validators.pattern(/^\d+$/)],
+      id_approvisionnement: [""],
+    });
+  }
+
+  on_change2(one_detail_control: any) {
+    if (one_detail_control.value.code_bar) {
+      let dernier_prix = this.form_details.les_facturation_produit_fini.find((one: any) => one.code_bar == one_detail_control.value.code_bar);
+      if (dernier_prix) {
+        one_detail_control.patchValue({ prix_ui: dernier_prix.prix_defaut, id_approvisionnement: dernier_prix.id_approvisionnement, id_detail_approvisionnement: dernier_prix.id_detail_approvisionnement });
+      }
+    }
+    let is_added = this.f.les_details.value.findIndex((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement);
+    if (is_added !== -1) {
+      const detailFormGroup = (this.reactiveForm_add_commande.get('les_details') as FormArray).at(is_added) as FormGroup;
+      const currentQuantite = detailFormGroup.get('quantite')?.value || 0;
+      detailFormGroup.patchValue({
+        quantite: currentQuantite+1
+      });
+    } else {
+      // if (this.f.les_details.value.length==1) {
+      //   const detailFormGroup = (this.reactiveForm_add_commande.get('les_details') as FormArray).at(0) as FormGroup;
+      //   // detailFormGroup.patchValue({ prix_ui: one_detail_control.prix_defaut, id_approvisionnement: one_detail_control.id_approvisionnement, id_detail_approvisionnement: one_detail_control.id_detail_approvisionnement });
+      //   detailFormGroup.patchValue({ prix_ui: 2345, id_approvisionnement: 160, id_detail_approvisionnement: 1451 });
+      // }else{
+      //   (this.f.les_details as FormArray).push(one_detail_control);
+      // }
+      (this.f.les_details as FormArray).push(one_detail_control);
+    }
+  }
+
 }

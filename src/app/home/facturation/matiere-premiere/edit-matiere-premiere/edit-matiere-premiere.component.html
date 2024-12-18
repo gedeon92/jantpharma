@@ -23,6 +23,15 @@
         <div *ngIf="f.code_cip.errors.required"> abréviation est obligatoire </div>
       </div>
     </div>
+    <!-- champs code_bar avec une gestion de la validité -->
+    <div class="form-group col-sm-12">
+      <label>Code BAR</label>
+      <input class="form-control" type="text" formControlName="code_bar" placeholder="P1"
+        [ngClass]="{ 'is-invalid': submitted && f.code_bar.errors }" />
+      <div *ngIf="submitted && f.code_bar.errors" class="invalid-feedback">
+        <div *ngIf="f.code_bar.errors.required"> abréviation est obligatoire </div>
+      </div>
+    </div>
     <!-- champs id_type_matiere_premiere avec un control de validite : clé étrangère liée à la colonne id_type_matiere_premiere de la table type_matiere_premiere -->
     <div class="form-group col-sm-6">
       <label>Catégorie</label>
@@ -107,7 +116,7 @@
 <!-- vous pouvez valider votre formulaire n'importe ou -->
 
 <div class="modal-footer">
-  <button type="button" class="btn btn-primary m-2" [disabled]="reactiveForm_edit_matiere_premiere.pristine"
+  <button type="button" class="btn btn-primary m-2"
     (click)="form_edit_matiere_premiere.ngSubmit.emit()">
     {{ loading_edit_matiere_premiere ? "En cours ..." : "Valider" }}
   </button>

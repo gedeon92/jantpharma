@@ -6,6 +6,10 @@
       <input placeholder="rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
         (input)="filter_change()" />
     </div>
+    <button class="btn btn-outline-primary me-2" routerLink="/home/facturation/assurance">
+      <i class="bi bi-eye-fill"></i>
+      Assurance
+    </button>
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_client">
       <i class='bi bi-plus-square-dotted'></i>
       Ajouter Client
@@ -14,14 +18,13 @@
 </div>
 <!-- list -->
 <div class="table-responsive">
-  <table class="table table-striped text-nowrap">
+  <table class="table table-striped text-nowrap table-bordered">
     <thead>
       <tr>
-        <th class="fw-bold" scope="col">Indetifiant</th>
-        <th class="fw-bold" scope="col">Nom complet</th>
-        <th class="fw-bold" scope="col">Téléphone</th>
-        <th class="fw-bold" scope="col">Adresse</th>
-        <th class="fw-bold text-center" scope="col">actions</th>
+        <th class="fw-bold text-center" scope="col">Indetifiant</th>
+        <th class="fw-bold text-center" scope="col">Nom complet</th>
+        <th class="fw-bold text-center" scope="col">Telephone</th>
+        <th class="fw-bold text-center" scope="col">Type</th>
       </tr>
     </thead>
     <tbody>
@@ -42,13 +45,11 @@
         </td>
         <td>
           <button (click)="clique_client(one_client)" class="btn btn-outline-primary">
-            {{ one_client.prenom }}
+            {{ one_client.prenom +' '+one_client.nom}}
           </button>
         </td>
-        <td>{{ one_client.telephone || "-" }}</td>
-        <td>{{ one_client.adresse || "-" }}</td>
-        <td class="text-center">
-        </td>
+        <td>{{ (one_client.telephone)}}</td>
+        <td>{{ (one_client.libelle)?one_client.libelle+' ('+one_client.taux_couverture+'%)':'Carnet'}}</td>
       </tr>
     </tbody>
   </table>
@@ -56,7 +57,7 @@
 <pagination-controls (pageChange)="p = $event" previousLabel="Précédent" nextLabel="Suivant"></pagination-controls>
 <!-- ajout -->
 <div class="modal fade" id="modal_add_client" data-bs-backdrop="static">
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header" data-bs-theme="ligth">
         <h1 class="modal-title fs-5">Ajouter Client</h1>
@@ -71,7 +72,7 @@
 </div>
 <!-- modification -->
 <div class="modal fade" id="modal_edit_client" data-bs-backdrop="static">
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header" data-bs-theme="ligth">
         <h1 class="modal-title fs-5">Modifier Client</h1>

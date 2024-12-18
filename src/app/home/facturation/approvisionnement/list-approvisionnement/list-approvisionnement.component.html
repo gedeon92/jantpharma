@@ -51,12 +51,12 @@
   <table class="table table-bordered">
     <thead class="header">
       <tr class="header1">
-        <th scope="col">Date</th>
-        <th scope="col">N°Facture</th>
-        <th scope="col">Montant.Total</th>
-        <th scope="col">Fournisseur</th>
-        <th scope="col">Etat</th>
-        <th scope="col">Action</th>
+        <th scope="col" class="text-center">Date</th>
+        <th scope="col" class="text-center">N°Facture</th>
+        <th scope="col" class="text-center">Montant.Total</th>
+        <th scope="col" class="text-center">Fournisseur</th>
+        <th scope="col" class="text-center">Etat</th>
+        <th scope="col" class="text-center">Action</th>
       </tr>
     </thead>
     <tbody>
@@ -77,7 +77,7 @@
           <td>{{one_approvisionnement.bon_de_livraison}}</td>
           <td>{{one_approvisionnement.montant_total |number:'1.0-0':'FR-fr'}}</td>
           <td>{{one_approvisionnement.nom_fournisseur}}</td>
-          <td>
+          <td class="text-center">
             <span class="badge" [ngClass]="one_approvisionnement.couleur_etatapprovisionnement">
               {{one_approvisionnement.titre}}
             </span>

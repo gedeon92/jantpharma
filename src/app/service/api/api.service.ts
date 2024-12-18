@@ -75,26 +75,154 @@ export class ApiService {
           text: "Inventaire & Stock",
           icone: "bi bi-archive",
           privileges: [1, 5, 6],
-          items: [
-            {
-              text: "Inventaire",
-              path: "/home/facturation/controle",
-              icone: "bi bi-lock",
-              privileges: [1]
-            },
-            {
-              text: "Stock",
-              path: "/home/facturation/stock",
-              icone: "bi bi-shop",
-              privileges: [1, 5, 6]
-            }
-          ]
-        }
+          items: []
+        },
+        // {
+        //   text: "Comptes",
+        //   path: "/home/facturation/compte",
+        //   icone: "bi bi-person-circle",
+        //   privileges: [1, 5, 6],
+        //   items: []
+        // },
+        {
+          text: "Achats",
+          path: "/home/facturation/approvisionnement",
+          icone: "bi bi-box-arrow-in-down",
+          privileges: [1, 5,6],
+          items: []
+        },
+        {
+          text: "Inventaire",
+          path: "/home/facturation/controle",
+          icone: "bi bi-lock",
+          privileges: [1],
+          items: []
+        },
+        // {
+        //   text: "Transfert",
+        //   path: "/home/facturation/transfert",
+        //   icone: "bi bi-graph-up-arrow",
+        //   privileges: [1, 5],
+        //   items: []
+        // },
+        {
+          text: "Stock",
+          path: "/home/facturation/stock",
+          icone: "bi bi-shop",
+          privileges: [1, 5, 6],
+          items: []
+        },
+        {
+          text: "Vente",
+          path: "/home/facturation/vente",
+          icone: "bi bi-cart",
+          privileges: [1, 5, 6, 7],
+          items: []
+        },
+      ]
+    },
+    // {
+    //   menu_header: "Comptabilité",
+    //   items: [
+    //     // {
+    //     //   text: "Tableau de bord",
+    //     //   path: "/home/comptabilite/dashboard",
+    //     //   icone: "bi bi-speedometer2",
+    //     //   privileges: [],
+    //     //   items: []
+    //     // },
+    //     {
+    //       text: "Chèque",
+    //       path: "/home/comptabilite/cheque",
+    //       icone: "bi bi-wallet2",
+    //       privileges: [1],
+    //       items: []
+    //     },
+    //   ]
+    // },
+    {
+      menu_header: "Caisse",
+      items: [
+        // {
+        //   text: "Tableau de bord",
+        //   path: "/home/caisse/dashboard",
+        //   icone: "bi bi-speedometer2",
+        //   privileges: [],
+        //   items: []
+        // },
+        {
+          text: "Procés verbal",
+          path: "/home/caisse/pv",
+          icone: "bi bi-file-earmark-text",
+          privileges: [1, 2, 3, 4, 5],
+          items: []
+        },
+        // {
+        //   text: "Procés verbal 2",
+        //   path: "/home/caisse/ma_caisse",
+        //   icone: "bi bi-file-earmark-text",
+        //   privileges: [1, 5, 7],
+        //   items: []
+        // },
+        {
+          text: "Mode de paiement",
+          path: "/home/caisse/mode_paiement",
+          icone: "bi bi-graph-up-arrow",
+          privileges: [1, 5],
+          items: []
+        },
+        {
+          text: "Caisse",
+          path: "/home/caisse/caisse",
+          icone: "bi bi-box",
+          privileges: [1, 5],
+          items: []
+        },
+        {
+          text: "Session",
+          path: "/home/caisse/session",
+          icone: "bi bi-hourglass-split",
+          privileges: [1, 5],
+          items: []
+        },
+      ]
+    },
+    {
+      menu_header: "Pointage",
+      items: [
+        {
+          text: "Tableau de bord",
+          path: "/home/pointage/dashboard",
+          icone: "bi bi-speedometer2",
+          privileges: [1, 5],
+          items: []
+        },
+        {
+          text: "Pointage",
+          path: "/home/pointage",
+          icone: "bi bi-hand-thumbs-up",
+          privileges: [1, 5],
+          items: []
+        },
+        // {
+        //   text: "Equipe",
+        //   path: "/home/pointage/equipe",
+        //   icone: "bi bi-person",
+        //   privileges: [],
+        //   items: []
+        // },
       ]
     },
     {
       menu_header: "Paramétrages",
       items: [
+        {
+          text: "Rappel",
+          path: "/home/rappel",
+          icone: "bi bi-bell",
+          privileges: [],
+          items: []
+        },
         {
           text: "Entreprises",
           path: "/home/entreprise",
@@ -134,8 +262,8 @@ export class ApiService {
 
   les_droits: any = {
     // Gestion de la parti commerciale
-    "produit.add": [1, 5],
-    "produit.edit": [1, 5],
+    "produit.add": [1, 5,6],
+    "produit.edit": [1, 5,6],
     "stock.add": [1, 5],
     "stock.edit": [1, 5],
     "vente.add": [1, 5, 6],
@@ -598,10 +726,12 @@ export class ApiService {
       return res
     }, [])
       .map((one: any) => {
+        one.montant_total=0;
         let data_grouped_by_details_commande = one.les_details = one.les_details.reduce((res: any[], actu: any) => {
           // verifier si
           const newEntry = Object.assign({}, actu)
           let actu_existe_index = res.findIndex((one2: any) => one2.id_detail_commande == actu.id_detail_commande)// -1 s'il n'existe pas
+          one.montant_total+=(+actu.quantite* +actu.prix_ui)||0;
           if (actu_existe_index !== -1) {
             res[actu_existe_index].les_details.push({
               id_accompte: one.id_accompte,

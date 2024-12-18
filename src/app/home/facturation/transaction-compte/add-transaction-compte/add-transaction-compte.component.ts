@@ -18,6 +18,7 @@ export class AddTransactionCompteComponent {
   form_details: any = {}
   loading_get_details_add_transaction_compte_form = false
   transactionType: string | null = null;
+  paiement=1;
   constructor(private formBuilder: FormBuilder, public api: ApiService, public activeModal: NgbActiveModal) { }
 
   ngOnInit(): void {
@@ -26,7 +27,7 @@ export class AddTransactionCompteComponent {
   }
   init_form() {
     this.reactiveForm_add_transaction_compte = this.formBuilder.group({
-      type: [null, Validators.required],
+      type: ["depot", Validators.required],
       id_compte: [this.id_compte],
       montant: ["", Validators.required],
       id_mode_de_paiement: ["", Validators.required],

@@ -1,34 +1,79 @@
 <form [formGroup]="reactiveForm_edit_client" (ngSubmit)="onSubmit_edit_client()" #form_edit_client="ngForm" class="row">
-  <!-- champs prenom avec une gestion de la validité -->
-  <div class="form-group col-sm-12">
-    <label>Prénom et nom | Nom de l'entreprise <span class="text-danger">*</span></label>
-    <input class="form-control" type="text" formControlName="prenom" placeholder="Boulangérie Amar & Frères"
-      [ngClass]="{ 'is-invalid': submitted && f.prenom.errors }" />
-    <div *ngIf="submitted && f.prenom.errors" class="invalid-feedback">
-      <div *ngIf="f.prenom.errors.required">Prénom est obligatoire</div>
+<!-- champs prenom avec une gestion de la validité -->
+<div class="form-group col-sm-6">
+  <label>Prénom<span class="text-danger">*</span></label>
+  <input class="form-control" type="text" formControlName="prenom" placeholder="ex : sidi"
+    [ngClass]="{ 'is-invalid': submitted && f.prenom.errors }" />
+  <div *ngIf="submitted && f.prenom.errors" class="invalid-feedback">
+    <div *ngIf="f.prenom.errors.required">Prénom est obligatoire</div>
+  </div>
+</div>
+<!-- champs nom avec une gestion de la validité -->
+<div class="form-group col-sm-6">
+  <label>Nom<span class="text-danger">*</span></label>
+  <input class="form-control" type="text" formControlName="nom" placeholder="ex : diop"
+    [ngClass]="{ 'is-invalid': submitted && f.nom.errors }" />
+  <div *ngIf="submitted && f.nom.errors" class="invalid-feedback">
+    <div *ngIf="f.nom.errors.required">Nom est obligatoire</div>
+  </div>
+</div>
+<!-- champs Date naissance avec une gestion de la validité -->
+<div class="form-group col-sm-6 mt-2">
+  <label>Date de naissance<span class="text-danger">*</span></label>
+  <input class="form-control" type="date" formControlName="date_naissance" placeholder="ex : "
+    [ngClass]="{ 'is-invalid': submitted && f.date_naissance.errors }" />
+  <div *ngIf="submitted && f.date_naissance.errors" class="invalid-feedback">
+    <div *ngIf="f.date_naissance.errors.required">Date de naissance est obligatoire</div>
+  </div>
+</div>
+<!-- champs Nom assureur(ou mutuel) avec une gestion de la validité -->
+<div class="form-group col-sm-6 mt-2">
+  <label>Nom assureur(ou mutuel)<span class="text-danger">*</span></label>
+  <input class="form-control" type="text" formControlName="nom_assurance" placeholder="ex : "
+    [ngClass]="{ 'is-invalid': submitted && f.nom_assurance.errors }" />
+  <div *ngIf="submitted && f.nom_assurance.errors" class="invalid-feedback">
+    <div *ngIf="f.nom_assurance.errors.required">Nom assureur(ou mutuel) est obligatoire</div>
+  </div>
+</div>
+<!-- champs Id carte avec une gestion de la validité -->
+<div class="form-group col-sm-6 mt-2">
+  <label>L'identifiant de la carte assurance<span class="text-danger">*</span></label>
+  <input class="form-control" type="text" formControlName="id_carte_assurance" placeholder="ex : "
+    [ngClass]="{ 'is-invalid': submitted && f.id_carte_assurance.errors }" />
+  <div *ngIf="submitted && f.id_carte_assurance.errors" class="invalid-feedback">
+    <div *ngIf="f.id_carte_assurance.errors.required">L'identifiant de la carte assureur est obligatoire</div>
+  </div>
+</div>
+<!-- champs Id carte avec une gestion de la validité -->
+<div class="form-group col-sm-6 mt-2">
+  <label>Taux de couverture (en %)<span class="text-danger">*</span></label>
+  <input class="form-control" type="text" formControlName="taux_couverture" placeholder="ex : 80"
+    [ngClass]="{ 'is-invalid': submitted && f.taux_couverture.errors }" />
+  <div *ngIf="submitted && f.taux_couverture.errors" class="invalid-feedback">
+    <div *ngIf="f.taux_couverture.errors.required">L'identifiant de la carte assureur est obligatoire</div>
+  </div>
+</div>
+<!-- champs telephone avec une gestion de la validité -->
+<!-- <div class="form-group col-sm-6">
+  <label>Téléphone</label>
+  <input class="form-control" type="text" formControlName="telephone" placeholder="XXXXXXXXXX"
+    [ngClass]="{ 'is-invalid': submitted && f.telephone.errors }" inputmode="numeric" pattern="[0-9]*"  digitOnly/>
+  <div *ngIf="submitted && f.telephone.errors" class="invalid-feedback">
+    <div *ngIf="f.telephone.errors.required">Téléphone est obligatoire</div>
+    <div *ngIf="f.telephone.errors.pattern">
+      Le numéro de téléphone est invalide
     </div>
   </div>
-  <!-- champs telephone avec une gestion de la validité -->
-  <div class="form-group col-sm-6">
-    <label>Téléphone</label>
-    <input class="form-control" type="text" formControlName="telephone" placeholder="XXXXXXXXXX"
-      [ngClass]="{ 'is-invalid': submitted && f.telephone.errors }" inputmode="numeric" pattern="[0-9]*"  digitOnly/>
-    <div *ngIf="submitted && f.telephone.errors" class="invalid-feedback">
-      <div *ngIf="f.telephone.errors.required">Téléphone est obligatoire</div>
-      <div *ngIf="f.telephone.errors.pattern">
-        Le numéro de téléphone est invalide.
-      </div>
-    </div>
+</div> -->
+<!-- champs telephone avec une gestion de la validité -->
+<!-- <div class="form-group col-sm-6">
+  <label>Adresse</label>
+  <input class="form-control" type="text" formControlName="adresse" placeholder="Rufisque"
+    [ngClass]="{ 'is-invalid': submitted && f.adresse.errors }" />
+  <div *ngIf="submitted && f.adresse.errors" class="invalid-feedback">
+    <div *ngIf="f.adresse.errors.required">Adresse est obligatoire</div>
   </div>
-  <!-- champs telephone avec une gestion de la validité -->
-  <div class="form-group col-sm-6">
-    <label>Adresse</label>
-    <input class="form-control" type="text" formControlName="adresse" placeholder="Rufisque"
-      [ngClass]="{ 'is-invalid': submitted && f.adresse.errors }" />
-    <div *ngIf="submitted && f.adresse.errors" class="invalid-feedback">
-      <div *ngIf="f.adresse.errors.required">Adresse est obligatoire</div>
-    </div>
-  </div>
+</div> -->
 
 </form>
 <!-- vous pouvez valider votre formulaire n'importe ou -->

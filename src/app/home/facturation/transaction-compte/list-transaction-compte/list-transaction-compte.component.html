@@ -1,5 +1,5 @@
 <div class="modal-header" data-bs-theme="light">
-  <h1 class="modal-title fs-5">Liste des transactions</h1>
+  <!-- <h1 class="modal-title fs-5">Liste des transactions</h1> -->
   <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
 </div>
 
@@ -8,7 +8,7 @@
   <div class="text-center py-3">
     <!-- Adding border width and border class -->
     <div class="border border-2 border-dark text-white p-3 rounded">
-      <h2 class="fw-bold">{{ compte.solde | number }} F CFA </h2>
+      <h2 class="fw-bold"><span [ngClass]="{'text-danger':compte.solde<0,'text-success':compte.solde>0}"> {{ compte.solde | number:'1.0-0':'FR-fr' }}</span> F CFA </h2>
       <small class="text-dark">Mise à jour le {{ les_transaction_comptes[0]?.date_insertion | date:'dd MMM yyyy à HH:mm'
         }}</small>
     </div>
@@ -17,25 +17,25 @@
   <!-- Add Transaction Button -->
   <div class="d-flex justify-content-between mt-3">
     <ul class="nav nav-tabs fs-4">
-      <li class="nav-item" (click)="section_change('')">
+      <!-- <li class="nav-item" (click)="section_change('')">
         <a class="nav-link" [ngClass]="{'active':filter.section==''}">Globale</a>
-      </li>
-      <li class="nav-item" (click)="section_change('depot')">
+      </li> -->
+      <!-- <li class="nav-item" (click)="section_change('depot')">
         <a class="nav-link" [ngClass]="{'active':filter.section=='depot'}">Depot</a>
       </li>
       <li class="nav-item" (click)="section_change('retrait')">
         <a class="nav-link" [ngClass]="{'active':filter.section=='retrait'}">Paiement</a>
-      </li>
+      </li> -->
     </ul>
-    <button class="btn btn-primary" (click)="openModal_add_transaction_compte()">
-      <i class='bi bi-plus-square-dotted'></i>Transaction
-    </button>
+    <!-- <button class="btn btn-primary" (click)="openModal_add_transaction_compte()">
+      <i class='bi bi-plus-square-dotted'></i> Transaction
+    </button> -->
   </div>
 
-  <div class="d-flex justify-content-end align-items-center mt-3">
-    <div class="d-flex justify-content-end row w-75">
+  <div class="d-flex justify-content-between align-items-center mt-3">
+    <div class="d-flex justify-content-start w-auto">
       <!-- Select period -->
-      <div class="form-group col-sm-3">
+      <div class="form-group" style="min-width: 200px;">
         <select name="id_etat" class="form-select" [(ngModel)]="filter.date_period_choice" (change)="filter_change()">
           <option value="1">Aujourd'hui</option>
           <option value="2">Semaine</option>
@@ -43,16 +43,19 @@
           <option value="4">Autres</option>
         </select>
       </div>
-      <div *ngIf="filter.date_period_choice == 4" class="d-flex align-items-center col-sm-6">
+      <div *ngIf="filter.date_period_choice == 4" class="d-flex align-items-center ms-3">
         <div class="input-group me-2">
           <input [max]="filter.date_fin" type="date" class="form-control" [(ngModel)]="filter.date_debut"
-            (input)="filter_change()" />
+            (input)="filter_change()" style="min-width: 130px;" />
           <span class="input-group-text">au</span>
           <input [min]="filter.date_debut" type="date" class="form-control" [(ngModel)]="filter.date_fin"
-            (input)="filter_change()" />
+            (input)="filter_change()" style="min-width: 130px;" />
         </div>
       </div>
     </div>
+    <button class="btn btn-primary" (click)="openModal_add_transaction_compte()">
+      <i class='bi bi-plus-square-dotted'></i> Transaction
+    </button>
   </div>
   <!-- Transaction List -->
   <div *ngIf="list.length === 0" class="row mt-3">

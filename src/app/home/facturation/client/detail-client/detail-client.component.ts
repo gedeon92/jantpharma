@@ -35,8 +35,8 @@ export class DetailClientComponent implements OnInit {
   filter: any = {
     text: "",
     client: "",
-    date_debut: "",
-    date_fin: "",
+    date_debut: this.api.format_current_date().jma3,
+    date_fin: this.api.format_current_date().jma3,
     id_etat_commande: "2",
     section: 1,
     id_etat: ""
@@ -60,6 +60,7 @@ export class DetailClientComponent implements OnInit {
     this.api.taf_post("facturation_client/get_profil", this.filter, (reponse: any) => {
       if (reponse.status) {
         this.les_commandes = this.api.transformer_commande(reponse.data)
+        console.warn('fff',this.les_commandes)
         this.selected_client = reponse.info_client[0]
         this.filter_change()
         console.log("Opération effectuée avec succés sur la table client. Réponse= ", reponse);
@@ -172,8 +173,14 @@ export class DetailClientComponent implements OnInit {
       scrollable: true,
       size: "xl"//'sm' | 'lg' | 'xl' | string
     }
+    let data:any={};
+    data.montant_total_commande=this.les_commandes.reduce((res:any,actu:any)=>{
+      return res+ actu.montant_total;
+    },0);
+    data.id_compte= one_facturation_client.id_compte
+    console.warn('hello pass',data)
     const modalRef = this.modalService.open(ListTransactionCompteComponent, { ...options, backdrop: 'static', })
-    modalRef.componentInstance.id_compte = one_facturation_client.id_compte
+    modalRef.componentInstance.data =data
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {

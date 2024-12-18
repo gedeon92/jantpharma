@@ -1,4 +1,4 @@
-<div class="header position-sticky top-0">
+<div class="header position-sticky top-0 bg-white">
     <div class="d-flex justify-content-between align-items-center">
         <div class="d-flex">
             <div class="btn btn-outline-secondary mx-1" (click)="goBack()">
@@ -6,14 +6,14 @@
             </div>
         </div>
         <div class="d-flex">
-            <ng-container *ngIf="!selected_client?.id_compte">
+            <!-- <ng-container *ngIf="!selected_client?.id_compte">
                 <button class="btn btn-outline-warning" dise
                     (click)="add_facturation_client_compte()">
                     Créer son compte
                 </button>
-            </ng-container>
+            </ng-container> -->
             <ng-container *ngIf="selected_client?.id_compte">
-                <button class="btn btn-outline-warning" dise
+                <button class="btn btn-outline-primary" dise
                     (click)="openModal_list_transaction_client(selected_client)">
                     Voir ses transactions
                 </button>
@@ -62,20 +62,20 @@
                     [(ngModel)]="filter.date_fin" (input)="date_change()" />
             </div>
         </div>
-        <div class="form-group col-sm-4" *ngIf="filter.section==1">
+        <!-- <div class="form-group col-sm-4" *ngIf="filter.section==1">
             <select name="id_etat" class="form-select" [(ngModel)]="filter.id_etat" (change)="filter_change()">
                 <option value="">Tous les états</option>
                 <option value="1">Dette</option>
                 <option value="2">Sans Dette</option>
             </select>
-        </div>
+        </div> -->
         <div class="form-group ms-2">
             <input placeholder="rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
                 (input)="filter_change()" />
         </div>
     </div>
 </div>
-<div class="row align-items-center mb-2">
+<!-- <div class="row align-items-center mb-2">
     <div class="col-md-3">
         <div class="card">
             <div class="card-body">
@@ -108,15 +108,14 @@
             </div>
         </div>
     </div>
-</div>
-<div class="table-responsive">
+</div> -->
+<div class="table-responsive mt-4">
     <table class="table table-bordered">
         <thead>
             <tr>
                 <th class="fw-bold text-center" scope="col">Date</th>
                 <th class="fw-bold text-center" scope="col">Facture</th>
-                <th class="fw-bold text-center" scope="col">Reste/Total</th>
-                <th class="fw-bold text-center" scope="col">Etat</th>
+                <th class="fw-bold text-center" scope="col">Montant Total(f cfa)</th>
                 <th class="fw-bold text-center" scope="col" class="text-center">Action</th>
             </tr>
         </thead>
@@ -140,23 +139,15 @@
                         )}}
                     </td>
                     <td class="text-truncate">{{ "F°"+one_commande.id_commande.toString().padStart(4,'0') }}</td>
-                    <td class="d-flex justify-content-between align-items-center fs-5">
-                        <span class="badge text-black fw-bold">
-                            <i class="bi bi-circle-fill" [ngClass]="one_commande.etat_paiement_couleur"></i>
-                            {{ (one_commande.reste_a_payer|number:'1.0-0':'FR-fr') + " / " +
-                            (one_commande.montant_a_payer|number:'1.0-0':'FR-fr') }}
-                        </span>
-                    </td>
-                    <td class="">
-                        <i class="bi bi-circle-fill" [ngClass]="one_commande.etat_commande_couleur"></i>
-                        <span class="badge text-black fw-bold">{{one_commande.etat_commande }}</span>
-                    </td>
+                    <td class="text-truncate">{{one_commande.montant_total|number:'1.0-0':'FR-fr' }}</td>
                     <td>
-                        <button class="btn btn-primary btn-sm me-2"
-                            (click)="print_bordereau(false,one_commande,false)"><i
-                                class="bi bi-printer-fill fs-6 m-0 p-0"></i></button>
+                      <div class="d-flex justify-content-center">
+                        <!-- <button class="btn btn-primary btn-sm me-2"
+                        (click)="print_bordereau(false,one_commande,false)"><i
+                        class="bi bi-printer-fill fs-6 m-0 p-0"></i></button> -->
                         <button class="btn btn-outline-primary btn-sm"
-                            (click)="openModal_detail_commande(one_commande)"><i class="bi bi-eye-fill"></i></button>
+                        (click)="openModal_detail_commande(one_commande)"><i class="bi bi-eye-fill"></i></button>
+                      </div>
                     </td>
                 </tr>
             </ng-container>
