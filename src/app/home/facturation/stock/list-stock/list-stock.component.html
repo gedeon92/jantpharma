@@ -1,8 +1,8 @@
 <div class="d-flex align-items-center justify-content-between">
-  <div class="fs-1">
+  <h3>
     {{list.length==les_matiere_premieres.length?list.length:list.length
     +" / "+les_matiere_premieres.length}}
-  </div>
+  </h3>
   <div class="d-flex justify-content-end">
     <div class="input-group">
       <input [max]="filter.date_fin" type="date" class="form-control" [(ngModel)]="filter.date_debut"
