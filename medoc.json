@@ -1,4 +1,4 @@
-{
+{"mdocs":[{
   "drug_code": 225,
   "class_name": "Humain",
   "drug_identification_number": "00000019",
@@ -624347,3 +624347,4 @@
   "company_name": "HALEON CANADA ULC",
   "last_update_date": "2024-12-18"
 }
+]}
