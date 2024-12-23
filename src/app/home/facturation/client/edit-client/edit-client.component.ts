@@ -31,10 +31,11 @@ export class EditClientComponent {
     this.reactiveForm_edit_client = this.formBuilder.group({
       nom: [client_to_edit.nom, Validators.required],
       prenom: [client_to_edit.prenom, Validators.required],
-      date_naissance: [client_to_edit.date_naissance, Validators.required],
-      nom_assurance: [client_to_edit.nom_assurance, Validators.required],
-      id_carte_assurance: [client_to_edit.id_carte_assurance, Validators.required],
-      taux_couverture: [client_to_edit.taux_couverture, Validators.required],
+      date_naissance: [client_to_edit.date_naissance],
+      id_carte_assurance: [client_to_edit.id_carte_assurance],
+      taux_couverture: [client_to_edit.taux_couverture],
+      telephone: [client_to_edit.telephone],
+      id_assurance: [client_to_edit.id_assurance],
       // telephone: [client_to_edit.telephone],
       // adresse: [client_to_edit.adresse]
     });
