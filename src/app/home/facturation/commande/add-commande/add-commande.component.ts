@@ -65,6 +65,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       id_mode_de_paiement: ["1"],
       id_etat_commande: [4, Validators.required],
       tva: [""],
+      reduction: [""],
       date_heure: [moment(this.select_date).format("YYYY-MM-DD"), Validators.required],
       les_details: this.formBuilder.array([]),
       // les_details: this.formBuilder.array([this.createForm()]),
@@ -77,6 +78,18 @@ export class AddCommandeComponent implements OnInit, OnChanges {
           return res
         }, 0)
         this.stats.montant_total = +montant_hors_taxe + (+montant_hors_taxe * 0.18)
+      } else {
+        this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
+          res += actu.prix_ui * actu.quantite
+          return res
+        }, 0)
+      }
+      if (data.reduction) {
+        let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
+          res += actu.prix_ui * actu.quantite
+          return res
+        }, 0)
+        this.stats.montant_total = +montant_hors_taxe - (+montant_hors_taxe * 0.10)
       } else {
         this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
           res += actu.prix_ui * actu.quantite

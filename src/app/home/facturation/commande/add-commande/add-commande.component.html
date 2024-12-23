@@ -7,9 +7,9 @@
   <form [formGroup]="reactiveForm_add_commande" (ngSubmit)="onSubmit_add_commande()" #form_add_commande="ngForm"
     class="row">
     <!-- champs id_client avec un control de validite : clé étrangère liée à la colonne id_client de la table client -->
-    <div class="form-group col-sm-8">
+    <div class="form-group col-sm-7">
       <div class="d-flex ">
-        <label> Client : </label>
+        <label> Client  </label>
         <!-- <div class="d-flex align-items-center ms-4">
           <input class="form-check-input" type="checkbox" [(ngModel)]="chekbox_value" value="anonyme" id="flexCheckChecked1"  checked>
           <label class="ms-1" for="flexCheckChecked1">Anonyme</label>
@@ -40,7 +40,7 @@
     </div>
 
     <!-- date_heure field avec un control de validite -->
-    <div class="form-group col-sm-4">
+    <div class="form-group col-sm-3">
       <label>Date</label>
       <input class="form-control" type="date" formControlName="date_heure" placeholder="date_heure"
         [ngClass]="{ 'is-invalid': submitted && f.date_heure.errors }" />
@@ -48,6 +48,15 @@
         <div *ngIf="f.date_heure.errors.required">
           date_heure est obligatoire
         </div>
+      </div>
+    </div>
+
+    <div *ngIf="api.can('vente.acompte')" class="form-group col-sm-2">
+      <label class="">Réduction (10%)  </label>
+      <br>
+      <div class="form-check form-switch p-0 py-2">
+        <input type="checkbox" class="form-control form-check-input" role="switch" id="reduction" formControlName="reduction">
+        <span for="reduction">{{ reactiveForm_add_commande.controls['reduction'].value ? 'Actif' : 'Inactif' }}</span>
       </div>
     </div>
     <!-- TVA field (Switch) -->
