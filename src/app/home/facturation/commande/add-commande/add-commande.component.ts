@@ -37,6 +37,13 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   un_client: any
   scannedCode = "";
   chekbox_value="anonyme";
+
+  displayedItems: any[] = [];
+  searchQuery: string = '';
+  currentIndex: number = 0;
+  pageSize: number = 10;
+  isSearching: boolean = false;
+
   constructor(private formBuilder: FormBuilder, public api: ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal, private sio: SioService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -57,6 +64,8 @@ export class AddCommandeComponent implements OnInit, OnChanges {
 
     this.get_details_add_commande_form()
     this.init_form()
+
+    this.updateDisplayedItems();
   }
 
   init_form() {
@@ -205,6 +214,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.api.taf_post("facturation_commande/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
+        this.displayedItems = reponse.data.les_facturation_produit_fini.slice(0, 500);
         if (id_client) {
           setTimeout(() => {
             this.reactiveForm_add_commande.patchValue({
@@ -341,4 +351,47 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     }
   }
 
+
+  updateDisplayedItems() {
+    const start = this.currentIndex * this.pageSize;
+    const end = start + this.pageSize;
+    this.displayedItems = this.form_details.les_facturation_produit_fini.slice(start, end);
+  }
+
+  onSearch(query: any) {
+    this.searchQuery = query.term.toLowerCase();
+    this.currentIndex = 0; // Réinitialise la recherche
+    this.isSearching = true;
+    this.paginateSearch();
+  }
+
+  paginateSearch() {
+    const filteredItems = this.form_details.les_facturation_produit_fini.filter((item:any) => {
+      return item.libelle.toLowerCase().includes(this.searchQuery);
+    });
+
+    if (filteredItems.length === 0) {
+      this.displayedItems = [];
+      this.isSearching = false;
+    } else {
+      const start = this.currentIndex * this.pageSize;
+      const end = start + this.pageSize;
+      this.displayedItems = filteredItems.slice(start, end);
+
+      if (this.displayedItems.length === 0 && this.currentIndex < filteredItems.length / this.pageSize) {
+        this.currentIndex++;
+        this.paginateSearch();
+      } else if (this.displayedItems.length === 0) {
+        // Non trouvé après avoir parcouru tous les éléments
+        this.isSearching = false;
+      }
+    }
+  }
+
+  onClearSearch() {
+    this.searchQuery = '';
+    this.currentIndex = 0;
+    this.isSearching = false;
+    this.updateDisplayedItems();
+  }
 }
