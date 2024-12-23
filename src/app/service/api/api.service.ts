@@ -741,6 +741,10 @@ export class ApiService {
         one.total_accompte = one.les_details[0].les_details.reduce((prev: number, actu: any) => {
           return prev + +actu.v_accompte
         }, 0)
+
+        if (one.reduction) {
+          one.montant_a_payer=+one.montant_a_payer - (+one.montant_a_payer*0.10);
+        }
         one.reste_a_payer = +one.montant_a_payer - +one.total_accompte
         if (one.tva) {
           one.montant_tva = +one.montant_a_payer * 0.18

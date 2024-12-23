@@ -243,7 +243,6 @@ export class ListCommandeComponent implements OnChanges {
     this.selected_commande = one_commande
     console.log("selected_commande= ", this.selected_commande)
     setTimeout(() => {
-
       const customPrintOptions: PrintOptions = new PrintOptions({
         printSectionId: 'print-bordereau',
         useExistingCss: true,
