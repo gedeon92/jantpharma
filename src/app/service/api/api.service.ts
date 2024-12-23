@@ -736,7 +736,7 @@ export class ApiService {
           return res
         }, [])
         one.montant_a_payer = data_grouped_by_details_commande.reduce((prev: number, actu: any) => {
-          return prev + +(actu.prix_defaut * actu.quantite)
+          return prev + +(actu.prix_ui * actu.quantite)
         }, 0)
         one.total_accompte = one.les_details[0].les_details.reduce((prev: number, actu: any) => {
           return prev + +actu.v_accompte

@@ -72,7 +72,7 @@ export class ListCommandeComponent implements OnChanges {
   get_commande() {
     this.filter.id_entreprise = this.api.current_entreprise.id_entreprise
     this.loading_get_commande = true;
-    this.api.taf_post("facturation_commande/get3", this.filter, (reponse: any) => {
+    this.api.taf_post("facturation_commande/get", this.filter, (reponse: any) => {
       if (reponse.status) {
         this.les_statistiques = reponse.data.reduce((res: any[], actu: any) => {
           let date_heure = moment(actu.date_heure).format("YYYY-MM-DD")
