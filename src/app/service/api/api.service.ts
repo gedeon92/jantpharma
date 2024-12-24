@@ -6,6 +6,7 @@ import moment from 'moment';
 import 'moment/locale/fr';
 import Swal from 'sweetalert2';
 import { MessageService } from 'primeng/api';
+import { IdbService } from '../idb/idb.service';
 
 
 @Injectable({
@@ -421,7 +422,7 @@ export class ApiService {
   version: any = {
     id: "1.0.0"
   }
-  constructor(private http: HttpClient, private route: Router) { }
+  constructor(private http: HttpClient, private route: Router,private idb:IdbService) { }
   // sauvegardes
   get_from_local_storage(key: string): any {
     let res: any = localStorage.getItem(this.local_storage_prefixe + key);
@@ -478,7 +479,8 @@ export class ApiService {
     let segments = path.split("/")
     let dernier = segments[segments.length - 1]
     if (dernier.includes("get")) {// reception
-      let reponse_offline = await this.get_from_local_storage(path)
+      // let reponse_offline = await this.get_from_local_storage(path)
+      let reponse_offline = await this.idb.get_from_indexedDB(path)
       if (reponse_offline != null) {
         on_success(reponse_offline)
         console.log("On charge les données locales en attendant = ", reponse_offline)
@@ -494,7 +496,8 @@ export class ApiService {
     this.http.post(api_url, data_to_send, httpOptions).subscribe(
       (reponse: any) => {// on success
         on_success(reponse)
-        this.save_on_local_storage(path, reponse)
+        // this.save_on_local_storage(path, reponse)
+        this.idb.save_on_indexedDB(path, reponse);
       },
       (error: any) => {// on error
         this.on_taf_post_error(error, on_error)
