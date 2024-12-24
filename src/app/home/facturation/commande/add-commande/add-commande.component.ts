@@ -20,9 +20,9 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   form_details: any = {}
   loading_get_details_add_commande_form = false
   // les_articles:any=[];
-  ticket_data:any={
-    les_articles:[],
-    total_montant:0
+  ticket_data: any = {
+    les_articles: [],
+    total_montant: 0
   }
   @Input()
   select_date: any
@@ -36,7 +36,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   prix_achat = 0;
   un_client: any
   scannedCode = "";
-  chekbox_value="anonyme";
+  chekbox_value = "anonyme";
 
   displayedItems: any[] = [];
   searchQuery: string = '';
@@ -108,12 +108,12 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       if (this.f.id_client.value) {
         let client = this.form_details.les_facturation_clients.filter((one: any) => one.id_client == this.f.id_client.value)[0];
         if (client.id_assurance) {
-          this.stats.montant_total -= Math.floor(this.stats.montant_total * (client.taux_couverture / 100)||0);
+          this.stats.montant_total -= Math.floor(this.stats.montant_total * (client.taux_couverture / 100) || 0);
           this.stats.accompte = this.stats.montant_total
-        }else{
+        } else {
           this.stats.accompte = 0;
         }
-      }else{
+      } else {
         this.stats.accompte = this.stats.montant_total
       }
       // remplire l'accompte par defaut
@@ -262,8 +262,8 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     // console.log("selected_commande= ", this.selected_commande)
     this.ticket_data.les_articles = this.reactiveForm_add_commande.value.les_details.map((one_detail: any) => {
       let current_data = this.form_details.les_facturation_produit_fini.filter((detail: any) => detail.id_detail_approvisionnement == one_detail.id_detail_approvisionnement)[0];
-      if (one_detail?.quantite&&one_detail?.prix_ui) {
-        this.ticket_data.total_montant+=+one_detail?.quantite*+one_detail?.prix_ui;
+      if (one_detail?.quantite && one_detail?.prix_ui) {
+        this.ticket_data.total_montant += +one_detail?.quantite * +one_detail?.prix_ui;
       }
       return {
         libelle: current_data?.libelle,
@@ -337,7 +337,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       const detailFormGroup = (this.reactiveForm_add_commande.get('les_details') as FormArray).at(is_added) as FormGroup;
       const currentQuantite = detailFormGroup.get('quantite')?.value || 0;
       detailFormGroup.patchValue({
-        quantite: currentQuantite+1
+        quantite: currentQuantite + 1
       });
     } else {
       // if (this.f.les_details.value.length==1) {
@@ -366,24 +366,28 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   }
 
   paginateSearch() {
-    const filteredItems = this.form_details.les_facturation_produit_fini.filter((item:any) => {
-      return item.libelle.toLowerCase().includes(this.searchQuery);
-    });
-
-    if (filteredItems.length === 0) {
-      this.displayedItems = [];
-      this.isSearching = false;
+    if (this.searchQuery == '') {
+      this.displayedItems = this.form_details.les_facturation_produit_fini.slice(0, 500);
     } else {
-      const start = this.currentIndex * this.pageSize;
-      const end = start + this.pageSize;
-      this.displayedItems = filteredItems.slice(start, end);
+      const filteredItems = this.form_details.les_facturation_produit_fini.filter((item: any) => {
+        return item.libelle.toLowerCase().includes(this.searchQuery);
+      });
 
-      if (this.displayedItems.length === 0 && this.currentIndex < filteredItems.length / this.pageSize) {
-        this.currentIndex++;
-        this.paginateSearch();
-      } else if (this.displayedItems.length === 0) {
-        // Non trouvé après avoir parcouru tous les éléments
+      if (filteredItems.length === 0) {
+        this.displayedItems = [];
         this.isSearching = false;
+      } else {
+        const start = this.currentIndex * this.pageSize;
+        const end = start + this.pageSize;
+        this.displayedItems = filteredItems.slice(start, end);
+
+        if (this.displayedItems.length === 0 && this.currentIndex < filteredItems.length / this.pageSize) {
+          this.currentIndex++;
+          this.paginateSearch();
+        } else if (this.displayedItems.length === 0) {
+          // Non trouvé après avoir parcouru tous les éléments
+          this.isSearching = false;
+        }
       }
     }
   }

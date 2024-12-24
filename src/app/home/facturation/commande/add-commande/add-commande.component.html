@@ -117,7 +117,7 @@
               <tr>
                 <!-- Produit Field -->
                 <td>
-                  <ng-select
+                  <!-- <ng-select
                     [ngClass]="{'is-invalid':submitted && one_detail_control.controls.id_detail_approvisionnementerrors}"
                     style="width: 100%;" formControlName="id_detail_approvisionnement"
                     (change)="on_change(one_detail_control)">
@@ -139,8 +139,8 @@
                       (click)="onAddForm()"></i>
                     <i *ngIf="!un" class="bi bi-trash text-danger" style="cursor: pointer"
                       (click)="onRemoveForm(i)"></i>
-                  </div>
-                  <!-- <ng-select
+                  </div> -->
+                  <ng-select
                   [ngClass]="{'is-invalid': submitted && one_detail_control.controls.id_detail_approvisionnement.errors}"
                   style="width: 100%;" formControlName="id_detail_approvisionnement"
                   (change)="on_change(one_detail_control)"
@@ -154,8 +154,13 @@
                     {{ (+item.total_achat - +item.total_vente)+' · '+item.libelle+' · '+((item.prix_defaut || 0) | number:'1.0-0':'FR-fr')+' f · exp'+((item.date_peremption | date:'dd MMM') || '----')+' · reçu le '+((item.date_arrivee | date:'dd MMM') || '----') }}
                   </ng-option>
                 </ng-select>
-                <div *ngIf="isSearching && displayedItems.length === 0">Article non trouvé.</div> -->
-
+                <div *ngIf="isSearching && displayedItems.length === 0">Article non trouvé.</div>
+                <div class="text-center mt-1">
+                  <i *ngIf="last" class="bi bi-plus-square-dotted me-1 text-danger" style="cursor: pointer"
+                    (click)="onAddForm()"></i>
+                  <i *ngIf="!un" class="bi bi-trash text-danger" style="cursor: pointer"
+                    (click)="onRemoveForm(i)"></i>
+                </div>
                 </td>
                 <!-- Prix Unitaire Field -->
                 <td class="text-center">
