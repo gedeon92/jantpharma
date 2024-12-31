@@ -273,5 +273,6 @@ export class ListMatierePremiereComponent {
   switch_artciles_archive(){
     this.is_articles_archive=!this.is_articles_archive;
     this.filter_change(this.is_articles_archive);
+    // this.filter_change(this.is_articles_archive);
   }
 }
