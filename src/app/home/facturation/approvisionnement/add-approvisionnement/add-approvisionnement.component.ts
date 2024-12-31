@@ -511,7 +511,8 @@ export class AddApprovisionnementComponent {
       // Convertir en format clé-valeur, en utilisant la première ligne comme entêtes
       this.excelData = XLSX.utils.sheet_to_json(worksheet, {});
       console.log('file = ', file);
-      if (this.excelData[0]["Numero Facture"]==this.les_approvisionnements.bon_de_livraison) {
+      // bon_de_livraison
+      if (this.les_approvisionnements.find((one:any)=>this.excelData[0]["Numero Facture"]==one.bon_de_livraison)) {
         this.api.Swal_info('Cet approvisionnement existe déjà');
       }else{
         this.update_form_from_xls_file(file.name)
@@ -637,7 +638,7 @@ export class AddApprovisionnementComponent {
     this.loading_get_approvisionnement = true;
     this.api.taf_post("facturation_approvisionnement/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
-        this.les_approvisionnements = reponse.data[0];
+        this.les_approvisionnements = reponse.data;
         console.log("L'opération sur la table approvisionnement . Réponse= ", this.les_approvisionnements);
       } else {
         console.log("L'opération sur la table approvisionnement a échoué. Réponse= ", reponse);
