@@ -541,14 +541,14 @@ export class AddApprovisionnementComponent {
           id_matiere_premiere: mp?.id_matiere_premiere || "0",
           id_entrepot: mp?.id_entrepot || "",
           quantite: one_detail_commande['Quantitee livree'] || "1",
-          prix_unitaire: one_detail_commande['Prix TTC'] || "",
+          prix_unitaire: parseFloat(one_detail_commande['Prix TTC']).toFixed(2) || "",
         })
       } else {// le produit n'existe pas encore et il faut le créer
         return this.createForm({
           id_matiere_premiere: "0",
           id_entrepot: mp?.id_entrepot || "",
           quantite: one_detail_commande['Quantitee livree'] || "1",
-          prix_unitaire: one_detail_commande['Prix TTC'] || "",
+          prix_unitaire: parseFloat(one_detail_commande['Prix TTC']).toFixed(2) || "",
           mp: {
             id_type_matiere_premiere: "",
             libelle: one_detail_commande["Description"],
