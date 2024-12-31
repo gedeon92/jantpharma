@@ -34,6 +34,7 @@ export class AddApprovisionnementComponent {
 
   loading_get_approvisionnement=false;
   les_approvisionnements:any=[];
+  loading_upload_approvisionnement=false;
   // les_factures: string[] = ['20-918269-00',
   //   '20-918270-00',
   //   '20-918814-00',
