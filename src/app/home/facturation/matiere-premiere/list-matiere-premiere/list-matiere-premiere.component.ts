@@ -42,7 +42,7 @@ export class ListMatierePremiereComponent {
   displayedItems: any[] = [];
   searchQuery: string = '';
   currentIndex: number = 0;
-  pageSize: number = 10;
+  pageSize: number = 100;
   isSearching: boolean = false;
 
   constructor(public api: ApiService, private modalService: NgbModal, public printService: NgxPrintService) {
