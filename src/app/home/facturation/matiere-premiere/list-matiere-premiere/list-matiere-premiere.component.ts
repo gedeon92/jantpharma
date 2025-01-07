@@ -302,7 +302,6 @@ export class ListMatierePremiereComponent {
     if (this.searchQuery == '') {
       this.displayedItems = this.les_matiere_premieres.slice(0, 1000);
       this.filter_change(this.is_articles_archive);
-      console.warn('displayed', this.displayedItems)
     } else {
       const filteredItems = this.les_matiere_premieres.filter((item: any) => {
         return item.libelle.toLowerCase().includes(this.searchQuery);
