@@ -80,6 +80,7 @@ import { EditFacturationAssuranceComponent } from './facturation-assurance/edit-
 import { DetailsFacturationAssuranceComponent } from './facturation-assurance/details-facturation-assurance/details-facturation-assurance.component';
 import { FactureAssuranceComponent } from "./facturation-assurance/facture-assurance/facture-assurance.component";
 import { TicketCaisseComponent } from './commande/ticket-caisse/ticket-caisse.component';
+import { FacturationDashboardComponent } from './facturation-dashboard/facturation-dashboard.component';
 @NgModule({
   declarations: [
     ListClientComponent,
@@ -147,7 +148,8 @@ import { TicketCaisseComponent } from './commande/ticket-caisse/ticket-caisse.co
     EditFacturationAssuranceComponent,
     DetailsFacturationAssuranceComponent,
     FactureAssuranceComponent,
-    TicketCaisseComponent
+    TicketCaisseComponent,
+    FacturationDashboardComponent
   ],
   imports: [
     CommonModule,
