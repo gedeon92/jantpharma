@@ -42,6 +42,13 @@ export class ApiService {
       menu_header: "Commerciale",
       items: [
         {
+          text: "Dashboard",
+          path: "/home/facturation/dashboard",
+          icone: "bi bi-speedometer",
+          privileges: [1],
+          items: []
+        },
+        {
           text: "Produits",
           path: "/home/facturation/produit",
           icone: "bi bi-box-seam",

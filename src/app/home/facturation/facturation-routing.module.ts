@@ -23,6 +23,7 @@ import { ListTransactionCompteComponent } from './transaction-compte/list-transa
 import { ListCompteComponent } from './transaction-compte/list-compte/list-compte.component';
 import { ListFacturationAssuranceComponent } from './facturation-assurance/list-facturation-assurance/list-facturation-assurance.component';
 import { DetailsFacturationAssuranceComponent } from './facturation-assurance/details-facturation-assurance/details-facturation-assurance.component';
+import { FacturationDashboardComponent } from './facturation-dashboard/facturation-dashboard.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'client', pathMatch: 'full'},
@@ -47,6 +48,7 @@ const routes: Routes = [
   { path: 'entree_sortie', component: AddEntreeSortieComponent , canActivate :[routeGuardGuard] },
   { path: 'assurance', component: ListFacturationAssuranceComponent , canActivate :[routeGuardGuard] },
   { path: 'assurance/:id_assurance', component: DetailsFacturationAssuranceComponent , canActivate :[routeGuardGuard] },
+  { path: 'dashboard', component: FacturationDashboardComponent , canActivate :[routeGuardGuard] },
   // { path: 'assurance/:id_assurance', component: DetailsFacturationAssuranceComponent , canActivate :[routeGuardGuard] },
   // { path: 'list_entree_sortie', component: ListEntreeSortieComponent , canActivate :[routeGuardGuard] },
 ];
