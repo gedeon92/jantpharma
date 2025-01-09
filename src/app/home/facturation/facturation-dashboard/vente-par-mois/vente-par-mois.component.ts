@@ -35,7 +35,7 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
     let somme_totale_vente = 0;
     const ventesParMois: { [key: string]: number } = {};
     data.forEach((vente: any) => {
-      const mois = new Date(vente.date_heure).toLocaleString('en', { month: 'short' }); // "Jan", "Feb", etc.
+      const mois = new Date(vente.date_heure).toLocaleString('fr', { month: 'short' }); // "Jan", "Feb", etc.
       const annee = moment(vente.date_heure).year(); // Récupérer l'année
       const moisAnnee = `${mois}-${annee}`;
       if (!ventesParMois[moisAnnee]) {
@@ -46,7 +46,7 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
     });
     this.les_categories = this.genererMoisEntreDeuxDates(this.input_filter.date_debut,this.input_filter.date_fin);
     const seriesData = this.les_categories.map((mois:any) => ventesParMois[mois] || 0);
-    console.warn("mois", seriesData)
+    // console.warn("mois", seriesData)
 
 
     var options = {
@@ -163,7 +163,7 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
     const moisEntreDates: string[] = []; // Tableau pour stocker les mois
 
     const moisFormat = (date: Date) => {
-      const mois = date.toLocaleString('en', { month: 'short' }); // Format court du mois en français
+      const mois = date.toLocaleString('fr', { month: 'short' }); // Format court du mois en français
       const annee = date.getFullYear(); // Récupérer l'année
       return `${mois}-${annee}`; // Retourner 'jan-2024', 'fev-2024', etc.
     };
