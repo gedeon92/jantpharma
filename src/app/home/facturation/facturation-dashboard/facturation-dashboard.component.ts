@@ -13,13 +13,13 @@ export class FacturationDashboardComponent implements OnInit{
   filter: any = {
     date_debut: moment().startOf('y').format('YYYY-MM-DD'),
     date_fin: moment().endOf('y').format('YYYY-MM-DD'),
-    id_entreprise:this.api.current_entreprise.id_entreprise
+    id_entreprise:this.api.current_entreprise.id_entreprise,
+    changed:false
   }
   constructor(private api:ApiService){
 
   }
   ngOnInit(): void {
-    console.warn('filter', this.filter)
   }
 
   date_period_reset(){
@@ -27,8 +27,8 @@ export class FacturationDashboardComponent implements OnInit{
     this.filter.date_fin= moment().endOf('y').format('YYYY-MM-DD');
   }
 
-  date_change() {
-    this.stat_changed=true
+  date_change(data:any) {
+    this.stat_changed=data
   }
 
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import ApexCharts from 'apexcharts';
 import { ApiService } from '../../../../service/api/api.service';
 import moment from 'moment';
@@ -7,12 +7,24 @@ import moment from 'moment';
   templateUrl: './vente-par-mois.component.html',
   styleUrl: './vente-par-mois.component.scss'
 })
-export class VenteParMoisComponent implements OnInit {
+export class VenteParMoisComponent implements OnInit, OnChanges {
   loading_get_commande = false;
   les_commandes: any = [];
   chart: any;
+  les_categories:any=[];
+  @Input() input_filter: any;
+  @Input() is_changed = false;
+  @Output() change_waiting = new EventEmitter();
   constructor(private api: ApiService) {
 
+  }
+  ngOnChanges(changes: any): void {
+    console.log('changes', changes)
+    // alert('hello')
+    if (changes.is_changed.currentValue == true) {
+      this.get_commande();
+      this.change_waiting.emit({ etat: true })
+    }
   }
   ngOnInit(): void {
     this.get_commande()
@@ -24,14 +36,16 @@ export class VenteParMoisComponent implements OnInit {
     const ventesParMois: { [key: string]: number } = {};
     data.forEach((vente: any) => {
       const mois = new Date(vente.date_heure).toLocaleString('en', { month: 'short' }); // "Jan", "Feb", etc.
-      if (!ventesParMois[mois]) {
-        ventesParMois[mois] = 0;
+      const annee = moment(vente.date_heure).year(); // Récupérer l'année
+      const moisAnnee = `${mois}-${annee}`;
+      if (!ventesParMois[moisAnnee]) {
+        ventesParMois[moisAnnee] = 0;
       }
       somme_totale_vente += vente.montant_total;
-      ventesParMois[mois] += vente.montant_total; // Ajoute le montant au mois correspondant
+      ventesParMois[moisAnnee] += vente.montant_total; // Ajoute le montant au mois correspondant
     });
-    const categories = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const seriesData = categories.map(mois => ventesParMois[mois] || 0);
+    this.les_categories = this.genererMoisEntreDeuxDates(this.input_filter.date_debut,this.input_filter.date_fin);
+    const seriesData = this.les_categories.map((mois:any) => ventesParMois[mois] || 0);
     console.warn("mois", seriesData)
 
 
@@ -55,7 +69,7 @@ export class VenteParMoisComponent implements OnInit {
       dataLabels: {
         enabled: true,
         formatter: function (val: any) {
-          return ((val * 100) / somme_totale_vente).toFixed(0) + "%";
+          return ((val * 100) / somme_totale_vente || 0).toFixed(0) + "%";
         },
         offsetY: -20,
         style: {
@@ -65,7 +79,7 @@ export class VenteParMoisComponent implements OnInit {
       },
 
       xaxis: {
-        categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        categories: this.les_categories,
         position: 'bottom',
         axisBorder: {
           show: false
@@ -125,7 +139,7 @@ export class VenteParMoisComponent implements OnInit {
 
   get_commande() {
     this.loading_get_commande = true;
-    this.api.taf_post("facturation_commande/get", { id_entreprise: this.api.current_entreprise.id_entreprise, date_debut: '2024-01-01', date_fin: '2024-12-31' }, (reponse: any) => {
+    this.api.taf_post("facturation_commande/get", this.input_filter, (reponse: any) => {
       if (reponse.status) {
         this.les_commandes = this.api.transformer_commande(reponse.data);
         if (this.les_commandes) {
@@ -141,5 +155,26 @@ export class VenteParMoisComponent implements OnInit {
     }, (error: any) => {
       this.loading_get_commande = false;
     })
+  }
+
+  genererMoisEntreDeuxDates(dateDebut: string, dateFin: string): string[] {
+    const debut = new Date(dateDebut); // Convertir la date de début
+    const fin = new Date(dateFin); // Convertir la date de fin
+    const moisEntreDates: string[] = []; // Tableau pour stocker les mois
+
+    const moisFormat = (date: Date) => {
+      const mois = date.toLocaleString('en', { month: 'short' }); // Format court du mois en français
+      const annee = date.getFullYear(); // Récupérer l'année
+      return `${mois}-${annee}`; // Retourner 'jan-2024', 'fev-2024', etc.
+    };
+
+    // Boucle pour parcourir les mois entre les deux dates
+    const currentDate = new Date(debut);
+    while (currentDate <= fin) {
+      moisEntreDates.push(moisFormat(currentDate)); // Ajouter le mois formaté au tableau
+      currentDate.setMonth(currentDate.getMonth() + 1); // Passer au mois suivant
+    }
+
+    return moisEntreDates;
   }
 }
