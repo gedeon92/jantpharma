@@ -11,8 +11,8 @@ import moment from 'moment';
 export class FacturationDashboardComponent implements OnInit{
   stat_changed=false;
   filter: any = {
-    date_debut: moment().startOf('y').format('DD-MM-YYYY'),
-    date_fin: moment().endOf('y').format('DD-MM-YYYY'),
+    date_debut: moment().startOf('y').format('YYYY-MM-DD'),
+    date_fin: moment().endOf('y').format('YYYY-MM-DD'),
     id_entreprise:this.api.current_entreprise.id_entreprise
   }
   constructor(private api:ApiService){
@@ -23,8 +23,8 @@ export class FacturationDashboardComponent implements OnInit{
   }
 
   date_period_reset(){
-    this.filter.date_debut= moment().startOf('y').format('DD-MM-YYYY');
-    this.filter.date_fin= moment().endOf('y').format('DD-MM-YYYY');
+    this.filter.date_debut= moment().startOf('y').format('YYYY-MM-DD');
+    this.filter.date_fin= moment().endOf('y').format('YYYY-MM-DD');
   }
 
   date_change() {
