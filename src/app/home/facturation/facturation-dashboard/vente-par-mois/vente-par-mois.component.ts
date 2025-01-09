@@ -106,15 +106,15 @@ export class VenteParMoisComponent implements OnInit {
         }
 
       },
-      // title: {
-      //   text: 'Volume de ventes par mois',
-      //   floating: true,
-      //   offsetY: 330,
-      //   align: 'center',
-      //   style: {
-      //     color: '#444'
-      //   }
-      // }
+      title: {
+        text: 'Volume de ventes par mois',
+        // floating: true,
+        // offsetY: 330,
+        align: 'center',
+        style: {
+          color: '#444'
+        }
+      }
     };
     if (this.chart) {
       this.chart.destroy();
