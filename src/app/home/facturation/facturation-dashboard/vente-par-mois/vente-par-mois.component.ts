@@ -109,7 +109,7 @@ export class VenteParMoisComponent implements OnInit {
       title: {
         text: 'Volume de ventes par mois',
         // floating: true,
-        // offsetY: 330,
+        offsetY: 13,
         align: 'center',
         style: {
           color: '#444'
@@ -121,7 +121,6 @@ export class VenteParMoisComponent implements OnInit {
     }
     this.chart = new ApexCharts(document.querySelector("#chart"), options);
     this.chart.render();
-
   }
 
   get_commande() {
