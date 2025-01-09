@@ -81,6 +81,10 @@ import { DetailsFacturationAssuranceComponent } from './facturation-assurance/de
 import { FactureAssuranceComponent } from "./facturation-assurance/facture-assurance/facture-assurance.component";
 import { TicketCaisseComponent } from './commande/ticket-caisse/ticket-caisse.component';
 import { FacturationDashboardComponent } from './facturation-dashboard/facturation-dashboard.component';
+import { VenteParMoisComponent } from "./facturation-dashboard/vente-par-mois/vente-par-mois.component";
+import { ProduitPlusVenduComponent } from './facturation-dashboard/produit-plus-vendu/produit-plus-vendu.component';
+import { DepenseParAssuranceComponent } from './facturation-dashboard/depense-par-assurance/depense-par-assurance.component';
+import { ApprovisionnementParMoisComponent } from './facturation-dashboard/approvisionnement-par-mois/approvisionnement-par-mois.component';
 @NgModule({
   declarations: [
     ListClientComponent,
@@ -149,7 +153,11 @@ import { FacturationDashboardComponent } from './facturation-dashboard/facturati
     DetailsFacturationAssuranceComponent,
     FactureAssuranceComponent,
     TicketCaisseComponent,
-    FacturationDashboardComponent
+    FacturationDashboardComponent,
+    VenteParMoisComponent,
+    ProduitPlusVenduComponent,
+    DepenseParAssuranceComponent,
+    ApprovisionnementParMoisComponent
   ],
   imports: [
     CommonModule,
@@ -167,7 +175,6 @@ import { FacturationDashboardComponent } from './facturation-dashboard/facturati
     PickListModule,
     ToggleButtonModule,
     NgxPrintModule,
-
 ]
 })
 export class FacturationModule { }
