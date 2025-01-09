@@ -44,7 +44,7 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
       somme_totale_vente += vente.montant_total;
       ventesParMois[moisAnnee] += vente.montant_total; // Ajoute le montant au mois correspondant
     });
-    this.les_categories = this.genererMoisEntreDeuxDates(this.input_filter.date_debut,this.input_filter.date_fin);
+    this.les_categories = this.api.genererMoisEntreDeuxDates(this.input_filter.date_debut,this.input_filter.date_fin);
     const seriesData = this.les_categories.map((mois:any) => ventesParMois[mois] || 0);
     // console.warn("mois", seriesData)
 
@@ -157,24 +157,4 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
     })
   }
 
-  genererMoisEntreDeuxDates(dateDebut: string, dateFin: string): string[] {
-    const debut = new Date(dateDebut); // Convertir la date de début
-    const fin = new Date(dateFin); // Convertir la date de fin
-    const moisEntreDates: string[] = []; // Tableau pour stocker les mois
-
-    const moisFormat = (date: Date) => {
-      const mois = date.toLocaleString('fr', { month: 'short' }); // Format court du mois en français
-      const annee = date.getFullYear(); // Récupérer l'année
-      return `${mois}-${annee}`; // Retourner 'jan-2024', 'fev-2024', etc.
-    };
-
-    // Boucle pour parcourir les mois entre les deux dates
-    const currentDate = new Date(debut);
-    while (currentDate <= fin) {
-      moisEntreDates.push(moisFormat(currentDate)); // Ajouter le mois formaté au tableau
-      currentDate.setMonth(currentDate.getMonth() + 1); // Passer au mois suivant
-    }
-
-    return moisEntreDates;
-  }
 }
