@@ -761,7 +761,7 @@ export class ApiService {
           one.montant_ttc = +one.montant_a_payer + +one.montant_tva
           one.reste_a_payer = +one.montant_ttc - +one.total_accompte
         }
-        console.log("testest", one)
+        // console.log("testest", one)
         // etat des commandes
         if (one.id_etat_commande == 1) {
           one.etat_commande_couleur = "text-secondary"

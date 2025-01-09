@@ -25,6 +25,7 @@ export class FacturationDashboardComponent implements OnInit{
   date_period_reset(){
     this.filter.date_debut= moment().startOf('y').format('YYYY-MM-DD');
     this.filter.date_fin= moment().endOf('y').format('YYYY-MM-DD');
+    this.date_change(true);
   }
 
   date_change(data:any) {
