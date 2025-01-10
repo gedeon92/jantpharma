@@ -9,6 +9,7 @@ import ApexCharts from 'apexcharts';
 export class ApprovisionnementParMoisComponent {
 @Input()
   les_approvisionnement_input: any = [];
+  @Input() input_filter: any;
   chart: any;
   les_categories: any = [];
   constructor(private api: ApiService) {
@@ -20,7 +21,9 @@ export class ApprovisionnementParMoisComponent {
       this.les_approvisionnement_input = changes.les_approvisionnement_input.currentValue;
       this.init_chart(this.les_approvisionnement_input);
     }
-
+    if (changes?.input_filter?.currentValue) {
+      this.input_filter=changes.input_filter.currentValue;
+    }
   }
   ngOnInit(): void {
     // this.get_commande()
@@ -49,6 +52,7 @@ export class ApprovisionnementParMoisComponent {
     // produits.sort((a:any,b:any)=>b.quantite - a.quantite);
     // let labels=produits.slice(0,5).map((one:any)=>one.libelle.slice(0,8));
     // let series=produits.slice(0,5).map((one:any)=>one.quantite);
+    this.les_categories = this.api.genererMoisEntreDeuxDates(this.input_filter.date_debut,this.input_filter.date_fin);
     var options = {
       series: [{
       name: 'TEAM A',
@@ -70,7 +74,7 @@ export class ApprovisionnementParMoisComponent {
       type:'solid',
       opacity: [0.35, 1],
     },
-    labels: ['Dec 01', 'Dec 02','Dec 03','Dec 04','Dec 05','Dec 06','Dec 07','Dec 08','Dec 09 ','Dec 10','Dec 11'],
+    labels: this.les_categories,
     markers: {
       size: 0
     },
