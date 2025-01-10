@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import ApexCharts from 'apexcharts';
 import { ApiService } from '../../../../service/api/api.service';
 import moment from 'moment';
+import { Colors } from 'chart.js';
 @Component({
   selector: 'app-vente-par-mois',
   templateUrl: './vente-par-mois.component.html',
@@ -59,6 +60,7 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
         height: 350,
         type: 'bar',
       },
+      colors:['#4CAF50'],
       plotOptions: {
         bar: {
           borderRadius: 10,
