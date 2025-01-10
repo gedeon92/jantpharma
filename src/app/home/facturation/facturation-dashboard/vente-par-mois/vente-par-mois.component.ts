@@ -24,7 +24,7 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
       this.les_commandes_input=changes.les_commandes_input.currentValue;
       this.init_chart(this.les_commandes_input);
     }
-    if (changes!.input_filter!.currentValue) {
+    if (changes?.input_filter?.currentValue) {
       this.input_filter=changes.input_filter.currentValue;
     }
   }
