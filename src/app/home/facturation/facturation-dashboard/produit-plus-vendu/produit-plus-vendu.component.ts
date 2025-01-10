@@ -50,11 +50,8 @@ export class ProduitPlusVenduComponent {
     }, [])
     // trie par desc pour trouver les produits les plus vendu
     produits.sort((a:any,b:any)=>b.quantite - a.quantite);
-    console.warn("search",produits)
-    let labels=produits.slice(0,5).map((one:any)=>one.libelle.slice(0,5));
+    let labels=produits.slice(0,5).map((one:any)=>one.libelle.slice(0,8));
     let series=produits.slice(0,5).map((one:any)=>one.quantite);
-    console.warn("search",labels)
-    console.warn("search",series)
     var options = {
       series: series,
       chart: {
