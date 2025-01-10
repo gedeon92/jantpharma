@@ -14,19 +14,20 @@
     </div>
   </div>
 </div>
-<!-- vente par mois -->
 
-
-<!-- produit plus vendu -->
 
 <div class="row pb-4">
+  <!-- vente par mois -->
   <div class=" col-sm-12 bg-white shadow-sm rounded-1 border-light border-1 mb-3">
     <app-vente-par-mois [input_filter]="this.filter" [les_commandes_input]="les_commandes"></app-vente-par-mois>
   </div>
+
+  <!-- produit plus vendu -->
   <div class="col-sm-5 shadow-sm rounded-1 border-light border-1">
     <app-produit-plus-vendu [les_commandes_input]="les_commandes"></app-produit-plus-vendu>
   </div>
-  <div class="col-sm-5">
-
+  <div class="col-sm-1"></div>
+  <div class="col-sm-6 shadow-sm rounded-1 border-light border-1">
+    <app-approvisionnement-par-mois [les_commandes_input]="les_commandes"></app-approvisionnement-par-mois>
   </div>
 </div>
