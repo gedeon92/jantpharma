@@ -31,6 +31,7 @@ export class FacturationDashboardComponent implements OnInit{
     this.filter.date_debut= moment().startOf('y').format('YYYY-MM-DD');
     this.filter.date_fin= moment().endOf('y').format('YYYY-MM-DD');
     this.get_commande()
+    this.get_approvisionnement()
     // this.date_change(true);
   }
 
@@ -38,6 +39,7 @@ export class FacturationDashboardComponent implements OnInit{
     // this.stat_changed=data
     // this.get_commande()
     this.get_commande()
+    this.get_approvisionnement()
   }
   les_commandes:any=[];
 
@@ -62,7 +64,7 @@ export class FacturationDashboardComponent implements OnInit{
   }
   get_approvisionnement() {
     this.loading_get_approvisionnement = true;
-    this.api.taf_post("facturation_approvisionnement/get", {id_entreprise:this.api.current_entreprise.id_entreprise}, (reponse: any) => {
+    this.api.taf_post("facturation_approvisionnement/get_dashboard.php", this.filter, (reponse: any) => {
       if (reponse.status) {
         this.les_approvisionnement = reponse.data;
         console.log("Opération effectuée avec succés sur la table approvisionnement. Réponse= ", reponse);

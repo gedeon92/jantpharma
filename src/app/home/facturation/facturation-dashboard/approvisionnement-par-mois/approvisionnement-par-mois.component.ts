@@ -16,13 +16,14 @@ export class ApprovisionnementParMoisComponent {
 
   }
   ngOnChanges(changes: any): void {
-    console.log('changes', changes)
+    console.log('changes appro', changes)
     if (changes.les_approvisionnement_input.currentValue) {
       this.les_approvisionnement_input = changes.les_approvisionnement_input.currentValue;
       this.init_chart(this.les_approvisionnement_input);
     }
     if (changes?.input_filter?.currentValue) {
       this.input_filter=changes.input_filter.currentValue;
+      this.init_chart(this.les_approvisionnement_input)
     }
   }
   ngOnInit(): void {
