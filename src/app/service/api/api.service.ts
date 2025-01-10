@@ -45,7 +45,7 @@ export class ApiService {
           text: "Dashboard",
           path: "/home/facturation/dashboard",
           icone: "bi bi-speedometer",
-          privileges: [1],
+          privileges: [1,5],
           items: []
         },
         {
