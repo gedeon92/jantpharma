@@ -10,17 +10,17 @@ import { Title } from 'chart.js';
   styleUrl: './produit-plus-vendu.component.scss'
 })
 export class ProduitPlusVenduComponent {
- @Input()
+  @Input()
   les_commandes_input: any = [];
   chart: any;
-  les_categories:any=[];
+  les_categories: any = [];
   constructor(private api: ApiService) {
 
   }
   ngOnChanges(changes: any): void {
     console.log('changes', changes)
     if (changes.les_commandes_input.currentValue) {
-      this.les_commandes_input=changes.les_commandes_input.currentValue;
+      this.les_commandes_input = changes.les_commandes_input.currentValue;
       this.init_chart(this.les_commandes_input);
     }
 
@@ -30,45 +30,58 @@ export class ProduitPlusVenduComponent {
   }
 
   init_chart(data: any) {
-    // let somme_totale_vente = 0;
-    // const ventesParMois: { [key: string]: number } = {};
-    // data.forEach((vente: any) => {
-    //   const mois = new Date(vente.date_heure).toLocaleString('fr', { month: 'short' }); // "Jan", "Feb", etc.
-    //   const annee = moment(vente.date_heure).year(); // Récupérer l'année
-    //   const moisAnnee = `${mois}-${annee}`;
-    //   if (!ventesParMois[moisAnnee]) {
-    //     ventesParMois[moisAnnee] = 0;
-    //   }
-    //   somme_totale_vente += vente.montant_total;
-    //   ventesParMois[moisAnnee] += vente.montant_total; // Ajoute le montant au mois correspondant
-    // });
+    console.log("vendu", data)
+    let produits: any = [];
+    produits = data.reduce((cumul: any[], actu: any) => {
+      actu.les_details.map((one_actu: any) => {
+        let is_index=cumul.findIndex((one_find:any)=>one_find.id_matiere_premiere==one_actu.id_matiere_premiere)
+        if (is_index!==-1) {
+          cumul[is_index].quantite+=+one_actu.quantite
+        }else{
+          cumul.push({
+            id_matiere_premiere:one_actu.id_matiere_premiere,
+            libelle:one_actu.libelle,
+            quantite:+one_actu.quantite
+          })
+        }
+        return one_actu
+      })
+      return cumul
+    }, [])
+    // trie par desc pour trouver les produits les plus vendu
+    produits.sort((a:any,b:any)=>b.quantite - a.quantite);
+    console.warn("search",produits)
+    let labels=produits.slice(0,5).map((one:any)=>one.libelle.slice(0,5));
+    let series=produits.slice(0,5).map((one:any)=>one.quantite);
+    console.warn("search",labels)
+    console.warn("search",series)
     var options = {
-      series: [44, 55, 13, 43, 22],
+      series: series,
       chart: {
-      width: 380,
-      type: 'pie',
-    },
-    labels: ['Team A', 'Team B', 'Team C', 'Team D', 'Team E'],
-    responsive: [{
-      breakpoint: 480,
-      options: {
-        chart: {
-          width: 200
-        },
-        legend: {
-          position: 'bottom'
+        width: 380,
+        type: 'pie',
+      },
+      labels: labels,
+      responsive: [{
+        breakpoint: 480,
+        options: {
+          chart: {
+            width: 200
+          },
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }],
+      title: {
+        text: 'Produits les plus vendus',
+        // floating: true,
+        offsetY: 5,
+        align: 'center',
+        style: {
+          color: '#444'
         }
       }
-    }],
-    title: {
-      text: 'Produits les plus vendus',
-      // floating: true,
-      offsetY: 5,
-      align: 'center',
-      style: {
-        color: '#444'
-      }
-    }
     };
     if (this.chart) {
       this.chart.destroy();
