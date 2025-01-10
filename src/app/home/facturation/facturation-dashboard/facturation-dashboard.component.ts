@@ -17,11 +17,14 @@ export class FacturationDashboardComponent implements OnInit{
     changed:false
   }
   loading_get_commande=false;
+  loading_get_approvisionnement=false;
+  les_approvisionnement:any=[];
   constructor(private api:ApiService){
 
   }
   ngOnInit(): void {
     this.get_commande()
+    this.get_approvisionnement();
   }
 
   date_period_reset(){
@@ -55,6 +58,22 @@ export class FacturationDashboardComponent implements OnInit{
       this.loading_get_commande = false;
     }, (error: any) => {
       this.loading_get_commande = false;
+    })
+  }
+  get_approvisionnement() {
+    this.loading_get_approvisionnement = true;
+    this.api.taf_post("facturation_approvisionnement/get", {id_entreprise:this.api.current_entreprise.id_entreprise}, (reponse: any) => {
+      if (reponse.status) {
+        this.les_approvisionnement = reponse.data;
+        console.log("Opération effectuée avec succés sur la table approvisionnement. Réponse= ", reponse);
+        console.log("approvisionnement= ", this.les_approvisionnement);
+      } else {
+        console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
+        alert("L'opération a echoué")
+      }
+      this.loading_get_approvisionnement = false;
+    }, (error: any) => {
+      this.loading_get_approvisionnement = false;
     })
   }
 }

@@ -8,7 +8,7 @@ import ApexCharts from 'apexcharts';
 })
 export class ApprovisionnementParMoisComponent {
 @Input()
-  les_commandes_input: any = [];
+  les_approvisionnement_input: any = [];
   chart: any;
   les_categories: any = [];
   constructor(private api: ApiService) {
@@ -16,9 +16,9 @@ export class ApprovisionnementParMoisComponent {
   }
   ngOnChanges(changes: any): void {
     console.log('changes', changes)
-    if (changes.les_commandes_input.currentValue) {
-      this.les_commandes_input = changes.les_commandes_input.currentValue;
-      this.init_chart(this.les_commandes_input);
+    if (changes.les_approvisionnement_input.currentValue) {
+      this.les_approvisionnement_input = changes.les_approvisionnement_input.currentValue;
+      this.init_chart(this.les_approvisionnement_input);
     }
 
   }
