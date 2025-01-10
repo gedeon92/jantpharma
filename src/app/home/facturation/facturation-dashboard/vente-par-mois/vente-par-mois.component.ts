@@ -9,26 +9,27 @@ import moment from 'moment';
 })
 export class VenteParMoisComponent implements OnInit, OnChanges {
   loading_get_commande = false;
-  les_commandes: any = [];
+  @Input()
+  les_commandes_input: any = [];
   chart: any;
   les_categories:any=[];
   @Input() input_filter: any;
-  @Input() is_changed = false;
   @Output() change_waiting = new EventEmitter();
   constructor(private api: ApiService) {
 
   }
   ngOnChanges(changes: any): void {
     console.log('changes', changes)
-    // alert('hello')
-    if (changes.is_changed.currentValue == true) {
-      this.get_commande();
-      this.change_waiting.emit({ etat: true })
+    if (changes.les_commandes_input.currentValue) {
+      this.les_commandes_input=changes.les_commandes_input.currentValue;
+      this.init_chart(this.les_commandes_input);
+    }
+    if (changes!.input_filter!.currentValue) {
+      this.input_filter=changes.input_filter.currentValue;
     }
   }
   ngOnInit(): void {
-    this.get_commande()
-
+    // this.get_commande()
   }
 
   init_chart(data: any) {
@@ -137,24 +138,24 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
     this.chart.render();
   }
 
-  get_commande() {
-    this.loading_get_commande = true;
-    this.api.taf_post("facturation_commande/get", this.input_filter, (reponse: any) => {
-      if (reponse.status) {
-        this.les_commandes = this.api.transformer_commande(reponse.data);
-        if (this.les_commandes) {
-          this.init_chart(this.les_commandes);
-        }
-        console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
-        console.log("commandes= ", this.les_commandes);
-      } else {
-        console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
-        alert("L'opération a echoué")
-      }
-      this.loading_get_commande = false;
-    }, (error: any) => {
-      this.loading_get_commande = false;
-    })
-  }
+  // get_commande() {
+  //   this.loading_get_commande = true;
+  //   this.api.taf_post("facturation_commande/get", this.input_filter, (reponse: any) => {
+  //     if (reponse.status) {
+  //       this.les_commandes = this.api.transformer_commande(reponse.data);
+  //       if (this.les_commandes) {
+  //         this.init_chart(this.les_commandes);
+  //       }
+  //       console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
+  //       console.log("commandes= ", this.les_commandes);
+  //     } else {
+  //       console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
+  //       alert("L'opération a echoué")
+  //     }
+  //     this.loading_get_commande = false;
+  //   }, (error: any) => {
+  //     this.loading_get_commande = false;
+  //   })
+  // }
 
 }

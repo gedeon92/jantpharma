@@ -16,20 +16,45 @@ export class FacturationDashboardComponent implements OnInit{
     id_entreprise:this.api.current_entreprise.id_entreprise,
     changed:false
   }
+  loading_get_commande=false;
   constructor(private api:ApiService){
 
   }
   ngOnInit(): void {
+    this.get_commande()
   }
 
   date_period_reset(){
     this.filter.date_debut= moment().startOf('y').format('YYYY-MM-DD');
     this.filter.date_fin= moment().endOf('y').format('YYYY-MM-DD');
-    this.date_change(true);
+    this.get_commande()
+    // this.date_change(true);
   }
 
-  date_change(data:any) {
-    this.stat_changed=data
+  date_change() {
+    // this.stat_changed=data
+    // this.get_commande()
+    this.get_commande()
   }
+  les_commandes:any=[];
 
+  get_commande() {
+    this.loading_get_commande = true;
+    this.api.taf_post("facturation_commande/get", this.filter, (reponse: any) => {
+      if (reponse.status) {
+        this.les_commandes = this.api.transformer_commande(reponse.data);
+        // if (this.les_commandes) {
+        //   this.init_chart(this.les_commandes);
+        // }
+        console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
+        console.log("commandes= ", this.les_commandes);
+      } else {
+        console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
+        alert("L'opération a echoué")
+      }
+      this.loading_get_commande = false;
+    }, (error: any) => {
+      this.loading_get_commande = false;
+    })
+  }
 }
