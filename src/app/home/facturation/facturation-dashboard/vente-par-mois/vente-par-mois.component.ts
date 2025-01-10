@@ -9,7 +9,6 @@ import { Colors } from 'chart.js';
   styleUrl: './vente-par-mois.component.scss'
 })
 export class VenteParMoisComponent implements OnInit, OnChanges {
-  loading_get_commande = false;
   @Input()
   les_commandes_input: any = [];
   chart: any;
@@ -139,25 +138,5 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
     this.chart = new ApexCharts(document.querySelector("#chart"), options);
     this.chart.render();
   }
-
-  // get_commande() {
-  //   this.loading_get_commande = true;
-  //   this.api.taf_post("facturation_commande/get", this.input_filter, (reponse: any) => {
-  //     if (reponse.status) {
-  //       this.les_commandes = this.api.transformer_commande(reponse.data);
-  //       if (this.les_commandes) {
-  //         this.init_chart(this.les_commandes);
-  //       }
-  //       console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
-  //       console.log("commandes= ", this.les_commandes);
-  //     } else {
-  //       console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
-  //       alert("L'opération a echoué")
-  //     }
-  //     this.loading_get_commande = false;
-  //   }, (error: any) => {
-  //     this.loading_get_commande = false;
-  //   })
-  // }
 
 }
