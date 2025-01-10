@@ -135,7 +135,7 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
     if (this.chart) {
       this.chart.destroy();
     }
-    this.chart = new ApexCharts(document.querySelector("#chart"), options);
+    this.chart = new ApexCharts(document.querySelector("#chart_ventes_par_mois"), options);
     this.chart.render();
   }
 
