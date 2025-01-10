@@ -117,7 +117,7 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
             return new Intl.NumberFormat('fr-FR', {
               useGrouping: true,
             }).format(val) + " F CFA";
-          }
+          },
         }
 
       },
