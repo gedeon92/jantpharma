@@ -98,6 +98,15 @@ export class ApprovisionnementParMoisComponent {
           return y;
         }
       }
+    },
+    title: {
+      text: 'Approvisionnement par mois',
+      // floating: true,
+      offsetY: 5,
+      align: 'center',
+      style: {
+        color: '#444'
+      }
     }
     };
     if (this.chart) {
