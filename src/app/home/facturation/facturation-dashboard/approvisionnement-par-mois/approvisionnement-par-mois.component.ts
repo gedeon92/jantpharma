@@ -33,80 +33,113 @@ export class ApprovisionnementParMoisComponent {
 
   init_chart(data: any) {
     //  let somme_totale_vente = 0;
-    //     const ventesParMois: { [key: string]: number } = {};
-    //     data.forEach((vente: any) => {
-    //       const mois = new Date(vente.date_heure).toLocaleString('fr', { month: 'short' }); // "Jan", "Feb", etc.
-    //       const annee = moment(vente.date_heure).year(); // Récupérer l'année
-    //       const moisAnnee = `${mois}-${annee}`;
-    //       if (!ventesParMois[moisAnnee]) {
-    //         ventesParMois[moisAnnee] = 0;
-    //       }
-    //       somme_totale_vente += vente.montant_total;
-    //       ventesParMois[moisAnnee] += vente.montant_total; // Ajoute le montant au mois correspondant
-    //     });
-    //     this.les_categories = this.api.genererMoisEntreDeuxDates(this.input_filter.date_debut,this.input_filter.date_fin);
-    //     const seriesData = this.les_categories.map((mois:any) => ventesParMois[mois] || 0);
+    const ventesParMois: { [key: string]: number } = {};
+    data.forEach((vente: any) => {
+      const mois = new Date(vente.date_arrivee).toLocaleString('fr', { month: 'short' }); // "Jan", "Feb", etc.
+      const annee = moment(vente.date_arrivee).year(); // Récupérer l'année
+      const moisAnnee = `${mois}-${annee}`;
+      if (!ventesParMois[moisAnnee]) {
+        ventesParMois[moisAnnee] = 0;
+      }
+      ventesParMois[moisAnnee] += vente.quantite; // Ajoute le montant au mois correspondant
+    });
     this.les_categories = this.api.genererMoisEntreDeuxDates(this.input_filter.date_debut, this.input_filter.date_fin);
+    const seriesData = this.les_categories.map((mois: any) => ventesParMois[mois] || 0);
+    // console.warn('par appro',seriesData)
     var options = {
       series: [{
-        name: 'Produit',
-        type: 'area',
-        data: [44, 55, 31, 47, 31, 43, 26, 41, 31, 47, 33]
-      }, {
-        name: 'TEAM B',
-        type: 'line',
-        data: [55, 69, 45, 61, 43, 54, 37, 52, 44, 61, 43]
-      }],
+        name: "qauntité",
+        data: seriesData
+    }],
       chart: {
-        height: 350,
-        type: 'line',
-      },
-      stroke: {
-        curve: 'smooth'
-      },
-      fill: {
-        type: 'solid',
-        opacity: [0.35, 1],
-      },
-      labels: this.les_categories,
-      markers: {
-        size: 0
-      },
-      yaxis: [
-        {
-          title: {
-            text: 'Quantité',
-          },
-        },
-        {
-          opposite: true,
-          title: {
-            text: 'Coût',
-          },
-        },
-      ],
-      tooltip: {
-        shared: true,
-        intersect: false,
-        y: {
-          formatter: function (y: any) {
-            if (typeof y !== "undefined") {
-              return y.toFixed(0) + " points";
-            }
-            return y;
-          }
-        }
-      },
-      title: {
-        text: 'Approvisionnement par mois',
-        // floating: true,
-        offsetY: 5,
-        align: 'center',
-        style: {
-          color: '#444'
-        }
+      height: 350,
+      type: 'line',
+      zoom: {
+        enabled: false
       }
+    },
+    dataLabels: {
+      enabled: false
+    },
+    stroke: {
+      curve: 'straight'
+    },
+    title: {
+      text: 'Qauntité d\'approvisionnement par mois',
+      align: 'left'
+    },
+    grid: {
+      row: {
+        colors: ['#f3f3f3', 'transparent'], // takes an array which will be repeated on columns
+        opacity: 0.5
+      },
+    },
+    xaxis: {
+      categories: this.les_categories,
+    }
     };
+    // var options = {
+    //   series: [{
+    //     name: 'Appro',
+    //     data: seriesData
+    //   }],
+    //   chart: {
+    //     type: 'area',
+    //     stacked: false,
+    //     height: 350,
+    //     zoom: {
+    //       type: 'x',
+    //       enabled: true,
+    //       autoScaleYaxis: true
+    //     },
+    //     toolbar: {
+    //       autoSelected: 'zoom'
+    //     }
+    //   },
+    //   dataLabels: {
+    //     enabled: false
+    //   },
+    //   markers: {
+    //     size: 0,
+    //   },
+    //   title: {
+    //     text: 'Approvisionnement par mois',
+    //     align: 'left'
+    //   },
+    //   fill: {
+    //     type: 'gradient',
+    //     gradient: {
+    //       shadeIntensity: 1,
+    //       inverseColors: false,
+    //       opacityFrom: 0.5,
+    //       opacityTo: 0,
+    //       stops: [0, 90, 100]
+    //     },
+    //   },
+    //   yaxis: {
+    //     labels: {
+    //       formatter: function (val: any) {
+    //         return (val / 1000000).toFixed(0);
+    //       },
+    //     },
+    //     title: {
+    //       text: 'Coût'
+    //     },
+    //   },
+    //   xaxis: {
+    //     categories: this.les_categories,
+    //     // type: 'time',
+    //   },
+    //   tooltip: {
+    //     shared: false,
+    //     y: {
+    //       formatter: function (val: any) {
+    //         return (val / 1000000).toFixed(0)
+    //       }
+    //     }
+    //   }
+    // };
+
     if (this.chart) {
       this.chart.destroy();
     }
