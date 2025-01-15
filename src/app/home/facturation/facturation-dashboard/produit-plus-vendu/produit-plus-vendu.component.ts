@@ -61,7 +61,6 @@ export class ProduitPlusVenduComponent {
       legend: {
         position: 'bottom'
       },
-
       labels: labels,
       responsive: [{
         breakpoint: 480,
