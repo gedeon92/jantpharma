@@ -3,7 +3,7 @@
 
   <!-- libelle field avec un control de validite -->
   <div class="form-group col-sm-12">
-    <label>libelle</label>
+    <label>libelle <span class="text-danger">*</span></label>
     <input class="form-control" type="text" formControlName="libelle" placeholder="libelle"
       [ngClass]="{ 'is-invalid': submitted && f.libelle.errors }" />
     <div *ngIf="submitted && f.libelle.errors" class="invalid-feedback">

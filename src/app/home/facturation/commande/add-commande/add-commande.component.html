@@ -41,7 +41,7 @@
 
     <!-- date_heure field avec un control de validite -->
     <div class="form-group col-sm-3">
-      <label>Date</label>
+      <label>Date <span class="text-danger">*</span></label>
       <input class="form-control" type="date" formControlName="date_heure" placeholder="date_heure"
         [ngClass]="{ 'is-invalid': submitted && f.date_heure.errors }" />
       <div *ngIf="submitted && f.date_heure.errors" class="invalid-feedback">
@@ -96,7 +96,7 @@
       <table class="table table-bordered bordered-dark">
         <thead>
           <tr>
-            <th class="fw-bold" style="width: 520px;">Produit</th>
+            <th class="fw-bold" style="width: 520px;">Produit <span class="text-danger">*</span></th>
             <th class="fw-bold text-center" style="width: 120px;">PU</th> <!-- Increased width -->
             <th class="fw-bold text-center" style="width: 120px;">Qté</th> <!-- Increased width -->
             <th class="fw-bold text-center" style="width: 150px;">Montant</th> <!-- Increased width -->
@@ -222,7 +222,7 @@
         </div>
         <!-- id_mode_de_paiement field avec un control de validite -->
         <div class="form-group col-sm-3 me-2">
-          <label>Mode de paiement</label>
+          <label>Mode de paiement <span class="text-danger">*</span></label>
           <select class="form-select" aria-label="Default select example" formControlName="id_mode_de_paiement"
             [ngClass]="{
                 'is-invalid': submitted && f.id_mode_de_paiement.errors
