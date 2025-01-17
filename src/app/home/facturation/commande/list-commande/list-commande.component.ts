@@ -152,13 +152,14 @@ export class ListCommandeComponent implements OnChanges {
     this.get_commande()
   }
   date_period_choice_change() {
-    this.filter.date_fin = this.api.format_current_date().jma3;
     if (this.date_period_choice == 1) {//Aujourd'hui
-      this.filter.date_debut = this.filter.date_fin;
+      this.filter.date_debut = this.filter.date_fin=this.api.format_current_date().jma3;
     } else if (this.date_period_choice == 2) {// Semaine
-      this.filter.date_debut = moment(this.filter.date_debut).subtract(1, "week").format("YYYY-MM-DD");
+      this.filter.date_debut = moment(this.api.format_current_date().jma3).startOf("W").format("YYYY-MM-DD");
+      this.filter.date_fin = moment(this.api.format_current_date().jma3).endOf("W").format("YYYY-MM-DD");
     } else if (this.date_period_choice == 3) {// Mois
-      this.filter.date_debut = moment(this.filter.date_debut).subtract(1, "month").format("YYYY-MM-DD");
+      this.filter.date_debut = moment(this.api.format_current_date().jma3).startOf("M").format("YYYY-MM-DD");
+      this.filter.date_fin = moment(this.filter.date_debut).endOf("M").format("YYYY-MM-DD");
     } else if (this.date_period_choice == 4) {// Autres
       // this.filter.date_debut=this.filter.date_fin;
     }
