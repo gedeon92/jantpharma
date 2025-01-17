@@ -10,18 +10,6 @@
     <div class="form-group col-sm-7">
       <div class="d-flex ">
         <label> Client  </label>
-        <!-- <div class="d-flex align-items-center ms-4">
-          <input class="form-check-input" type="checkbox" [(ngModel)]="chekbox_value" value="anonyme" id="flexCheckChecked1"  checked>
-          <label class="ms-1" for="flexCheckChecked1">Anonyme</label>
-        </div>
-        <div class="d-flex align-items-center ms-4">
-          <input class="form-check-input" type="checkbox" [(ngModel)]="chekbox_value" value="carnet" id="flexCheckChecked2" >
-          <label class="ms-1" for="flexCheckChecked2">Carnet</label>
-        </div>
-        <div class="d-flex align-items-center ms-4">
-          <input class="form-check-input" type="checkbox" [(ngModel)]="chekbox_value" value="assurance" id="flexCheckChecked3" >
-          <label class="ms-1" for="flexCheckChecked3">Assurance</label>
-        </div> -->
       </div>
       <ng-select (ngModelChange)="selected_client()" class="ngs"
         [ngClass]="{ 'is-invalid': submitted && f.id_client.errors }" class="" formControlName="id_client">
@@ -35,7 +23,6 @@
       </ng-select>
       <div *ngIf="submitted && f.id_client.errors" class="invalid-feedback">
         <div *ngIf="f.id_client.errors.required">ce champ est obligatoire</div>
-        <!-- <div *ngIf="f.id_client.errors.required">ce champ est obligatoire</div> -->
       </div>
     </div>
 
