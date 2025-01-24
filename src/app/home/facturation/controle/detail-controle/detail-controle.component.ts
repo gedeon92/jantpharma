@@ -69,6 +69,7 @@ export class DetailControleComponent implements OnInit {
         this.id_controle = params["id_controle"]
         // this.get_controle(this.id_controle)
         // this.get_facturation_detail_controle()
+        this.get_matiere_premiere();
       }
     })
   }
@@ -81,89 +82,90 @@ export class DetailControleComponent implements OnInit {
       { id_entreprise: this.api.current_entreprise.id_entreprise,id_controle:this.id_controle },
       (reponse: any) => {
         if (reponse.status) {
-          this.les_matiere_premieres = reponse.data
-            .reduce((res: any[], actu: any) => {
-              // verifier si
-              actu.quantite_restante = +actu.total_achat - +actu.total_vente + (+actu.total_ajustement) + (+actu.total_entree) - (+actu.total_sortie) + (+actu.total_trans_entree) - (+actu.total_trans_sortie) +(+actu.quantite_inventaire||0);
-              // actu.quantite_reelle = (actu.quantite_reelle || actu.quantite_restante);
-              actu.is_input = false;
-              const newEntry = Object.assign({}, actu);
-              let actu_existe_index = res.findIndex((one: any) => one.id_matiere_premiere == actu.id_matiere_premiere); // -1 s'il n'existe pas
-              if (actu_existe_index !== -1) {
-                res[actu_existe_index].les_details.push(newEntry);
-              } else {
-                newEntry.les_details = [actu];
-                res.push(newEntry);
-              }
-              return res;
-            }, [])
-            .map((one: any) => {
-              one.les_details = one.les_details.reduce((res: any[], actu: any) => {
-                // verifier si
-                // const newEntry = Object.assign({}, actu);
-                let actu_existe_index = res.findIndex((one: any) => one.id_entrepot == actu.id_entrepot); // -1 s'il n'existe pas
-                if (actu_existe_index !== -1) {
-                  res[actu_existe_index].quantite_restante += actu.quantite_restante;
-                  // actu.quantite_reelle = (actu.quantite_reelle || actu.quantite_restante);
-                } else {
-                  res.push(actu);
-                }
-                return res;
-              }, []);
-              return one;
-            }).map((one: any) => {
-              one.les_details.map((one: any) => {
-                one.quantite_reelle = (one.quantite_reelle || one.quantite_restante);
-                // one.ecart = one.quantite_reelle - one.quantite_restante ;
-                one.ecart = (one.quantite_restante > 0 ? one.quantite_reelle - one.quantite_restante :( one.quantite_reelle<0&&one.quantite_restante<0?  one.quantite_reelle - one.quantite_restante:  one.quantite_reelle + one.quantite_restante));
-                if (!one.quantite_restante || one.quantite_restante < (one.seuil_de_stock || 1)) {
-                  one.stock_couleur = 'text-danger';
-                } else if (one.quantite_restante < (one.seuil_de_stock || 1) * 2) {
-                  one.stock_couleur = 'text-warning';
-                } else if (one.quantite_restante > (one.seuil_de_stock || 1) * 2) {
-                  one.stock_couleur = 'text-success';
-                }
-                return one;
-              });
-              return one;
-            });
+          // this.les_matiere_premieres = reponse.data
+          //   .reduce((res: any[], actu: any) => {
+          //     // verifier si
+          //     actu.quantite_restante = +actu.total_achat - +actu.total_vente + (+actu.total_ajustement) + (+actu.total_entree) - (+actu.total_sortie) + (+actu.total_trans_entree) - (+actu.total_trans_sortie) +(+actu.quantite_inventaire||0);
+          //     // actu.quantite_reelle = (actu.quantite_reelle || actu.quantite_restante);
+          //     actu.is_input = false;
+          //     const newEntry = Object.assign({}, actu);
+          //     let actu_existe_index = res.findIndex((one: any) => one.id_matiere_premiere == actu.id_matiere_premiere); // -1 s'il n'existe pas
+          //     if (actu_existe_index !== -1) {
+          //       res[actu_existe_index].les_details.push(newEntry);
+          //     } else {
+          //       newEntry.les_details = [actu];
+          //       res.push(newEntry);
+          //     }
+          //     return res;
+          //   }, [])
+          //   .map((one: any) => {
+          //     one.les_details = one.les_details.reduce((res: any[], actu: any) => {
+          //       // verifier si
+          //       // const newEntry = Object.assign({}, actu);
+          //       let actu_existe_index = res.findIndex((one: any) => one.id_entrepot == actu.id_entrepot); // -1 s'il n'existe pas
+          //       if (actu_existe_index !== -1) {
+          //         res[actu_existe_index].quantite_restante += actu.quantite_restante;
+          //         // actu.quantite_reelle = (actu.quantite_reelle || actu.quantite_restante);
+          //       } else {
+          //         res.push(actu);
+          //       }
+          //       return res;
+          //     }, []);
+          //     return one;
+          //   }).map((one: any) => {
+          //     one.les_details.map((one: any) => {
+          //       one.quantite_reelle = (one.quantite_reelle || one.quantite_restante);
+          //       // one.ecart = one.quantite_reelle - one.quantite_restante ;
+          //       one.ecart = (one.quantite_restante > 0 ? one.quantite_reelle - one.quantite_restante :( one.quantite_reelle<0&&one.quantite_restante<0?  one.quantite_reelle - one.quantite_restante:  one.quantite_reelle + one.quantite_restante));
+          //       if (!one.quantite_restante || one.quantite_restante < (one.seuil_de_stock || 1)) {
+          //         one.stock_couleur = 'text-danger';
+          //       } else if (one.quantite_restante < (one.seuil_de_stock || 1) * 2) {
+          //         one.stock_couleur = 'text-warning';
+          //       } else if (one.quantite_restante > (one.seuil_de_stock || 1) * 2) {
+          //         one.stock_couleur = 'text-success';
+          //       }
+          //       return one;
+          //     });
+          //     return one;
+          //   });
 
-          this.filter.les_type_matiere_premieres = reponse.data.reduce(
-            (res: any[], actu: any) => {
-              let type_matiere_premiere_existe_index = res.findIndex(
-                (one: any) =>
-                  one.id_type_matiere_premiere == actu.id_type_matiere_premiere
-              );
-              if (type_matiere_premiere_existe_index == -1) {
-                res.push({
-                  id_type_matiere_premiere: actu.id_type_matiere_premiere,
-                  libelle_type_matiere_premiere:
-                    actu.libelle_type_matiere_premiere,
-                });
-              } else {
-              }
-              return res;
-            },
-            []
-          );
+          // this.filter.les_type_matiere_premieres = reponse.data.reduce(
+          //   (res: any[], actu: any) => {
+          //     let type_matiere_premiere_existe_index = res.findIndex(
+          //       (one: any) =>
+          //         one.id_type_matiere_premiere == actu.id_type_matiere_premiere
+          //     );
+          //     if (type_matiere_premiere_existe_index == -1) {
+          //       res.push({
+          //         id_type_matiere_premiere: actu.id_type_matiere_premiere,
+          //         libelle_type_matiere_premiere:
+          //           actu.libelle_type_matiere_premiere,
+          //       });
+          //     } else {
+          //     }
+          //     return res;
+          //   },
+          //   []
+          // );
 
-          this.filter.les_entrepots = reponse.data.reduce(
-            (res: any[], actu: any) => {
-              let entrepot_existe_index = res.findIndex(
-                (one: any) => one.id_entrepot == actu.id_entrepot
-              );
-              if (entrepot_existe_index == -1) {
-                res.push({
-                  id_entrepot: actu.id_entrepot,
-                  nom: actu.nom,
-                });
-              } else {
-              }
-              return res;
-            },
-            []
-          );
+          // this.filter.les_entrepots = reponse.data.reduce(
+          //   (res: any[], actu: any) => {
+          //     let entrepot_existe_index = res.findIndex(
+          //       (one: any) => one.id_entrepot == actu.id_entrepot
+          //     );
+          //     if (entrepot_existe_index == -1) {
+          //       res.push({
+          //         id_entrepot: actu.id_entrepot,
+          //         nom: actu.nom,
+          //       });
+          //     } else {
+          //     }
+          //     return res;
+          //   },
+          //   []
+          // );
           console.log('filter = ', this.filter);
+          console.log('reponse = ', reponse);
           // this.get_les_entrepot(this.les_matiere_premieres)
           this.filter_change();
           console.log('Opération effectuée avec succés sur la table matiere_premiere. Réponse= ', reponse);
