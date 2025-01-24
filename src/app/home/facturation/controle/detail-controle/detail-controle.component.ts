@@ -74,8 +74,8 @@ export class DetailControleComponent implements OnInit {
   constructor(public api: ApiService, public modalService: NgbModal, public a_route: ActivatedRoute) { }
   ngOnInit(): void {
     this.a_route.params.subscribe((params: any) => {
-      if (params["param"]) {
-        this.id_controle = params["param"]
+      if (params["id_controle"]) {
+        this.id_controle = params["id_controle"]
         this.get_controle(this.id_controle)
         this.get_facturation_detail_controle();
         this.get_matiere_premiere();
@@ -91,13 +91,13 @@ export class DetailControleComponent implements OnInit {
       { id_entreprise: this.api.current_entreprise.id_entreprise, id_controle: +this.id_controle },
       (reponse: any) => {
         let brute_response = Object.assign({}, reponse);
-        console.warn(brute_response);
+        console.warn('brute',brute_response);
         if (reponse.status) {
           console.log("reponse", reponse)
           this.les_matiere_premieres = reponse.data
             .reduce((res: any[], actu: any) => {
               // verifier si
-              actu.quantite_restante = +actu.total_achat - +actu.total_vente + (+actu.total_ajustement) + (+actu.total_entree) - (+actu.total_sortie) + (+actu.total_trans_entree) - (+actu.total_trans_sortie) + (+actu.quantite_inventaire || 0);
+              actu.quantite_restante = +actu.total_achat - +actu.total_vente  + (+actu.quantite_inventaire || 0);
               // actu.prix_moyen = actu.total_prix_unitaire ? (+actu.total_prix_unitaire / +actu.total_count) : actu.prix_achat
               actu.prix_moyen = actu.prix_achat
               // actu.quantite_reelle = (actu.quantite_reelle || actu.quantite_restante);
@@ -112,6 +112,8 @@ export class DetailControleComponent implements OnInit {
               }
               return res;
             }, [])
+
+
             .map((one: any) => {
               one.les_details = one.les_details.reduce((res: any[], actu: any) => {
                 one.tot += actu.quantite_reelle
@@ -193,6 +195,7 @@ export class DetailControleComponent implements OnInit {
           this.filter_change();
           console.log('Opération effectuée avec succés sur la table matiere_premiere. Réponse= ', reponse);
           console.log('hindou= ', this.les_matiere_premieres);
+          alert("hh")
           console.log("les_type_matiere_premieres", this.filter.les_type_matiere_premieres)
         } else {
           console.log(
@@ -385,7 +388,7 @@ export class DetailControleComponent implements OnInit {
       if (reponse.status) {
         this.controle = reponse.data[0];
         if (this.controle.etat) {
-          this.api.Swal_info('Cet inventaire a été clôturé, et ne peut être modifié');
+          this.api.Swal_info('Cet inventaire a été clôturé, et ne peut pas être modifié');
         }
         console.log("Opération effectuée avec succés sur la table facturation_controle. Réponse= ", reponse);
       } else {
