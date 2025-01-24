@@ -53,7 +53,7 @@
       <tr>
         <th *ngIf="columns[0].visible" scope="col" rowspan="2">ID</th>
         <th *ngIf="columns[1].visible" scope="col" rowspan="2">Désignation</th>
-        <th *ngIf="columns[2].visible" scope="col" rowspan="2">Entrepôt</th>
+        <!-- <th *ngIf="columns[2].visible" scope="col" rowspan="2">Entrepôt</th> -->
         <th *ngIf="columns[3].visible || columns[4].visible" scope="col" colspan="2">Stock</th>
         <th *ngIf="columns[5].visible" scope="col" rowspan="2">Ecarts</th>
         <th *ngIf="columns[6].visible" scope="col" rowspan="2">Prix moyen</th>
@@ -71,13 +71,14 @@
           </td>
           <td *ngIf="columns[1].visible && premier" [attr.rowspan]="one.les_details.length" class="text-start">
             {{ one_matiere_premiere.libelle }}
+            <span *ngIf="one_matiere_premiere.deja_inventaire" class="badge bg-success">Vérifié</span>
           </td>
-          <td *ngIf="columns[2].visible" class="text-start">
+          <!-- <td *ngIf="columns[2].visible" class="text-start">
             <div class="d-flex justify-content-between">
               {{ one_matiere_premiere.nom }}
               <span *ngIf="one_matiere_premiere.deja_inventaire" class="badge bg-success">Vérifié</span>
             </div>
-          </td>
+          </td> -->
           <td *ngIf="columns[3].visible" class="fs-5">
             <div class="d-flex justify-content-between w-50 m-auto">
               <i class="bi bi-circle-fill" [ngClass]="one_matiere_premiere.stock_couleur"></i>
