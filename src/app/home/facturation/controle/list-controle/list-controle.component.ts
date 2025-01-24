@@ -40,6 +40,10 @@ export class ListControleComponent {
     })
   }
   openModal_add_facturation_controle() {
+    if (this.list.filter((one:any)=>one.etat==0)[0]) {
+      this.api.Swal_info('Veuillez clôturer le dernier inventaire');
+      return;
+    }
     let options: any = {
       centered: true,
       scrollable: true,
