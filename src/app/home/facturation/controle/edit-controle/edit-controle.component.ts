@@ -61,6 +61,7 @@ export class EditControleComponent {
         console.log("Opération effectuée avec succés sur la table facturation_controle. Réponse= ", reponse);
         this.onReset_edit_facturation_controle()
         alert("Opération effectuée avec succés sur la table facturation_controle")
+        this.api.Swal_success("Opération effectuée avec succés sur la table facturation_controle");
       } else {
         console.log("L'opération sur la table facturation_controle a échoué. Réponse= ", reponse);
         this.api.Swal_error("L'opération a echoué");

@@ -8,7 +8,7 @@
 
         <!-- date field avec un control de validite -->
         <div class="form-group col-sm-6">
-            <label>Date</label>
+            <label>Date <span class="text-danger">*</span></label>
             <input class="form-control" type="date" formControlName="date" placeholder="date"
                 [ngClass]="{ 'is-invalid': submitted && f.date.errors }" [min]="min_date" />
             <div *ngIf="submitted && f.date.errors" class="invalid-feedback">

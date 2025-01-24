@@ -52,7 +52,7 @@ export class ListControleComponent {
       if (result?.status) {
         this.get_facturation_controle()
       } else {
-
+        this.get_facturation_controle()
       }
     })
   }
