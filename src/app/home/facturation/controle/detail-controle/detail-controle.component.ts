@@ -195,7 +195,7 @@ export class DetailControleComponent implements OnInit {
           this.filter_change();
           console.log('Opération effectuée avec succés sur la table matiere_premiere. Réponse= ', reponse);
           console.log('hindou= ', this.les_matiere_premieres);
-          alert("hh")
+          // alert("hh")
           console.log("les_type_matiere_premieres", this.filter.les_type_matiere_premieres)
         } else {
           console.log(
