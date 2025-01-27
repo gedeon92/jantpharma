@@ -77,7 +77,7 @@ export class DetailControleComponent implements OnInit {
       if (params["id_controle"]) {
         this.id_controle = params["id_controle"]
         this.get_controle(this.id_controle)
-        this.get_facturation_detail_controle();
+        // this.get_facturation_detail_controle();
         this.get_matiere_premiere();
       }
     })
@@ -415,3 +415,4 @@ export class DetailControleComponent implements OnInit {
     console.log("valorisation_de_stock",this.valorisation_de_stock)
   }
 }
+

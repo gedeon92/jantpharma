@@ -2,7 +2,7 @@
 <div class="d-flex align-items-center justify-content-between">
   <div class="fs-1">
     <a routerLink="/home/facturation/controle"><i class="bx bx-arrow-back me-4 text-primary fs-3"></i></a>
-    Inventaire du {{details.controle.date|date:"dd-MM-YYYY"}}
+    Inventaire du {{controle.date|date:"dd-MM-YYYY"}}
   </div>
   <button class="btn btn-primary" (click)="cloturer()" [disabled]="controle?.etat">Clôturer l'inventaire</button>
 
@@ -70,8 +70,10 @@
             {{ "A°" + one_matiere_premiere.id_matiere_premiere }}
           </td>
           <td *ngIf="columns[1].visible && premier" [attr.rowspan]="one.les_details.length" class="text-start">
-            {{ one_matiere_premiere.libelle }}
-            <span *ngIf="one_matiere_premiere.deja_inventaire" class="badge bg-success">Vérifié</span>
+            <div class="d-flex justify-content-between">
+              {{ one_matiere_premiere.libelle }}
+              <span *ngIf="one_matiere_premiere.deja_inventaire" class="badge bg-success">Vérifié</span>
+            </div>
           </td>
           <!-- <td *ngIf="columns[2].visible" class="text-start">
             <div class="d-flex justify-content-between">
