@@ -2,7 +2,7 @@
 <div class="d-flex align-items-center justify-content-between">
   <div class="fs-1">
     <a routerLink="/home/facturation/controle"><i class="bx bx-arrow-back me-4 text-primary fs-3"></i></a>
-    Inventaire du {{controle.date|date:"dd-MM-YYYY"}}
+    Inventaire du {{controle?.date|date:"dd-MM-YYYY"}}
   </div>
   <button class="btn btn-primary" (click)="cloturer()" [disabled]="controle?.etat">Clôturer l'inventaire</button>
 
