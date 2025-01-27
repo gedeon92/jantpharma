@@ -112,8 +112,6 @@ export class DetailControleComponent implements OnInit {
               }
               return res;
             }, [])
-
-
             .map((one: any) => {
               one.les_details = one.les_details.reduce((res: any[], actu: any) => {
                 one.tot += actu.quantite_reelle
@@ -131,7 +129,8 @@ export class DetailControleComponent implements OnInit {
                 return res;
               }, []);
               return one;
-            }).map((one: any) => {
+            })
+            .map((one: any) => {
               one.les_details.map((one: any) => {
                 one.quantite_reelle = (one.quantite_reelle || one.quantite_restante);
                 // one.ecart = one.quantite_reelle - one.quantite_restante ;
