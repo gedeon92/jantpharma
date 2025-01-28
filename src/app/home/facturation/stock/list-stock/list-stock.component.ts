@@ -34,7 +34,7 @@ export class ListStockComponent {
   // les_entrepots: any[]=[];
   filter: any = {
     text: '',
-    date_debut: moment().subtract(1, "M").format("YYYY-MM-DD"),
+    date_debut: moment().subtract(3, "M").format("YYYY-MM-DD"),
     date_fin: moment().format("YYYY-MM-DD"),
     id_entrepot: '',
     les_entrepots: [],
