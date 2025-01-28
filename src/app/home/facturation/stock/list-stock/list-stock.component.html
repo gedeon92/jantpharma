@@ -86,7 +86,8 @@
             </span>
           </td>
           <td><span style="font-size: larger;">{{one.cumul_vente?one.cumul_vente:""}}</span></td>
-          <td> <span style="font-size: larger;">{{one.cumul_vente?(one.frequence_vente|number:'1.2-2':'FR-fr'):""}}</span>
+          <td> <span
+              style="font-size: larger;">{{one.cumul_vente?(one.frequence_vente|number:'1.2-2':'FR-fr'):""}}</span>
           </td>
           <td [ngClass]="{'text-danger':+one.jour_restant<10}">{{one.restant_text}}</td>
         </tr>
