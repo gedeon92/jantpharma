@@ -4,7 +4,9 @@
     <a routerLink="/home/facturation/controle"><i class="bx bx-arrow-back me-4 text-primary fs-3"></i></a>
     Inventaire du {{controle?.date|date:"dd-MM-YYYY"}}
   </div>
-  <button class="btn btn-primary" (click)="cloturer()" [disabled]="controle?.etat">Clôturer l'inventaire</button>
+  <button class="btn btn-primary" (click)="cloturer()" [disabled]="controle?.etat" [ngClass]="{'btn-outline-secondary':controle?.etat}">
+    {{(controle?.etat)?"Inventaire Clôturé":"Clôturer l'inventaire"}}
+  </button>
 
 </div>
 <div class="card shadow-sm">
