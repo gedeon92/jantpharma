@@ -133,7 +133,7 @@ export class DetailControleComponent implements OnInit {
             .map((one: any) => {
               one.les_details.map((one: any) => {
                 // one.quantite_reelle = (one.quantite_reelle || one.quantite_restante);
-                one.quantite_reelle = (one.quantite_reelle==0)?one.quantite_reelle:(one.quantite_reelle)?one.quantite_reelle:one.quantite_restante;
+                one.quantite_reelle = (one.quantite_reelle==0&&one.deja_inventaire)?one.quantite_reelle:(one.quantite_reelle)?one.quantite_reelle:one.quantite_restante;
                 // one.ecart = one.quantite_reelle - one.quantite_restante ;
                 // one.ecart = (one.quantite_restante > 0 ? one.quantite_reelle - one.quantite_restante : (one.quantite_reelle < 0 && one.quantite_restante < 0 ? one.quantite_reelle - one.quantite_restante : one.quantite_reelle + one.quantite_restante));
                 one.ecart = +one.quantite_reelle - +one.quantite_restante
