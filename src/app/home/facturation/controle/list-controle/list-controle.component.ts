@@ -54,9 +54,8 @@ export class ListControleComponent {
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {
-        this.get_facturation_controle()
+        this.get_facturation_controle();
       } else {
-        this.get_facturation_controle()
       }
     })
   }
@@ -78,6 +77,7 @@ export class ListControleComponent {
     })
   }
   openModal_detail_facturation_controle(one_facturation_controle: any) {
+    alert("hello")
     let options: any = {
       centered: true,
       scrollable: true,
@@ -90,7 +90,6 @@ export class ListControleComponent {
       if (result?.status) {
         this.get_facturation_controle()
       } else {
-
       }
     })
   }
