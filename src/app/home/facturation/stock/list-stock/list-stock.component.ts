@@ -115,13 +115,13 @@ export class ListStockComponent {
 
   get_matiere_premiere() {
     this.loading_get_matiere_premiere = true;
-    this.api.taf_post(
-      'facturation_matiere_premiere/get_stock_2', this.filter, (reponse: any) => {
+    this.api.taf_post('facturation_matiere_premiere/get_stock_3', this.filter, (reponse: any) => {
         if (reponse.status) {
+          console.warn("brute",Object.assign([],reponse.data))
           this.les_matiere_premieres = reponse.data
             .reduce((res: any[], one: any) => {
               let actu = Object.assign({}, one);
-              actu.quantite_restante = +(actu.total_achat||0) - +(actu.total_vente||0)
+              actu.quantite_restante = +(actu.total_achat||0) - +(actu.total_vente||0) + (+actu.quantite_inventaire||0)
               let actu_existe_index = res.findIndex((one: any) => one.id_matiere_premiere == actu.id_matiere_premiere); // -1 s'il n'existe pas
               if (actu_existe_index !== -1) {
                 res[actu_existe_index].cumul_vente += +actu.total_vente
@@ -138,7 +138,7 @@ export class ListStockComponent {
             }, [])
             .map((o1: any) => {
               let o = Object.assign({}, o1);
-              o.restant = +o.cumul_achat - +o.cumul_vente
+              o.restant = (+o.cumul_achat - +o.cumul_vente) + (+o.quantite_inventaire||0)
               let duree = moment(this.filter.date_fin).diff(this.filter.date_debut, "d")
               o.frequence_vente = o.cumul_vente / duree
               o.jour_restant = o.frequence_vente ? (+o.restant / o.frequence_vente) : false
