@@ -134,8 +134,8 @@ import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
     FactureAssuranceComponent,
     TicketCaisseComponent,
     // AddClientComponent,
-    EditAccompteComponent,
-    AddAccompteComponent
+    // EditAccompteComponent,
+    // AddAccompteComponent
   ],
   imports: [
     CommonModule,
