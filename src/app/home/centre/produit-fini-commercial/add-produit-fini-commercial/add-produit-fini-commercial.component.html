@@ -1,0 +1,72 @@
+<div class="modal-header" data-bs-theme="ligth">
+  <h1 class="modal-title fs-5">Ajouter produit</h1>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+  <form [formGroup]="reactiveForm_add_produit_fini_commercial " (ngSubmit)="onSubmit_add_produit_fini_commercial ()"
+    #form_add_produit_fini_commercial="ngForm" class="row">
+
+    <!-- champs id_produit_fini avec un control de validite : clé étrangère liée à la colonne id_produit_fini de la table produit_fini -->
+    <div class="form-group col-sm-12">
+      <label>Catégorie</label><span [ngStyle]="{'color': 'red'}"> *</span> :
+      <ng-select [ngClass]="{ 'is-invalid': submitted && f.id_produit_fini.errors }" class="" formControlName="id_produit_fini">
+        <ng-option value="" disabled="true">Rechercher la catégorie </ng-option>
+        <ng-option [value]="one_produit_fini.id_produit_fini" *ngFor="let one_produit_fini of form_details.les_facturation_produit_finis">
+          {{ one_produit_fini.libelle }}
+        </ng-option>
+      </ng-select>
+      <div *ngIf="submitted && f.id_produit_fini.errors" class="invalid-feedback">
+        <div *ngIf="f.id_produit_fini.errors.required">ce champ est obligatoire</div>
+      </div>
+    </div>
+    <!-- libelle field avec un control de validite -->
+    <div class="form-group col-sm-8">
+      <label>Désignation</label> <span [ngStyle]="{'color': 'red'}"> *</span> :
+      <input class="form-control" type="text" formControlName="libelle" placeholder="libelle"
+        [ngClass]="{ 'is-invalid': submitted && f.libelle.errors }" />
+      <div *ngIf="submitted && f.libelle.errors" class="invalid-feedback">
+        <div *ngIf="f.libelle.errors.required"> libelle est obligatoire </div>
+      </div>
+    </div>
+    <!-- Unite field avec un control de validite -->
+    <div class="form-group col-sm-6">
+      <label>Unité</label> :
+      <select [ngClass]="{ 'is-invalid': submitted && f.Unite.errors }" class="form-select" formControlName="Unite">
+        <option value="">Choisir l'unité</option>
+        <option value="Unité">Unité</option>
+        <option value="Carton">Carton</option>
+        <option value="Kg">Kilogramme(Kg)</option>
+        <option value="Tonne">Tonne(Tonne)</option>
+        <option value="Litre">Litre(L)</option>
+        <option value="Autre">Autre</option>
+      </select>
+      <div *ngIf="submitted && f.Unite.errors" class="invalid-feedback">
+        <div *ngIf="f.Unite.errors.required"> Unite est obligatoire </div>
+      </div>
+    </div>
+    <!-- champs status avec un control de validite : clé étrangère liée à la colonne id_produit_fini de la table produit_fini -->
+    <div class="form-group col-sm-6">
+      <label>Etat</label><span [ngStyle]="{'color': 'red'}"> *</span> :
+      <select [ngClass]="{ 'is-invalid': submitted && f.status.errors }" class="form-select"
+        formControlName="status">
+        <option value="">Choisir état</option>
+        <option value="1">Actif</option>
+        <option value="0">Inactif</option>
+      </select>
+      <div *ngIf="submitted && f.status.errors" class="invalid-feedback">
+        <div *ngIf="f.status.errors.required">ce champ est obligatoire</div>
+      </div>
+    </div>
+  </form>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-primary m-2"
+    [disabled]="loading_add_produit_fini_commercial || loading_get_details_add_produit_fini_commercial_form"
+    (click)="form_add_produit_fini_commercial.ngSubmit.emit()">
+    {{ loading_add_produit_fini_commercial ? "En cours ..." : "Valider" }}
+  </button>
+  <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_produit_fini_commercial()">
+    Vider
+  </button>
+  <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+</div>

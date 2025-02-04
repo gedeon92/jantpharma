@@ -1,0 +1,96 @@
+<!-- entete -->
+<div class="d-flex align-items-center justify-content-between">
+  <div class="fs-1">
+    <a routerLink="/home/facturation/vente/produit"><i class="bi bi-arrow-left me-4 text-primary fs-3"></i>
+</a>
+    Catégories - {{get_les_produit_fini.length}}
+  </div>
+  <div class="d-flex">
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_produit_fini">
+      <i class='bi bi-plus-square-dotted'></i>
+      Catégorie
+    </button>
+  </div>
+</div>
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div class="d-flex align-items-center">
+    <span>Du</span>
+    <div class="form-group mx-2">
+      <input [max]="filter.date_fin" type="date" class="form-control" id="exampleFormControlInput1"
+        [(ngModel)]="filter.date_debut" (input)="filter_change()" />
+    </div>
+    <span>Au</span>
+    <div class="form-group mx-2">
+      <input [min]="filter.date_debut" type="date" class="form-control" id="exampleFormControlInput1"
+        [(ngModel)]="filter.date_fin" (input)="filter_change()" />
+    </div>
+  </div>
+  <div class="d-flex justify-content-end w-100">
+    <div class="form-group me-2">
+      <input placeholder="Rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
+        (input)="filter_change()" />
+    </div>
+  </div>
+</div>
+<!-- list -->
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th class="fw-bold" scope="col">Identifiant</th>
+        <th class="fw-bold" scope="col">Catégorie</th>
+        <th class="fw-bold" scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let one_produit_fini of list| paginate : { itemsPerPage: 100, currentPage: p }">
+        <td>
+          {{"PF°" +one_produit_fini.id_produit_fini}}
+        </td>
+        <td>{{ one_produit_fini.libelle }}</td>
+        <td>
+          <ul class="list-unstyled d-flex">
+            <li class="me-3">
+              <button class="btn btn-sm btn-warning" title="Modifier" (click)="on_click_edit(one_produit_fini)" data-bs-toggle="modal"
+                data-bs-target="#modal_edit_produit_fini">
+                <i class="bi bi-pencil"></i>
+              </button>
+            </li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <pagination-controls (pageChange)="p = $event" previousLabel="Précédent"
+    nextLabel="Suivant"></pagination-controls>
+  <!-- ajout -->
+  <div class="modal fade" id="modal_add_produit_fini" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header" data-bs-theme="dark">
+          <h1 class="modal-title fs-5">Ajouter Catégorie</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+            #CloseAddModalProduitFini></button>
+        </div>
+        <div class="modal-body">
+          <app-add-produit-fini (cb_add_produit_fini)="after_add($event)"></app-add-produit-fini>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- modification -->
+  <div class="modal fade" id="modal_edit_produit_fini" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header" data-bs-theme="dark">
+          <h1 class="modal-title fs-5">Modifier Catégorie</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+            #CloseUpdateModalProduitFini (click)="on_close_modal_edit()"></button>
+        </div>
+        <div class="modal-body">
+          <app-edit-produit-fini *ngIf="produit_fini_to_edit" (cb_edit_produit_fini)="after_edit($event)"
+            [produit_fini_to_edit]="produit_fini_to_edit"></app-edit-produit-fini>
+        </div>
+      </div>
+    </div>
+  </div>

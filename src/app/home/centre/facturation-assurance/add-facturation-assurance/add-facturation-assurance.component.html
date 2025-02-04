@@ -1,0 +1,22 @@
+<form [formGroup]="reactiveForm_add_facturation_assurance " (ngSubmit)="onSubmit_add_facturation_assurance ()"
+  #form_add_facturation_assurance="ngForm" class="row">
+
+  <!-- libelle field avec un control de validite -->
+  <div class="form-group col-sm-12">
+    <label>libelle <span class="text-danger">*</span></label>
+    <input class="form-control" type="text" formControlName="libelle" placeholder="libelle"
+      [ngClass]="{ 'is-invalid': submitted && f.libelle.errors }" />
+    <div *ngIf="submitted && f.libelle.errors" class="invalid-feedback">
+      <div *ngIf="f.libelle.errors.required"> libelle est obligatoire </div>
+    </div>
+  </div>
+
+</form>
+<!-- vous pouvez valider votre formulaire n'importe ou -->
+
+<div class="text-center m-2">
+  <button type="button" class="btn btn-primary m-2" [disabled]="loading_add_facturation_assurance "
+    (click)="form_add_facturation_assurance .ngSubmit.emit()">{{loading_add_facturation_assurance ?"En cours
+    ...":"Valider"}}</button>
+  <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_facturation_assurance ()">Vider</button>
+</div>

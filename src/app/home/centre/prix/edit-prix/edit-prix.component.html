@@ -1,0 +1,34 @@
+<form [formGroup]="reactiveForm_edit_prix " (ngSubmit)="onSubmit_edit_prix ()" #form_edit_prix="ngForm" class="row">
+  <!-- champs id_produit_fini_commercial avec un control de validite : clé étrangère liée à la colonne id_produit_fini_commercial de la table produit_fini -->
+  <div class="form-group col-sm-6">
+    <label>Produit Fini <span class="text-danger">*</span></label>
+    <ng-select [ngClass]="{ 'is-invalid': submitted && f.id_produit_fini_commercial.errors }"
+      formControlName="id_produit_fini_commercial">
+      <ng-option value=""> Choisir le produit </ng-option>
+      <ng-option [value]="one_produit_fini.id_produit_fini_commercial"
+        *ngFor="let one_produit_fini of form_details.les_facturation_produit_finis">{{"P°"+one_produit_fini.id_produit_fini_commercial
+        +" - "
+        +one_produit_fini.libelle}}</ng-option>
+    </ng-select>
+    <div *ngIf="submitted && f.id_produit_fini_commercial.errors" class="invalid-feedback">
+      <div *ngIf="f.id_produit_fini_commercial.errors.required">ce champ est obligatoire</div>
+    </div>
+  </div>
+  <!-- prix field avec un control de validite -->
+  <div class="form-group col-sm-6">
+    <label>Prix <span class="text-danger">*</span></label>
+    <input class="form-control" type="text" formControlName="prix" placeholder="prix"
+      [ngClass]="{ 'is-invalid': submitted && f.prix.errors }" inputmode="numeric" pattern="[0-9]*" digitOnly />
+    <div *ngIf="submitted && f.prix.errors" class="invalid-feedback">
+      <div *ngIf="f.prix.errors.required"> prix est obligatoire </div>
+      <div *ngIf="f.prix.errors.pattern">Veuillez saisir un prix valide.</div>
+    </div>
+  </div>
+</form>
+<!-- vous pouvez valider votre formulaire n'importe ou -->
+
+<div class="text-center m-2">
+  <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_prix "
+    (click)="form_edit_prix .ngSubmit.emit()">{{loading_edit_prix ?"En cours ...":"Valider"}}</button>
+  <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_prix ()">Vider</button>
+</div>

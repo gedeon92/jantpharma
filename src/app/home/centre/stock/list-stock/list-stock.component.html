@@ -1,0 +1,104 @@
+<div class="d-flex align-items-center justify-content-between">
+  <h3>
+    {{list.length==les_matiere_premieres.length?list.length:list.length
+    +" / "+les_matiere_premieres.length}}
+  </h3>
+  <!-- <div class="d-flex justify-content-end">
+    <div class="input-group">
+      <input [max]="filter.date_fin" type="date" class="form-control" [(ngModel)]="filter.date_debut"
+        (change)="filter_change('date')">
+      <span class="input-group-text">au</span>
+      <input [min]="filter.date_debut" type="date" class="form-control" [(ngModel)]="filter.date_fin"
+        (change)="filter_change('date')">
+    </div>
+  </div> -->
+</div>
+
+<div class="d-flex justify-content-end mb-3">
+  <div class="form-group me-1" style="min-width: 25%;">
+    <input placeholder="Rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
+      (input)="filter_change()" />
+  </div>
+  <div class="form-group me-1" style="min-width: 25%;">
+    <ng-select name="type_matiere_premiere" class="ngs2" [(ngModel)]="filter.id_filtre" (change)="filter_change()">
+      <ng-option value="">Tous les produits sans filtre</ng-option>
+      @for (one of filter.les_filtres; track $index) {
+      <ng-option [value]="one.id_filtre">{{ one.libelle }}</ng-option>
+      }
+    </ng-select>
+  </div>
+  <div class="form-group" style="min-width: 25%;">
+    <ng-select name="type_matiere_premiere" class="ngs2" [(ngModel)]="filter.id_ordre" (change)="filter_change()">
+      <ng-option value="">Tous les produits sans ordre</ng-option>
+      @for (one of filter.les_ordres; track $index) {
+      <ng-option [value]="one.id_filtre">{{ one.libelle }}</ng-option>
+      }
+    </ng-select>
+  </div>
+</div>
+
+
+@if (loading_get_matiere_premiere) {
+<h1 class="m-5 p-5 text-center">Chargement en cours ...</h1>
+}@else {
+@if (switch_choice=="") {
+<!-- list -->
+<div class="table-responsive">
+  <table class="table table-striped table-bordered text-truncate text-center">
+    <thead>
+      <tr>
+        <th class="fw-bold" scope="col">Code CIP</th>
+        <th class="fw-bold" scope="col">Désignation</th>
+        <th class="fw-bold" scope="col">Stock</th>
+        <th class="fw-bold" scope="col">Vente</th>
+        <th class="fw-bold" scope="col">Vente /Jr</th>
+        <th class="fw-bold" scope="col">Rupture</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="list.length === 0 || loading_get_matiere_premiere ">
+        <td [attr.colspan]="6" class="text-center my-5 py-5">
+          @if (loading_get_matiere_premiere) {
+          Chargement en cours ...
+          }@else if (list.length==0) {
+          Pas de données
+          }
+        </td>
+      </tr>
+      <ng-container *ngFor="let one of list | paginate : { itemsPerPage: 100, currentPage: p }">
+        <tr>
+          <td>{{ one.code_cip }}</td>
+          <td class="text-start">
+            <a class="btn-link btn text-primary" (click)="openModal_detail_stock(one)">
+              {{one.libelle}}
+            </a>
+          </td>
+
+          <td>
+            <span style="font-size: xx-large;">{{one.restant}}</span>
+            <span style="font-size: small;">
+              @for (one_achat of one.les_details_2; track $index;let premier=$first) {
+              @if (!premier) { · }
+              {{one_achat.quantite_restante||0}}/{{one_achat.total_achat}}
+              <span style="font-size: small;" [ngClass]="{'text-danger':+one_achat.jour_restant_peremption<10}"
+                *ngIf="one_achat.peremption_text"> exp {{one_achat.peremption_text}}</span>
+              }
+            </span>
+          </td>
+          <td><span style="font-size: larger;">{{one.cumul_vente?one.cumul_vente:""}}</span></td>
+          <td> <span
+              style="font-size: larger;">{{one.cumul_vente?(one.frequence_vente|number:'1.2-2':'FR-fr'):""}}</span>
+          </td>
+          <td [ngClass]="{'text-danger':+one.jour_restant<10}">{{one.restant_text}}</td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+</div>
+<pagination-controls (pageChange)="p = $event" previousLabel="Précédent" nextLabel="Suivant"></pagination-controls>
+}@else if (switch_choice=="transfert") {
+<app-list-transfert></app-list-transfert>
+}@else if (switch_choice=="entree_sortie") {
+<app-list-entree-sortie></app-list-entree-sortie>
+}
+}

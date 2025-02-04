@@ -1,0 +1,40 @@
+<form
+  [formGroup]="reactiveForm_edit_produit_fini"
+  (ngSubmit)="onSubmit_edit_produit_fini()"
+  #form_edit_produit_fini="ngForm"
+  class="row"
+>
+  <!-- date_debut field avec un control de validite -->
+  <div class="form-group col-sm-12">
+    <label>Libellé <span class="text-danger ms-1">*</span></label>
+    <input
+      class="form-control"
+      type="text"
+      formControlName="libelle"
+      placeholder="libelle"
+      [ngClass]="{ 'is-invalid': submitted && f.libelle.errors }"
+    />
+    <div *ngIf="submitted && f.libelle.errors" class="invalid-feedback">
+      <div *ngIf="f.libelle.errors.required">Le nom est obligatoire</div>
+    </div>
+  </div>
+</form>
+<!-- vous pouvez valider votre formulaire n'importe ou -->
+
+<div class="text-center m-2">
+  <button
+    type="button"
+    class="btn btn-primary m-2"
+    [disabled]="reactiveForm_edit_produit_fini.pristine"
+    (click)="form_edit_produit_fini.ngSubmit.emit()"
+  >
+    {{ loading_edit_produit_fini ? "En cours ..." : "Valider" }}
+  </button>
+  <button
+    class="btn btn-secondary m-2"
+    type="reset"
+    (click)="onReset_edit_produit_fini()"
+  >
+    Vider
+  </button>
+</div>

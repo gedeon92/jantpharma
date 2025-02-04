@@ -1,0 +1,71 @@
+<!-- entete -->
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div class="fs-1">
+    <a routerLink="/home/facturation/produit"><i class="bi bi-arrow-left me-4 text-primary fs-3"></i>
+</a>
+    Prix - {{les_prixs.length}}
+  </div>
+  <div class="d-flex">
+    <div class="form-group me-2">
+      <input type="text" name="text" id="text" class="form-control" placeholder="Rechercher" aria-describedby="helpId"
+        [(ngModel)]="filter.text" (input)="filter_change()" />
+    </div>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_prix"><i
+        class='bi bi-plus-square-dotted'></i>Ajouter Prix</button>
+  </div>
+</div>
+<!-- list -->
+<div class="table-responsive">
+  <table class="table table-striped table-bordered">
+    <thead>
+      <tr>
+        <th class="fw-bold" scope="col">Produit</th>
+        <th class="fw-bold" scope="col">Prix</th>
+        <th class="fw-bold" scope="col">Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (list.length>0) {
+      <tr *ngFor="let one_prix of list  | paginate : { itemsPerPage: 100, currentPage: p }">
+        <td>{{"P° " +one_prix.id_produit_fini_commercial +" - " +one_prix.libelle}}</td>
+        <td>{{one_prix.prix}}</td>
+        <td>{{one_prix.created_at|date:"dd-MM-YYYY"}}</td>
+      </tr>
+      }@else {
+      <tr>
+        <td colspan="3" class="text-center">Pas de donnée</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
+<!-- ajout -->
+<div class="modal fade" id="modal_add_prix" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header " data-bs-theme="dark">
+        <h1 class="modal-title fs-5">Ajouter Prix</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" #closseAddPrixModal></button>
+      </div>
+      <div class="modal-body">
+        <app-add-prix (cb_add_prix)="after_add($event)"></app-add-prix>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- modification -->
+<div class="modal fade" id="modal_edit_prix" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header" data-bs-theme="dark">
+        <h1 class="modal-title fs-5">Modifier Prix</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" #closseEditPrixModal
+          (click)="on_close_modal_edit()"></button>
+      </div>
+      <div class="modal-body">
+        <app-edit-prix *ngIf="prix_to_edit" (cb_edit_prix)="after_edit($event)"
+          [prix_to_edit]="prix_to_edit"></app-edit-prix>
+      </div>
+    </div>
+  </div>
+</div>
