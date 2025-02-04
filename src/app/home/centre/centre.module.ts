@@ -36,12 +36,10 @@ import { AddTypeEntrepotComponent } from './type-entrepot/add-type-entrepot/add-
 import { EditTypeEntrepotComponent } from './type-entrepot/edit-type-entrepot/edit-type-entrepot.component';
 import { BonDeLivraisonComponent } from './commande/bon-de-livraison/bon-de-livraison.component';
 import { EditDetailCommandeComponent } from './commande/edit-detail-commande/edit-detail-commande.component';
-import { DetailClientComponent } from '../facturation/client/detail-client/detail-client.component';
 import { ListTransfertComponent } from './transfert/list-transfert/list-transfert.component';
 import { AddTransfertComponent } from './transfert/add-transfert/add-transfert.component';
 import { EditTransfertComponent } from './transfert/edit-transfert/edit-transfert.component';
 import { ListStockComponent } from './stock/list-stock/list-stock.component';
-import { AddAccompteComponent } from '../facturation/accompte/add-accompte/add-accompte.component';
 import { ListControleComponent } from './controle/list-controle/list-controle.component';
 import { AddControleComponent } from './controle/add-controle/add-controle.component';
 import { EditControleComponent } from './controle/edit-controle/edit-controle.component';
@@ -59,6 +57,21 @@ import { EditFacturationAssuranceComponent } from './facturation-assurance/edit-
 import { DetailsFacturationAssuranceComponent } from './facturation-assurance/details-facturation-assurance/details-facturation-assurance.component';
 import { FactureAssuranceComponent } from './facturation-assurance/facture-assurance/facture-assurance.component';
 import { TicketCaisseComponent } from './commande/ticket-caisse/ticket-caisse.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
+import { ButtonModule } from 'primeng/button';
+import { PanelModule } from 'primeng/panel';
+import { CheckboxModule } from 'primeng/checkbox';
+import { InputTextModule } from 'primeng/inputtext';
+import { InputNumberModule } from 'primeng/inputnumber';
+import { PickListModule } from 'primeng/picklist';
+import { ToggleButtonModule } from 'primeng/togglebutton';
+import { NgxPrintModule } from 'ngx-print';
+import { AddClientComponent } from '../facturation/client/add-client/add-client.component';
+import { EditAccompteComponent } from '../facturation/accompte/edit-accompte/edit-accompte.component';
+import { AddAccompteComponent } from '../facturation/accompte/add-accompte/add-accompte.component';
 
 
 @NgModule({
@@ -97,12 +110,10 @@ import { TicketCaisseComponent } from './commande/ticket-caisse/ticket-caisse.co
     EditTypeEntrepotComponent,
     BonDeLivraisonComponent,
     EditDetailCommandeComponent,
-    DetailClientComponent,
     ListTransfertComponent,
     AddTransfertComponent,
     EditTransfertComponent,
     ListStockComponent,
-    AddAccompteComponent,
     ListControleComponent,
     AddControleComponent,
     EditControleComponent,
@@ -120,10 +131,26 @@ import { TicketCaisseComponent } from './commande/ticket-caisse/ticket-caisse.co
     DetailsFacturationAssuranceComponent,
     FactureAssuranceComponent,
     TicketCaisseComponent,
+    AddClientComponent,
+    EditAccompteComponent,
+    AddAccompteComponent
   ],
   imports: [
     CommonModule,
-    CentreRoutingModule
+    CentreRoutingModule,
+    FormsModule,
+    NgxPaginationModule,
+    ReactiveFormsModule,
+    NgSelectModule,
+    NgbModalModule,
+    ButtonModule,
+    PanelModule,
+    CheckboxModule,
+    InputTextModule,
+    InputNumberModule,
+    PickListModule,
+    ToggleButtonModule,
+    NgxPrintModule,
   ]
 })
 export class CentreModule { }

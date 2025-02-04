@@ -58,6 +58,15 @@ const routes: Routes = [
           }
       ],
   },
+  {
+    path: "centre",
+    children: [
+        {
+            path: "",
+            loadChildren: () => import("./centre/centre.module").then((m) => m.CentreModule)
+        }
+    ],
+},
 ];
 
 @NgModule({
