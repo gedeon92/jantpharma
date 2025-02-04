@@ -52,6 +52,19 @@ import { AddAccompteComponent } from '../facturation/accompte/add-accompte/add-a
     EditClientComponent,
     EditAccompteComponent,
     AddAccompteComponent,
+    FormsModule,
+    NgxPaginationModule,
+    ReactiveFormsModule,
+    NgSelectModule,
+    NgbModalModule,
+    ButtonModule,
+    PanelModule,
+    CheckboxModule,
+    InputTextModule,
+    InputNumberModule,
+    PickListModule,
+    ToggleButtonModule,
+    NgxPrintModule,
   ]
 })
 export class SharedmoduleModule { }
