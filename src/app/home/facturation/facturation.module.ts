@@ -85,11 +85,12 @@ import { VenteParMoisComponent } from "./facturation-dashboard/vente-par-mois/ve
 import { ProduitPlusVenduComponent } from './facturation-dashboard/produit-plus-vendu/produit-plus-vendu.component';
 import { DepenseParAssuranceComponent } from './facturation-dashboard/depense-par-assurance/depense-par-assurance.component';
 import { ApprovisionnementParMoisComponent } from './facturation-dashboard/approvisionnement-par-mois/approvisionnement-par-mois.component';
+import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
 @NgModule({
   declarations: [
-    ListClientComponent,
-    AddClientComponent,
-    EditClientComponent,
+    // ListClientComponent,
+    // AddClientComponent,
+    // EditClientComponent,
     ListApprovisionnementComponent,
     AddApprovisionnementComponent,
     EditApprovisionnementComponent,
@@ -130,7 +131,7 @@ import { ApprovisionnementParMoisComponent } from './facturation-dashboard/appro
     AddTransfertComponent,
     EditTransfertComponent,
     ListStockComponent,
-    AddAccompteComponent,
+    // AddAccompteComponent,
     ListControleComponent,
     AddControleComponent,
     EditControleComponent,
@@ -144,7 +145,7 @@ import { ApprovisionnementParMoisComponent } from './facturation-dashboard/appro
     ListTransactionCompteComponent,
     EditTransactionCompteComponent,
     ListCompteComponent,
-    EditAccompteComponent,
+    // EditAccompteComponent,
     DetailsApprovisionnementComponent,
     ImportationComponent,
     ListFacturationAssuranceComponent,
@@ -175,6 +176,7 @@ import { ApprovisionnementParMoisComponent } from './facturation-dashboard/appro
     PickListModule,
     ToggleButtonModule,
     NgxPrintModule,
+    SharedmoduleModule
 ]
 })
 export class FacturationModule { }

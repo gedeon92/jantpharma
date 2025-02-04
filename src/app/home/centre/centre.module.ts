@@ -72,6 +72,8 @@ import { NgxPrintModule } from 'ngx-print';
 import { AddClientComponent } from '../facturation/client/add-client/add-client.component';
 import { EditAccompteComponent } from '../facturation/accompte/edit-accompte/edit-accompte.component';
 import { AddAccompteComponent } from '../facturation/accompte/add-accompte/add-accompte.component';
+import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
+
 
 
 @NgModule({
@@ -131,7 +133,7 @@ import { AddAccompteComponent } from '../facturation/accompte/add-accompte/add-a
     DetailsFacturationAssuranceComponent,
     FactureAssuranceComponent,
     TicketCaisseComponent,
-    AddClientComponent,
+    // AddClientComponent,
     EditAccompteComponent,
     AddAccompteComponent
   ],
@@ -151,6 +153,7 @@ import { AddAccompteComponent } from '../facturation/accompte/add-accompte/add-a
     PickListModule,
     ToggleButtonModule,
     NgxPrintModule,
+    SharedmoduleModule
   ]
 })
 export class CentreModule { }
