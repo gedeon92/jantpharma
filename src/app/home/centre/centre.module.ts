@@ -74,6 +74,11 @@ import { EditAccompteComponent } from '../facturation/accompte/edit-accompte/edi
 import { AddAccompteComponent } from '../facturation/accompte/add-accompte/add-accompte.component';
 import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
 
+import { FacturationDashboardComponent } from './facturation-dashboard/facturation-dashboard.component';
+import { VenteParMoisComponent } from "./facturation-dashboard/vente-par-mois/vente-par-mois.component";
+import { ProduitPlusVenduComponent } from './facturation-dashboard/produit-plus-vendu/produit-plus-vendu.component';
+import { DepenseParAssuranceComponent } from './facturation-dashboard/depense-par-assurance/depense-par-assurance.component';
+import { ApprovisionnementParMoisComponent } from './facturation-dashboard/approvisionnement-par-mois/approvisionnement-par-mois.component';
 
 
 @NgModule({
@@ -133,6 +138,10 @@ import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
     DetailsFacturationAssuranceComponent,
     FactureAssuranceComponent,
     TicketCaisseComponent,
+    FacturationDashboardComponent,
+    VenteParMoisComponent,
+    ApprovisionnementParMoisComponent,
+    ProduitPlusVenduComponent
     // AddClientComponent,
     // EditAccompteComponent,
     // AddAccompteComponent
@@ -140,20 +149,20 @@ import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
   imports: [
     CommonModule,
     CentreRoutingModule,
-    // FormsModule,
-    // NgxPaginationModule,
-    // ReactiveFormsModule,
-    // NgSelectModule,
-    // NgbModalModule,
-    // ButtonModule,
-    // PanelModule,
-    // CheckboxModule,
-    // InputTextModule,
-    // InputNumberModule,
-    // PickListModule,
-    // ToggleButtonModule,
-    // NgxPrintModule,
-    // SharedmoduleModule
+    FormsModule,
+    NgxPaginationModule,
+    ReactiveFormsModule,
+    NgSelectModule,
+    NgbModalModule,
+    ButtonModule,
+    PanelModule,
+    CheckboxModule,
+    InputTextModule,
+    InputNumberModule,
+    PickListModule,
+    ToggleButtonModule,
+    NgxPrintModule,
+    SharedmoduleModule
   ]
 })
 export class CentreModule { }

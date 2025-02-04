@@ -40,15 +40,15 @@ const routes: Routes = [
       }
     ],
   },
-  {
-    path: "facturation",
-    children: [
-      {
-        path: "",
-        loadChildren: () => import("./facturation/facturation.module").then((m) => m.FacturationModule)
-      }
-    ],
-  },
+  // {
+  //   path: "facturation",
+  //   children: [
+  //     {
+  //       path: "",
+  //       loadChildren: () => import("./facturation/facturation.module").then((m) => m.FacturationModule)
+  //     }
+  //   ],
+  // },
   {
     path: "production",
     children: [
@@ -58,15 +58,15 @@ const routes: Routes = [
       }
     ],
   },
-  // {
-  //   path: "centre",
-  //   children: [
-  //     {
-  //       path: "",
-  //       loadChildren: () => import("./centre/centre.module").then((m) => m.CentreModule)
-  //     }
-  //   ],
-  // },
+  {
+    path: "centre",
+    children: [
+      {
+        path: "",
+        loadChildren: () => import("./centre/centre.module").then((m) => m.CentreModule)
+      }
+    ],
+  },
 ];
 
 @NgModule({
