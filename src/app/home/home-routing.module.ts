@@ -40,15 +40,15 @@ const routes: Routes = [
       }
     ],
   },
-  // {
-  //   path: "facturation",
-  //   children: [
-  //     {
-  //       path: "",
-  //       loadChildren: () => import("./facturation/facturation.module").then((m) => m.FacturationModule)
-  //     }
-  //   ],
-  // },
+  {
+    path: "facturation",
+    children: [
+      {
+        path: "",
+        loadChildren: () => import("./facturation/facturation.module").then((m) => m.FacturationModule)
+      }
+    ],
+  },
   {
     path: "production",
     children: [

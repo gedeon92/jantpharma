@@ -9,7 +9,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DetailsCommandeComponent } from '../details-commande/details-commande.component';
 import { AddCommandeComponent } from '../add-commande/add-commande.component';
 import { EditCommandeComponent } from '../edit-commande/edit-commande.component';
-import { AddAccompteComponent } from '../../accompte/add-accompte/add-accompte.component';
+import { AddAccompteComponent } from '../../../facturation/accompte/add-accompte/add-accompte.component';
 import { SioService } from '../../../../service/sio/sio.service';
 
 @Component({
