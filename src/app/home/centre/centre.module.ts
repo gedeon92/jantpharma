@@ -140,20 +140,20 @@ import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
   imports: [
     CommonModule,
     CentreRoutingModule,
-    FormsModule,
-    NgxPaginationModule,
-    ReactiveFormsModule,
-    NgSelectModule,
-    NgbModalModule,
-    ButtonModule,
-    PanelModule,
-    CheckboxModule,
-    InputTextModule,
-    InputNumberModule,
-    PickListModule,
-    ToggleButtonModule,
-    NgxPrintModule,
-    SharedmoduleModule
+    // FormsModule,
+    // NgxPaginationModule,
+    // ReactiveFormsModule,
+    // NgSelectModule,
+    // NgbModalModule,
+    // ButtonModule,
+    // PanelModule,
+    // CheckboxModule,
+    // InputTextModule,
+    // InputNumberModule,
+    // PickListModule,
+    // ToggleButtonModule,
+    // NgxPrintModule,
+    // SharedmoduleModule
   ]
 })
 export class CentreModule { }

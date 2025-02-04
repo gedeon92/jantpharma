@@ -19,6 +19,8 @@ import { AddClientComponent } from '../facturation/client/add-client/add-client.
 import { EditClientComponent } from '../facturation/client/edit-client/edit-client.component';
 import { EditAccompteComponent } from '../facturation/accompte/edit-accompte/edit-accompte.component';
 import { AddAccompteComponent } from '../facturation/accompte/add-accompte/add-accompte.component';
+import { DetailClientComponent } from '../facturation/client/detail-client/detail-client.component';
+import { BonDeLivraisonComponent } from '../facturation/commande/bon-de-livraison/bon-de-livraison.component';
 
 
 @NgModule({
@@ -28,6 +30,8 @@ import { AddAccompteComponent } from '../facturation/accompte/add-accompte/add-a
     EditClientComponent,
     EditAccompteComponent,
     AddAccompteComponent,
+    DetailClientComponent,
+    BonDeLivraisonComponent
   ],
   imports: [
     CommonModule,
@@ -52,19 +56,9 @@ import { AddAccompteComponent } from '../facturation/accompte/add-accompte/add-a
     EditClientComponent,
     EditAccompteComponent,
     AddAccompteComponent,
-    FormsModule,
-    NgxPaginationModule,
-    ReactiveFormsModule,
-    NgSelectModule,
-    NgbModalModule,
-    ButtonModule,
-    PanelModule,
-    CheckboxModule,
-    InputTextModule,
-    InputNumberModule,
-    PickListModule,
-    ToggleButtonModule,
-    NgxPrintModule,
+    DetailClientComponent,
+    BonDeLivraisonComponent
+
   ]
 })
 export class SharedmoduleModule { }
