@@ -6,7 +6,7 @@
   <form [formGroup]="reactiveForm_edit_commande" (ngSubmit)="onSubmit_edit_commande()" #form_edit_commande="ngForm"
     class="row">
    <!-- champs id_client avec un control de validite : clé étrangère liée à la colonne id_client de la table client -->
-   <div class="form-group col-sm-8">
+   <div class="form-group col-sm-7">
     <label> Client </label>
     <ng-select (ngModelChange)="selected_client()" class="ngs"
       [ngClass]="{ 'is-invalid': submitted && f.id_client.errors }" class="" formControlName="id_client">
@@ -23,7 +23,7 @@
   </div>
 
   <!-- date_heure field avec un control de validite -->
-  <div class="form-group col-sm-4">
+  <div class="form-group col-sm-3">
     <label>Date</label>
     <input class="form-control" type="date" formControlName="date_heure" placeholder="date_heure"
       [ngClass]="{ 'is-invalid': submitted && f.date_heure.errors }" />
@@ -31,6 +31,14 @@
       <div *ngIf="f.date_heure.errors.required">
         date_heure est obligatoire
       </div>
+    </div>
+  </div>
+  <div *ngIf="api.can('vente.acompte')" class="form-group col-sm-2">
+    <label class="">Réduction (10%)  </label>
+    <br>
+    <div class="form-check form-switch p-0 py-2">
+      <input type="checkbox" class="form-control form-check-input" role="switch" id="reduction" formControlName="reduction">
+      <span for="reduction">{{ reactiveForm_edit_commande.controls['reduction'].value ? 'Actif' : 'Inactif' }}</span>
     </div>
   </div>
   <!-- TVA field (Switch) -->

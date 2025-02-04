@@ -38,13 +38,21 @@ export class ListMatierePremiereComponent {
   p: number = 1;
   loading_export_data = false
   print_titre = ""
+
+  displayedItems: any[] = [];
+  searchQuery: string = '';
+  currentIndex: number = 0;
+  pageSize: number = 100;
+  isSearching: boolean = false;
+
   constructor(public api: ApiService, private modalService: NgbModal, public printService: NgxPrintService) {
 
   }
 
   ngOnInit(): void {
     this.get_matiere_premiere();
-    this.print_titre = 'JantPharma.Commercial.Produits' + moment().format("Do_MMMM_YYYY_h_mm_ss")
+    this.print_titre = 'JantPharma.Commercial.Produits' + moment().format("Do_MMMM_YYYY_h_mm_ss");
+    this.updateDisplayedItems();
   }
 
   get_matiere_premiere() {
@@ -75,6 +83,7 @@ export class ListMatierePremiereComponent {
           }
           return res
         }, [])
+        this.displayedItems = this.les_matiere_premieres.slice(0, 1000);
         console.log("filter = ", this.filter)
         // this.get_les_entrepot(this.les_matiere_premieres)
         this.filter_change(this.is_articles_archive)
@@ -121,12 +130,12 @@ export class ListMatierePremiereComponent {
 
   filter_change(type_artcile:any) {
     console.log("filter= ", this.filter)
-    this.list = this.les_matiere_premieres.filter((one_matiere_premiere: any) => {
+    this.list = this.displayedItems.filter((one_matiere_premiere: any) => {
       let text = this.filter.text == "" || JSON.stringify(one_matiere_premiere).toLowerCase().includes(this.filter.text.toLowerCase())// text
       let type_matiere_premiere = this.filter.id_type_matiere_premiere == "" || one_matiere_premiere.id_type_matiere_premiere == this.filter.id_type_matiere_premiere
       let type_articles =  one_matiere_premiere.status ==(this.is_articles_archive==true?1:0)
 
-      return text && type_matiere_premiere && type_articles
+      return type_matiere_premiere && type_articles
     })
   }
   get_les_entrepot(les_matiere_premieres: any[]) {
@@ -273,5 +282,54 @@ export class ListMatierePremiereComponent {
   switch_artciles_archive(){
     this.is_articles_archive=!this.is_articles_archive;
     this.filter_change(this.is_articles_archive);
+    // this.filter_change(this.is_articles_archive);
+  }
+
+  updateDisplayedItems() {
+    const start = this.currentIndex * this.pageSize;
+    const end = start + this.pageSize;
+    this.displayedItems = this.les_matiere_premieres.slice(start, end);
+  }
+
+  onSearch(query: any) {
+    this.searchQuery = query.toLowerCase();
+    this.currentIndex = 0; // Réinitialise la recherche
+    this.isSearching = true;
+    this.paginateSearch();
+  }
+
+  paginateSearch() {
+    if (this.searchQuery == '') {
+      this.displayedItems = this.les_matiere_premieres.slice(0, 1000);
+      this.filter_change(this.is_articles_archive);
+    } else {
+      const filteredItems = this.les_matiere_premieres.filter((item: any) => {
+        return item.libelle.toLowerCase().includes(this.searchQuery);
+      });
+
+      if (filteredItems.length === 0) {
+        this.displayedItems = [];
+        this.isSearching = false;
+      } else {
+        const start = this.currentIndex * this.pageSize;
+        const end = start + this.pageSize;
+        this.displayedItems = filteredItems.slice(start, end);
+
+        if (this.displayedItems.length === 0 && this.currentIndex < filteredItems.length / this.pageSize) {
+          this.currentIndex++;
+          this.paginateSearch();
+        } else if (this.displayedItems.length === 0) {
+          // Non trouvé après avoir parcouru tous les éléments
+          this.isSearching = false;
+        }
+      }
+    }
+  }
+
+  onClearSearch() {
+    this.searchQuery = '';
+    this.currentIndex = 0;
+    this.isSearching = false;
+    this.updateDisplayedItems();
   }
 }

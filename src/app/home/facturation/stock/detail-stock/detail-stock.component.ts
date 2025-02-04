@@ -32,8 +32,8 @@ export class DetailStockComponent implements OnInit {
     id_ordre: 1,
     les_ordres: []
   };
-  list:any[]=[]
-  constructor(public api: ApiService,public activeModal: NgbActiveModal) {
+  list: any[] = []
+  constructor(public api: ApiService, public activeModal: NgbActiveModal) {
 
   }
   ngOnInit(): void {
@@ -68,7 +68,21 @@ export class DetailStockComponent implements OnInit {
       })
         .sort((a: any, b: any) => {
           return true
-        });
+        }).reduce((cumul:any[],actu:any)=>{
+          let copy=Object.assign({},actu)
+          let is_index=cumul.findIndex((one:any)=>one.id_approvisionnement==actu.id_approvisionnement);
+          if (is_index!==-1 && actu) {
+            cumul[is_index].total_achat+=+actu.total_achat
+            cumul[is_index].total_vente+=+actu.total_vente
+            cumul[is_index].quantite_restante+=+actu.quantite_restante
+          }else{
+            copy.total_achat=+copy.total_achat;
+            copy.total_vente=+copy.total_vente;
+            copy.quantite_restante=+copy.quantite_restante;
+            cumul.push(copy);
+          }
+          return cumul
+        },[]);
       console.log("filter = ", this.filter)
 
     }

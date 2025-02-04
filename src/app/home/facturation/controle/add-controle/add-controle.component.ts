@@ -26,8 +26,8 @@ export class AddControleComponent {
   init_form() {
     this.reactiveForm_add_facturation_controle = this.formBuilder.group({
       date: [this.api.format_current_date().jma3, Validators.required],
-      titre: ["", Validators.required],
-      commentaire: ["", Validators.required],
+      titre: [""],
+      commentaire: [""],
       // les_details: this.formBuilder.array([this.createForm()]),
     });
   }

@@ -1,9 +1,9 @@
 <div id="print-section">
   <div class="d-flex align-items-center justify-content-between">
-    <div class="fs-1">
+    <h3 >
       Produits - {{list.length==les_matiere_premieres.length?list.length:list.length
       +" / "+les_matiere_premieres.length}}
-    </div>
+    </h3>
     <div [hidden]="api.hide_on_print">
       <div class="d-flex">
         <button class="btn me-1 text-secondary fw-bold"
@@ -34,7 +34,7 @@
     <div class="d-flex justify-content-end mb-3">
       <div class="form-group me-2">
         <input placeholder="Rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
-          (input)="filter_change(is_articles_archive)" />
+          (input)="filter_change(is_articles_archive);onSearch(filter.text)" />
       </div>
       <div class="form-group me-2">
         <ng-select name="type_matiere_premiere" class="ngs2" [(ngModel)]="filter.id_type_matiere_premiere"

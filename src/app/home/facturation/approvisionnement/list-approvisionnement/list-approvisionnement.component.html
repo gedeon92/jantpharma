@@ -1,7 +1,7 @@
 <!-- entete -->
 <div class="d-flex align-items-center justify-content-between">
-  <div class="fs-3">Achats - {{list.length==les_approvisionnements.length?list.length:list.length
-    +" / "+les_approvisionnements.length}}</div>
+  <h3>Achats - {{list.length==les_approvisionnements.length?list.length:list.length
+    +" / "+les_approvisionnements.length}}</h3>
   <div class="d-flex">
     <div class="input-group">
       <input [max]="filter.date_fin" type="date" class="form-control" [(ngModel)]="filter.date_debut"

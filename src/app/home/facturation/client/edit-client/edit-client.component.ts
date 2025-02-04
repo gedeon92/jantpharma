@@ -25,16 +25,18 @@ export class EditClientComponent {
   ngOnInit(): void {
     this.get_details_add_client_form()
     this.update_form(this.client_to_edit)
+    this.updateValidators();
   }
   // mise à jour du formulaire
   update_form(client_to_edit: any) {
     this.reactiveForm_edit_client = this.formBuilder.group({
       nom: [client_to_edit.nom, Validators.required],
       prenom: [client_to_edit.prenom, Validators.required],
-      date_naissance: [client_to_edit.date_naissance, Validators.required],
-      nom_assurance: [client_to_edit.nom_assurance, Validators.required],
-      id_carte_assurance: [client_to_edit.id_carte_assurance, Validators.required],
-      taux_couverture: [client_to_edit.taux_couverture, Validators.required],
+      date_naissance: [client_to_edit.date_naissance],
+      id_carte_assurance: [client_to_edit.id_carte_assurance],
+      taux_couverture: [client_to_edit.taux_couverture],
+      telephone: [client_to_edit.telephone],
+      id_assurance: [client_to_edit.id_assurance],
       // telephone: [client_to_edit.telephone],
       // adresse: [client_to_edit.adresse]
     });
@@ -105,5 +107,23 @@ export class EditClientComponent {
 
   onSelectZone(zoneId: number) {
     this.listVilleByzone = this.form_details.les_facturation_villes.filter((ville: any) => ville.id_zone === zoneId);
+  }
+
+  updateValidators() {
+    const taux_couverture = this.reactiveForm_edit_client.get('taux_couverture');
+    const id_carte_assurance = this.reactiveForm_edit_client.get('id_carte_assurance');
+    const id_assurance = this.reactiveForm_edit_client.get('id_assurance');
+    if (this.client_to_edit.id_carte_assurance) {
+      taux_couverture?.setValidators([Validators.required]);
+      id_carte_assurance?.setValidators([Validators.required]);
+      id_assurance?.setValidators([Validators.required]);
+    } else {
+      taux_couverture?.clearValidators();
+      id_carte_assurance?.clearValidators();
+      id_assurance?.clearValidators();
+    }
+    taux_couverture?.updateValueAndValidity(); // Nécessaire pour appliquer les changements
+    id_carte_assurance?.updateValueAndValidity(); // Nécessaire pour appliquer les changements
+    id_assurance?.updateValueAndValidity(); // Nécessaire pour appliquer les changements
   }
 }

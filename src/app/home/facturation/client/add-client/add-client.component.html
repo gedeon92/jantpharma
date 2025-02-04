@@ -9,7 +9,7 @@
   </div>
   <!-- champs prenom avec une gestion de la validité -->
   <div class="form-group col-sm-6">
-    <label>Prénom<span class="text-danger">*</span></label>
+    <label>Prénom <span class="text-danger">*</span></label>
     <input class="form-control" type="text" formControlName="prenom" placeholder="ex : sidi"
       [ngClass]="{ 'is-invalid': submitted && f.prenom.errors }" />
     <div *ngIf="submitted && f.prenom.errors" class="invalid-feedback">
@@ -18,7 +18,7 @@
   </div>
   <!-- champs nom avec une gestion de la validité -->
   <div class="form-group col-sm-6">
-    <label>Nom<span class="text-danger">*</span></label>
+    <label>Nom <span class="text-danger">*</span></label>
     <input class="form-control" type="text" formControlName="nom" placeholder="ex : diop"
       [ngClass]="{ 'is-invalid': submitted && f.nom.errors }" />
     <div *ngIf="submitted && f.nom.errors" class="invalid-feedback">
@@ -45,7 +45,7 @@
 
   <!-- champs id_client avec un control de validite : clé étrangère liée à la colonne id_client de la table client -->
   <div class="form-group col-sm-12 mt-2">
-    <label> Assurance<span class="text-danger">*</span></label>
+    <label> Assurance <span class="text-danger">*</span></label>
     <ng-select [ngClass]="{ 'is-invalid': submitted && f.id_assurance.errors }" class="" formControlName="id_assurance">
       <ng-option value="" disabled="true">Rechercher l'assurance </ng-option>
       <ng-option [value]="one_assurance.id_assurance" *ngFor="let one_assurance of form_details.les_assurances">
@@ -59,7 +59,7 @@
   </div>
   <!-- champs Id carte avec une gestion de la validité -->
   <div class="form-group col-sm-6 mt-2">
-    <label>L'identifiant de la carte assurance<span class="text-danger">*</span></label>
+    <label>L'identifiant de la carte assurance <span class="text-danger">*</span></label>
     <input class="form-control" type="text" formControlName="id_carte_assurance" placeholder="ex : "
       [ngClass]="{ 'is-invalid': submitted && f.id_carte_assurance.errors }" />
     <div *ngIf="submitted && f.id_carte_assurance.errors" class="invalid-feedback">
@@ -68,7 +68,7 @@
   </div>
   <!-- champs Id carte avec une gestion de la validité -->
   <div class="form-group col-sm-6 mt-2">
-    <label>Taux de couverture (en %)<span class="text-danger">*</span></label>
+    <label>Taux de couverture (en %) <span class="text-danger">*</span></label>
     <input class="form-control" type="text" formControlName="taux_couverture" placeholder="ex : 80"
       [ngClass]="{ 'is-invalid': submitted && f.taux_couverture.errors }" />
     <div *ngIf="submitted && f.taux_couverture.errors" class="invalid-feedback">

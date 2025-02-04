@@ -20,9 +20,9 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   form_details: any = {}
   loading_get_details_add_commande_form = false
   // les_articles:any=[];
-  ticket_data:any={
-    les_articles:[],
-    total_montant:0
+  ticket_data: any = {
+    les_articles: [],
+    total_montant: 0
   }
   @Input()
   select_date: any
@@ -36,7 +36,14 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   prix_achat = 0;
   un_client: any
   scannedCode = "";
-  chekbox_value="anonyme";
+  chekbox_value = "anonyme";
+
+  displayedItems: any[] = [];
+  searchQuery: string = '';
+  currentIndex: number = 0;
+  pageSize: number = 100;
+  isSearching: boolean = false;
+
   constructor(private formBuilder: FormBuilder, public api: ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal, private sio: SioService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -57,6 +64,8 @@ export class AddCommandeComponent implements OnInit, OnChanges {
 
     this.get_details_add_commande_form()
     this.init_form()
+
+    this.updateDisplayedItems();
   }
 
   init_form() {
@@ -65,6 +74,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       id_mode_de_paiement: ["1"],
       id_etat_commande: [4, Validators.required],
       tva: [""],
+      reduction: [""],
       date_heure: [moment(this.select_date).format("YYYY-MM-DD"), Validators.required],
       les_details: this.formBuilder.array([]),
       // les_details: this.formBuilder.array([this.createForm()]),
@@ -83,15 +93,27 @@ export class AddCommandeComponent implements OnInit, OnChanges {
           return res
         }, 0)
       }
+      if (data.reduction) {
+        let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
+          res += actu.prix_ui * actu.quantite
+          return res
+        }, 0)
+        this.stats.montant_total = +montant_hors_taxe - (+montant_hors_taxe * 0.10)
+      } else {
+        this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
+          res += actu.prix_ui * actu.quantite
+          return res
+        }, 0)
+      }
       if (this.f.id_client.value) {
         let client = this.form_details.les_facturation_clients.filter((one: any) => one.id_client == this.f.id_client.value)[0];
         if (client.id_assurance) {
-          this.stats.montant_total -= Math.floor(this.stats.montant_total * (client.taux_couverture / 100)||0);
+          this.stats.montant_total -= Math.floor(this.stats.montant_total * (client.taux_couverture / 100) || 0);
           this.stats.accompte = this.stats.montant_total
-        }else{
+        } else {
           this.stats.accompte = 0;
         }
-      }else{
+      } else {
         this.stats.accompte = this.stats.montant_total
       }
       // remplire l'accompte par defaut
@@ -192,6 +214,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.api.taf_post("facturation_commande/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
+        this.displayedItems = reponse.data.les_facturation_produit_fini.slice(0, 500);
         if (id_client) {
           setTimeout(() => {
             this.reactiveForm_add_commande.patchValue({
@@ -239,8 +262,8 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     // console.log("selected_commande= ", this.selected_commande)
     this.ticket_data.les_articles = this.reactiveForm_add_commande.value.les_details.map((one_detail: any) => {
       let current_data = this.form_details.les_facturation_produit_fini.filter((detail: any) => detail.id_detail_approvisionnement == one_detail.id_detail_approvisionnement)[0];
-      if (one_detail?.quantite&&one_detail?.prix_ui) {
-        this.ticket_data.total_montant+=+one_detail?.quantite*+one_detail?.prix_ui;
+      if (one_detail?.quantite && one_detail?.prix_ui) {
+        this.ticket_data.total_montant += +one_detail?.quantite * +one_detail?.prix_ui;
       }
       return {
         libelle: current_data?.libelle,
@@ -314,7 +337,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       const detailFormGroup = (this.reactiveForm_add_commande.get('les_details') as FormArray).at(is_added) as FormGroup;
       const currentQuantite = detailFormGroup.get('quantite')?.value || 0;
       detailFormGroup.patchValue({
-        quantite: currentQuantite+1
+        quantite: currentQuantite + 1
       });
     } else {
       // if (this.f.les_details.value.length==1) {
@@ -328,4 +351,51 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     }
   }
 
+
+  updateDisplayedItems() {
+    const start = this.currentIndex * this.pageSize;
+    const end = start + this.pageSize;
+    this.displayedItems = this.form_details.les_facturation_produit_fini.slice(start, end);
+  }
+
+  onSearch(query: any) {
+    this.searchQuery = query.term.toLowerCase();
+    this.currentIndex = 0; // Réinitialise la recherche
+    this.isSearching = true;
+    this.paginateSearch();
+  }
+
+  paginateSearch() {
+    if (this.searchQuery == '') {
+      this.displayedItems = this.form_details.les_facturation_produit_fini.slice(0, 500);
+    } else {
+      const filteredItems = this.form_details.les_facturation_produit_fini.filter((item: any) => {
+        return item.libelle.toLowerCase().includes(this.searchQuery);
+      });
+
+      if (filteredItems.length === 0) {
+        this.displayedItems = [];
+        this.isSearching = false;
+      } else {
+        const start = this.currentIndex * this.pageSize;
+        const end = start + this.pageSize;
+        this.displayedItems = filteredItems.slice(start, end);
+
+        if (this.displayedItems.length === 0 && this.currentIndex < filteredItems.length / this.pageSize) {
+          this.currentIndex++;
+          this.paginateSearch();
+        } else if (this.displayedItems.length === 0) {
+          // Non trouvé après avoir parcouru tous les éléments
+          this.isSearching = false;
+        }
+      }
+    }
+  }
+
+  onClearSearch() {
+    this.searchQuery = '';
+    this.currentIndex = 0;
+    this.isSearching = false;
+    this.updateDisplayedItems();
+  }
 }

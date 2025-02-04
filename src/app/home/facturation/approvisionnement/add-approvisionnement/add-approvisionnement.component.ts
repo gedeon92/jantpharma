@@ -31,6 +31,10 @@ export class AddApprovisionnementComponent {
 
   csvData: any = [];
   excelData: any = [];
+
+  loading_get_approvisionnement=false;
+  les_approvisionnements:any=[];
+  loading_upload_approvisionnement=false;
   // les_factures: string[] = ['20-918269-00',
   //   '20-918270-00',
   //   '20-918814-00',
@@ -355,9 +359,10 @@ export class AddApprovisionnementComponent {
 
 
   ngOnInit(): void {
-    this.userConneceted = this.api.token.user_connected
-    this.get_details_add_approvisionnement_form()
-    this.init_form()
+    this.userConneceted = this.api.token.user_connected;
+    this.get_details_add_approvisionnement_form();
+    this.init_form();
+    this.get_approvisionnement();
   }
 
   init_form() {
@@ -507,7 +512,12 @@ export class AddApprovisionnementComponent {
       // Convertir en format clé-valeur, en utilisant la première ligne comme entêtes
       this.excelData = XLSX.utils.sheet_to_json(worksheet, {});
       console.log('file = ', file);
-      this.update_form_from_xls_file(file.name)
+      // bon_de_livraison
+      if (this.les_approvisionnements.find((one:any)=>this.excelData[0]["Numero Facture"]==one.bon_de_livraison)) {
+        this.api.Swal_info('Cet approvisionnement existe déjà');
+      }else{
+        this.update_form_from_xls_file(file.name)
+      }
     };
     reader.readAsArrayBuffer(file);
   }
@@ -533,14 +543,14 @@ export class AddApprovisionnementComponent {
           id_matiere_premiere: mp?.id_matiere_premiere || "0",
           id_entrepot: mp?.id_entrepot || "",
           quantite: one_detail_commande['Quantitee livree'] || "1",
-          prix_unitaire: one_detail_commande['Prix TTC'] || "",
+          prix_unitaire: parseFloat(one_detail_commande['Prix TTC']).toFixed(2) || "",
         })
       } else {// le produit n'existe pas encore et il faut le créer
         return this.createForm({
           id_matiere_premiere: "0",
           id_entrepot: mp?.id_entrepot || "",
           quantite: one_detail_commande['Quantitee livree'] || "1",
-          prix_unitaire: one_detail_commande['Prix TTC'] || "",
+          prix_unitaire: parseFloat(one_detail_commande['Prix TTC']).toFixed(2) || "",
           mp: {
             id_type_matiere_premiere: "",
             libelle: one_detail_commande["Description"],
@@ -623,5 +633,21 @@ export class AddApprovisionnementComponent {
         console.error('Erreur lors du chargement du fichier Excel:', error);
       }
     );
+  }
+
+  get_approvisionnement() {
+    this.loading_get_approvisionnement = true;
+    this.api.taf_post("facturation_approvisionnement/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+      if (reponse.status) {
+        this.les_approvisionnements = reponse.data;
+        console.log("L'opération sur la table approvisionnement . Réponse= ", this.les_approvisionnements);
+      } else {
+        console.log("L'opération sur la table approvisionnement a échoué. Réponse= ", reponse);
+        alert("L'opération a echoué")
+      }
+      this.loading_get_approvisionnement = false;
+    }, (error: any) => {
+      this.loading_get_approvisionnement = false;
+    })
   }
 }

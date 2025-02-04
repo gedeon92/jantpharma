@@ -6,6 +6,7 @@ import moment from 'moment';
 import 'moment/locale/fr';
 import Swal from 'sweetalert2';
 import { MessageService } from 'primeng/api';
+import { IdbService } from '../idb/idb.service';
 
 
 @Injectable({
@@ -41,8 +42,16 @@ export class ApiService {
       menu_header: "Commerciale",
       items: [
         {
-          text: "Facturation",
-          icone: "bi bi-cash",
+          text: "Dashboard",
+          path: "/home/facturation/dashboard",
+          icone: "bi bi-speedometer",
+          privileges: [1,5],
+          items: []
+        },
+        {
+          text: "Produits",
+          path: "/home/facturation/produit",
+          icone: "bi bi-box-seam",
           privileges: [1, 5, 6],
           items: [
             {
@@ -442,7 +451,7 @@ export class ApiService {
   version: any = {
     id: "1.0.0"
   }
-  constructor(private http: HttpClient, private route: Router) { }
+  constructor(private http: HttpClient, private route: Router,private idb:IdbService) { }
   // sauvegardes
   get_from_local_storage(key: string): any {
     let res: any = localStorage.getItem(this.local_storage_prefixe + key);
@@ -499,7 +508,8 @@ export class ApiService {
     let segments = path.split("/")
     let dernier = segments[segments.length - 1]
     if (dernier.includes("get")) {// reception
-      let reponse_offline = await this.get_from_local_storage(path)
+      // let reponse_offline = await this.get_from_local_storage(path)
+      let reponse_offline = await this.idb.get_from_indexedDB(path)
       if (reponse_offline != null) {
         on_success(reponse_offline)
         console.log("On charge les données locales en attendant = ", reponse_offline)
@@ -515,7 +525,8 @@ export class ApiService {
     this.http.post(api_url, data_to_send, httpOptions).subscribe(
       (reponse: any) => {// on success
         on_success(reponse)
-        this.save_on_local_storage(path, reponse)
+        // this.save_on_local_storage(path, reponse)
+        this.idb.save_on_indexedDB(path, reponse);
       },
       (error: any) => {// on error
         this.on_taf_post_error(error, on_error)
@@ -757,18 +768,22 @@ export class ApiService {
           return res
         }, [])
         one.montant_a_payer = data_grouped_by_details_commande.reduce((prev: number, actu: any) => {
-          return prev + +(actu.prix_defaut * actu.quantite)
+          return prev + +(actu.prix_ui * actu.quantite)
         }, 0)
         one.total_accompte = one.les_details[0].les_details.reduce((prev: number, actu: any) => {
           return prev + +actu.v_accompte
         }, 0)
+
+        if (one.reduction) {
+          one.montant_a_payer=+one.montant_a_payer - (+one.montant_a_payer*0.10);
+        }
         one.reste_a_payer = +one.montant_a_payer - +one.total_accompte
         if (one.tva) {
           one.montant_tva = +one.montant_a_payer * 0.18
           one.montant_ttc = +one.montant_a_payer + +one.montant_tva
           one.reste_a_payer = +one.montant_ttc - +one.total_accompte
         }
-        console.log("testest", one)
+        // console.log("testest", one)
         // etat des commandes
         if (one.id_etat_commande == 1) {
           one.etat_commande_couleur = "text-secondary"
@@ -860,6 +875,7 @@ export class ApiService {
   // toast(message: string, summary: string = 'Alert', severity: string = 'secondary') {
   //   this.messageService.add({ detail: message, severity: severity, summary: summary });
   // }
+<<<<<<< HEAD
   // {
   //   menu_header: "Comptabilité",
   //   items: [
@@ -952,4 +968,28 @@ export class ApiService {
   //     // },
   //   ]
   // },
+=======
+
+  // pour les graph
+  genererMoisEntreDeuxDates(dateDebut: string, dateFin: string): string[] {
+    const debut = new Date(dateDebut); // Convertir la date de début
+    const fin = new Date(dateFin); // Convertir la date de fin
+    const moisEntreDates: string[] = []; // Tableau pour stocker les mois
+
+    const moisFormat = (date: Date) => {
+      const mois = date.toLocaleString('fr', { month: 'short' }); // Format court du mois en français
+      const annee = date.getFullYear(); // Récupérer l'année
+      return `${mois}-${annee}`; // Retourner 'jan-2024', 'fev-2024', etc.
+    };
+
+    // Boucle pour parcourir les mois entre les deux dates
+    const currentDate = new Date(debut);
+    while (currentDate <= fin) {
+      moisEntreDates.push(moisFormat(currentDate)); // Ajouter le mois formaté au tableau
+      currentDate.setMonth(currentDate.getMonth() + 1); // Passer au mois suivant
+    }
+
+    return moisEntreDates;
+  }
+>>>>>>> 7c70e7dccfffe84d3de3a4f81da9ef93be4c935e
 }
