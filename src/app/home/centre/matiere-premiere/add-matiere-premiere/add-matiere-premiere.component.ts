@@ -49,7 +49,7 @@ export class AddMatierePremiereComponent {
           symbole: "f"
         }
       } else {
-        this.stats.devise = this.form_details.les_facturation_devises.find((one: any) => one.id_devise == data.id_devise)
+        this.stats.devise = this.form_details.les_centre_devises.find((one: any) => one.id_devise == data.id_devise)
       }
     })
   }
@@ -77,7 +77,7 @@ export class AddMatierePremiereComponent {
 
   add_matiere_premiere(matiere_premiere: any) {
     this.loading_add_matiere_premiere = true;
-    this.api.taf_post("facturation_matiere_premiere/add", matiere_premiere, (reponse: any) => {
+    this.api.taf_post("centre_matiere_premiere/add", matiere_premiere, (reponse: any) => {
       this.loading_add_matiere_premiere = false;
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table matiere_premiere. Réponse= ", reponse);
@@ -96,7 +96,7 @@ export class AddMatierePremiereComponent {
 
   get_details_add_matiere_premiere_form() {
     this.loading_get_details_add_matiere_premiere_form = true;
-    this.api.taf_post("facturation_matiere_premiere/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("centre_matiere_premiere/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table matiere_premiere. Réponse= ", reponse);

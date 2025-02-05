@@ -115,7 +115,7 @@ export class ListStockComponent {
 
   get_matiere_premiere() {
     this.loading_get_matiere_premiere = true;
-    this.api.taf_post('facturation_matiere_premiere/get_stock_3', this.filter, (reponse: any) => {
+    this.api.taf_post('centre_matiere_premiere/get_stock_3', this.filter, (reponse: any) => {
         if (reponse.status) {
           console.warn("brute",Object.assign([],reponse.data))
           this.les_matiere_premieres = reponse.data

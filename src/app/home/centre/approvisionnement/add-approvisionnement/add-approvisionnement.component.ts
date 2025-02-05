@@ -452,13 +452,13 @@ export class AddApprovisionnementComponent {
   add_approvisionnement(approvisionnement: any) {
     this.loading_add_approvisionnement = true;
     console.log(approvisionnement.id_type_approvisionnement)
-    this.api.taf_post("facturation_approvisionnement/add", approvisionnement, (reponse: any) => {
+    this.api.taf_post("centre_approvisionnement/add", approvisionnement, (reponse: any) => {
       this.loading_add_approvisionnement = false;
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table approvisionnement. Réponse= ", reponse);
         this.onReset_add_approvisionnement()
         this.api.Swal_success("Opération éffectuée avec succés")
-        this.form_details.les_facturation_matiere_premieres = reponse.data.les_facturation_matiere_premieres
+        this.form_details.les_centre_matiere_premieres = reponse.data.les_centre_matiere_premieres
         this.activeModal.close({ status: true })
       } else {
         console.log("L'opération sur la table approvisionnement a échoué. Réponse= ", reponse);
@@ -471,7 +471,7 @@ export class AddApprovisionnementComponent {
 
   get_details_add_approvisionnement_form() {
     this.loading_get_details_add_approvisionnement_form = true;
-    this.api.taf_post("facturation_approvisionnement/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("centre_approvisionnement/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table approvisionnement. Réponse= ", reponse);
@@ -523,7 +523,7 @@ export class AddApprovisionnementComponent {
   }
   update_form_from_xls_file(file_name: string) {
     // Fournisseur
-    let laborex = this.form_details.les_facturation_fournisseurs.find((f: any) => f.nom.toLowerCase().includes("laborex"))
+    let laborex = this.form_details.les_centre_fournisseurs.find((f: any) => f.nom.toLowerCase().includes("laborex"))
     console.log("laborex = ", laborex)
     if (file_name.includes("invoices") && laborex) {
       this.reactiveForm_add_approvisionnement.patchValue({
@@ -537,7 +537,7 @@ export class AddApprovisionnementComponent {
     })
     // remplir les detais commande
     this.f.les_details = (this.formBuilder.array(this.excelData.map((one_detail_commande: any) => {
-      let mp = this.form_details.les_facturation_matiere_premieres.find((o: any) => o.libelle === one_detail_commande['Description'])
+      let mp = this.form_details.les_centre_matiere_premieres.find((o: any) => o.libelle === one_detail_commande['Description'])
       if (mp) {// le produit existe deja
         return this.createForm({
           id_matiere_premiere: mp?.id_matiere_premiere || "0",
@@ -637,7 +637,7 @@ export class AddApprovisionnementComponent {
 
   get_approvisionnement() {
     this.loading_get_approvisionnement = true;
-    this.api.taf_post("facturation_approvisionnement/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("centre_approvisionnement/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.les_approvisionnements = reponse.data;
         console.log("L'opération sur la table approvisionnement . Réponse= ", this.les_approvisionnements);

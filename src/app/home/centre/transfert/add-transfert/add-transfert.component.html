@@ -3,15 +3,15 @@
     <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
 </div>
 <div class="modal-body">
-    <form [formGroup]="reactiveForm_add_facturation_transfert" (ngSubmit)="onSubmit_add_facturation_transfert()"
-        #form_add_facturation_transfert="ngForm" class="row">
+    <form [formGroup]="reactiveForm_add_centre_transfert" (ngSubmit)="onSubmit_add_centre_transfert()"
+        #form_add_centre_transfert="ngForm" class="row">
         <!-- id_entrepot_depart field avec un control de validite -->
         <div class="form-group col-sm-6">
             <label>Entrepôt de départ <span class="text-danger">*</span></label>
             <ng-select class="form-ng-select" formControlName="id_entrepot_depart"
                 [ngClass]="{ 'is-invalid': submitted && f.id_entrepot_depart.errors }">
                 <ng-option value="">Choisir Entrepôt</ng-option>
-                <ng-option *ngFor="let one_entrepot of form_details.les_facturation_entrepots"
+                <ng-option *ngFor="let one_entrepot of form_details.les_centre_entrepots"
                     [value]="one_entrepot.id_entrepot" [disabled]="one_entrepot.id_entrepot==f.id_entrepot_destination.value">
                     {{one_entrepot.nom}}
                 </ng-option>
@@ -27,7 +27,7 @@
             <ng-select class="form-ng-select" formControlName="id_entrepot_destination"
                 [ngClass]="{ 'is-invalid': submitted && f.id_entrepot_destination.errors }">
                 <ng-option value="">Choisir Entrepôt</ng-option>
-                <ng-option *ngFor="let one_entrepot of form_details.les_facturation_entrepots"
+                <ng-option *ngFor="let one_entrepot of form_details.les_centre_entrepots"
                     [value]="one_entrepot.id_entrepot" [disabled]="one_entrepot.id_entrepot==f.id_entrepot_depart.value">
                     {{one_entrepot.nom}}
                 </ng-option>
@@ -71,7 +71,7 @@
                       }" formControlName="id_matiere_premiere" >
                         <ng-option value="" disabled="true"> Rechercher un produit</ng-option>
                         <ng-option [value]="item.id_matiere_premiere"
-                          *ngFor="let item of form_details.les_facturation_matiere_premieres" [disabled]="api.is_already_selected(item.id_matiere_premiere,f?.les_details.value,'id_matiere_premiere')==item.id_matiere_premiere">
+                          *ngFor="let item of form_details.les_centre_matiere_premieres" [disabled]="api.is_already_selected(item.id_matiere_premiere,f?.les_details.value,'id_matiere_premiere')==item.id_matiere_premiere">
                           {{ item.libelle+" - "+(item.reference||"") }}
                         </ng-option>
                       </ng-select>
@@ -124,10 +124,10 @@
 </div>
 <div class="modal-footer">
     <button type="button" class="btn btn-primary m-2"
-        [disabled]="loading_add_facturation_transfert || loading_get_details_add_facturation_transfert_form"
-        (click)="form_add_facturation_transfert.ngSubmit.emit()">
-        {{ loading_add_facturation_transfert ? "En cours ..." : "Valider" }}
+        [disabled]="loading_add_centre_transfert || loading_get_details_add_centre_transfert_form"
+        (click)="form_add_centre_transfert.ngSubmit.emit()">
+        {{ loading_add_centre_transfert ? "En cours ..." : "Valider" }}
     </button>
-    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_facturation_transfert()">Vider</button>
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_centre_transfert()">Vider</button>
     <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
 </div>

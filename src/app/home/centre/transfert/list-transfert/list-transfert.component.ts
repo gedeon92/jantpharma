@@ -10,8 +10,8 @@ import { ApiService } from '../../../../service/api/api.service';
   styleUrl: './list-transfert.component.scss'
 })
 export class ListTransfertComponent {
-  loading_get_facturation_transfert = false
-  les_facturation_transferts: any[] = []
+  loading_get_centre_transfert = false
+  les_centre_transferts: any[] = []
   list: any[] = []
   filter: any = {
     text: "",
@@ -19,25 +19,25 @@ export class ListTransfertComponent {
   p: number = 1;
   constructor(public api: ApiService, private modalService: NgbModal) { }
   ngOnInit(): void {
-    this.get_facturation_transfert()
+    this.get_centre_transfert()
   }
-  get_facturation_transfert() {
-    this.loading_get_facturation_transfert = true;
-    this.api.taf_post("facturation_transfert/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+  get_centre_transfert() {
+    this.loading_get_centre_transfert = true;
+    this.api.taf_post("centre_transfert/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
-        this.les_facturation_transferts = reponse.data
+        this.les_centre_transferts = reponse.data
         this.filter_change()
-        console.log("Opération effectuée avec succés sur la table facturation_transfert. Réponse= ", reponse);
+        console.log("Opération effectuée avec succés sur la table centre_transfert. Réponse= ", reponse);
       } else {
-        console.log("L'opération sur la table facturation_transfert a échoué. Réponse= ", reponse);
+        console.log("L'opération sur la table centre_transfert a échoué. Réponse= ", reponse);
         this.api.Swal_error("L'opération a echoué");
       }
-      this.loading_get_facturation_transfert = false;
+      this.loading_get_centre_transfert = false;
     }, (error: any) => {
-      this.loading_get_facturation_transfert = false;
+      this.loading_get_centre_transfert = false;
     })
   }
-  openModal_add_facturation_transfert() {
+  openModal_add_centre_transfert() {
     let options: any = {
       centered: true,
       scrollable: true,
@@ -47,24 +47,24 @@ export class ListTransfertComponent {
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {
-        this.get_facturation_transfert()
+        this.get_centre_transfert()
       } else {
 
       }
     })
   }
-  openModal_edit_facturation_transfert(one_facturation_transfert: any) {
+  openModal_edit_centre_transfert(one_centre_transfert: any) {
     let options: any = {
       centered: true,
       scrollable: true,
       size: "lg"//'sm' | 'lg' | 'xl' | string
     }
     const modalRef = this.modalService.open(EditTransfertComponent, { ...options, backdrop: 'static', })
-    modalRef.componentInstance.facturation_transfert_to_edit = one_facturation_transfert;
+    modalRef.componentInstance.centre_transfert_to_edit = one_centre_transfert;
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {
-        this.get_facturation_transfert()
+        this.get_centre_transfert()
       } else {
 
       }
@@ -73,8 +73,8 @@ export class ListTransfertComponent {
 
   filter_change() {
     console.log("filter= ", this.filter)
-    this.list = this.les_facturation_transferts.filter((one_facturation_transfert: any) => {
-      let text = this.filter.text == "" || JSON.stringify(one_facturation_transfert).toLowerCase().includes(this.filter.text.toLowerCase())// text
+    this.list = this.les_centre_transferts.filter((one_centre_transfert: any) => {
+      let text = this.filter.text == "" || JSON.stringify(one_centre_transfert).toLowerCase().includes(this.filter.text.toLowerCase())// text
       return text
     })
   }

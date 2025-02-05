@@ -31,7 +31,7 @@ export class ListProduitFiniComponent {
   }
   get_produit_fini() {
     this.loading_get_produit_fini = true;
-    this.api.taf_post("facturation_produit_fini/get", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
+    this.api.taf_post("centre_produit_fini/get", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
       if (reponse.status) {
         this.les_produit_finis = reponse.data;
         this.filter_change();
@@ -72,7 +72,7 @@ export class ListProduitFiniComponent {
   async delete_produit_fini(produit_fini: any) {
     if (await this.api.Swal_confirm("Êtes vous sûr de vouloir supprimer","cette action est irréversible")) {
       this.loading_delete_produit_fini = true;
-      this.api.taf_post("facturation_produit_fini/delete", produit_fini, (reponse: any) => {
+      this.api.taf_post("centre_produit_fini/delete", produit_fini, (reponse: any) => {
         //when success
         if (reponse.status) {
           console.log("Opération effectuée avec succés sur la table produit_fini . Réponse = ", reponse)

@@ -48,7 +48,7 @@ export class AddTypeEntrepotComponent {
   }
   add_type_entrepot(type_entrepot: any) {
     this.loading_add_type_entrepot = true;
-    this.api.taf_post("facturation_type_entrepot/add", type_entrepot, (reponse: any) => {
+    this.api.taf_post("centre_type_entrepot/add", type_entrepot, (reponse: any) => {
       this.loading_add_type_entrepot = false;
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table type_entrepot. Réponse= ", reponse);
@@ -69,7 +69,7 @@ export class AddTypeEntrepotComponent {
 
   get_details_add_type_entrepot_form() {
     this.loading_get_details_add_type_entrepot_form = true;
-    this.api.taf_post("facturation_type_entrepot/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("centre_type_entrepot/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table type_entrepot. Réponse= ", reponse);

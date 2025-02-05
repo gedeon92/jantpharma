@@ -54,7 +54,7 @@ export class EditPrixComponent {
   }
   edit_prix(prix: any) {
     this.loading_edit_prix = true;
-    this.api.taf_post("facturation_prix/edit", prix, (reponse: any) => {
+    this.api.taf_post("centre_prix/edit", prix, (reponse: any) => {
       if (reponse.status) {
         this.activeModal.close(reponse)
         console.log("Opération effectuée avec succés sur la table prix. Réponse= ", reponse);
@@ -71,7 +71,7 @@ export class EditPrixComponent {
   }
   get_details_add_prix_form() {
     this.loading_get_details_add_prix_form = true;
-    this.api.taf_post("facturation_prix/get_form_details", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
+    this.api.taf_post("centre_prix/get_form_details", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table prix. Réponse= ", reponse);

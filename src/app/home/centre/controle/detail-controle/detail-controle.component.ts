@@ -10,8 +10,8 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class DetailControleComponent implements OnInit {
   // @Input()
-  // one_facturation_controle: any
-  loading_get_facturation_detail_controle = false
+  // one_centre_controle: any
+  loading_get_centre_detail_controle = false
   details: any = {
     les_articles: [],
     controle: {}
@@ -43,7 +43,7 @@ export class DetailControleComponent implements OnInit {
   matiere_premiere_to_edit: any = undefined;
   loading_delete_matiere_premiere = false;
   loading_add_ajustement_stock = false;
-  loading_get_facturation_controle = false;
+  loading_get_centre_controle = false;
   switch_choice = '';
   controle: any;
   columns = [
@@ -68,7 +68,7 @@ export class DetailControleComponent implements OnInit {
     { name: 'prix_moyen', label: 'Verifié' }
 
   ]
-  loading_add_facturation_detail_controle = false;
+  loading_add_centre_detail_controle = false;
   p: number = 1;
 
   constructor(public api: ApiService, public modalService: NgbModal, public a_route: ActivatedRoute) { }
@@ -77,7 +77,7 @@ export class DetailControleComponent implements OnInit {
       if (params["id_controle"]) {
         this.id_controle = params["id_controle"]
         this.get_controle(this.id_controle)
-        // this.get_facturation_detail_controle();
+        // this.get_centre_detail_controle();
         this.get_matiere_premiere();
       }
     })
@@ -87,7 +87,7 @@ export class DetailControleComponent implements OnInit {
   get_matiere_premiere() {
     this.loading_get_matiere_premiere = true;
     this.api.taf_post(
-      'facturation_detail_controle/get_stock_inventaire',
+      'centre_detail_controle/get_stock_inventaire',
       { id_entreprise: this.api.current_entreprise.id_entreprise, id_controle: +this.id_controle },
       (reponse: any) => {
         let brute_response = Object.assign({}, reponse);
@@ -299,12 +299,12 @@ export class DetailControleComponent implements OnInit {
       one_matiere_premiere.is_input = true;
     } else if (type == 'validate') {
       if (one_matiere_premiere.quantite_reelle && one_matiere_premiere.quantite_reelle >= 0) {
-        let facturation_controle: any = {};
-        facturation_controle.quantite_reelle = one_matiere_premiere.quantite_reelle;
-        facturation_controle.id_controle = this.id_controle;
-        facturation_controle.id_matiere_premiere = one_matiere_premiere.id_matiere_premiere;
-        facturation_controle.id_entrepot = one_matiere_premiere.id_entrepot;
-        this.add_facturation_detail_controle(facturation_controle);
+        let centre_controle: any = {};
+        centre_controle.quantite_reelle = one_matiere_premiere.quantite_reelle;
+        centre_controle.id_controle = this.id_controle;
+        centre_controle.id_matiere_premiere = one_matiere_premiere.id_matiere_premiere;
+        centre_controle.id_entrepot = one_matiere_premiere.id_entrepot;
+        this.add_centre_detail_controle(centre_controle);
         one_matiere_premiere.is_input = false;
         one_matiere_premiere.ecart = +one_matiere_premiere.quantite_reelle - +one_matiere_premiere.quantite_restante
       } else {
@@ -313,38 +313,38 @@ export class DetailControleComponent implements OnInit {
     }
   }
 
-  add_facturation_detail_controle(facturation_controle: any) {
-    this.loading_add_facturation_detail_controle = true;
-    this.api.taf_post("facturation_detail_controle/add", facturation_controle, (reponse: any) => {
-      this.loading_add_facturation_detail_controle = false;
+  add_centre_detail_controle(centre_controle: any) {
+    this.loading_add_centre_detail_controle = true;
+    this.api.taf_post("centre_detail_controle/add", centre_controle, (reponse: any) => {
+      this.loading_add_centre_detail_controle = false;
       if (reponse.status) {
-        console.log("Opération effectuée avec succés sur la table facturation_detail_controle. Réponse= ", reponse);
+        console.log("Opération effectuée avec succés sur la table centre_detail_controle. Réponse= ", reponse);
         this.api.Swal_success('Opération éffectuée avec succés');
         this.get_matiere_premiere();
       } else {
-        console.log("L'opération sur la table facturation_detail_controle a échoué. Réponse= ", reponse);
+        console.log("L'opération sur la table centre_detail_controle a échoué. Réponse= ", reponse);
         this.api.Swal_error("L'opération a echoué");
       }
     }, (error: any) => {
-      this.loading_add_facturation_detail_controle = false;
+      this.loading_add_centre_detail_controle = false;
     })
   }
 
-  get_facturation_detail_controle() {
-    this.loading_get_facturation_detail_controle = true;
-    this.api.taf_post("facturation_controle/get_inventaire", { id_controle: this.id_controle }, (reponse: any) => {
+  get_centre_detail_controle() {
+    this.loading_get_centre_detail_controle = true;
+    this.api.taf_post("centre_controle/get_inventaire", { id_controle: this.id_controle }, (reponse: any) => {
       if (reponse.status) {
         reponse.data.les_articles = this.api.transformer_article(reponse.data.les_articles)
         this.details = reponse.data
         this.filter_change()
-        console.log("Opération effectuée avec succés sur la table facturation_detail_controle. Réponse= ", reponse);
+        console.log("Opération effectuée avec succés sur la table centre_detail_controle. Réponse= ", reponse);
       } else {
-        console.log("L'opération sur la table facturation_detail_controle a échoué. Réponse= ", reponse);
+        console.log("L'opération sur la table centre_detail_controle a échoué. Réponse= ", reponse);
         this.api.Swal_error("L'opération a echoué");
       }
-      this.loading_get_facturation_detail_controle = false;
+      this.loading_get_centre_detail_controle = false;
     }, (error: any) => {
-      this.loading_get_facturation_detail_controle = false;
+      this.loading_get_centre_detail_controle = false;
     })
   }
 
@@ -364,40 +364,40 @@ export class DetailControleComponent implements OnInit {
           }
         }, []);
       });
-      this.loading_add_facturation_detail_controle = true;
-      this.api.taf_post("facturation_detail_controle/cloture_inventaire", { les_details: articles, id_controle: this.id_controle }, (reponse: any) => {
+      this.loading_add_centre_detail_controle = true;
+      this.api.taf_post("centre_detail_controle/cloture_inventaire", { les_details: articles, id_controle: this.id_controle }, (reponse: any) => {
         if (reponse.status) {
           this.get_matiere_premiere();
           this.get_controle(this.id_controle)
           this.api.Swal_success("Opération éffectuée avec succés");
-          console.log("Opération effectuée avec succés sur la table facturation_detail_controle. Réponse= ", reponse);
+          console.log("Opération effectuée avec succés sur la table centre_detail_controle. Réponse= ", reponse);
         } else {
-          console.log("L'opération sur la table facturation_detail_controle a échoué. Réponse= ", reponse);
+          console.log("L'opération sur la table centre_detail_controle a échoué. Réponse= ", reponse);
           this.api.Swal_error("L'opération a echoué");
         }
-        this.loading_add_facturation_detail_controle = false;
+        this.loading_add_centre_detail_controle = false;
       }, (error: any) => {
-        this.loading_add_facturation_detail_controle = false;
+        this.loading_add_centre_detail_controle = false;
       })
     }
   }
 
   get_controle(id_controle: any) {
-    this.loading_get_facturation_controle = true
-    this.api.taf_post("facturation_controle/get", { id_controle: this.id_controle }, (reponse: any) => {
+    this.loading_get_centre_controle = true
+    this.api.taf_post("centre_controle/get", { id_controle: this.id_controle }, (reponse: any) => {
       if (reponse.status) {
         this.controle = reponse.data[0];
         if (this.controle.etat) {
           this.api.Swal_info('Cet inventaire a été clôturé, et ne peut pas être modifié');
         }
-        console.log("Opération effectuée avec succés sur la table facturation_controle. Réponse= ", reponse);
+        console.log("Opération effectuée avec succés sur la table centre_controle. Réponse= ", reponse);
       } else {
-        console.log("L'opération sur la table facturation_controle a échoué. Réponse= ", reponse);
+        console.log("L'opération sur la table centre_controle a échoué. Réponse= ", reponse);
         this.api.Swal_error("L'opération a echoué");
       }
-      this.loading_get_facturation_controle = false;
+      this.loading_get_centre_controle = false;
     }, (error: any) => {
-      this.loading_get_facturation_controle = false;
+      this.loading_get_centre_controle = false;
     })
   }
   calcul_seuil_de_stock(list: any[]) {

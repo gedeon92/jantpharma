@@ -30,7 +30,7 @@ export class ListPrixComponent {
   }
   get_prix() {
     this.loading_get_prix = true;
-    this.api.taf_post("facturation_prix/get", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
+    this.api.taf_post("centre_prix/get", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
       if (reponse.status) {
         this.les_prixs = reponse.data
         this.filter_change()

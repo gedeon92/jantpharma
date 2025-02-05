@@ -32,7 +32,7 @@ export class ListTypeEntrepotComponent {
   }
   get_type_entrepot() {
     this.loading_get_type_entrepot = true;
-    this.api.taf_post("facturation_type_entrepot/get", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
+    this.api.taf_post("centre_type_entrepot/get", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
       if (reponse.status) {
         this.les_type_entrepots = reponse.data
         this.get_les_types_entrepot(this.les_type_entrepots)
@@ -74,7 +74,7 @@ export class ListTypeEntrepotComponent {
   async delete_type_entrepot(type_entrepot: any) {
     if (await this.api.Swal_confirm("Êtes vous sûr de vouloir supprimer","cette action est irréversible")) {
       this.loading_delete_type_entrepot = true;
-      this.api.taf_post("facturation_type_entrepot/delete", type_entrepot, (reponse: any) => {
+      this.api.taf_post("centre_type_entrepot/delete", type_entrepot, (reponse: any) => {
         //when success
         if (reponse.status) {
           console.log("Opération effectuée avec succés sur la table type_entrepot . Réponse = ", reponse)

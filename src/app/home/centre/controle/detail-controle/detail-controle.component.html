@@ -1,7 +1,7 @@
 <!-- entete -->
 <div class="d-flex align-items-center justify-content-between">
   <div class="fs-1">
-    <a routerLink="/home/facturation/controle"><i class="bx bx-arrow-back me-4 text-primary fs-3"></i></a>
+    <a routerLink="/home/centre/controle"><i class="bx bx-arrow-back me-4 text-primary fs-3"></i></a>
     Inventaire du {{controle?.date|date:"dd-MM-YYYY"}}
   </div>
   <button class="btn btn-primary" (click)="cloturer()" [disabled]="controle?.etat" [ngClass]="{'btn-outline-secondary':controle?.etat}">

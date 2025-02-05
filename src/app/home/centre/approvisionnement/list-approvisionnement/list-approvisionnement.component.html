@@ -10,10 +10,10 @@
       <input [min]="filter.date_debut" type="date" class="form-control" [(ngModel)]="filter.date_fin"
         (change)="filter_change()">
     </div>
-    <a routerLink="/home/facturation/produit/entrepot" class="btn btn-outline-info ms-1 me-1 text-nowrap">
+    <a routerLink="/home/centre/produit/entrepot" class="btn btn-outline-info ms-1 me-1 text-nowrap">
       <i class="bi bi-arrow-right"></i> Entrepôt
     </a>
-    <a routerLink="/home/facturation/produit/fournisseur" class="btn btn-outline-secondary me-1 text-nowrap">
+    <a routerLink="/home/centre/produit/fournisseur" class="btn btn-outline-secondary me-1 text-nowrap">
       <i class="bi bi-arrow-right"></i> Fournisseur
     </a>
     <button class="btn btn-primary text-nowrap" (click)="openModal_add_approvisionnement()">

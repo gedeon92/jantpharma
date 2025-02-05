@@ -57,7 +57,7 @@ export class ListMatierePremiereComponent {
 
   get_matiere_premiere() {
     this.loading_get_matiere_premiere = true;
-    this.api.taf_post("facturation_matiere_premiere/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("centre_matiere_premiere/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.les_matiere_premieres = reponse.data.map((one: any) => {
           one.quantite_restante = +one.total_achat - +one.total_vente
@@ -255,7 +255,7 @@ export class ListMatierePremiereComponent {
     }else if (type=='desarchiver') {
       attribut_status=1;
     }
-    this.api.taf_post("facturation_matiere_premiere/edit", {
+    this.api.taf_post("centre_matiere_premiere/edit", {
       condition: { id_matiere_premiere: matiere_premiere.id_matiere_premiere },
       data: {status:attribut_status}
     }, (reponse: any) => {

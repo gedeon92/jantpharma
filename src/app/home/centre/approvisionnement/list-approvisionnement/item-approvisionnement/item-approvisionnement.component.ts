@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { ApiService } from 'src/app/service/api/api.service';
+import { ApiService } from '../../../../../service/api/api.service';
 import { ListApprovisionnementComponent } from '../list-approvisionnement.component';
 
 @Component({
@@ -42,5 +42,5 @@ export class ItemApprovisionnementComponent {
       })
   }
 }
-  
+
 

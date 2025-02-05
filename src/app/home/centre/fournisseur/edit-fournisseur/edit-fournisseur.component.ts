@@ -59,7 +59,7 @@ export class EditFournisseurComponent {
   }
   edit_fournisseur(fournisseur: any) {
     this.loading_edit_fournisseur = true;
-    this.api.taf_post("facturation_fournisseur/edit", fournisseur, (reponse: any) => {
+    this.api.taf_post("centre_fournisseur/edit", fournisseur, (reponse: any) => {
       if (reponse.status) {
         this.cb_edit_fournisseur.emit({
           new_data: JSON.parse(fournisseur.data)
@@ -78,7 +78,7 @@ export class EditFournisseurComponent {
   }
   get_details_add_fournisseur_form() {
     this.loading_get_details_add_fournisseur_form = true;
-    this.api.taf_post("facturation_fournisseur/get_form_details", {}, (reponse: any) => {
+    this.api.taf_post("centre_fournisseur/get_form_details", {}, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table fournisseur. Réponse= ", reponse);

@@ -1,8 +1,8 @@
 <!-- entete -->
 <div class="d-flex align-items-center justify-content-between">
-    <h3 >Inventaires - {{les_facturation_controles.length}}</h3>
+    <h3 >Inventaires - {{les_centre_controles.length}}</h3>
     <div class="d-flex">
-        <button class="btn btn-primary" (click)="openModal_add_facturation_controle()">
+        <button class="btn btn-primary" (click)="openModal_add_centre_controle()">
             <i class='bi bi-plus-square-dotted'></i>
             inventaire</button>
     </div>
@@ -20,28 +20,28 @@
         </thead>
         <tbody>
 
-            <tr *ngIf="list.length == 0 && !loading_get_facturation_controle">
+            <tr *ngIf="list.length == 0 && !loading_get_centre_controle">
                 <td class="text-center" colspan="4">
                     Pas de données
                 </td>
             </tr>
-            <tr *ngIf="loading_get_facturation_controle">
+            <tr *ngIf="loading_get_centre_controle">
                 <td class="text-center" colspan="4">
                     En cours de chargement ...
                 </td>
             </tr>
-            @for (one_facturation_controle of list | paginate : { itemsPerPage: 100, currentPage: p }; track $index) {
+            @for (one_centre_controle of list | paginate : { itemsPerPage: 100, currentPage: p }; track $index) {
             <tr>
                 <td>
                     <a class="btn btn-primary"
-                        [routerLink]="['/home/facturation/controle',one_facturation_controle.id_controle]">
-                        {{one_facturation_controle.date|date:"dd-MM-YYYY"}}
+                        [routerLink]="['/home/centre/controle',one_centre_controle.id_controle]">
+                        {{one_centre_controle.date|date:"dd-MM-YYYY"}}
                     </a>
                 </td>
-                <td>{{one_facturation_controle.titre}}</td>
-                <td>{{one_facturation_controle.commentaire}}</td>
+                <td>{{one_centre_controle.titre}}</td>
+                <td>{{one_centre_controle.commentaire}}</td>
                 <td>
-                    <a (click)="openModal_edit_facturation_controle(one_facturation_controle)"
+                    <a (click)="openModal_edit_centre_controle(one_centre_controle)"
                         class="btn btn-outline-warning">
                         <i class="bi bi-pencil me-1"></i>
                     </a>

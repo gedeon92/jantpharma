@@ -12,7 +12,7 @@
         'is-invalid': submitted && f.id_fournisseur.errors
       }" class="" formControlName="id_fournisseur">
         <ng-option value="" disabled>Choisir le fournisseur</ng-option>
-        <ng-option [value]="item.id_fournisseur" *ngFor="let item of form_details.les_facturation_fournisseurs">
+        <ng-option [value]="item.id_fournisseur" *ngFor="let item of form_details.les_centre_fournisseurs">
           {{ item.nom }}
         </ng-option>
       </ng-select>
@@ -107,7 +107,7 @@
                     }" class="ngs" formControlName="id_matiere_premiere">
                     <ng-option value="" disabled>Choisir le Produit</ng-option>
                     <ng-option value="0">Nouveau Produit => {{one_detail_control.controls.mp.value.libelle}} </ng-option>
-                    <ng-option *ngFor="let one of form_details.les_facturation_matiere_premieres"
+                    <ng-option *ngFor="let one of form_details.les_centre_matiere_premieres"
                       [value]="one.id_matiere_premiere"
                       [disabled]="api.is_already_selected(one.id_matiere_premiere,f?.les_details.value,'id_matiere_premiere')==one.id_matiere_premiere">
                       {{one.libelle}}

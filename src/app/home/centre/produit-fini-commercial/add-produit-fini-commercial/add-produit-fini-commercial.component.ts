@@ -50,7 +50,7 @@ export class AddProduitFiniCommercialComponent {
   }
   add_produit_fini_commercial(produit_fini_commercial: any) {
     this.loading_add_produit_fini_commercial = true;
-    this.api.taf_post("facturation_produit_fini_commercial/add", produit_fini_commercial, (reponse: any) => {
+    this.api.taf_post("centre_produit_fini_commercial/add", produit_fini_commercial, (reponse: any) => {
       this.loading_add_produit_fini_commercial = false;
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table produit_fini_commercial. Réponse= ", reponse);
@@ -70,7 +70,7 @@ export class AddProduitFiniCommercialComponent {
 
   get_details_add_produit_fini_commercial_form() {
     this.loading_get_details_add_produit_fini_commercial_form = true;
-    this.api.taf_post("facturation_produit_fini_commercial/get_form_details", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
+    this.api.taf_post("centre_produit_fini_commercial/get_form_details", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table produit_fini_commercial. Réponse= ", reponse);

@@ -6,7 +6,7 @@
       formControlName="id_produit_fini_commercial">
       <ng-option value=""> Choisir le produit </ng-option>
       <ng-option [value]="one_produit_fini.id_produit_fini_commercial"
-        *ngFor="let one_produit_fini of form_details.les_facturation_produit_finis">{{"P°"+one_produit_fini.id_produit_fini_commercial
+        *ngFor="let one_produit_fini of form_details.les_centre_produit_finis">{{"P°"+one_produit_fini.id_produit_fini_commercial
         +" - "
         +one_produit_fini.libelle}}</ng-option>
     </ng-select>

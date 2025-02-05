@@ -21,7 +21,7 @@
         <a class="btn btn-success me-1" (click)="exporter_excel()">
           <i class="bi bi-download "></i> Excel
         </a>
-        <a routerLink="/home/facturation/produit/type_produit" class="btn btn-outline-primary me-1" *ngIf="api.can('produit.add')">
+        <a routerLink="/home/centre/produit/type_produit" class="btn btn-outline-primary me-1" *ngIf="api.can('produit.add')">
           <i class="bi bi-arrow-right "></i> Catégorie
         </a>
         <button class="btn btn-primary" (click)="openModal_add_article()" *ngIf="api.can('produit.add')">

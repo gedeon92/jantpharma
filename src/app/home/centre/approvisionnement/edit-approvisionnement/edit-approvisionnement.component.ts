@@ -70,7 +70,7 @@ export class EditApprovisionnementComponent {
           symbole: "f"
         }
       } else {
-        this.stats.devise = this.form_details.les_facturation_devises.find((one: any) => one.id_devise == data.id_devise)
+        this.stats.devise = this.form_details.les_centre_devises.find((one: any) => one.id_devise == data.id_devise)
       }
     })
   }
@@ -133,7 +133,7 @@ export class EditApprovisionnementComponent {
   edit_approvisionnement(approvisionnement: any) {
     this.loading_edit_approvisionnement = true;
     console.log(approvisionnement.id_type_approvisionnement)
-    this.api.taf_post("facturation_approvisionnement/edit", approvisionnement, (reponse: any) => {
+    this.api.taf_post("centre_approvisionnement/edit", approvisionnement, (reponse: any) => {
       this.loading_edit_approvisionnement = false;
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table approvisionnement. Réponse= ", reponse);
@@ -151,7 +151,7 @@ export class EditApprovisionnementComponent {
 
   get_details_edit_approvisionnement_form() {
     this.loading_get_details_edit_approvisionnement_form = true;
-    this.api.taf_post("facturation_approvisionnement/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("centre_approvisionnement/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table approvisionnement. Réponse= ", reponse);

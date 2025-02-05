@@ -3,8 +3,8 @@
     <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
 </div>
 <div class="modal-body">
-    <form [formGroup]="reactiveForm_edit_facturation_controle " (ngSubmit)="onSubmit_edit_facturation_controle ()"
-        #form_edit_facturation_controle="ngForm" class="row">
+    <form [formGroup]="reactiveForm_edit_centre_controle " (ngSubmit)="onSubmit_edit_centre_controle ()"
+        #form_edit_centre_controle="ngForm" class="row">
         <!-- date field avec un control de validite -->
         <div class="form-group col-sm-6">
             <label>Date <span class="text-danger">*</span></label>
@@ -35,11 +35,11 @@
     </form>
 </div>
 <div class="modal-footer">
-    <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_facturation_controle ||
-      loading_get_details_edit_facturation_controle_form" (click)="form_edit_facturation_controle.ngSubmit.emit()">
-        {{ loading_edit_facturation_controle ? "En cours ..." : "Valider" }}
+    <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_centre_controle ||
+      loading_get_details_edit_centre_controle_form" (click)="form_edit_centre_controle.ngSubmit.emit()">
+        {{ loading_edit_centre_controle ? "En cours ..." : "Valider" }}
     </button>
-    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_facturation_controle()">
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_centre_controle()">
         Vider
     </button>
     <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>

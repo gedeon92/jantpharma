@@ -11,7 +11,7 @@
       <label>Catégorie</label><span [ngStyle]="{'color': 'red'}"> *</span> :
       <ng-select [ngClass]="{ 'is-invalid': submitted && f.id_produit_fini.errors }" class="" formControlName="id_produit_fini">
         <ng-option value="" disabled="true">Rechercher la catégorie </ng-option>
-        <ng-option [value]="one_produit_fini.id_produit_fini" *ngFor="let one_produit_fini of form_details.les_facturation_produit_finis">
+        <ng-option [value]="one_produit_fini.id_produit_fini" *ngFor="let one_produit_fini of form_details.les_centre_produit_finis">
           {{ one_produit_fini.libelle }}
         </ng-option>
       </ng-select>

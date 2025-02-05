@@ -32,10 +32,10 @@ export class ListProduitFiniCommercialComponent {
   }
   get_produit_fini_commercial() {
     this.loading_get_produit_fini_commercial = true;
-    this.api.taf_post("facturation_produit_fini_commercial/get", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
+    this.api.taf_post("centre_produit_fini_commercial/get", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
       if (reponse.status) {
-        this.les_produit_fini_commercials = reponse.data.les_facturation_produit_fini_commercials
-        this.les_produit_finis = reponse.data.les_facturation_produit_finis
+        this.les_produit_fini_commercials = reponse.data.les_centre_produit_fini_commercials
+        this.les_produit_finis = reponse.data.les_centre_produit_finis
         this.filter_change()
         console.log("Opération effectuée avec succés sur la table produit_fini_commercial. Réponse= ", reponse);
       } else {

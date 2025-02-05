@@ -1,10 +1,10 @@
 <div class="modal-header" data-bs-theme="ligth">
-    <h1 class="modal-title fs-5">Modifier facturation_detail_controle</h1>
+    <h1 class="modal-title fs-5">Modifier centre_detail_controle</h1>
     <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
 </div>
 <div class="modal-body">
-    <form [formGroup]="reactiveForm_edit_facturation_detail_controle "
-        (ngSubmit)="onSubmit_edit_facturation_detail_controle ()" #form_edit_facturation_detail_controle="ngForm"
+    <form [formGroup]="reactiveForm_edit_centre_detail_controle "
+        (ngSubmit)="onSubmit_edit_centre_detail_controle ()" #form_edit_centre_detail_controle="ngForm"
         class="row">
         <!-- id_matiere_premiere field avec un control de validite -->
         <div class="form-group col-sm-12">
@@ -13,7 +13,7 @@
                 formControlName="id_matiere_premiere">
                 <ng-option value="" disabled="true"> Rechercher un produit</ng-option>
                 <ng-option [value]="item.id_matiere_premiere"
-                    *ngFor="let item of form_details.les_facturation_produit_fini">
+                    *ngFor="let item of form_details.les_centre_produit_fini">
                     {{ item.libelle+" - "+(item.reference||"") }}
                 </ng-option>
             </ng-select>
@@ -45,12 +45,12 @@
     </form>
 </div>
 <div class="modal-footer">
-    <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_facturation_detail_controle ||
+    <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_centre_detail_controle ||
       loading_get_details"
-        (click)="form_edit_facturation_detail_controle.ngSubmit.emit()">
-        {{ loading_edit_facturation_detail_controle ? "En cours ..." : "Valider" }}
+        (click)="form_edit_centre_detail_controle.ngSubmit.emit()">
+        {{ loading_edit_centre_detail_controle ? "En cours ..." : "Valider" }}
     </button>
-    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_facturation_detail_controle()">
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_centre_detail_controle()">
         Vider
     </button>
     <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
