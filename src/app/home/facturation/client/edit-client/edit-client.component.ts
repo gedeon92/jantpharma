@@ -23,7 +23,7 @@ export class EditClientComponent {
 
   }
   ngOnInit(): void {
-    this.get_details_add_client_form()
+    // this.get_details_add_client_form()
     this.update_form(this.client_to_edit)
     this.updateValidators();
   }
@@ -82,23 +82,23 @@ export class EditClientComponent {
       this.loading_edit_client = false;
     })
   }
-  get_details_add_client_form() {
-    this.loading_get_details_add_client_form = true;
-    this.api.taf_post("facturation_client/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
-      if (reponse.status) {
-        this.form_details = reponse.data
+  // get_details_add_client_form() {
+  //   this.loading_get_details_add_client_form = true;
+  //   this.api.taf_post("facturation_client/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+  //     if (reponse.status) {
+  //       this.form_details = reponse.data
 
-        this.onSelectZone(this.client_to_edit.id_zone)
-        console.log("Opération effectuée avec succés sur la table client. Réponse= ", reponse);
-      } else {
-        console.log("L'opération sur la table client a échoué. Réponse= ", reponse);
-        alert("L'opération a echoué")
-      }
-      this.loading_get_details_add_client_form = false;
-    }, (error: any) => {
-      this.loading_get_details_add_client_form = false;
-    })
-  }
+  //       this.onSelectZone(this.client_to_edit.id_zone)
+  //       console.log("Opération effectuée avec succés sur la table client. Réponse= ", reponse);
+  //     } else {
+  //       console.log("L'opération sur la table client a échoué. Réponse= ", reponse);
+  //       alert("L'opération a echoué")
+  //     }
+  //     this.loading_get_details_add_client_form = false;
+  //   }, (error: any) => {
+  //     this.loading_get_details_add_client_form = false;
+  //   })
+  // }
   toggle_password_button() {
     toggle_password()
   }

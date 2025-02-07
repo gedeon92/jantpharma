@@ -6,10 +6,6 @@
       <input placeholder="rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
         (input)="filter_change()" />
     </div>
-    <button class="btn btn-outline-primary me-2" routerLink="/home/facturation/assurance">
-      <i class="bi bi-eye-fill"></i>
-      Assurance
-    </button>
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_client">
       <i class='bi bi-plus-square-dotted'></i>
       Ajouter Client
@@ -24,7 +20,6 @@
         <th class="fw-bold text-center" scope="col">Indetifiant</th>
         <th class="fw-bold text-center" scope="col">Nom complet</th>
         <th class="fw-bold text-center" scope="col">Telephone</th>
-        <th class="fw-bold text-center" scope="col">Type</th>
       </tr>
     </thead>
     <tbody>
@@ -49,7 +44,6 @@
           </button>
         </td>
         <td>{{ (one_client.telephone)}}</td>
-        <td>{{ (one_client.libelle)?one_client.libelle+' ('+one_client.taux_couverture+'%)':'Carnet'}}</td>
       </tr>
     </tbody>
   </table>
