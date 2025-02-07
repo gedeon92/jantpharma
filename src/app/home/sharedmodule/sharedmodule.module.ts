@@ -25,13 +25,13 @@ import { BonDeLivraisonComponent } from '../facturation/commande/bon-de-livraiso
 
 @NgModule({
   declarations: [
-    ListClientComponent,
-    AddClientComponent,
-    EditClientComponent,
-    EditAccompteComponent,
-    AddAccompteComponent,
-    DetailClientComponent,
-    BonDeLivraisonComponent
+    // ListClientComponent,
+    // AddClientComponent,
+    // EditClientComponent,
+    // EditAccompteComponent,
+    // AddAccompteComponent,
+    // DetailClientComponent,
+    // BonDeLivraisonComponent
   ],
   imports: [
     CommonModule,
@@ -51,13 +51,13 @@ import { BonDeLivraisonComponent } from '../facturation/commande/bon-de-livraiso
     NgxPrintModule,
   ],
   exports :[
-    ListClientComponent,
-    AddClientComponent,
-    EditClientComponent,
-    EditAccompteComponent,
-    AddAccompteComponent,
-    DetailClientComponent,
-    BonDeLivraisonComponent
+    // ListClientComponent,
+    // AddClientComponent,
+    // EditClientComponent,
+    // DetailClientComponent,
+    // EditAccompteComponent,
+    // AddAccompteComponent,
+    // BonDeLivraisonComponent
 
   ]
 })

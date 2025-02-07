@@ -88,9 +88,9 @@ import { ApprovisionnementParMoisComponent } from './facturation-dashboard/appro
 import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
 @NgModule({
   declarations: [
-    // ListClientComponent,
-    // AddClientComponent,
-    // EditClientComponent,
+    ListClientComponent,
+    AddClientComponent,
+    EditClientComponent,
     ListApprovisionnementComponent,
     AddApprovisionnementComponent,
     EditApprovisionnementComponent,
@@ -124,9 +124,9 @@ import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
     ListTypeEntrepotComponent,
     AddTypeEntrepotComponent,
     EditTypeEntrepotComponent,
-    // BonDeLivraisonComponent,
+    BonDeLivraisonComponent,
     EditDetailCommandeComponent,
-    // DetailClientComponent,
+    DetailClientComponent,
     ListTransfertComponent,
     AddTransfertComponent,
     EditTransfertComponent,
