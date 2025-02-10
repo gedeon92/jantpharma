@@ -32,12 +32,12 @@ export class AddMatierePremiereComponent {
 
   init_form() {
     this.reactiveForm_add_matiere_premiere = this.formBuilder.group({
-      id_type_matiere_premiere: [""],
+      id_type_matiere_premiere: ["",Validators.required],
       libelle: ["", Validators.required],
       unite_de_mesure: ["Unité"],
       prix_defaut: ["", Validators.required],
       id_entrepot: [""],
-      prix_achat: ["", Validators.required],
+      prix_achat: [0, Validators.required],
       code_cip: [""],
       marque: [""],
     });

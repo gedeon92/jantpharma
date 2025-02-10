@@ -25,7 +25,7 @@
     </div>
     <!-- champs id_type_matiere_premiere avec un control de validite : clé étrangère liée à la colonne id_type_matiere_premiere de la table type_matiere_premiere -->
     <div class="form-group col-sm-6">
-      <label>Catégorie</label>
+      <label>Catégorie <span class="text-danger">*</span></label>
       <ng-select [ngClass]="{ 'is-invalid': submitted && f.id_type_matiere_premiere.errors }"
         formControlName="id_type_matiere_premiere">
         <ng-option value="">Sélectionnez une catégorie</ng-option>
