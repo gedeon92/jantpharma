@@ -3,7 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { ListClientComponent } from './client/list-client/list-client.component';
 import { DetailClientComponent } from './client/detail-client/detail-client.component';
 import { routeGuardGuard } from '../../guard/route/route-guard.guard';
-import { FacturationDashboardComponent } from '../facturation/facturation-dashboard/facturation-dashboard.component';
+import { FacturationDashboardComponent } from './facturation-dashboard/facturation-dashboard.component';
 import { ListCompteComponent } from '../facturation/transaction-compte/list-compte/list-compte.component';
 import { AddEntreeSortieComponent } from './ajustement-stock/add-entree-sortie/add-entree-sortie.component';
 import { ListApprovisionnementComponent } from './approvisionnement/list-approvisionnement/list-approvisionnement.component';
