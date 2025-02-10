@@ -69,7 +69,7 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { PickListModule } from 'primeng/picklist';
 import { ToggleButtonModule } from 'primeng/togglebutton';
 import { NgxPrintModule } from 'ngx-print';
-import { AddClientComponent } from './client/add-client/add-client.component';
+import { AddClientComponent } from '../facturation/client/add-client/add-client.component';
 import { EditAccompteComponent } from '../facturation/accompte/edit-accompte/edit-accompte.component';
 import { AddAccompteComponent } from '../facturation/accompte/add-accompte/add-accompte.component';
 import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
@@ -79,9 +79,9 @@ import { VenteParMoisComponent } from "./facturation-dashboard/vente-par-mois/ve
 import { ProduitPlusVenduComponent } from './facturation-dashboard/produit-plus-vendu/produit-plus-vendu.component';
 import { DepenseParAssuranceComponent } from './facturation-dashboard/depense-par-assurance/depense-par-assurance.component';
 import { ApprovisionnementParMoisComponent } from './facturation-dashboard/approvisionnement-par-mois/approvisionnement-par-mois.component';
-import { ListClientComponent } from './client/list-client/list-client.component';
-import { EditClientComponent } from './client/edit-client/edit-client.component';
-import { DetailClientComponent } from './client/detail-client/detail-client.component';
+import { ListClientComponent } from '../facturation/client/list-client/list-client.component';
+import { EditClientComponent } from '../facturation/client/edit-client/edit-client.component';
+import { DetailClientComponent } from '../facturation/client/detail-client/detail-client.component';
 
 
 @NgModule({
@@ -145,8 +145,8 @@ import { DetailClientComponent } from './client/detail-client/detail-client.comp
     VenteParMoisComponent,
     ApprovisionnementParMoisComponent,
     ProduitPlusVenduComponent,
-    EditAccompteComponent,
-    AddAccompteComponent,
+    // EditAccompteComponent,
+    // AddAccompteComponent,
     ListClientComponent,
     AddClientComponent,
     EditClientComponent,

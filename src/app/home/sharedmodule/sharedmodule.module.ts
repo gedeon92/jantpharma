@@ -14,12 +14,12 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { PickListModule } from 'primeng/picklist';
 import { ToggleButtonModule } from 'primeng/togglebutton';
 import { NgxPrintModule } from 'ngx-print';
-import { ListClientComponent } from '../facturation/client/list-client/list-client.component';
-import { AddClientComponent } from '../facturation/client/add-client/add-client.component';
-import { EditClientComponent } from '../facturation/client/edit-client/edit-client.component';
+import { ListClientComponent } from '../centre/client/list-client/list-client.component';
+import { AddClientComponent } from '../centre/client/add-client/add-client.component';
+import { EditClientComponent } from '../centre/client/edit-client/edit-client.component';
 import { EditAccompteComponent } from '../facturation/accompte/edit-accompte/edit-accompte.component';
 import { AddAccompteComponent } from '../facturation/accompte/add-accompte/add-accompte.component';
-import { DetailClientComponent } from '../facturation/client/detail-client/detail-client.component';
+import { DetailClientComponent } from '../centre/client/detail-client/detail-client.component';
 import { BonDeLivraisonComponent } from '../facturation/commande/bon-de-livraison/bon-de-livraison.component';
 
 

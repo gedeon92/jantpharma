@@ -1,4 +1,12 @@
 <form [formGroup]="reactiveForm_add_client" (ngSubmit)="onSubmit_add_client()" #form_add_client="ngForm" class="row">
+  <div class=" col-sm-12 mb-3">
+    <div class="tabs-choises d-flex justify-content-between w-50 p-3 m-auto">
+      <button (click)="tabs_choice=1;updateValidators()" [ngClass]="{'tabs-choises_button_active':tabs_choice==1}"
+        type="button">Carnet</button>
+      <button (click)="tabs_choice=2;updateValidators()" [ngClass]="{'tabs-choises_button_active':tabs_choice==2}"
+        type="button">Assurance</button>
+    </div>
+  </div>
   <!-- champs prenom avec une gestion de la validité -->
   <div class="form-group col-sm-6">
     <label>Prénom <span class="text-danger">*</span></label>
@@ -32,6 +40,42 @@
     <input class="form-control" type="text" formControlName="telephone" placeholder="ex : "
       [ngClass]="{ 'is-invalid': submitted && f.telephone.errors }" />
   </div>
+  @if (tabs_choice==2) {
+
+
+  <!-- champs id_client avec un control de validite : clé étrangère liée à la colonne id_client de la table client -->
+  <div class="form-group col-sm-12 mt-2">
+    <label> Assurance <span class="text-danger">*</span></label>
+    <ng-select [ngClass]="{ 'is-invalid': submitted && f.id_assurance.errors }" class="" formControlName="id_assurance">
+      <ng-option value="" disabled="true">Rechercher l'assurance </ng-option>
+      <ng-option [value]="one_assurance.id_assurance" *ngFor="let one_assurance of form_details.les_assurances">
+        {{one_assurance.libelle}}
+      </ng-option>
+    </ng-select>
+    <div *ngIf="submitted && f.id_assurance.errors" class="invalid-feedback">
+      <div *ngIf="f.id_assurance.errors.required">ce champ est obligatoire</div>
+      <!-- <div *ngIf="f.id_client.errors.required">ce champ est obligatoire</div> -->
+    </div>
+  </div>
+  <!-- champs Id carte avec une gestion de la validité -->
+  <div class="form-group col-sm-6 mt-2">
+    <label>L'identifiant de la carte assurance <span class="text-danger">*</span></label>
+    <input class="form-control" type="text" formControlName="id_carte_assurance" placeholder="ex : "
+      [ngClass]="{ 'is-invalid': submitted && f.id_carte_assurance.errors }" />
+    <div *ngIf="submitted && f.id_carte_assurance.errors" class="invalid-feedback">
+      <div *ngIf="f.id_carte_assurance.errors.required">L'identifiant de la carte assureur est obligatoire</div>
+    </div>
+  </div>
+  <!-- champs Id carte avec une gestion de la validité -->
+  <div class="form-group col-sm-6 mt-2">
+    <label>Taux de couverture (en %) <span class="text-danger">*</span></label>
+    <input class="form-control" type="text" formControlName="taux_couverture" placeholder="ex : 80"
+      [ngClass]="{ 'is-invalid': submitted && f.taux_couverture.errors }" />
+    <div *ngIf="submitted && f.taux_couverture.errors" class="invalid-feedback">
+      <div *ngIf="f.taux_couverture.errors.required">L'identifiant de la carte assureur est obligatoire</div>
+    </div>
+  </div>
+  }
 </form>
 <!-- vous pouvez valider votre formulaire n\'importe ou -->
 

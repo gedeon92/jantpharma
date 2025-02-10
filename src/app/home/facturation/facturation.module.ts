@@ -3,10 +3,10 @@ import { CommonModule } from '@angular/common';
 
 import { FacturationRoutingModule } from './facturation-routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ListClientComponent } from './client/list-client/list-client.component';
+import { ListClientComponent } from '../centre/client/list-client/list-client.component';
 import { NgxPaginationModule } from 'ngx-pagination';
-import { AddClientComponent } from './client/add-client/add-client.component';
-import { EditClientComponent } from './client/edit-client/edit-client.component';
+import { AddClientComponent } from '../centre/client/add-client/add-client.component';
+import { EditClientComponent } from '../centre/client/edit-client/edit-client.component';
 import { ListApprovisionnementComponent } from './approvisionnement/list-approvisionnement/list-approvisionnement.component';
 import { AddApprovisionnementComponent } from './approvisionnement/add-approvisionnement/add-approvisionnement.component';
 import { EditApprovisionnementComponent } from './approvisionnement/edit-approvisionnement/edit-approvisionnement.component';
@@ -48,7 +48,7 @@ import { ListTransfertComponent } from './transfert/list-transfert/list-transfer
 import { AddTransfertComponent } from './transfert/add-transfert/add-transfert.component';
 import { EditTransfertComponent } from './transfert/edit-transfert/edit-transfert.component';
 import { ListStockComponent } from './stock/list-stock/list-stock.component';
-import { DetailClientComponent } from './client/detail-client/detail-client.component';
+import { DetailClientComponent } from '../centre/client/detail-client/detail-client.component';
 import { AddAccompteComponent } from './accompte/add-accompte/add-accompte.component';
 import { NgxPrintModule } from 'ngx-print';
 import { ListControleComponent } from './controle/list-controle/list-controle.component';
@@ -131,7 +131,7 @@ import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
     AddTransfertComponent,
     EditTransfertComponent,
     ListStockComponent,
-    // AddAccompteComponent,
+    AddAccompteComponent,
     ListControleComponent,
     AddControleComponent,
     EditControleComponent,
@@ -145,7 +145,7 @@ import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
     ListTransactionCompteComponent,
     EditTransactionCompteComponent,
     ListCompteComponent,
-    // EditAccompteComponent,
+    EditAccompteComponent,
     DetailsApprovisionnementComponent,
     ImportationComponent,
     ListFacturationAssuranceComponent,
@@ -176,7 +176,7 @@ import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
     PickListModule,
     ToggleButtonModule,
     NgxPrintModule,
-    SharedmoduleModule
+    // SharedmoduleModule
 ]
 })
 export class FacturationModule { }

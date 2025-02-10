@@ -3,10 +3,10 @@ import { ApiService } from '../../../../service/api/api.service';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxPrintService, PrintOptions } from 'ngx-print';
 import moment from 'moment';
-import { DetailsCommandeComponent } from '../../commande/details-commande/details-commande.component';
+import { DetailsCommandeComponent } from '../../../facturation/commande/details-commande/details-commande.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
-// import { ListTransactionCompteComponent } from '../../transaction-compte/list-transaction-compte/list-transaction-compte.component';
+import { ListTransactionCompteComponent } from '../../../facturation/transaction-compte/list-transaction-compte/list-transaction-compte.component';
 
 @Component({
   selector: 'app-detail-client',
@@ -167,26 +167,26 @@ export class DetailClientComponent implements OnInit {
       this.loading_add_facturation_client_compte = false;
     })
   }
-  // openModal_list_transaction_client(one_facturation_client: any) {
-  //   let options: any = {
-  //     centered: true,
-  //     scrollable: true,
-  //     size: "xl"//'sm' | 'lg' | 'xl' | string
-  //   }
-  //   let data:any={};
-  //   data.montant_total_commande=this.les_commandes.reduce((res:any,actu:any)=>{
-  //     return res+ actu.montant_total;
-  //   },0);
-  //   data.id_compte= one_facturation_client.id_compte
-  //   console.warn('hello pass',data)
-  //   const modalRef = this.modalService.open(ListTransactionCompteComponent, { ...options, backdrop: 'static', })
-  //   modalRef.componentInstance.data =data
-  //   modalRef.result.then((result: any) => {
-  //     console.log('Modal closed with:', result);
-  //     if (result?.status) {
-  //     } else {
+  openModal_list_transaction_client(one_facturation_client: any) {
+    let options: any = {
+      centered: true,
+      scrollable: true,
+      size: "xl"//'sm' | 'lg' | 'xl' | string
+    }
+    let data:any={};
+    data.montant_total_commande=this.les_commandes.reduce((res:any,actu:any)=>{
+      return res+ actu.montant_total;
+    },0);
+    data.id_compte= one_facturation_client.id_compte
+    console.warn('hello pass',data)
+    const modalRef = this.modalService.open(ListTransactionCompteComponent, { ...options, backdrop: 'static', })
+    modalRef.componentInstance.data =data
+    modalRef.result.then((result: any) => {
+      console.log('Modal closed with:', result);
+      if (result?.status) {
+      } else {
 
-  //     }
-  //   })
-  // }
+      }
+    })
+  }
 }

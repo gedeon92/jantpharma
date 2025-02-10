@@ -36,7 +36,7 @@ export class ListClientComponent {
   }
   get_client() {
     this.loading_get_client = true;
-    this.api.taf_post("facturation_client/get", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
+    this.api.taf_post("centre_client/get", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
       if (reponse.status) {
         this.les_clients = reponse.data;
         this.filter_change();
@@ -80,7 +80,7 @@ export class ListClientComponent {
   async delete_client(client: any) {
     if (await this.api.Swal_confirm("Êtes vous sûr de vouloir supprimer","cette action est irréversible")) {
       this.loading_delete_client = true;
-      this.api.taf_post("facturation_client/delete", client, (reponse: any) => {
+      this.api.taf_post("centre_client/delete", client, (reponse: any) => {
         //when success
         if (reponse.status) {
           console.log("Opération effectuée avec succés sur la table client . Réponse = ", reponse)
@@ -152,6 +152,6 @@ export class ListClientComponent {
     })
   }
   clique_client(one_client: any) {
-      this.router.navigate(["/home/facturation/client", one_client.id_client])
+      this.router.navigate(["/home/centre/client", one_client.id_client])
   }
 }

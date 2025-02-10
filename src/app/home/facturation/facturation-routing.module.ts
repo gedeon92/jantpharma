@@ -18,7 +18,7 @@ import { ListControleComponent } from './controle/list-controle/list-controle.co
 import { DetailControleComponent } from './controle/detail-controle/detail-controle.component';
 import { AddEntreeSortieComponent } from './ajustement-stock/add-entree-sortie/add-entree-sortie.component';
 import { ListEntreeSortieComponent } from './ajustement-stock/list-entree-sortie/list-entree-sortie.component';
-import { DetailClientComponent } from './client/detail-client/detail-client.component';
+import { DetailClientComponent } from '../centre/client/detail-client/detail-client.component';
 import { ListTransactionCompteComponent } from './transaction-compte/list-transaction-compte/list-transaction-compte.component';
 import { ListCompteComponent } from './transaction-compte/list-compte/list-compte.component';
 import { ListFacturationAssuranceComponent } from './facturation-assurance/list-facturation-assurance/list-facturation-assurance.component';

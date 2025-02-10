@@ -24,19 +24,14 @@ export class AddClientComponent {
   constructor(private formBuilder: FormBuilder, public api: ApiService) { }
 
   ngOnInit(): void {
-    this.get_details_add_client_form()
     this.init_form()
-    this.updateValidators();
   }
   init_form() {
     this.reactiveForm_add_client = this.formBuilder.group({
       prenom: ["", Validators.required],
       nom: ["", Validators.required],
       date_naissance: [""],
-      id_carte_assurance: [""],
       telephone: [""],
-      id_assurance: [""],
-      taux_couverture: [""],
     });
   }
 
@@ -61,7 +56,7 @@ export class AddClientComponent {
   }
   add_client(client: any) {
     this.loading_add_client = true;
-    this.api.taf_post("facturation_client/add", client, (reponse: any) => {
+    this.api.taf_post("centre_client/add", client, (reponse: any) => {
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table client. Réponse= ", reponse);
         this.onReset_add_client()
@@ -79,21 +74,6 @@ export class AddClientComponent {
       this.loading_add_client = false;
     })
   }
-  get_details_add_client_form() {
-    this.loading_get_details_add_client_form = true;
-    this.api.taf_post("facturation_client/get_form_details", {id_entreprise: this.api.current_entreprise.id_entreprise}, (reponse: any) => {
-      if (reponse.status) {
-        this.form_details = reponse.data
-        console.log("Opération effectuée avec succés sur la table client. Réponse= ", reponse);
-      } else {
-        console.log("L'opération sur la table client a échoué. Réponse= ", reponse);
-        alert("L'opération a echoué")
-      }
-      this.loading_get_details_add_client_form = false;
-    }, (error: any) => {
-      this.loading_get_details_add_client_form = false;
-    })
-  }
   toggle_password_button() {
     toggle_password()
   }
@@ -101,25 +81,7 @@ export class AddClientComponent {
   listVilleByzone: any[] = [];
 
   onSelectZone(zoneId: number) {
-    this.listVilleByzone = this.form_details.les_facturation_villes.filter((ville: any) => ville.id_zone === zoneId);
+    this.listVilleByzone = this.form_details.les_centre_villes.filter((ville: any) => ville.id_zone === zoneId);
   }
 
-  //
-  updateValidators() {
-    const taux_couverture = this.reactiveForm_add_client.get('taux_couverture');
-    const id_carte_assurance = this.reactiveForm_add_client.get('id_carte_assurance');
-    const id_assurance = this.reactiveForm_add_client.get('id_assurance');
-    if (this.tabs_choice === 2) {
-      taux_couverture?.setValidators([Validators.required]);
-      id_carte_assurance?.setValidators([Validators.required]);
-      id_assurance?.setValidators([Validators.required]);
-    } else {
-      taux_couverture?.clearValidators();
-      id_carte_assurance?.clearValidators();
-      id_assurance?.clearValidators();
-    }
-    taux_couverture?.updateValueAndValidity(); // Nécessaire pour appliquer les changements
-    id_carte_assurance?.updateValueAndValidity(); // Nécessaire pour appliquer les changements
-    id_assurance?.updateValueAndValidity(); // Nécessaire pour appliquer les changements
-  }
 }
