@@ -55,7 +55,7 @@
           <!-- <th class="fw-bold" scope="col">ID</th> -->
           <th class="fw-bold" scope="col">Désignation</th>
           <!-- <th class="fw-bold" scope="col">Code Cip</th> -->
-          <th class="fw-bold" scope="col">Code bar</th>
+          <!-- <th class="fw-bold" scope="col">Code bar</th> -->
           <!-- <th class="fw-bold" scope="col">Catégorie</th> -->
           <th class="fw-bold" scope="col" [hidden]="api.hide_on_print" *ngIf="api.can('produit.add')">Prix.Achat</th>
           <th class="fw-bold" scope="col">Prix.Vente</th>
@@ -74,9 +74,14 @@
         </tr>
         <tr *ngFor="let one_matiere_premiere of list">
           <!-- <td>{{ "A°" + one_matiere_premiere.id_matiere_premiere }}</td> -->
-          <td class="text-start">{{ one_matiere_premiere.libelle }}</td>
+          <td class="text-start">
+            <div class="d-flex flex-column">
+              {{one_matiere_premiere.libelle }}
+              <span class="ms-1" style="font-size: 12px;">{{one_matiere_premiere.libelle_type_matiere_premiere}}</span>
+            </div>
+          </td>
           <!-- <td class="text-start">{{ one_matiere_premiere.code_cip }}</td> -->
-          <td class="text-start">{{ one_matiere_premiere.code_bar }}</td>
+          <!-- <td class="text-start">{{ one_matiere_premiere.code_bar }}</td> -->
           <!-- <td class="text-start">{{ one_matiere_premiere.libelle_type_matiere_premiere }}</td> -->
           <td [hidden]="api.hide_on_print" *ngIf="api.can('produit.add')" class="text-center">
             {{(one_matiere_premiere.prix_achat||"")|number:'1.0-2':'FR-fr' }}

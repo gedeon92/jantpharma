@@ -41,7 +41,7 @@ export class EditMatierePremiereComponent {
       libelle: [matiere_premiere_to_edit.libelle, Validators.required],
       unite_de_mesure: [matiere_premiere_to_edit.unite_de_mesure || "Unité"],
       prix_defaut: [matiere_premiere_to_edit.prix_defaut, Validators.required],
-      prix_achat: [matiere_premiere_to_edit.prix_achat, Validators.required],
+      prix_achat: [matiere_premiere_to_edit.prix_acha||0, Validators.required],
       code_cip: [matiere_premiere_to_edit.code_cip],
       code_bar: [matiere_premiere_to_edit.code_bar],
       marque: [matiere_premiere_to_edit.marque],
