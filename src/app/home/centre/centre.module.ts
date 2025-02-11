@@ -19,15 +19,6 @@ import { ListCommandeComponent } from './commande/list-commande/list-commande.co
 import { AddCommandeComponent } from './commande/add-commande/add-commande.component';
 import { EditCommandeComponent } from './commande/edit-commande/edit-commande.component';
 import { DetailsCommandeComponent } from './commande/details-commande/details-commande.component';
-import { ListProduitFiniCommercialComponent } from './produit-fini-commercial/list-produit-fini-commercial/list-produit-fini-commercial.component';
-import { AddProduitFiniCommercialComponent } from './produit-fini-commercial/add-produit-fini-commercial/add-produit-fini-commercial.component';
-import { EditProduitFiniCommercialComponent } from './produit-fini-commercial/edit-produit-fini-commercial/edit-produit-fini-commercial.component';
-import { AddPrixComponent } from './prix/add-prix/add-prix.component';
-import { EditPrixComponent } from './prix/edit-prix/edit-prix.component';
-import { ListPrixComponent } from './prix/list-prix/list-prix.component';
-import { ListProduitFiniComponent } from './produit-fini/list-produit-fini/list-produit-fini.component';
-import { AddProduitFiniComponent } from './produit-fini/add-produit-fini/add-produit-fini.component';
-import { EditProduitFiniComponent } from './produit-fini/edit-produit-fini/edit-produit-fini.component';
 import { ListEntrepotComponent } from './entrepot/list-entrepot/list-entrepot.component';
 import { AddEntrepotComponent } from './entrepot/add-entrepot/add-entrepot.component';
 import { EditEntrepotComponent } from './entrepot/edit-entrepot/edit-entrepot.component';
@@ -46,16 +37,8 @@ import { EditControleComponent } from './controle/edit-controle/edit-controle.co
 import { DetailControleComponent } from './controle/detail-controle/detail-controle.component';
 import { AddDetailControleComponent } from './controle/add-detail-controle/add-detail-controle.component';
 import { EditDetailControleComponent } from './controle/edit-detail-controle/edit-detail-controle.component';
-import { AddAjustementStockComponent } from './ajustement-stock/add-ajustement-stock/add-ajustement-stock.component';
-import { AddEntreeSortieComponent } from './ajustement-stock/add-entree-sortie/add-entree-sortie.component';
-import { ListEntreeSortieComponent } from './ajustement-stock/list-entree-sortie/list-entree-sortie.component';
 import { DetailsApprovisionnementComponent } from './approvisionnement/details-approvisionnement/details-approvisionnement.component';
 import { ImportationComponent } from './approvisionnement/importation/importation.component';
-import { ListFacturationAssuranceComponent } from './facturation-assurance/list-facturation-assurance/list-facturation-assurance.component';
-import { AddFacturationAssuranceComponent } from './facturation-assurance/add-facturation-assurance/add-facturation-assurance.component';
-import { EditFacturationAssuranceComponent } from './facturation-assurance/edit-facturation-assurance/edit-facturation-assurance.component';
-import { DetailsFacturationAssuranceComponent } from './facturation-assurance/details-facturation-assurance/details-facturation-assurance.component';
-import { FactureAssuranceComponent } from './facturation-assurance/facture-assurance/facture-assurance.component';
 import { TicketCaisseComponent } from './commande/ticket-caisse/ticket-caisse.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgxPaginationModule } from 'ngx-pagination';
@@ -69,15 +52,10 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { PickListModule } from 'primeng/picklist';
 import { ToggleButtonModule } from 'primeng/togglebutton';
 import { NgxPrintModule } from 'ngx-print';
-import { AddClientComponent } from '../facturation/client/add-client/add-client.component';
-import { EditAccompteComponent } from '../facturation/accompte/edit-accompte/edit-accompte.component';
-import { AddAccompteComponent } from '../facturation/accompte/add-accompte/add-accompte.component';
-import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
-
+import { AddClientComponent } from './client/add-client/add-client.component';
 import { FacturationDashboardComponent } from './facturation-dashboard/facturation-dashboard.component';
 import { VenteParMoisComponent } from "./facturation-dashboard/vente-par-mois/vente-par-mois.component";
 import { ProduitPlusVenduComponent } from './facturation-dashboard/produit-plus-vendu/produit-plus-vendu.component';
-import { DepenseParAssuranceComponent } from './facturation-dashboard/depense-par-assurance/depense-par-assurance.component';
 import { ApprovisionnementParMoisComponent } from './facturation-dashboard/approvisionnement-par-mois/approvisionnement-par-mois.component';
 import { ListClientComponent } from '../facturation/client/list-client/list-client.component';
 import { EditClientComponent } from '../facturation/client/edit-client/edit-client.component';
@@ -103,15 +81,6 @@ import { DetailClientComponent } from '../facturation/client/detail-client/detai
     AddCommandeComponent,
     EditCommandeComponent,
     DetailsCommandeComponent,
-    ListProduitFiniCommercialComponent,
-    AddProduitFiniCommercialComponent,
-    EditProduitFiniCommercialComponent,
-    AddPrixComponent,
-    EditPrixComponent,
-    ListPrixComponent,
-    ListProduitFiniComponent,
-    AddProduitFiniComponent,
-    EditProduitFiniComponent,
     ListEntrepotComponent,
     AddEntrepotComponent,
     EditEntrepotComponent,
@@ -130,23 +99,13 @@ import { DetailClientComponent } from '../facturation/client/detail-client/detai
     DetailControleComponent,
     AddDetailControleComponent,
     EditDetailControleComponent,
-    AddAjustementStockComponent,
-    AddEntreeSortieComponent,
-    ListEntreeSortieComponent,
     DetailsApprovisionnementComponent,
     ImportationComponent,
-    ListFacturationAssuranceComponent,
-    AddFacturationAssuranceComponent,
-    EditFacturationAssuranceComponent,
-    DetailsFacturationAssuranceComponent,
-    FactureAssuranceComponent,
     TicketCaisseComponent,
     FacturationDashboardComponent,
     VenteParMoisComponent,
     ApprovisionnementParMoisComponent,
     ProduitPlusVenduComponent,
-    // EditAccompteComponent,
-    // AddAccompteComponent,
     ListClientComponent,
     AddClientComponent,
     EditClientComponent,
@@ -168,7 +127,7 @@ import { DetailClientComponent } from '../facturation/client/detail-client/detai
     PickListModule,
     ToggleButtonModule,
     NgxPrintModule,
-    SharedmoduleModule
+    // SharedmoduleModule
   ]
 })
 export class CentreModule { }

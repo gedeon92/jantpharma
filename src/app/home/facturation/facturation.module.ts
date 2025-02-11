@@ -5,8 +5,8 @@ import { FacturationRoutingModule } from './facturation-routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ListClientComponent } from '../centre/client/list-client/list-client.component';
 import { NgxPaginationModule } from 'ngx-pagination';
-import { AddClientComponent } from '../centre/client/add-client/add-client.component';
-import { EditClientComponent } from '../centre/client/edit-client/edit-client.component';
+import { AddClientComponent } from './client/add-client/add-client.component';
+import { EditClientComponent } from './client/edit-client/edit-client.component';
 import { ListApprovisionnementComponent } from './approvisionnement/list-approvisionnement/list-approvisionnement.component';
 import { AddApprovisionnementComponent } from './approvisionnement/add-approvisionnement/add-approvisionnement.component';
 import { EditApprovisionnementComponent } from './approvisionnement/edit-approvisionnement/edit-approvisionnement.component';
@@ -85,7 +85,6 @@ import { VenteParMoisComponent } from "./facturation-dashboard/vente-par-mois/ve
 import { ProduitPlusVenduComponent } from './facturation-dashboard/produit-plus-vendu/produit-plus-vendu.component';
 import { DepenseParAssuranceComponent } from './facturation-dashboard/depense-par-assurance/depense-par-assurance.component';
 import { ApprovisionnementParMoisComponent } from './facturation-dashboard/approvisionnement-par-mois/approvisionnement-par-mois.component';
-import { SharedmoduleModule } from '../sharedmodule/sharedmodule.module';
 @NgModule({
   declarations: [
     ListClientComponent,
