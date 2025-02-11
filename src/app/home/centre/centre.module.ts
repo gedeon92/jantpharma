@@ -57,9 +57,9 @@ import { FacturationDashboardComponent } from './facturation-dashboard/facturati
 import { VenteParMoisComponent } from "./facturation-dashboard/vente-par-mois/vente-par-mois.component";
 import { ProduitPlusVenduComponent } from './facturation-dashboard/produit-plus-vendu/produit-plus-vendu.component';
 import { ApprovisionnementParMoisComponent } from './facturation-dashboard/approvisionnement-par-mois/approvisionnement-par-mois.component';
-import { ListClientComponent } from '../facturation/client/list-client/list-client.component';
-import { EditClientComponent } from '../facturation/client/edit-client/edit-client.component';
-import { DetailClientComponent } from '../facturation/client/detail-client/detail-client.component';
+import { ListClientComponent } from './client/list-client/list-client.component';
+import { EditClientComponent } from './client/edit-client/edit-client.component';
+import { DetailClientComponent } from './client/detail-client/detail-client.component';
 
 
 @NgModule({
