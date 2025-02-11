@@ -3,8 +3,6 @@ import { ApiService } from '../../../../service/api/api.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AddMatierePremiereComponent } from '../add-matiere-premiere/add-matiere-premiere.component';
 import { EditMatierePremiereComponent } from '../edit-matiere-premiere/edit-matiere-premiere.component';
-import { EditPrixComponent } from '../../prix/edit-prix/edit-prix.component';
-import { AddPrixComponent } from '../../prix/add-prix/add-prix.component';
 import * as XLSX from 'xlsx';
 import moment from 'moment';
 import { NgxPrintService, PrintOptions } from 'ngx-print';
@@ -173,23 +171,6 @@ export class ListMatierePremiereComponent {
     }
     const modalRef = this.modalService.open(EditMatierePremiereComponent, { ...options, backdrop: 'static', })
     modalRef.componentInstance.matiere_premiere_to_edit = data
-    modalRef.result.then((result: any) => {
-      console.log('Modal closed with:', result);
-      if (result?.status) {
-        this.get_matiere_premiere()
-      } else {
-
-      }
-    })
-  }
-  openModal_edit_prix(data: any) {
-    let options: any = {
-      centered: true,
-      scrollable: true,
-      size: "xl"//'sm' | 'lg' | 'xl' | string
-    }
-    const modalRef = this.modalService.open(AddPrixComponent, { ...options, backdrop: 'static', })
-    modalRef.componentInstance.matiere_premiere = data
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {

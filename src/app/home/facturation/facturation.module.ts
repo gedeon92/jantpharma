@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { FacturationRoutingModule } from './facturation-routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ListClientComponent } from '../centre/client/list-client/list-client.component';
+import { ListClientComponent } from './client/list-client/list-client.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { AddClientComponent } from './client/add-client/add-client.component';
 import { EditClientComponent } from './client/edit-client/edit-client.component';
@@ -48,7 +48,7 @@ import { ListTransfertComponent } from './transfert/list-transfert/list-transfer
 import { AddTransfertComponent } from './transfert/add-transfert/add-transfert.component';
 import { EditTransfertComponent } from './transfert/edit-transfert/edit-transfert.component';
 import { ListStockComponent } from './stock/list-stock/list-stock.component';
-import { DetailClientComponent } from '../centre/client/detail-client/detail-client.component';
+import { DetailClientComponent } from './/client/detail-client/detail-client.component';
 import { AddAccompteComponent } from './accompte/add-accompte/add-accompte.component';
 import { NgxPrintModule } from 'ngx-print';
 import { ListControleComponent } from './controle/list-controle/list-controle.component';
