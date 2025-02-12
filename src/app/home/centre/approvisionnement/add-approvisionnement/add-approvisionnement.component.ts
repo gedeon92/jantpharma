@@ -458,7 +458,7 @@ export class AddApprovisionnementComponent {
         console.log("Opération effectuée avec succés sur la table approvisionnement. Réponse= ", reponse);
         this.onReset_add_approvisionnement()
         this.api.Swal_success("Opération éffectuée avec succés")
-        this.form_details.les_centre_matiere_premieres = reponse.data.les_centre_matiere_premieres
+        this.form_details.les_centre_matiere_premieres = reponse.data.les_centre_matiere_premieres.filter((one_filter:any)=>one_filter.id_type_matiere_premiere===1)
         this.activeModal.close({ status: true })
       } else {
         console.log("L'opération sur la table approvisionnement a échoué. Réponse= ", reponse);
