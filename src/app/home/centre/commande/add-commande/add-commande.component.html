@@ -137,7 +137,7 @@
                   <ng-option
                     *ngFor="let item of displayedItems"
                     [value]="item.id_matiere_premiere"
-                    [disabled]="api.is_already_selected(item.id_matiere_premiere, f?.les_details.value, 'id_matiere_premiere') === item.id_matiere_premiere">
+                    [disabled]="(api.is_already_selected(item.id_matiere_premiere, f?.les_details.value, 'id_matiere_premiere') === item.id_matiere_premiere)||((+item.total_achat - +item.total_vente)<=0 && item.id_type_matiere_premiere===1)">
                     {{ (+item.total_achat - +item.total_vente)+' · '+item.libelle+' · '+((item.prix_defaut || 0) | number:'1.0-0':'FR-fr')+' f ' }}
                   </ng-option>
                 </ng-select>
