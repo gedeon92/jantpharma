@@ -365,10 +365,11 @@ export class AddApprovisionnementComponent {
     this.get_approvisionnement();
   }
 
+
   init_form() {
     this.reactiveForm_add_approvisionnement = this.formBuilder.group({
       // id_type_approvisionnement: ["", Validators.required],
-      bon_de_livraison: ["", Validators.required],
+      bon_de_livraison: [this.generate_bon_livraison(), Validators.required],
       date_arrivee: [moment().format("YYYY-MM-DD"), Validators.required],
       id_fournisseur: ["", Validators.required],
       id_etat_approvisionnement: ["1", Validators.required],
@@ -458,7 +459,7 @@ export class AddApprovisionnementComponent {
         console.log("Opération effectuée avec succés sur la table approvisionnement. Réponse= ", reponse);
         this.onReset_add_approvisionnement()
         this.api.Swal_success("Opération éffectuée avec succés")
-        this.form_details.les_centre_matiere_premieres = reponse.data.les_centre_matiere_premieres.filter((one_filter:any)=>one_filter.id_type_matiere_premiere===1)
+        this.form_details.les_centre_matiere_premieres = reponse.data.les_centre_matiere_premieres
         this.activeModal.close({ status: true })
       } else {
         console.log("L'opération sur la table approvisionnement a échoué. Réponse= ", reponse);
@@ -649,5 +650,9 @@ export class AddApprovisionnementComponent {
     }, (error: any) => {
       this.loading_get_approvisionnement = false;
     })
+  }
+
+  generate_bon_livraison(){
+    return moment().format("DD-MM-hh-mm")
   }
 }
