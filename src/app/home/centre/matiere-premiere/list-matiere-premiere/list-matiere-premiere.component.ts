@@ -130,7 +130,7 @@ export class ListMatierePremiereComponent {
     console.log("filter= ", this.filter)
     this.list = this.displayedItems.filter((one_matiere_premiere: any) => {
       let text = this.filter.text == "" || JSON.stringify(one_matiere_premiere).toLowerCase().includes(this.filter.text.toLowerCase())// text
-      let type_matiere_premiere = this.filter.id_type_matiere_premiere == "" || one_matiere_premiere.id_type_matiere_premiere == this.filter.id_type_matiere_premiere
+      let type_matiere_premiere = (this.filter.id_type_matiere_premiere == ""||this.filter.id_type_matiere_premiere ==null) || one_matiere_premiere.id_type_matiere_premiere == this.filter.id_type_matiere_premiere
       let type_articles =  one_matiere_premiere.status ==(this.is_articles_archive==true?1:0)
 
       return type_matiere_premiere && type_articles
