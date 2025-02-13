@@ -20,6 +20,7 @@ export class AddClientComponent {
   loading_get_details_add_client_form = false
   showHidePassword: any;
   tabs_choice=1;
+  sexe:any=['M','F']
 
   constructor(private formBuilder: FormBuilder, public api: ApiService) { }
 
@@ -32,6 +33,7 @@ export class AddClientComponent {
       nom: ["", Validators.required],
       date_naissance: [""],
       telephone: [""],
+      sexe: [""],
     });
   }
 

@@ -32,6 +32,16 @@
     <input class="form-control" type="text" formControlName="telephone" placeholder="ex : "
       [ngClass]="{ 'is-invalid': submitted && f.telephone.errors }" />
   </div>
+
+  <!-- champs sexe avec une gestion de la validité -->
+  <div class="form-group col-sm-12 mt-2" >
+    <label>Sexe</label>
+    <select name="" id="" class="form-select" formControlName="sexe">
+      @for (item of sexe; track $index) {
+        <option [value]="item">{{item}}</option>
+      }
+    </select>
+  </div>
 </form>
 <!-- vous pouvez valider votre formulaire n\'importe ou -->
 
