@@ -27,7 +27,7 @@
     </div>
 
     <!-- date_heure field avec un control de validite -->
-    <div class="form-group col-sm-3">
+    <div class="form-group col-sm-5">
       <label>Date <span class="text-danger">*</span></label>
       <input class="form-control" type="date" formControlName="date_heure" placeholder="date_heure"
         [ngClass]="{ 'is-invalid': submitted && f.date_heure.errors }" />
@@ -37,7 +37,7 @@
         </div>
       </div>
     </div>
-
+<!--
     <div *ngIf="api.can('vente.acompte')" class="form-group col-sm-2">
       <label class="">Réduction (10%)  </label>
       <br>
@@ -45,7 +45,7 @@
         <input type="checkbox" class="form-control form-check-input" role="switch" id="reduction" formControlName="reduction">
         <span for="reduction">{{ reactiveForm_add_commande.controls['reduction'].value ? 'Actif' : 'Inactif' }}</span>
       </div>
-    </div>
+    </div> -->
     <!-- TVA field (Switch) -->
     <!-- <div *ngIf="api.can('vente.acompte')" class="form-group col-sm-2">
       <label class="">TVA : </label>
@@ -104,29 +104,6 @@
               <tr>
                 <!-- Produit Field -->
                 <td>
-                  <!-- <ng-select
-                    [ngClass]="{'is-invalid':submitted && one_detail_control.controls.id_matiere_premiereerrors}"
-                    style="width: 100%;" formControlName="id_matiere_premiere"
-                    (change)="on_change(one_detail_control)">
-                    <ng-option value="" disabled="true">Rechercher un produit </ng-option>
-                    <ng-option [value]="item.id_matiere_premiere"
-                      *ngFor="let item of form_details.les_centre_produit_fini"
-                      [disabled]="api.is_already_selected(item.id_matiere_premiere, f?.les_details.value, 'id_matiere_premiere') == item.id_matiere_premiere">
-                      {{ (+item.total_achat - +item.total_vente)+' · ' +item.libelle + ' · '
-                      +((item.prix_defaut||0)|number:'1.0-0':'FR-fr')+ ' f · exp'+ ((item.date_peremption|date:"dd MMM")||"----")+ ' · reçu le ' + ((item.date_arrivee|date:"dd MMM")||"----") }}
-                    </ng-option>
-                  </ng-select>
-                  <div *ngIf="submitted && one_detail_control.controls.id_matiere_premiereerrors"
-                    class="invalid-feedback">
-                    <div *ngIf="one_detail_control.controls.id_matiere_premiereerrors.required">Le produit est
-                      obligatoire</div>
-                  </div>
-                  <div class="text-center mt-1">
-                    <i *ngIf="last" class="bi bi-plus-square-dotted me-1 text-danger" style="cursor: pointer"
-                      (click)="onAddForm()"></i>
-                    <i *ngIf="!un" class="bi bi-trash text-danger" style="cursor: pointer"
-                      (click)="onRemoveForm(i)"></i>
-                  </div> -->
                   <ng-select
                   [ngClass]="{'is-invalid': submitted && one_detail_control.controls.id_matiere_premiere.errors}"
                   style="width: 100%;" formControlName="id_matiere_premiere"
@@ -184,9 +161,9 @@
       </table>
     </div>
     <div class="d-flex justify-content-end position-static">
-      <div class="d-flex">
+      <div class="d-flex justify-content-between w-50">
         <!-- champs telephone avec une gestion de la validité -->
-        <div class="form-group me-2">
+        <!-- <div class="form-group me-2">
           <label>Etat de la vente</label>
           <select [ngClass]="{ 'is-invalid': submitted && f.id_etat_commande.errors }" class="form-select"
             formControlName="id_etat_commande">
@@ -202,13 +179,13 @@
               ce champ est obligatoire
             </div>
           </div>
-        </div>
-        <div class="me-2">
+        </div> -->
+        <div class="me-2 w-50">
           Montant total :
           <input class="form-control" type="text" [value]="stats.montant_total" disabled="" />
         </div>
         <!-- id_mode_de_paiement field avec un control de validite -->
-        <div class="form-group col-sm-3 me-2">
+        <div class="form-group col-sm-3 me-2 w-50">
           <label>Mode de paiement <span class="text-danger">*</span></label>
           <select class="form-select" aria-label="Default select example" formControlName="id_mode_de_paiement"
             [ngClass]="{
@@ -228,11 +205,11 @@
             </div>
           </div>
         </div>
-        <div>
+        <!-- <div>
           Acompte :
           <input class="form-control" type="number" [(ngModel)]="stats.accompte" placeholder="10000"
             [ngModelOptions]="{standalone: true}" />
-        </div>
+        </div> -->
       </div>
     </div>
   </form>
