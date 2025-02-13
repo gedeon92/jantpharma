@@ -229,6 +229,8 @@ export class EditCommandeComponent implements OnInit {
     this.reactiveForm_edit_commande.reset();
   }
   edit_commande(commande: any) {
+    console.warn("cmd",commande)
+    // return;
     this.loading_edit_commande = true;
     this.api.taf_post(
       'centre_commande/edit',

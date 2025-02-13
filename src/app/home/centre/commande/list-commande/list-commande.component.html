@@ -136,14 +136,6 @@
             <span class="badge text-black fw-bold">
               <i class="bi bi-circle-fill" [ngClass]="{'text-warning': one_commande.id_client,'text-success':one_commande.etat_paiement_couleur}"></i>
               {{
-              (one_commande.id_client&& one_commande.id_carte_assurance!=null)?'Assurance'
-              + " / " +
-              ((one_commande.tva? (one_commande.montant_ttc|number:'1.0-0':'FR-fr') : (one_commande.montant_a_payer|number:'1.0-0':'FR-fr')))
-              :
-              (one_commande.id_client&& one_commande.id_carte_assurance==null)?'Compte'
-              + " / " +
-              ((one_commande.tva? (one_commande.montant_ttc|number:'1.0-0':'FR-fr') : (one_commande.montant_a_payer|number:'1.0-0':'FR-fr')))
-              :
               (one_commande.reste_a_payer|number:'1.0-0':'FR-fr') + " / " +
               (one_commande.tva? (one_commande.montant_ttc|number:'1.0-0':'FR-fr') : (one_commande.montant_a_payer|number:'1.0-0':'FR-fr')) }}
             </span>
