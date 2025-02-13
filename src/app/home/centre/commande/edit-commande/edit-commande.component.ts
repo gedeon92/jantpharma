@@ -156,7 +156,7 @@ export class EditCommandeComponent implements OnInit {
   createForm(detail?: any): FormGroup {
     // this.get_matiere_premiere_entrepots(detail)
     return this.formBuilder.group({
-      id_detail_approvisionnement: [detail?.id_detail_approvisionnement || '', Validators.required],
+      id_matiere_premiere: [detail?.id_matiere_premiere || '', Validators.required],
       quantite: [detail?.quantite || '1'],
       prix_ui: [detail?.prix_ui || ''],
       created_at: [detail?.created_at || this.api.format_current_date().jma3_hour],
@@ -165,7 +165,7 @@ export class EditCommandeComponent implements OnInit {
 
   // createForm(): FormGroup {
   //   return this.formBuilder.group({
-  //     id_detail_approvisionnement: ["", Validators.required],
+  //     id_matiere_premiere: ["", Validators.required],
   //     quantite: [1, Validators.required],
   //     prix_ui: ["", Validators.pattern(/^\d+$/)],
   //     id_approvisionnement: [""],
@@ -201,7 +201,7 @@ export class EditCommandeComponent implements OnInit {
     var commande = this.reactiveForm_edit_commande.value;
     commande.accompte = this.stats.accompte
     commande.id_entreprise = this.api.current_entreprise.id_entreprise
-    commande.les_details = commande.les_details.filter((one: any) => one.id_detail_approvisionnement != "" && one.id_detail_approvisionnement != null && +one.quantite > 0)
+    commande.les_details = commande.les_details.filter((one: any) => one.id_matiere_premiere != "" && one.id_matiere_premiere != null && +one.quantite > 0)
     if (commande.les_details.length == 0) {
       this.api.Swal_error("Formulaire incomplet")
       return console.log('not valid form');
@@ -288,11 +288,11 @@ export class EditCommandeComponent implements OnInit {
     );
   }
   on_change(one_detail_control: any) {
-    if (one_detail_control.value.id_detail_approvisionnement) {
+    if (one_detail_control.value.id_matiere_premiere) {
       let dernier_prix = this.form_details.les_centre_produit_fini.find(
         (one: any) =>
-          one.id_detail_approvisionnement ==
-          one_detail_control.value.id_detail_approvisionnement
+          one.id_matiere_premiere ==
+          one_detail_control.value.id_matiere_premiere
       );
       console.log('dernier_prix', dernier_prix);
       if (dernier_prix) {
@@ -332,8 +332,8 @@ export class EditCommandeComponent implements OnInit {
     }
   }
   is_prix_achat_smaller(one_detail_control: any) {
-    console.warn('hilal', this.form_details.les_centre_produit_fini.find((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement).prix_achat)
-    this.prix_achat = this.form_details.les_centre_produit_fini.find((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement).prix_achat
+    console.warn('hilal', this.form_details.les_centre_produit_fini.find((one: any) => one.id_matiere_premiere == one_detail_control.value.id_matiere_premiere).prix_achat)
+    this.prix_achat = this.form_details.les_centre_produit_fini.find((one: any) => one.id_matiere_premiere == one_detail_control.value.id_matiere_premiere).prix_achat
   }
   selected_client() {
     console.log("id_client", this.reactiveForm_edit_commande.value.id_client)

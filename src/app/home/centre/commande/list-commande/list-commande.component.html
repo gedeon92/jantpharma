@@ -102,7 +102,7 @@
         <th class="fw-bold text-center" scope="col">Client</th>
         <th class="fw-bold text-center" scope="col">Facture</th>
         <th class="fw-bold text-center" scope="col">Reste/Total</th>
-        <th class="fw-bold text-center" scope="col">Réduction(10%)</th>
+        <!-- <th class="fw-bold text-center" scope="col">Réduction(10%)</th> -->
         <th class="fw-bold text-center" scope="col" class="text-center">Impression</th>
         <th class="fw-bold text-center" scope="col" class="text-center">Actions</th>
       </tr>
@@ -148,11 +148,11 @@
               (one_commande.tva? (one_commande.montant_ttc|number:'1.0-0':'FR-fr') : (one_commande.montant_a_payer|number:'1.0-0':'FR-fr')) }}
             </span>
           </td>
-          <td class="">
+          <!-- <td class="">
             <div class="form-check form-switch p-0 text-center">
               <input type="checkbox" class="form-control form-check-input" role="switch" id="reduction" [checked]="one_commande.reduction == 1" disabled>
             </div>
-          </td>
+          </td> -->
           <td class="text-center">
             <button class="btn btn-primary btn-sm me-2" (click)="print_bordereau(false,one_commande,false)"><i
                 class="bi bi-printer-fill fs-6 m-0 p-0"></i></button>

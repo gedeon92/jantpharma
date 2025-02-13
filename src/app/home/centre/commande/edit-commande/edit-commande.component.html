@@ -13,7 +13,7 @@
       <ng-option value="" disabled="true">Rechercher le client </ng-option>
       <ng-option value="0">Nouveau Client </ng-option>
       <ng-option [value]="one_client.id_client" *ngFor="let one_client of form_details.les_centre_clients">
-        {{one_client.prenom +"  " +(one_client.nom || "") +" - " +(one_client.nom_assurance|| "")+" - " +(one_client.id_carte_assurance  || "")+" - " +(one_client.taux_couverture+'%' || "")}}
+        {{one_client.prenom +" " +(one_client.nom)}}
       </ng-option>
     </ng-select>
     <div *ngIf="submitted && f.id_client.errors" class="invalid-feedback">
@@ -23,7 +23,7 @@
   </div>
 
   <!-- date_heure field avec un control de validite -->
-  <div class="form-group col-sm-3">
+  <div class="form-group col-sm-5">
     <label>Date</label>
     <input class="form-control" type="date" formControlName="date_heure" placeholder="date_heure"
       [ngClass]="{ 'is-invalid': submitted && f.date_heure.errors }" />
@@ -33,40 +33,6 @@
       </div>
     </div>
   </div>
-  <div *ngIf="api.can('vente.acompte')" class="form-group col-sm-2">
-    <label class="">Réduction (10%)  </label>
-    <br>
-    <div class="form-check form-switch p-0 py-2">
-      <input type="checkbox" class="form-control form-check-input" role="switch" id="reduction" formControlName="reduction">
-      <span for="reduction">{{ reactiveForm_edit_commande.controls['reduction'].value ? 'Actif' : 'Inactif' }}</span>
-    </div>
-  </div>
-  <!-- TVA field (Switch) -->
-  <!-- <div *ngIf="api.can('vente.acompte')" class="form-group col-sm-2">
-    <label class="">TVA : </label>
-    <br>
-    <div class="form-check form-switch p-0 py-2">
-      <input type="checkbox" class="form-control form-check-input" role="switch" id="tva" formControlName="tva">
-      <span for="tva">{{ reactiveForm_edit_commande.controls['tva'].value ? 'Actif' : 'Inactif' }}</span>
-    </div>
-    <div *ngIf="submitted && f.tva.errors" class="invalid-feedback">
-      <div *ngIf="f.tva.errors.required">Ce champ est obligatoire</div>
-    </div>
-  </div> -->
-  <!-- <ng-container class="px-2" *ngIf="reactiveForm_add_commande?.value.tva == true">
-      <div class="form-group col-sm-6">
-        <label>Montant de TVA</label>
-        <div class="form-control" style="border: none; background: transparent; padding: 0;">
-          {{ commande_to_edit.montant_tva }}
-        </div>
-      </div>
-      <div class="form-group col-sm-6">
-        <label>Montant TTC</label>
-        <div class="form-control" style="border: none; background: transparent; padding: 0;">
-          {{commande_to_edit.montant_ttc}}
-        </div>
-      </div>
-    </ng-container> -->
   <br />
   <div class="col-12" *ngIf="f.id_client.value == '0'">
     <div class="espace_edition">
@@ -100,18 +66,18 @@
               <!-- Produit Field -->
               <td>
                 <ng-select
-                  [ngClass]="{'is-invalid':submitted && one_detail_control.controls.id_detail_approvisionnementerrors}"
-                  style="width: 100%;" formControlName="id_detail_approvisionnement" (change)="on_change(one_detail_control)">
+                  [ngClass]="{'is-invalid':submitted && one_detail_control.controls.id_matiere_premiereerrors}"
+                  style="width: 100%;" formControlName="id_matiere_premiere" (change)="on_change(one_detail_control)">
                   <ng-option value="" disabled="true">Rechercher un produit </ng-option>
-                  <ng-option [value]="item.id_detail_approvisionnement"
+                  <ng-option [value]="item.id_matiere_premiere"
                     *ngFor="let item of form_details.les_centre_produit_fini"
-                    [disabled]="api.is_already_selected(item.id_detail_approvisionnement, f?.les_details.value, 'id_detail_approvisionnement') == item.id_detail_approvisionnement">
-                    {{ (+item.total_achat - +item.total_vente)+' · ' +item.libelle + ' · ' +(item.prix_defaut|number:'1.0-0':'FR-fr') + ' f · '+ ((item.date_peremption|date:"dd MMM")||"")+ ' · ' + ((item.date_arrivee|date:"dd MMM")||"") }}
+                    [disabled]="api.is_already_selected(item.id_matiere_premiere, f?.les_details.value, 'id_matiere_premiere') == item.id_matiere_premiere ||((+item.total_achat - +item.total_vente)<=0 && item.id_type_matiere_premiere===1)">
+                    {{ ((item.id_type_matiere_premiere===1)?(+item.total_achat - +item.total_vente)+' · ':'')+item.libelle+' · '+((item.prix_defaut || 0) | number:'1.0-0':'FR-fr')+' f '  }}
                   </ng-option>
                 </ng-select>
-                <div *ngIf="submitted && one_detail_control.controls.id_detail_approvisionnementerrors"
+                <div *ngIf="submitted && one_detail_control.controls.id_matiere_premiereerrors"
                   class="invalid-feedback">
-                  <div *ngIf="one_detail_control.controls.id_detail_approvisionnementerrors.required">Le produit est
+                  <div *ngIf="one_detail_control.controls.id_matiere_premiereerrors.required">Le produit est
                     obligatoire</div>
                 </div>
                 <div class="text-center mt-1">
@@ -155,7 +121,7 @@
     </table>
   </div>
   <div class="d-flex justify-content-end position-static">
-    <div class="d-flex">
+    <div class="d-flex w-50 justify-content-between">
       <!-- champs telephone avec une gestion de la validité -->
       <div class="form-group me-2">
         <label>Etat de la vente</label>
@@ -199,11 +165,11 @@
           </div>
         </div>
       </div>
-      <div>
+      <!-- <div>
         Acompte :
         <input class="form-control" type="number" [(ngModel)]="stats.accompte" placeholder="10000"
           [ngModelOptions]="{standalone: true}" />
-      </div>
+      </div> -->
     </div>
   </div>
   </form>
