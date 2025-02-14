@@ -10,7 +10,7 @@
     <div class="details">
       <p><strong>RECU N°:</strong> {{generate_facture_id(selected_commande.id_commande)}}</p>
       <p><strong>Code Patient:</strong> 0000</p>
-      <p><strong>Patient:</strong> INCONNUE INCONNUE</p>
+      <p><strong>Patient:</strong> {{selected_commande.id_client?(selected_commande.prenom_client+' '+selected_commande.nom_client):"Anonyme"}}</p>
       <p><strong>Age:</strong> 25</p>
       <p><strong>Sexe:</strong> M</p>
       <p><strong>Date:</strong> {{(selected_commande.date_heure | date: "dd-MM-yyyy" )+" "+(selected_commande.created_at | date: "HH:mm" )}}</p>
@@ -38,13 +38,13 @@
     </div>
     <hr>
     <div class="details">
-      <p><strong>Montant total facture:</strong> 4500 XOF</p>
-      <p><strong>Montant PAF payé:</strong> 4500 XOF</p>
+      <p><strong>Montant total facture:</strong> {{(selected_commande.montant_a_payer|number:'1.0-0':'FR-fr')}} XOF</p>
+      <p><strong>Montant PAF payé:</strong> {{(selected_commande.montant_a_payer|number:'1.0-0':'FR-fr')}} XOF</p>
     </div>
     <hr>
     <div class="details">
-      <p><strong>Agent de facturation:</strong> PAPE AMETH DIAKHATE</p>
-      <p><strong>Caissier:</strong> PAPE AMETH DIAKHATE</p>
+      <p><strong>Agent de facturation:</strong> {{api.infos.utilisateur.prenom+" "+api.infos.utilisateur.nom}}</p>
+      <p><strong>Caissier:</strong> {{api.infos.utilisateur.prenom+" "+api.infos.utilisateur.nom}}</p>
     </div>
     <div class="footer">
       <p>Bonne Guérison</p>
