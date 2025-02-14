@@ -39,6 +39,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   chekbox_value = "anonyme";
 
   displayedItems: any[] = [];
+  displayedServiceItems: any[] = [];
   searchQuery: string = '';
   currentIndex: number = 0;
   pageSize: number = 100;
@@ -76,7 +77,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       tva: [""],
       reduction: [""],
       date_heure: [moment(this.select_date).format("YYYY-MM-DD"), Validators.required],
-      id_type_matiere_premiere: [""],
+      id_type_matiere_premiere: ["",Validators.required],
       les_details: this.formBuilder.array([]),
       // les_details: this.formBuilder.array([this.createForm()]),
     });
@@ -400,5 +401,12 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.currentIndex = 0;
     this.isSearching = false;
     this.updateDisplayedItems();
+  }
+
+  selected_service(){
+    if ((this.f.les_details.controls.length>=1)  ) {
+     this.f.les_details.clear();
+    }
+    this.displayedServiceItems=this.displayedItems.filter((one:any)=>one.id_type_matiere_premiere==this.f.id_type_matiere_premiere.value);
   }
 }

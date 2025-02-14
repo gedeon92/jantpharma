@@ -47,7 +47,7 @@
       <div class="d-flex ">
         <label> Service  <span class="text-danger">*</span></label>
       </div>
-      <ng-select (ngModelChange)="selected_client()" class="ngs"
+      <ng-select (ngModelChange)="selected_service()" class="ngs"
         [ngClass]="{ 'is-invalid': submitted && f.id_type_matiere_premiere.errors }" class="" formControlName="id_type_matiere_premiere">
         <ng-option value="" disabled="true">Rechercher un service </ng-option>
         <ng-option [value]="one_type_matiere_premiere.id_type_matiere_premiere" *ngFor="let one_type_matiere_premiere of form_details.les_centre_type_matiere_premiere">
@@ -91,13 +91,13 @@
                   (clear)="onClearSearch()">
                   <ng-option value="" disabled="true">Rechercher un produit</ng-option>
                   <ng-option
-                    *ngFor="let item of displayedItems"
+                    *ngFor="let item of displayedServiceItems"
                     [value]="item.id_matiere_premiere"
                     [disabled]="(api.is_already_selected(item.id_matiere_premiere, f?.les_details.value, 'id_matiere_premiere') === item.id_matiere_premiere)||((+item.total_achat - +item.total_vente)<=0 && item.id_type_matiere_premiere===1)">
                     {{ ((item.id_type_matiere_premiere===1)?(+item.total_achat - +item.total_vente)+' · ':'')+item.libelle+' · '+((item.prix_defaut || 0) | number:'1.0-0':'FR-fr')+' f ' }}
                   </ng-option>
                 </ng-select>
-                <div *ngIf="isSearching && displayedItems.length === 0">Article non trouvé.</div>
+                <div *ngIf="isSearching && displayedServiceItems.length === 0">Article non trouvé.</div>
                 <div class="text-center mt-1">
                   <i *ngIf="last" class="bi bi-plus-square-dotted me-1 text-danger" style="cursor: pointer"
                     (click)="onAddForm()"></i>
