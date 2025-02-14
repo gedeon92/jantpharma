@@ -54,7 +54,7 @@ export class ListCommandeComponent implements OnChanges {
     benefice: 0
   }
   date_period_choice = 1;
-  constructor(public api: ApiService, private printService: NgxPrintService, private modalService: NgbModal,private sio:SioService) { }
+  constructor(public api: ApiService, private printService: NgxPrintService, private modalService: NgbModal, private sio: SioService) { }
 
 
   ngOnInit(): void {
@@ -153,7 +153,7 @@ export class ListCommandeComponent implements OnChanges {
   }
   date_period_choice_change() {
     if (this.date_period_choice == 1) {//Aujourd'hui
-      this.filter.date_debut = this.filter.date_fin=this.api.format_current_date().jma3;
+      this.filter.date_debut = this.filter.date_fin = this.api.format_current_date().jma3;
     } else if (this.date_period_choice == 2) {// Semaine
       this.filter.date_debut = moment(this.api.format_current_date().jma3).startOf("W").format("YYYY-MM-DD");
       this.filter.date_fin = moment(this.api.format_current_date().jma3).endOf("W").format("YYYY-MM-DD");
@@ -285,13 +285,10 @@ export class ListCommandeComponent implements OnChanges {
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {
-        // let new_data = this.api.transformer_commande(result.data)[0]
-        // // console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
-        // console.log("new_data on listCommande= ", new_data);
-        // // mettre à jour les données actuelles
-        // this.api.les_commandes.unshift(new_data)
-        // this.section_change(this.filter.section || 1)
         this.get_commande(); // je rapelle la requête car le code du dessus ne raffraichit pas le calcul du chiffrage (chiffre affaire, bénéfice ...)
+        // setTimeout(() => {
+          this.print_bordereau(false,this.les_commandes[0],false)
+        // }, 700)
       } else {
         this.section_change(this.filter.section || 1)
       }
