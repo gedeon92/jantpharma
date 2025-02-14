@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Input, OnChanges, OnInit, Renderer2, SimpleChanges } from '@angular/core';
 import { ApiService } from '../../../../service/api/api.service';
 import { ToWords } from 'to-words';
+import moment from 'moment';
 @Component({
   selector: 'app-bon-de-livraison',
   templateUrl: './bon-de-livraison.component.html',
@@ -70,5 +71,9 @@ export class BonDeLivraisonComponent implements OnChanges {
 
   generate_facture_id(facture_id:any){
     return facture_id.toString().padStart(4, '0');
+  }
+
+  get_age(){
+    return moment().diff(this.selected_commande.date_naissance,'year');
   }
 }
