@@ -245,7 +245,7 @@ export class ListCommandeComponent implements OnChanges {
     console.log("selected_commande= ", this.selected_commande)
     setTimeout(() => {
       const customPrintOptions: PrintOptions = new PrintOptions({
-        printSectionId: 'print-bordereau',
+        printSectionId: 'print-ticket-de-caisse',
         useExistingCss: true,
         openNewTab: false,
         printTitle: "Facture_" + one_commande.id_commande.toString().padStart(4, '0')

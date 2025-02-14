@@ -14,8 +14,8 @@ import { IdbService } from '../idb/idb.service';
 })
 export class ApiService {
   local_storage_prefixe = "pharma.jant.tech.";
-  taf_base_url = "https://pharma.jant.tech/taf/";
-  files_base_url = "https://pharma.jant.tech/logo/";
+  taf_base_url = "http://pharma.jant.tech/taf/";
+  files_base_url = "http://pharma.jant.tech/logo/";
   network: any = {
     token: undefined,
     status: true,
