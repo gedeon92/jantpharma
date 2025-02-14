@@ -76,6 +76,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       tva: [""],
       reduction: [""],
       date_heure: [moment(this.select_date).format("YYYY-MM-DD"), Validators.required],
+      id_type_matiere_premiere: [""],
       les_details: this.formBuilder.array([]),
       // les_details: this.formBuilder.array([this.createForm()]),
     });

@@ -42,6 +42,22 @@
       </div>
     </div>
     <br />
+     <!-- champs id_client avec un control de validite : clé étrangère liée à la colonne id_client de la table client -->
+     <div class="form-group col-sm-12">
+      <div class="d-flex ">
+        <label> Service  <span class="text-danger">*</span></label>
+      </div>
+      <ng-select (ngModelChange)="selected_client()" class="ngs"
+        [ngClass]="{ 'is-invalid': submitted && f.id_type_matiere_premiere.errors }" class="" formControlName="id_type_matiere_premiere">
+        <ng-option value="" disabled="true">Rechercher un service </ng-option>
+        <ng-option [value]="one_type_matiere_premiere.id_type_matiere_premiere" *ngFor="let one_type_matiere_premiere of form_details.les_centre_type_matiere_premiere">
+          {{one_type_matiere_premiere.libelle}}
+        </ng-option>
+      </ng-select>
+      <div *ngIf="submitted && f.id_type_matiere_premiere.errors" class="invalid-feedback">
+        <div *ngIf="f.id_type_matiere_premiere.errors.required">ce champ est obligatoire</div>
+      </div>
+    </div>
     <div class="mt-3">
       <table class="table table-bordered bordered-dark">
         <thead>
