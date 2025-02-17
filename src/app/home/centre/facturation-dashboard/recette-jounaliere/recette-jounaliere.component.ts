@@ -10,8 +10,8 @@ import ApexCharts from 'apexcharts';
   styleUrl: './recette-jounaliere.component.scss'
 })
 export class RecetteJounaliereComponent {
- @Input()
-  les_commandes_input: any = [];
+ @Input()les_commandes_input: any = [];
+ @Input()les_type_matiere_premieres_input: any = [];
   chart: any;
   les_categories:any=[];
   @Input() input_filter: any;
@@ -24,6 +24,11 @@ export class RecetteJounaliereComponent {
     if (changes.les_commandes_input.currentValue) {
       this.les_commandes_input=changes.les_commandes_input.currentValue;
       this.init_chart(this.les_commandes_input);
+    }
+    if (changes.les_type_matiere_premieres_input.currentValue) {
+      this.les_type_matiere_premieres_input=changes.les_type_matiere_premieres_input.currentValue;
+      console.warn("dd",this.les_type_matiere_premieres_input)
+      // this.init_chart(this.les_commandes_input);
     }
     if (changes?.input_filter?.currentValue) {
       this.input_filter=changes.input_filter.currentValue;
@@ -125,7 +130,7 @@ export class RecetteJounaliereComponent {
 
       },
       title: {
-        text: 'Volume de ventes par mois',
+        text: 'Recettes totales du jour par services',
         // floating: true,
         offsetY: 13,
         align: 'center',

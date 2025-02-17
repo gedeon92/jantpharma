@@ -42,12 +42,14 @@ export class FacturationDashboardComponent implements OnInit{
     this.get_approvisionnement()
   }
   les_commandes:any=[];
+  les_type_matiere_premieres:any=[];
 
   get_commande() {
     this.loading_get_commande = true;
-    this.api.taf_post("centre_commande/get", this.filter, (reponse: any) => {
+    this.api.taf_post("centre_commande/get_dashboard", this.filter, (reponse: any) => {
       if (reponse.status) {
         this.les_commandes = this.api.transformer_commande(reponse.data);
+        this.les_type_matiere_premieres = reponse.les_type_matiere_premieres;
         // if (this.les_commandes) {
         //   this.init_chart(this.les_commandes);
         // }
