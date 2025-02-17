@@ -20,6 +20,7 @@ export class EditCommandeComponent implements OnInit {
   submitted: boolean = false;
   loading_edit_commande: boolean = false;
   les_entrepots: any = [];
+  displayedServiceItems: any = [];
   @Input()
   commande_to_edit: any = {};
   form_details: any = {};
@@ -73,18 +74,10 @@ export class EditCommandeComponent implements OnInit {
       tva: [this.commande_to_edit.tva || ""],
       reduction: [this.commande_to_edit.reduction || ""],
       id_mode_de_paiement: [this.commande_to_edit.id_mode_de_paiement || "1"],
-      id_etat_commande: [
-        this.commande_to_edit.id_etat_commande,
-        Validators.required,
-      ],
-      date_heure: [
-        moment(this.commande_to_edit.date_heure).format('YYYY-MM-DD'),
-        Validators.required,
-      ],
-      les_details: this.formBuilder.array(
-        this.commande_to_edit.les_details.map((one: any) => {
-          return this.createForm(one);
-        })
+      id_etat_commande: [this.commande_to_edit.id_etat_commande,Validators.required,],
+      date_heure: [moment(this.commande_to_edit.date_heure).format('YYYY-MM-DD'),Validators.required,],
+      id_type_matiere_premiere: [this.commande_to_edit.id_type_matiere_premiere,Validators.required],
+      les_details: this.formBuilder.array(this.commande_to_edit.les_details.map((one: any) => {return this.createForm(one);})
       ),
     });
     this.stats.accompte = this.commande_to_edit.accompte
@@ -266,6 +259,7 @@ export class EditCommandeComponent implements OnInit {
       (reponse: any) => {
         if (reponse.status) {
           this.form_details = reponse.data;
+          this.displayedServiceItems=this.form_details.les_centre_produit_fini.filter((one:any)=>one.id_type_matiere_premiere==this.f.id_type_matiere_premiere.value)
           if (id_client) {
             this.reactiveForm_edit_commande.patchValue({
               id_client: id_client,
@@ -341,5 +335,13 @@ export class EditCommandeComponent implements OnInit {
     console.log("id_client", this.reactiveForm_edit_commande.value.id_client)
     this.un_client = this.form_details.les_centre_clients.find((un: any) => un.id_client == this.reactiveForm_edit_commande.value.id_client)
     console.log("one", this.un_client)
+  }
+
+
+  selected_service(){
+    if ((this.f.les_details.controls.length>=1)  ) {
+     this.f.les_details.clear();
+    }
+    this.displayedServiceItems=this.form_details.les_centre_produit_fini.filter((one:any)=>one.id_type_matiere_premiere==this.f.id_type_matiere_premiere.value);
   }
 }
