@@ -287,6 +287,7 @@ export class ListCommandeComponent implements OnChanges {
       if (result?.status) {
         this.get_commande(); // je rapelle la requête car le code du dessus ne raffraichit pas le calcul du chiffrage (chiffre affaire, bénéfice ...)
         this.print_bordereau(false, this.les_commandes[0], false)
+        this.openModal_add_commande();
       } else {
         this.section_change(this.filter.section || 1)
       }

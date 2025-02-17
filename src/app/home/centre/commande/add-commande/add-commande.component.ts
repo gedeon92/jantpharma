@@ -175,7 +175,6 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.api.taf_post("centre_commande/add3", commande, (reponse: any) => {
       this.loading_add_commande = false;
       if (reponse.status) {
-        // this.print_ticket();
         this.sio.emit("message", { type: "after_add_commande", token: this.api.token.token_key })
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         this.onReset_add_commande()
@@ -235,33 +234,6 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     } else {
 
     }
-  }
-  // print
-  async print_ticket() {
-    // this.sans_cadre = sans_cadre || false
-    // this.sans_prix = sans_prix || false
-    // this.selected_commande = one_commande
-    // console.log("selected_commande= ", this.selected_commande)
-    this.ticket_data.les_articles = this.reactiveForm_add_commande.value.les_details.map((one_detail: any) => {
-      let current_data = this.form_details.les_centre_produit_fini.filter((detail: any) => detail.id_matiere_premiere == one_detail.id_matiere_premiere)[0];
-      if (one_detail?.quantite && one_detail?.prix_ui) {
-        this.ticket_data.total_montant += +one_detail?.quantite * +one_detail?.prix_ui;
-      }
-      return {
-        libelle: current_data?.libelle,
-        quantite: one_detail?.quantite,
-        prix_ui: one_detail?.prix_ui
-      }
-    });
-    setTimeout(() => {
-      const customPrintOptions: PrintOptions = new PrintOptions({
-        printSectionId: 'print-ticket-de-caisse',
-        useExistingCss: true,
-        openNewTab: false,
-        printTitle: "Facture"
-      });
-      this.printService.print(customPrintOptions);
-    }, 700);
   }
 
   is_prix_achat_smaller(one_detail_control: any) {
