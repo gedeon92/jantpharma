@@ -10,10 +10,10 @@ import ApexCharts from 'apexcharts';
   styleUrl: './recette-jounaliere.component.scss'
 })
 export class RecetteJounaliereComponent {
- @Input()les_commandes_input: any = [];
- @Input()les_type_matiere_premieres_input: any = [];
+  @Input() les_commandes_input: any = [];
+  @Input() les_type_matiere_premieres_input: any = [];
   chart: any;
-  les_categories:any=[];
+  les_categories: any = [];
   @Input() input_filter: any;
   @Output() change_waiting = new EventEmitter();
   constructor(private api: ApiService) {
@@ -21,15 +21,15 @@ export class RecetteJounaliereComponent {
   }
   ngOnChanges(changes: any): void {
     console.log('changes', changes)
-    if (changes.les_commandes_input.currentValue) {
-      this.les_commandes_input=changes.les_commandes_input.currentValue;
+    if (changes?.les_commandes_input?.currentValue) {
+      this.les_commandes_input = changes.les_commandes_input.currentValue;
       this.init_chart(this.les_commandes_input);
     }
-    if (changes.les_type_matiere_premieres_input.currentValue) {
-      this.les_type_matiere_premieres_input=changes.les_type_matiere_premieres_input.currentValue;
+    if (changes?.les_type_matiere_premieres_input?.currentValue) {
+      this.les_type_matiere_premieres_input = changes.les_type_matiere_premieres_input.currentValue;
     }
     if (changes?.input_filter?.currentValue) {
-      this.input_filter=changes.input_filter.currentValue;
+      this.input_filter = changes.input_filter.currentValue;
     }
   }
   ngOnInit(): void {
@@ -38,74 +38,83 @@ export class RecetteJounaliereComponent {
   }
 
   init_chart(data: any) {
-    let les_categories:any=this.les_type_matiere_premieres_input.map((one:any)=>one.libelle);
-    console.log("d=cat",les_categories)
+    let les_categories: any = this.les_type_matiere_premieres_input.map((one: any) => one.libelle);
+    console.log("d=cat", les_categories)
     var options = {
       series: [{
-      name: 'Servings',
-      data: [44, 55, 41, 67, 22]
-    }],
+        name: 'Servings',
+        data: [44, 55, 41, 67, 22]
+      }],
       annotations: {
-      points: [{
-        x: 'Bananas',
-        seriesIndex: 0,
-        label: {
-          borderColor: '#775DD0',
-          offsetY: 0,
-          style: {
-            color: '#fff',
-            background: '#775DD0',
-          },
-          text: 'Bananas are good',
+        points: [{
+          x: 'Bananas',
+          seriesIndex: 0,
+          label: {
+            borderColor: '#775DD0',
+            offsetY: 0,
+            style: {
+              color: '#fff',
+              background: '#775DD0',
+            },
+            text: 'Bananas are good',
+          }
+        }]
+      },
+      chart: {
+        height: 350,
+        type: 'bar',
+      },
+      plotOptions: {
+        bar: {
+          borderRadius: 10,
+          columnWidth: '50%',
         }
-      }]
-    },
-    chart: {
-      height: 350,
-      type: 'bar',
-    },
-    plotOptions: {
-      bar: {
-        borderRadius: 10,
-        columnWidth: '50%',
+      },
+      dataLabels: {
+        enabled: false
+      },
+      stroke: {
+        width: 0
+      },
+      grid: {
+        row: {
+          colors: ['#fff', '#f2f2f2']
+        }
+      },
+      xaxis: {
+        labels: {
+          rotate: -45
+        },
+        categories: les_categories,
+        tickPlacement: 'on'
+      },
+      yaxis: {
+        title: {
+          text: 'Somme en F CFA',
+        },
+      },
+      fill: {
+        type: 'gradient',
+        gradient: {
+          shade: 'light',
+          type: "horizontal",
+          shadeIntensity: 0.25,
+          gradientToColors: undefined,
+          inverseColors: true,
+          opacityFrom: 0.85,
+          opacityTo: 0.85,
+          stops: [50, 0, 100]
+        },
+        title: {
+          text: 'Volume de ventes par mois',
+          // floating: true,
+          offsetY: 13,
+          align: 'center',
+          style: {
+            color: '#444'
+          }
+        }
       }
-    },
-    dataLabels: {
-      enabled: false
-    },
-    stroke: {
-      width: 0
-    },
-    grid: {
-      row: {
-        colors: ['#fff', '#f2f2f2']
-      }
-    },
-    xaxis: {
-      labels: {
-        rotate: -45
-      },
-      categories: les_categories,
-      tickPlacement: 'on'
-    },
-    yaxis: {
-      title: {
-        text: 'Servings',
-      },
-    },
-    fill: {
-      type: 'gradient',
-      gradient: {
-        shade: 'light',
-        type: "horizontal",
-        shadeIntensity: 0.25,
-        gradientToColors: undefined,
-        inverseColors: true,
-        opacityFrom: 0.85,
-        opacityTo: 0.85,
-        stops: [50, 0, 100]
-      },
-    }
     };
 
 

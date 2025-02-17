@@ -13,12 +13,12 @@
     <div class="d-flex justify-content-end mt-2">
       <div class="d-flex align-items-center col-sm-6 mb-2">
         <div class="input-group ">
-          <button class="btn btn-secondary" (click)="date_add()">
+          <button class="btn btn-secondary" (click)="date_substract()">
             <i class="bi bi-arrow-left-square-fill"></i>
           </button>
           <input  type="date" class="form-control" id="exampleFormControlInput1"
             [(ngModel)]="date"  />
-            <button class="btn btn-secondary" (click)="date_substract()">
+            <button class="btn btn-secondary" (click)="date_add()" >
               <i class="bi bi-arrow-right-square-fill"></i>
             </button>
         </div>
