@@ -175,12 +175,12 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.api.taf_post("centre_commande/add3", commande, (reponse: any) => {
       this.loading_add_commande = false;
       if (reponse.status) {
-        this.print_ticket();
+        // this.print_ticket();
         this.sio.emit("message", { type: "after_add_commande", token: this.api.token.token_key })
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         this.onReset_add_commande()
         this.api.Swal_success("Opération éffectuée avec succés")
-        // this.activeModal.close(reponse)
+        this.activeModal.close({status:true})
       } else {
         console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
         this.api.Swal_error("L'opération a echoué")
@@ -255,7 +255,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     });
     setTimeout(() => {
       const customPrintOptions: PrintOptions = new PrintOptions({
-        printSectionId: 'print-ticket',
+        printSectionId: 'print-ticket-de-caisse',
         useExistingCss: true,
         openNewTab: false,
         printTitle: "Facture"

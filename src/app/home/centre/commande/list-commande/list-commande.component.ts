@@ -286,13 +286,11 @@ export class ListCommandeComponent implements OnChanges {
       console.log('Modal closed with:', result);
       if (result?.status) {
         this.get_commande(); // je rapelle la requête car le code du dessus ne raffraichit pas le calcul du chiffrage (chiffre affaire, bénéfice ...)
-        // setTimeout(() => {
-          this.print_bordereau(false,this.les_commandes[0],false)
-        // }, 700)
+        this.print_bordereau(false, this.les_commandes[0], false)
       } else {
         this.section_change(this.filter.section || 1)
       }
-      this.get_commande();
+      // this.get_commande();
     })
   }
   openModal_edit_commande(commande_to_edit: any) {
