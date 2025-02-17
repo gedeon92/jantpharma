@@ -27,8 +27,6 @@ export class RecetteJounaliereComponent {
     }
     if (changes.les_type_matiere_premieres_input.currentValue) {
       this.les_type_matiere_premieres_input=changes.les_type_matiere_premieres_input.currentValue;
-      console.warn("dd",this.les_type_matiere_premieres_input)
-      // this.init_chart(this.les_commandes_input);
     }
     if (changes?.input_filter?.currentValue) {
       this.input_filter=changes.input_filter.currentValue;
@@ -40,105 +38,77 @@ export class RecetteJounaliereComponent {
   }
 
   init_chart(data: any) {
-    let somme_totale_vente = 0;
-    const ventesParMois: { [key: string]: number } = {};
-    data.forEach((vente: any) => {
-      const mois = new Date(vente.date_heure).toLocaleString('fr', { month: 'short' }); // "Jan", "Feb", etc.
-      const annee = moment(vente.date_heure).year(); // Récupérer l'année
-      const moisAnnee = `${mois}-${annee}`;
-      if (!ventesParMois[moisAnnee]) {
-        ventesParMois[moisAnnee] = 0;
-      }
-      somme_totale_vente += vente.montant_total;
-      ventesParMois[moisAnnee] += vente.montant_total; // Ajoute le montant au mois correspondant
-    });
-    this.les_categories = this.api.genererMoisEntreDeuxDates(this.input_filter.date_debut,this.input_filter.date_fin);
-    const seriesData = this.les_categories.map((mois:any) => ventesParMois[mois] || 0);
-    // console.warn("mois", seriesData)
-
-
+    let les_categories:any=this.les_type_matiere_premieres_input.map((one:any)=>one.libelle);
+    console.log("d=cat",les_categories)
     var options = {
       series: [{
-        name: 'Evolution',
-        data: seriesData
-      }],
-      chart: {
-        height: 350,
-        type: 'bar',
-      },
-      colors:['#4CAF50'],
-      plotOptions: {
-        bar: {
-          borderRadius: 10,
-          dataLabels: {
-            position: 'top', // top, center, bottom
+      name: 'Servings',
+      data: [44, 55, 41, 67, 22]
+    }],
+      annotations: {
+      points: [{
+        x: 'Bananas',
+        seriesIndex: 0,
+        label: {
+          borderColor: '#775DD0',
+          offsetY: 0,
+          style: {
+            color: '#fff',
+            background: '#775DD0',
           },
+          text: 'Bananas are good',
         }
-      },
-      dataLabels: {
-        enabled: true,
-        formatter: function (val: any) {
-          return ((val * 100) / somme_totale_vente || 0).toFixed(0) + "%";
-        },
-        offsetY: -20,
-        style: {
-          fontSize: '12px',
-          colors: ["#304758"]
-        }
-      },
-
-      xaxis: {
-        categories: this.les_categories,
-        position: 'bottom',
-        axisBorder: {
-          show: false
-        },
-        axisTicks: {
-          show: false
-        },
-        crosshairs: {
-          fill: {
-            type: 'gradient',
-            gradient: {
-              colorFrom: '#D8E3F0',
-              colorTo: '#BED1E6',
-              stops: [0, 100],
-              opacityFrom: 0.4,
-              opacityTo: 0.5,
-            }
-          }
-        },
-        tooltip: {
-          enabled: true,
-        }
-      },
-      yaxis: {
-        axisBorder: {
-          show: false
-        },
-        axisTicks: {
-          show: false,
-        },
-        labels: {
-          show: false,
-          formatter: function (val: any) {
-            return new Intl.NumberFormat('fr-FR', {
-              useGrouping: true,
-            }).format(val) + " F CFA";
-          },
-        }
-
-      },
-      title: {
-        text: 'Recettes totales du jour par services',
-        // floating: true,
-        offsetY: 13,
-        align: 'center',
-        style: {
-          color: '#444'
-        }
+      }]
+    },
+    chart: {
+      height: 350,
+      type: 'bar',
+    },
+    plotOptions: {
+      bar: {
+        borderRadius: 10,
+        columnWidth: '50%',
       }
+    },
+    dataLabels: {
+      enabled: false
+    },
+    stroke: {
+      width: 0
+    },
+    grid: {
+      row: {
+        colors: ['#fff', '#f2f2f2']
+      }
+    },
+    xaxis: {
+      labels: {
+        rotate: -45
+      },
+      categories: les_categories,
+      tickPlacement: 'on'
+    },
+    yaxis: {
+      title: {
+        text: 'Servings',
+      },
+    },
+    fill: {
+      type: 'gradient',
+      gradient: {
+        shade: 'light',
+        type: "horizontal",
+        shadeIntensity: 0.25,
+        gradientToColors: undefined,
+        inverseColors: true,
+        opacityFrom: 0.85,
+        opacityTo: 0.85,
+        stops: [50, 0, 100]
+      },
+    }
     };
+
+
     if (this.chart) {
       this.chart.destroy();
     }
