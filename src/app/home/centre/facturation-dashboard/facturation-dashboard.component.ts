@@ -81,4 +81,13 @@ export class FacturationDashboardComponent implements OnInit{
       this.loading_get_approvisionnement = false;
     })
   }
+
+  date_add(){
+    this.date=moment(this.date).add(1,'day').format("YYYY-MM-DD");
+    console.warn(this.date)
+  }
+  date_substract(){
+    this.date=moment(this.date).subtract(1,'day').format("YYYY-MM-DD");
+    console.warn(this.date)
+  }
 }
