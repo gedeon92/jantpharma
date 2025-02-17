@@ -16,6 +16,7 @@ export class FacturationDashboardComponent implements OnInit{
     id_entreprise:this.api.current_entreprise.id_entreprise,
     changed:false
   }
+  date:any=this.api.format_current_date().jma3;
   loading_get_commande=false;
   loading_get_approvisionnement=false;
   les_approvisionnement:any=[];
