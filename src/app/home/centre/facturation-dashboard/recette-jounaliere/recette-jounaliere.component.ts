@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import moment from 'moment';
 import { ApiService } from '../../../../service/api/api.service';
+import ApexCharts from 'apexcharts';
 
 @Component({
   selector: 'app-recette-jounaliere',
@@ -30,7 +31,7 @@ export class RecetteJounaliereComponent {
   }
   ngOnInit(): void {
     // this.get_commande()
-    alert("hello")
+    // alert("hello")
   }
 
   init_chart(data: any) {
@@ -136,7 +137,7 @@ export class RecetteJounaliereComponent {
     if (this.chart) {
       this.chart.destroy();
     }
-    this.chart = new ApexCharts(document.querySelector("#recette-journaliere"), options);
+    this.chart = new ApexCharts(document.querySelector("#recette_journaliere"), options);
     this.chart.render();
   }
 }
