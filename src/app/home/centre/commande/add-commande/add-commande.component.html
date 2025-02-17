@@ -141,24 +141,6 @@
     </div>
     <div class="d-flex justify-content-end position-static">
       <div class="d-flex justify-content-between w-50">
-        <!-- champs telephone avec une gestion de la validité -->
-        <!-- <div class="form-group me-2">
-          <label>Etat de la vente</label>
-          <select [ngClass]="{ 'is-invalid': submitted && f.id_etat_commande.errors }" class="form-select"
-            formControlName="id_etat_commande">
-            <option value="" [defaultSelected]="">
-              Choisir l'état de la vente
-            </option>
-            <option *ngFor="let item of form_details.les_centre_etat_commandes" [value]="item.id_etat_commande">
-              {{ item.libelle }}
-            </option>
-          </select>
-          <div *ngIf="submitted && f.id_etat_commande.errors" class="invalid-feedback">
-            <div *ngIf="f.id_etat_commande.errors.required">
-              ce champ est obligatoire
-            </div>
-          </div>
-        </div> -->
         <div class="me-2 w-50">
           Montant total :
           <input class="form-control" type="text" [value]="stats.montant_total" disabled="" />
@@ -184,11 +166,6 @@
             </div>
           </div>
         </div>
-        <!-- <div>
-          Acompte :
-          <input class="form-control" type="number" [(ngModel)]="stats.accompte" placeholder="10000"
-            [ngModelOptions]="{standalone: true}" />
-        </div> -->
       </div>
     </div>
   </form>

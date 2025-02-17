@@ -77,7 +77,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       tva: [""],
       reduction: [""],
       date_heure: [moment(this.select_date).format("YYYY-MM-DD"), Validators.required],
-      id_type_matiere_premiere: ["",Validators.required],
+      id_type_matiere_premiere: ["", Validators.required],
       les_details: this.formBuilder.array([]),
       // les_details: this.formBuilder.array([this.createForm()]),
     });
@@ -107,19 +107,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
           return res
         }, 0)
       }
-      // if (this.f.id_client.value) {
-      //   let client = this.form_details.les_centre_clients.filter((one: any) => one.id_client == this.f.id_client.value)[0];
-      //   if (client.id_assurance) {
-      //     this.stats.montant_total -= Math.floor(this.stats.montant_total * (client.taux_couverture / 100) || 0);
-      //     this.stats.accompte = this.stats.montant_total
-      //   } else {
-      //     this.stats.accompte = 0;
-      //   }
-      // } else {
-        this.stats.accompte = this.stats.montant_total
-      // }
-      // remplire l'accompte par defaut
-      // this.stats.accompte = this.stats.montant_total
+      this.stats.accompte = this.stats.montant_total
     })
   }
 
@@ -158,10 +146,6 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       this.api.Swal_error("Formulaire incomplet")
       return console.log('not valid form');
     }
-    // else if (this.stats.montant_total < this.stats.accompte.value) {
-    //   this.api.Swal_info("L'acompte est supérieur à la somme dûe");
-    //   return;
-    // }
     var commande = this.reactiveForm_add_commande.value;
     commande.accompte = this.stats.accompte
     commande.id_entreprise = this.api.current_entreprise.id_entreprise
@@ -176,11 +160,6 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       one.id_etat_commande = commande.id_etat_commande
       return one
     })
-    // commande.id_compte = ""
-    // if (commande?.id_mode_de_paiement == "true") {
-    //   commande.id_mode_de_paiement = ""
-    //   commande.id_compte = this.un_client?.id_compte
-    // }
     console.log("commande = ", commande);
     this.add_commande(commande);
   }
@@ -344,13 +323,6 @@ export class AddCommandeComponent implements OnInit, OnChanges {
         quantite: currentQuantite + 1
       });
     } else {
-      // if (this.f.les_details.value.length==1) {
-      //   const detailFormGroup = (this.reactiveForm_add_commande.get('les_details') as FormArray).at(0) as FormGroup;
-      //   // detailFormGroup.patchValue({ prix_ui: one_detail_control.prix_defaut, id_approvisionnement: one_detail_control.id_approvisionnement, id_matiere_premiere: one_detail_control.id_matiere_premiere });
-      //   detailFormGroup.patchValue({ prix_ui: 2345, id_approvisionnement: 160, id_matiere_premiere: 1451 });
-      // }else{
-      //   (this.f.les_details as FormArray).push(one_detail_control);
-      // }
       (this.f.les_details as FormArray).push(one_detail_control);
     }
   }
@@ -403,10 +375,10 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.updateDisplayedItems();
   }
 
-  selected_service(){
-    if ((this.f.les_details.controls.length>=1)  ) {
-     this.f.les_details.clear();
+  selected_service() {
+    if ((this.f.les_details.controls.length >= 1)) {
+      this.f.les_details.clear();
     }
-    this.displayedServiceItems=this.displayedItems.filter((one:any)=>one.id_type_matiere_premiere==this.f.id_type_matiere_premiere.value);
+    this.displayedServiceItems = this.displayedItems.filter((one: any) => one.id_type_matiere_premiere == this.f.id_type_matiere_premiere.value);
   }
 }
