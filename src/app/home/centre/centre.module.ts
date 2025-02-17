@@ -60,6 +60,7 @@ import { ApprovisionnementParMoisComponent } from './facturation-dashboard/appro
 import { ListClientComponent } from './client/list-client/list-client.component';
 import { EditClientComponent } from './client/edit-client/edit-client.component';
 import { DetailClientComponent } from './client/detail-client/detail-client.component';
+import { RecetteJounaliereComponent } from './facturation-dashboard/recette-jounaliere/recette-jounaliere.component';
 
 
 @NgModule({
@@ -110,6 +111,7 @@ import { DetailClientComponent } from './client/detail-client/detail-client.comp
     AddClientComponent,
     EditClientComponent,
     DetailClientComponent,
+    RecetteJounaliereComponent
   ],
   imports: [
     CommonModule,

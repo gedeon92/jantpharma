@@ -17,17 +17,22 @@
 
 
 <div class="row pb-4">
+  <!-- recette journaliere -->
+  <div class=" col-sm-12 bg-white shadow-sm rounded-1 border-light border-1 mb-3">
+    <app-recette-jounaliere [input_filter]="this.filter" [les_commandes_input]="les_commandes"></app-recette-jounaliere>
+  </div>
   <!-- vente par mois -->
   <div class=" col-sm-12 bg-white shadow-sm rounded-1 border-light border-1 mb-3">
     <app-vente-par-mois [input_filter]="this.filter" [les_commandes_input]="les_commandes"></app-vente-par-mois>
   </div>
-
   <!-- produit plus vendu -->
-  <div class="col-sm-5 shadow-sm rounded-1 border-light border-1 d-flex justify-content-center align-items-center" >
+  <div class="col-sm-5 shadow-sm rounded-1 border-light border-1 d-flex justify-content-center align-items-center">
     <app-produit-plus-vendu [les_commandes_input]="les_commandes"></app-produit-plus-vendu>
   </div>
   <div class="col-sm-1"></div>
+  <!-- quantité d'approvisonnement -->
   <div class="col-sm-6 shadow-sm rounded-1 border-light border-1">
-    <app-approvisionnement-par-mois [input_filter]="this.filter" [les_approvisionnement_input]="les_approvisionnement"></app-approvisionnement-par-mois>
+    <app-approvisionnement-par-mois [input_filter]="this.filter"
+      [les_approvisionnement_input]="les_approvisionnement"></app-approvisionnement-par-mois>
   </div>
 </div>
