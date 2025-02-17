@@ -41,7 +41,30 @@ export class RecetteJounaliereComponent {
   init_chart(data: any) {
     let les_categories: any = this.les_type_matiere_premieres_input.map((one: any) => one.libelle);
     console.log("d=cat", les_categories)
-    alert(this.input_filter)
+    let les_ventes_du_jour=this.les_commandes_input.filter((one:any)=>one.date_heure==this.input_filter)
+    les_ventes_du_jour=les_ventes_du_jour.reduce((cumul:any,actu:any)=>{
+      let copy=Object.assign({},actu);
+      // let is_index=cumul.findIndex((one:any)=>one[actu.nom_service]===actu.nom_service);
+      let is_index=cumul.findIndex((one:any)=>one[Object.keys(one)[0]]===actu.nom_service);
+      // console.warn(one[Object.keys(one)[0]])
+      if (is_index!==-1) {
+        cumul[is_index][actu.nom_service]+=+actu.total_accompte
+      }else{
+        let data={
+          [actu.nom_service]:actu.total_accompte,
+
+          // [actu.libelle]:actu.nom_service,
+          // id_type_matiere_premiere:actu.id_type_matiere_premiere,
+          // somme:+actu.total_accompte
+        }
+        cumul.push(data)
+      }
+      return cumul
+    },[]);
+    console.warn("date",les_ventes_du_jour)
+    // let chart_data=les_categories.map((one_cat:any)=>{
+    //   les_ventes_du_jour.map((one_vente:any)=>one_vente)
+    // });
     var options = {
       series: [{
         name: 'Servings',
