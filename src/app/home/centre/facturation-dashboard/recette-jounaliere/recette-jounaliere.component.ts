@@ -30,6 +30,7 @@ export class RecetteJounaliereComponent {
     }
     if (changes?.input_filter?.currentValue) {
       this.input_filter = changes.input_filter.currentValue;
+      this.init_chart(this.les_commandes_input);
     }
   }
   ngOnInit(): void {
@@ -40,6 +41,7 @@ export class RecetteJounaliereComponent {
   init_chart(data: any) {
     let les_categories: any = this.les_type_matiere_premieres_input.map((one: any) => one.libelle);
     console.log("d=cat", les_categories)
+    alert(this.input_filter)
     var options = {
       series: [{
         name: 'Servings',
