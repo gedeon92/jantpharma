@@ -51,8 +51,8 @@
         <th class="fw-bold" scope="col">Désignation</th>
         <th class="fw-bold" scope="col">Stock</th>
         <th class="fw-bold" scope="col">Vente</th>
-        <th class="fw-bold" scope="col">Vente /Jr</th>
-        <th class="fw-bold" scope="col">Rupture</th>
+        <!-- <th class="fw-bold" scope="col">Vente /Jr</th> -->
+        <!-- <th class="fw-bold" scope="col">Rupture</th> -->
       </tr>
     </thead>
     <tbody>
@@ -85,11 +85,11 @@
               }
             </span>
           </td>
-          <td><span style="font-size: larger;">{{one.cumul_vente?one.cumul_vente:""}}</span></td>
-          <td> <span
+          <td><span style="font-size: larger;">{{one.cumul_vente?one.cumul_vente:0}}</span></td>
+          <!-- <td> <span
               style="font-size: larger;">{{one.cumul_vente?(one.frequence_vente|number:'1.2-2':'FR-fr'):""}}</span>
-          </td>
-          <td [ngClass]="{'text-danger':+one.jour_restant<10}">{{one.restant_text}}</td>
+          </td> -->
+          <!-- <td [ngClass]="{'text-danger':+one.jour_restant<10}">{{one.restant_text}}</td> -->
         </tr>
       </ng-container>
     </tbody>
