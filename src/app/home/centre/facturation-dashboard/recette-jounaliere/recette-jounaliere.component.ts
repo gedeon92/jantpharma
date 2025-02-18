@@ -56,7 +56,7 @@ export class RecetteJounaliereComponent {
 
     var options = {
       series: [{
-        name: 'Servings',
+        name: '',
         data: chart_data,
       }],
       annotations: {
