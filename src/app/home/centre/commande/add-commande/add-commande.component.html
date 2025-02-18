@@ -129,8 +129,7 @@
                 </td>
                 <!-- Montant Field -->
                 <td>
-                  <input class="form-control text-center" type="text" [value]="
-                        one_detail_control.value.prix_ui * one_detail_control.value.quantite" placeholder="1000"
+                  <input class="form-control text-center" type="text" [value]="one_detail_control.getRawValue().prix_ui * one_detail_control.value.quantite" placeholder="1000"
                     style="width: 100%;" disabled="" />
                 </td>
               </tr>

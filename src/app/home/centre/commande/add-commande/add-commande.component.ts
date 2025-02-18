@@ -81,7 +81,8 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       les_details: this.formBuilder.array([]),
       // les_details: this.formBuilder.array([this.createForm()]),
     });
-    this.reactiveForm_add_commande.valueChanges.subscribe((data: any) => {
+    this.reactiveForm_add_commande.valueChanges.subscribe(() => {
+      let data=this.reactiveForm_add_commande.getRawValue();
       console.log("data = ", data)
       if (data.tva) {
         let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
@@ -109,13 +110,41 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       }
       this.stats.accompte = this.stats.montant_total
     })
+    // this.reactiveForm_add_commande.valueChanges.subscribe((data: any) => {
+    //   console.log("data = ", data)
+    //   if (data.tva) {
+    //     let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
+    //       res += actu.prix_ui * actu.quantite
+    //       return res
+    //     }, 0)
+    //     this.stats.montant_total = +montant_hors_taxe + (+montant_hors_taxe * 0.18)
+    //   } else {
+    //     this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
+    //       res += actu.prix_ui * actu.quantite
+    //       return res
+    //     }, 0)
+    //   }
+    //   if (data.reduction) {
+    //     let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
+    //       res += actu.prix_ui * actu.quantite
+    //       return res
+    //     }, 0)
+    //     this.stats.montant_total = +montant_hors_taxe - (+montant_hors_taxe * 0.10)
+    //   } else {
+    //     this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
+    //       res += actu.prix_ui * actu.quantite
+    //       return res
+    //     }, 0)
+    //   }
+    //   this.stats.accompte = this.stats.montant_total
+    // })
   }
 
   createForm(): FormGroup {
     return this.formBuilder.group({
       id_matiere_premiere: ["", Validators.required],
       quantite: [1, Validators.required],
-      prix_ui: ["", Validators.pattern(/^\d+$/)],
+      prix_ui: [{value:"",disabled:true}, Validators.pattern(/^\d+$/)],
       // id_approvisionnement: [""],
     });
   }
