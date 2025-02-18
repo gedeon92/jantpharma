@@ -75,6 +75,7 @@ export class ListCommandeComponent implements OnChanges {
     this.loading_get_commande = true;
     this.api.taf_post("centre_commande/get", this.filter, (reponse: any) => {
       if (reponse.status) {
+        alert("salem")
         this.les_statistiques = reponse.data.reduce((res: any[], actu: any) => {
           let date_heure = moment(actu.date_heure).format("YYYY-MM-DD")
           let date_is_existe = res.findIndex((one: any) => one.date_heure == date_heure)
@@ -125,7 +126,7 @@ export class ListCommandeComponent implements OnChanges {
       // this.closseAddCommandeModal.nativeElement.click();
 
       this.sio.emit("message", { type: "after_add_commande", token: this.api.token.token_key })
-      this.get_commande();
+      // this.get_commande();
     } else {
 
     }
@@ -255,6 +256,7 @@ export class ListCommandeComponent implements OnChanges {
         printTitle: "Facture_" + one_commande.id_commande.toString().padStart(4, '0')
       });
       this.printService.print(customPrintOptions);
+      this.allow_to_print=false;
     }, 700);
   }
   openModal_detail_commande(selected_commande: any) {
