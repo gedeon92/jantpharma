@@ -142,11 +142,12 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   onSubmit_add_commande() {
     this.submitted = true;
     // stop here if form is invalid
+    console.warn("log log",this.reactiveForm_add_commande.getRawValue())
     if (this.reactiveForm_add_commande.invalid) {
       this.api.Swal_error("Formulaire incomplet")
       return console.log('not valid form');
     }
-    var commande = this.reactiveForm_add_commande.value;
+    var commande = this.reactiveForm_add_commande.getRawValue();
     commande.accompte = this.stats.accompte
     commande.id_entreprise = this.api.current_entreprise.id_entreprise
     commande.les_details = commande.les_details.filter((one: any) => one.id_matiere_premiere != "" && one.id_matiere_premiere != null && +one.quantite > 0)

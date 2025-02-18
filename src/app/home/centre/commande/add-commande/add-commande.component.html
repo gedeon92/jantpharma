@@ -109,7 +109,7 @@
                 <td class="text-center">
                   <input [ngClass]="{'is-invalid': submitted && one_detail_control.controls.prix_ui.errors}"
                     class="form-control text-center" type="text" formControlName="prix_ui" placeholder="1000"
-                    (input)="is_prix_achat_smaller(one_detail_control)" style="width: 100%;"/>
+                    (input)="is_prix_achat_smaller(one_detail_control)" style="width: 100%;" />
                   <span
                     *ngIf="one_detail_control.controls.prix_ui.value && +prix_achat > +one_detail_control.controls.prix_ui.value"
                     class="text-danger" style="font-size: 10px;">Attention, ce prix est inférieur au prix
