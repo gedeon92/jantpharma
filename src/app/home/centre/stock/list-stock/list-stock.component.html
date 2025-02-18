@@ -47,7 +47,7 @@
   <table class="table table-striped table-bordered text-truncate text-center">
     <thead>
       <tr>
-        <th class="fw-bold" scope="col">Code CIP</th>
+        <!-- <th class="fw-bold" scope="col">Code CIP</th> -->
         <th class="fw-bold" scope="col">Désignation</th>
         <th class="fw-bold" scope="col">Stock</th>
         <th class="fw-bold" scope="col">Vente</th>
@@ -67,7 +67,7 @@
       </tr>
       <ng-container *ngFor="let one of list | paginate : { itemsPerPage: 100, currentPage: p }">
         <tr>
-          <td>{{ one.code_cip }}</td>
+          <!-- <td>{{ one.code_cip }}</td> -->
           <td class="text-start">
             <a class="btn-link btn text-primary" (click)="openModal_detail_stock(one)">
               {{one.libelle}}
