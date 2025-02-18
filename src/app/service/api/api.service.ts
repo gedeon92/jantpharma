@@ -40,6 +40,7 @@ export class ApiService {
   full_menu: any[] = [
     {
       menu_header: "Commerciale",
+      privileges: [2],
       items: [
         {
           text: "Dashboard",
@@ -108,6 +109,7 @@ export class ApiService {
     },
     {
       menu_header: "Centre Hospitalier",
+      privileges: [1],
       items: [
         {
           text: "Dashboard",
@@ -195,6 +197,7 @@ export class ApiService {
     // },
     {
       menu_header: "Caisse",
+      privileges: [1,2],
       items: [
         // {
         //   text: "Tableau de bord",
@@ -242,6 +245,7 @@ export class ApiService {
     },
     {
       menu_header: "Pointage",
+      privileges: [1,2],
       items: [
         {
           text: "Tableau de bord",
@@ -268,6 +272,7 @@ export class ApiService {
     },
     {
       menu_header: "Paramétrages",
+      privileges: [1,2],
       items: [
         {
           text: "Rappel",
@@ -726,13 +731,15 @@ export class ApiService {
     console.log("agent", this.token.token_decoded.taf_data)
     let id_type_utilisateur = this.current_entreprise.id_utilisateur || 0
     let id_privilege = this.current_entreprise.id_privilege || 0
-    console.log("id_privilege", id_privilege)
+    let id_type_entreprise = this.current_entreprise.id_type_entreprise || 0
+    console.log("id_type_entreprise", id_privilege)
     this.menu = this.full_menu.map((one: any) => {
       let res = Object.assign({}, one)
       res.items = one.items.filter((one_item: any) => {
         let is_vide = one_item.privileges.length == 0
         let es_dans_privileges = one_item.privileges.indexOf(id_privilege) != -1
-        return is_vide || es_dans_privileges
+        let es_dans_type_entreprise = one.privileges.indexOf(id_type_entreprise) != -1
+        return is_vide || (es_dans_privileges&&es_dans_type_entreprise)
       }).map((one_item: any) => {
         let res2 = Object.assign({}, one_item)
         res2.items = one_item.items.filter((one_sub_item: any) => {
