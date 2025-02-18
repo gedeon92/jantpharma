@@ -75,7 +75,6 @@ export class ListCommandeComponent implements OnChanges {
     this.loading_get_commande = true;
     this.api.taf_post("centre_commande/get", this.filter, (reponse: any) => {
       if (reponse.status) {
-        alert("salem")
         this.les_statistiques = reponse.data.reduce((res: any[], actu: any) => {
           let date_heure = moment(actu.date_heure).format("YYYY-MM-DD")
           let date_is_existe = res.findIndex((one: any) => one.date_heure == date_heure)
