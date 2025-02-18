@@ -57,6 +57,7 @@ export class ListControleComponent {
         this.get_centre_controle();
       } else {
       }
+      // this.get_centre_controle();
     })
   }
   openModal_edit_centre_controle(one_centre_controle: any) {
