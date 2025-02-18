@@ -79,7 +79,7 @@
             <span style="font-size: small;">
               @for (one_achat of one.les_details_2; track $index;let premier=$first) {
               @if (!premier) { · }
-              {{one_achat.quantite_restante||0}}/{{one_achat.total_achat}}
+              {{one_achat.quantite_restante||0}}/{{(one_achat.total_achat||0)}}
               <span style="font-size: small;" [ngClass]="{'text-danger':+one_achat.jour_restant_peremption<10}"
                 *ngIf="one_achat.peremption_text"> exp {{one_achat.peremption_text}}</span>
               }
