@@ -26,6 +26,7 @@ export class ListCommandeComponent implements OnChanges {
   selected_commande: any = undefined
   commande_to_edit: any = undefined
   loading_delete_commande = false
+  allow_to_print=false;
   select_date: any
   filter: any = {
     text: "",
@@ -102,6 +103,9 @@ export class ListCommandeComponent implements OnChanges {
         this.api.les_commandes = this.api.transformer_commande(reponse.data)
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         console.log("commandes= ", this.api.les_commandes);
+        if (this.allow_to_print) {
+          this.print_bordereau(false, this.api.les_commandes[0], false);
+        }
         this.section_change(this.filter.section || 1)
       } else {
         console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
@@ -285,8 +289,8 @@ export class ListCommandeComponent implements OnChanges {
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {
+        this.allow_to_print=true;
         this.get_commande(); // je rapelle la requête car le code du dessus ne raffraichit pas le calcul du chiffrage (chiffre affaire, bénéfice ...)
-        this.print_bordereau(false, this.les_commandes[0], false)
         this.openModal_add_commande();
       } else {
         this.section_change(this.filter.section || 1)
