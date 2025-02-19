@@ -5,6 +5,21 @@
 <div class="modal-body">
     <form [formGroup]="reactiveForm_edit_entreprise " (ngSubmit)="onSubmit_edit_entreprise ()"
         #form_edit_entreprise="ngForm" class="row">
+        <div class="form-group col-sm-12">
+          <label>Type Entreprise <span class="text-danger">*</span></label>
+          <select [ngClass]="{ 'is-invalid': submitted && f.id_type_entreprise.errors }" class="form-select"
+            formControlName="id_type_entreprise">
+            <option value="" disabled>Sélectionnez le Type utilisateur</option>
+            <option [value]="one_type_entreprise.id_type_entreprise" *ngFor="let one_type_entreprise of form_details.les_type_entreprises">
+              {{ one_type_entreprise.libelle }}
+            </option>
+          </select>
+          <div *ngIf="submitted && f.id_type_entreprise.errors" class="invalid-feedback">
+            <div *ngIf="f.id_type_entreprise.errors.required">
+              ce champ est obligatoire
+            </div>
+          </div>
+        </div>
         <!-- nom field avec un control de validite -->
         <div class="form-group col-sm-12">
             <label>Nom <span class="text-danger">*</span></label>
