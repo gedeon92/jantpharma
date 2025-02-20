@@ -115,21 +115,21 @@ export class ApiService {
           text: "Dashboard",
           path: "/home/centre/dashboard",
           icone: "bi bi-speedometer",
-          privileges: [1,5,8],
+          privileges: [1,5,8,9],
           items: []
         },
         {
           text: "Produits",
           path: "/home/centre/produit",
           icone: "bi bi-box-seam",
-          privileges: [1, 5, 6,8],
+          privileges: [1, 5, 6,8,9],
           items: []
         },
         {
           text: "Clients",
           path: "/home/centre/client",
           icone: "bi bi-people",
-          privileges: [1, 5, 6,8],
+          privileges: [1, 5, 6,8,9],
           items: []
         },
         // {
@@ -164,14 +164,14 @@ export class ApiService {
           text: "Stock",
           path: "/home/centre/stock",
           icone: "bi bi-shop",
-          privileges: [1, 5, 6,8],
+          privileges: [1, 5, 6,8,9],
           items: []
         },
         {
           text: "Vente",
           path: "/home/centre/vente",
           icone: "bi bi-cart",
-          privileges: [1, 5, 6, 7,8],
+          privileges: [1, 5, 6, 7,8,9],
           items: []
         },
       ]
@@ -210,7 +210,7 @@ export class ApiService {
           text: "Procés verbal",
           path: "/home/caisse/pv",
           icone: "bi bi-file-earmark-text",
-          privileges: [1, 2, 3, 4, 5,8],
+          privileges: [1, 2, 3, 4, 5,8,9],
           items: []
         },
         // {
@@ -224,21 +224,21 @@ export class ApiService {
           text: "Mode de paiement",
           path: "/home/caisse/mode_paiement",
           icone: "bi bi-graph-up-arrow",
-          privileges: [1, 5,8],
+          privileges: [1, 5,8,9],
           items: []
         },
         {
           text: "Caisse",
           path: "/home/caisse/caisse",
           icone: "bi bi-box",
-          privileges: [1, 5,8],
+          privileges: [1, 5,8,9],
           items: []
         },
         {
           text: "Session",
           path: "/home/caisse/session",
           icone: "bi bi-hourglass-split",
-          privileges: [1, 5,8],
+          privileges: [1, 5,8,9],
           items: []
         },
       ]
@@ -251,14 +251,14 @@ export class ApiService {
           text: "Tableau de bord",
           path: "/home/pointage/dashboard",
           icone: "bi bi-speedometer2",
-          privileges: [1, 5,8],
+          privileges: [1, 5,8,9],
           items: []
         },
         {
           text: "Pointage",
           path: "/home/pointage",
           icone: "bi bi-hand-thumbs-up",
-          privileges: [1, 5,8],
+          privileges: [1, 5,8,9],
           items: []
         },
         // {
@@ -326,10 +326,11 @@ export class ApiService {
     "produit.edit": [1, 5,6,8],
     "stock.add": [1, 5,8],
     "stock.edit": [1, 5,8],
-    "vente.add": [1, 5, 6,8],
-    "vente.edit": [1, 5, 6,8],
+    "vente.add": [1, 5, 6,8,9],
+    "vente.edit": [1, 5, 6,8,9],
     "vente.chiffrage": [1, 5],
     "vente.acompte": [1, 7, 5, 6],
+    "dashboard.global": [1, 5],
 
     // gestion des utilisateurs
     "utilisateur.edit": [1],

@@ -20,7 +20,7 @@ export class FacturationDashboardComponent implements OnInit{
   loading_get_commande=false;
   loading_get_approvisionnement=false;
   les_approvisionnement:any=[];
-  constructor(private api:ApiService){
+  constructor(public api:ApiService){
 
   }
   ngOnInit(): void {
