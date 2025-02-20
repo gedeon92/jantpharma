@@ -36,7 +36,7 @@ export class EditMatierePremiereComponent {
   // mise à jour du formulaire
   update_form(matiere_premiere_to_edit: any) {
     this.reactiveForm_edit_matiere_premiere = this.formBuilder.group({
-      id_type_matiere_premiere: [matiere_premiere_to_edit.id_type_matiere_premiere || ""],
+      id_type_matiere_premiere: [matiere_premiere_to_edit.id_type_matiere_premiere || "",Validators.required],
       id_entrepot: [matiere_premiere_to_edit.id_entrepot || ""],
       libelle: [matiere_premiere_to_edit.libelle, Validators.required],
       unite_de_mesure: [matiere_premiere_to_edit.unite_de_mesure || "Unité"],
