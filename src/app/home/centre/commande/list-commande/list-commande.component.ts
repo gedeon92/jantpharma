@@ -27,7 +27,7 @@ export class ListCommandeComponent implements OnChanges {
   selected_commande: any = undefined
   commande_to_edit: any = undefined
   loading_delete_commande = false
-  allow_to_print=false;
+  allow_to_print = false;
   select_date: any
   filter: any = {
     text: "",
@@ -228,7 +228,7 @@ export class ListCommandeComponent implements OnChanges {
         // case 3:// commande
         //   return [1, 2, 4, 5].indexOf(one.id_etat_commande) != -1 && +one.total_accompte == 0
         case 4:// commande
-          return [3,7].indexOf(one.id_etat_commande) != -1
+          return [3, 7].indexOf(one.id_etat_commande) != -1
         default:// vente incorrect
           return [null].indexOf(one.id_etat_commande) != -1
       }
@@ -256,7 +256,7 @@ export class ListCommandeComponent implements OnChanges {
         printTitle: "Facture_" + one_commande.id_commande.toString().padStart(4, '0')
       });
       this.printService.print(customPrintOptions);
-      this.allow_to_print=false;
+      this.allow_to_print = false;
     }, 700);
   }
   openModal_detail_commande(selected_commande: any) {
@@ -291,7 +291,7 @@ export class ListCommandeComponent implements OnChanges {
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {
-        this.allow_to_print=true;
+        this.allow_to_print = true;
         this.get_commande(); // je rapelle la requête car le code du dessus ne raffraichit pas le calcul du chiffrage (chiffre affaire, bénéfice ...)
         this.openModal_add_commande();
       } else {
@@ -346,33 +346,37 @@ export class ListCommandeComponent implements OnChanges {
   }
 
   // demande d'annulation de commande
-  async demande_annulation_commande(matiere_premiere:any){
+  async demande_annulation_commande(commande: any) {
     this.loading_demande_annulation_commande = true;
-    var attribut_status:number=0;
-      if (!await this.api.Swal_confirm('Êtes vous sûr de vouloir demander l\'annulation ','')) {
-        return;
-      }
-    // this.api.taf_post("centre_matiere_premiere/edit", {
-    //   condition: { id_matiere_premiere: matiere_premiere.id_matiere_premiere },
-    //   data: {status:attribut_status}
-    // }, (reponse: any) => {
+    if (!await this.api.Swal_confirm('Êtes vous sûr de vouloir demander l\'annulation ', '')) {
+      return;
+    }
+
+    let command_to_send: any = {};
+    command_to_send.id_commande = commande.id_commande;
+    // command_to_send.id_client = commande.id_client;
+    // command_to_send.id_mode_de_paiement = commande.id_mode_de_paiement;
+    // command_to_send.id_etat_commande = commande.id_etat_commande;
+    // command_to_send.date_heure = commande.date_heure;
+    // command_to_send.id_type_matiere_premiere = commande.id_type_matiere_premiere;
+    command_to_send.id_etat_commande = 7;
+    console.warn("cmd",{data:command_to_send,condition:{id_commande:command_to_send.id_commande}});
+    // return;
+    this.loading_demande_annulation_commande = true;
+    // this.api.taf_post('centre_commande/edit_etat_commande', command_to_send, (reponse: any) => {
     //   if (reponse.status) {
-    //     // this.activeModal.close(reponse)
-    //     console.log("Opération effectuée avec succés sur la table matiere_premiere. Réponse= ", reponse);
-    //     // this.onReset_edit_matiere_premiere()
-    //     if (attribut_status==1) {
-    //       this.api.Swal_success("Artcile désarchivé");
-    //     }else{
-    //       this.api.Swal_success("Artcile archivé");
-    //     }
-    //     this.get_matiere_premiere();
+    //     console.log('Opération effectuée avec succés sur la table commande. Réponse= ', reponse);
+    //     this.api.Swal_success('Opération effectuée avec succés');
     //   } else {
-    //     console.log("L'opération sur la table matiere_premiere a échoué. Réponse= ", reponse);
-    //     alert("L'opération a echoué")
+    //     console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
+    //     alert("L'opération a echoué");
     //   }
     //   this.loading_demande_annulation_commande = false;
-    // }, (error: any) => {
-    //   this.loading_demande_annulation_commande = false;
-    // })
+    // },
+    //   (error: any) => {
+    //     this.loading_demande_annulation_commande = false;
+    //   }
+    // );
   }
+
 }
