@@ -150,7 +150,7 @@ export class ApiService {
           text: "Inventaire",
           path: "/home/centre/controle",
           icone: "bi bi-lock",
-          privileges: [1],
+          privileges: [1,5],
           items: []
         },
         // {
