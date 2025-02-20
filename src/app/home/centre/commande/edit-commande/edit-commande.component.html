@@ -87,8 +87,8 @@
                   <ng-option value="" disabled="true">Rechercher un produit </ng-option>
                   <ng-option [value]="item.id_matiere_premiere"
                     *ngFor="let item of displayedServiceItems"
-                    [disabled]="api.is_already_selected(item.id_matiere_premiere, f?.les_details.value, 'id_matiere_premiere') == item.id_matiere_premiere ||((+item.total_achat - +item.total_vente)<=0 && item.id_type_matiere_premiere===1)">
-                    {{ ((item.id_type_matiere_premiere===1)?(+item.total_achat - +item.total_vente)+' · ':'')+item.libelle+' · '+((item.prix_defaut || 0) | number:'1.0-0':'FR-fr')+' f '  }}
+                    [disabled]="api.is_already_selected(item.id_matiere_premiere, f?.les_details.value, 'id_matiere_premiere') == item.id_matiere_premiere ||((+item.total_achat - +item.total_vente + (+item.quantite_inventaire||0))<=0 && item.id_type_matiere_premiere===1)">
+                    {{ ((item.id_type_matiere_premiere===1)?(+item.total_achat - +item.total_vente + (+item.quantite_inventaire||0))+' · ':'')+item.libelle+' · '+((item.prix_defaut || 0) | number:'1.0-0':'FR-fr')+' f '  }}
                   </ng-option>
                 </ng-select>
                 <div *ngIf="submitted && one_detail_control.controls.id_matiere_premiereerrors"
