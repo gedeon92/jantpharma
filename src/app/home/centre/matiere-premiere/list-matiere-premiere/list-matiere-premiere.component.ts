@@ -249,6 +249,7 @@ export class ListMatierePremiereComponent {
         }else{
           this.api.Swal_success("Artcile archivé");
         }
+        this.get_matiere_premiere();
       } else {
         console.log("L'opération sur la table matiere_premiere a échoué. Réponse= ", reponse);
         alert("L'opération a echoué")
@@ -257,7 +258,6 @@ export class ListMatierePremiereComponent {
     }, (error: any) => {
       this.loading_archive_matiere_premiere = false;
     })
-    this.get_matiere_premiere();
   }
 
   switch_artciles_archive(){
