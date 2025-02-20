@@ -141,7 +141,7 @@ export class ListStockComponent {
               o.jour_restant = o.frequence_vente ? (+o.restant / o.frequence_vente) : false
               o.restant_text = o.jour_restant ? moment().add(o.jour_restant, "d").fromNow() : ""
               o.les_details.map((one: any) => {
-                one.restant = +one.cumul_achat - +one.cumul_vente
+                one.restant = (+one.cumul_achat - +one.cumul_vente) + (+o.quantite_inventaire)
                 one.frequence_vente = one.cumul_vente / duree
                 one.jour_restant = one.frequence_vente ? ((+one.cumul_achat - +one.cumul_vente) / one.frequence_vente) : false
                 one.jour_restant_peremption = moment(one.date_peremption).diff(moment(), "d")
