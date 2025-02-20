@@ -26,7 +26,7 @@ import { DetailsFacturationAssuranceComponent } from './facturation-assurance/de
 import { FacturationDashboardComponent } from './facturation-dashboard/facturation-dashboard.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'client', pathMatch: 'full'},
+  { path: '', redirectTo: 'vente', pathMatch: 'full'},
   { path: 'client', component: ListClientComponent , canActivate :[routeGuardGuard] },
   { path: 'client/:id_client', component: DetailClientComponent , canActivate :[routeGuardGuard] },
   { path: 'produit', component: ListMatierePremiereComponent , canActivate :[routeGuardGuard] },

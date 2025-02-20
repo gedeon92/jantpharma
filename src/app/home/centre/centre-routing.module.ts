@@ -18,7 +18,7 @@ import { ListTypeEntrepotComponent } from './type-entrepot/list-type-entrepot/li
 import { ListTypeMatierePremiereComponent } from './type_matiere_premiere/list-type-matiere-premiere/list-type-matiere-premiere.component';
 
 const routes: Routes = [
-   { path: '', redirectTo: 'client', pathMatch: 'full'},
+   { path: '', redirectTo: 'vente', pathMatch: 'full'},
     { path: 'client', component: ListClientComponent , canActivate :[routeGuardGuard] },
     { path: 'client/:id_client', component: DetailClientComponent , canActivate :[routeGuardGuard] },
     { path: 'produit', component: ListMatierePremiereComponent , canActivate :[routeGuardGuard] },
