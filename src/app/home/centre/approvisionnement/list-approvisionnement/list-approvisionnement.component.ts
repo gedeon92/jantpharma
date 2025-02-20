@@ -32,7 +32,7 @@ export class ListApprovisionnementComponent {
     text: "",
     id_entrepot: "",
     les_entrepots: [],
-    id_etat_approvisionnement: 1,
+    id_etat_approvisionnement: "",
     les_etat_approvisionnements: [],
     id_fournisseur: "",
     les_fournisseurs: [],
