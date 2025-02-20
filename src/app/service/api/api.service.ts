@@ -126,7 +126,7 @@ export class ApiService {
           items: []
         },
         {
-          text: "Clients",
+          text: "Patients",
           path: "/home/centre/client",
           icone: "bi bi-people",
           privileges: [1, 5, 6,8,9],
