@@ -354,29 +354,29 @@ export class ListCommandeComponent implements OnChanges {
 
     let command_to_send: any = {};
     command_to_send.id_commande = commande.id_commande;
-    // command_to_send.id_client = commande.id_client;
-    // command_to_send.id_mode_de_paiement = commande.id_mode_de_paiement;
-    // command_to_send.id_etat_commande = commande.id_etat_commande;
-    // command_to_send.date_heure = commande.date_heure;
-    // command_to_send.id_type_matiere_premiere = commande.id_type_matiere_premiere;
+    command_to_send.id_client = commande.id_client;
+    command_to_send.id_mode_de_paiement = commande.id_mode_de_paiement;
+    command_to_send.id_etat_commande = commande.id_etat_commande;
+    command_to_send.date_heure = commande.date_heure;
+    command_to_send.id_type_matiere_premiere = commande.id_type_matiere_premiere;
     command_to_send.id_etat_commande = 7;
     console.warn("cmd",{data:command_to_send,condition:{id_commande:command_to_send.id_commande}});
     // return;
     this.loading_demande_annulation_commande = true;
-    // this.api.taf_post('centre_commande/edit_etat_commande', command_to_send, (reponse: any) => {
-    //   if (reponse.status) {
-    //     console.log('Opération effectuée avec succés sur la table commande. Réponse= ', reponse);
-    //     this.api.Swal_success('Opération effectuée avec succés');
-    //   } else {
-    //     console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
-    //     alert("L'opération a echoué");
-    //   }
-    //   this.loading_demande_annulation_commande = false;
-    // },
-    //   (error: any) => {
-    //     this.loading_demande_annulation_commande = false;
-    //   }
-    // );
+    this.api.taf_post('centre_commande/edit_etat_commande', command_to_send, (reponse: any) => {
+      if (reponse.status) {
+        console.log('Opération effectuée avec succés sur la table commande. Réponse= ', reponse);
+        this.api.Swal_success('Opération effectuée avec succés');
+      } else {
+        console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
+        alert("L'opération a echoué");
+      }
+      this.loading_demande_annulation_commande = false;
+    },
+      (error: any) => {
+        this.loading_demande_annulation_commande = false;
+      }
+    );
   }
 
 }
