@@ -104,7 +104,7 @@ export class RecetteJounaliereComponent {
       },
       yaxis: {
         title: {
-          text: 'Somme en F CFA',
+          text: 'Recette journalière en F CFA',
         },
       },
       fill: {
