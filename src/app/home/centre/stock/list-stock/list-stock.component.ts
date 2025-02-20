@@ -133,11 +133,19 @@ export class ListStockComponent {
                 actu2.les_details = [actu];
                 res.push(actu2);
               }
+
               return res;
             }, [])
             .map((o1: any) => {
               let o = Object.assign({}, o1);
               o.restant = (+o.cumul_achat - +o.cumul_vente) + (+o.cumul_quantite_inventaire||0)
+              if ((+o.restant )<= (+o.seuil_de_stock || 1)) {
+                o.stock_couleur = 'text-danger';
+              } else if (((+o.restant )<= ((+o.seuil_de_stock || 1) * 2)) && (+o.restant )> (+o.seuil_de_stock || 1)) {
+                o.stock_couleur = 'text-warning';
+              } else if ((+o.restant )> ((+o.seuil_de_stock || 1) * 2)) {
+                o.stock_couleur = 'text-success';
+              }
               let duree = moment(this.filter.date_fin).diff(this.filter.date_debut, "d")
               o.frequence_vente = o.cumul_vente / duree
               o.jour_restant = o.frequence_vente ? (+o.restant / o.frequence_vente) : false
