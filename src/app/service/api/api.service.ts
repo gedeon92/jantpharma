@@ -335,6 +335,10 @@ export class ApiService {
     "dashboard.global": [1, 5],
     "approvisionnement.add": [1, 5],
     "approvisionnement.edit": [1, 5],
+    "fournisseur.add": [1, 5],
+    "fournisseur.edit": [1, 5],
+    "entrepot.add": [1, 5],
+    "entrepot.edit": [1, 5],
 
 
     // gestion des utilisateurs

@@ -3,17 +3,17 @@
   <h3>Achats - {{list.length==les_approvisionnements.length?list.length:list.length
     +" / "+les_approvisionnements.length}}</h3>
   <div class="d-flex">
-    <div class="input-group">
+    <div class="input-group me-1">
       <input [max]="filter.date_fin" type="date" class="form-control" [(ngModel)]="filter.date_debut"
         (change)="filter_change()">
       <span class="input-group-text">au</span>
       <input [min]="filter.date_debut" type="date" class="form-control" [(ngModel)]="filter.date_fin"
         (change)="filter_change()">
     </div>
-    <a routerLink="/home/centre/produit/entrepot" class="btn btn-outline-info ms-1 me-1 text-nowrap">
+    <a routerLink="/home/centre/produit/entrepot" class="btn btn-outline-info ms-1 me-1 text-nowrap" *ngIf="api.can('entrepot.add')">
       <i class="bi bi-arrow-right"></i> Entrepôt
     </a>
-    <a routerLink="/home/centre/produit/fournisseur" class="btn btn-outline-secondary me-1 text-nowrap">
+    <a routerLink="/home/centre/produit/fournisseur" class="btn btn-outline-secondary me-1 text-nowrap" *ngIf="api.can('fournisseur.add')">
       <i class="bi bi-arrow-right"></i> Fournisseur
     </a>
     <button class="btn btn-primary text-nowrap" (click)="openModal_add_approvisionnement()">
@@ -88,7 +88,7 @@
                 (click)="openModal_datils_approvisionnement(one_approvisionnement)" style="cursor: pointer;">
                 <i class="bi bi-eye-fill fs-5"></i>
               </span>
-              <span class="badge border border-secondary text-secondary"
+              <span class="badge border border-secondary text-secondary" *ngIf="api.can('approvisionnement.edit')"
                 (click)="openModal_edit_approvisionnement(one_approvisionnement)" style="cursor: pointer;">
                 <i class="bi bi-pencil fs-5"></i>
               </span>
