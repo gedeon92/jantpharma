@@ -1,6 +1,6 @@
 <!-- entete -->
 <div class="d-flex align-items-center justify-content-between mb-4">
-  <h3>Clients - {{ les_clients.length }}</h3>
+  <h3>Patients - {{ les_clients.length }}</h3>
   <div class="d-flex">
     <div class="form-group me-2">
       <input placeholder="rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
@@ -8,7 +8,7 @@
     </div>
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_client">
       <i class='bi bi-plus-square-dotted'></i>
-      Ajouter Client
+      Ajouter Patient
     </button>
   </div>
 </div>
@@ -54,7 +54,7 @@
   <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header" data-bs-theme="ligth">
-        <h1 class="modal-title fs-5">Ajouter Client</h1>
+        <h1 class="modal-title fs-5">Ajouter Patient</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" #closseAddClientModal
           aria-label="Close"></button>
       </div>
@@ -69,7 +69,7 @@
   <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header" data-bs-theme="ligth">
-        <h1 class="modal-title fs-5">Modifier Client</h1>
+        <h1 class="modal-title fs-5">Modifier Patient</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" #closseEditClientModal
           (click)="on_close_modal_edit()"></button>
       </div>

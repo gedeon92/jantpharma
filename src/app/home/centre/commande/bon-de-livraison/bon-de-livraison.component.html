@@ -1,6 +1,9 @@
 <div class="px-4 mt-4 all-to-print" id="print-ticket-de-caisse" style="font-family: 'Courier', monospace;">
   @if (selected_commande) {
   <div class="receipt">
+    <div class="text-center">
+      <img [src]="api.files_base_url+api.current_entreprise.logo_entreprise">
+    </div>
     <div class="brand">
       <h3>CENTRE MEDICAL DE THIAROYE</h3>
       <p>THIAROYE - Sénégal</p>
