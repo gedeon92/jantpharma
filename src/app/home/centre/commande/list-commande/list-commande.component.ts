@@ -22,6 +22,7 @@ export class ListCommandeComponent implements OnChanges {
   @ViewChild('closseUpdateCommandeModal') closseUpdateCommandeModal!: ElementRef;
 
   loading_get_commande = false
+  loading_demande_annulation_commande = false
   list: any[] = []
   selected_commande: any = undefined
   commande_to_edit: any = undefined
@@ -342,5 +343,36 @@ export class ListCommandeComponent implements OnChanges {
 
   get_article_titles(one_commande: any) {
     return one_commande.les_details.map((one_detail: any) => one_detail.libelle + '(' + one_detail.quantite + ')').join(' , ')
+  }
+
+  // demande d'annulation de commande
+  async demande_annulation_commande(matiere_premiere:any){
+    this.loading_demande_annulation_commande = true;
+    var attribut_status:number=0;
+      if (!await this.api.Swal_confirm('Êtes vous sûr de vouloir demander l\'annulation ','')) {
+        return;
+      }
+    // this.api.taf_post("centre_matiere_premiere/edit", {
+    //   condition: { id_matiere_premiere: matiere_premiere.id_matiere_premiere },
+    //   data: {status:attribut_status}
+    // }, (reponse: any) => {
+    //   if (reponse.status) {
+    //     // this.activeModal.close(reponse)
+    //     console.log("Opération effectuée avec succés sur la table matiere_premiere. Réponse= ", reponse);
+    //     // this.onReset_edit_matiere_premiere()
+    //     if (attribut_status==1) {
+    //       this.api.Swal_success("Artcile désarchivé");
+    //     }else{
+    //       this.api.Swal_success("Artcile archivé");
+    //     }
+    //     this.get_matiere_premiere();
+    //   } else {
+    //     console.log("L'opération sur la table matiere_premiere a échoué. Réponse= ", reponse);
+    //     alert("L'opération a echoué")
+    //   }
+    //   this.loading_demande_annulation_commande = false;
+    // }, (error: any) => {
+    //   this.loading_demande_annulation_commande = false;
+    // })
   }
 }

@@ -151,9 +151,16 @@
           </td>
           <td class="d-flex align-items-center justify-content-center">
             <!-- Edit Commande Icon -->
-            <i *ngIf="api.can('vente.edit')" class='bi bi-pencil fs-5 me-3 clique'
-              (click)="openModal_edit_commande(one_commande)" title="Modifier la commande">
-            </i>
+            <button class="btn btn-sm btn-secondary me-2" title="Annuler">
+              <i *ngIf="api.can('vente.edit')" class='bi bi-pencil'
+                (click)="openModal_edit_commande(one_commande)" title="Modifier la commande">
+              </i>
+
+            </button>
+            <button class="btn btn-sm btn-danger " title="Annuler"
+            (click)="demande_annulation_commande(one_commande)">
+            <i class="bi bi-file-zip-fill"></i>
+          </button>
 
             <!-- Régler la facture Button -->
             <!-- <button *ngIf="api.can('vente.acompte')" class="btn btn-light"
