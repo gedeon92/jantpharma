@@ -123,10 +123,12 @@ export class ListStockComponent {
               if (actu_existe_index !== -1) {
                 res[actu_existe_index].cumul_vente += +actu.total_vente
                 res[actu_existe_index].cumul_achat += +actu.total_achat
+                res[actu_existe_index].cumul_quantite_inventaire += +actu.quantite_inventaire
                 res[actu_existe_index].les_details.push(actu);
               } else {
                 actu.cumul_vente = +actu.total_vente
                 actu.cumul_achat = +actu.total_achat
+                actu.cumul_quantite_inventaire = +actu.quantite_inventaire
                 let actu2 = Object.assign({}, actu);
                 actu2.les_details = [actu];
                 res.push(actu2);
@@ -135,13 +137,13 @@ export class ListStockComponent {
             }, [])
             .map((o1: any) => {
               let o = Object.assign({}, o1);
-              o.restant = (+o.cumul_achat - +o.cumul_vente) + (+o.quantite_inventaire||0)
+              o.restant = (+o.cumul_achat - +o.cumul_vente) + (+o.cumul_quantite_inventaire||0)
               let duree = moment(this.filter.date_fin).diff(this.filter.date_debut, "d")
               o.frequence_vente = o.cumul_vente / duree
               o.jour_restant = o.frequence_vente ? (+o.restant / o.frequence_vente) : false
               o.restant_text = o.jour_restant ? moment().add(o.jour_restant, "d").fromNow() : ""
               o.les_details.map((one: any) => {
-                one.restant = (+one.cumul_achat - +one.cumul_vente) + (+o.quantite_inventaire)
+                one.restant = (+one.cumul_achat - +one.cumul_vente) + (+o.cumul_quantite_inventaire)
                 one.frequence_vente = one.cumul_vente / duree
                 one.jour_restant = one.frequence_vente ? ((+one.cumul_achat - +one.cumul_vente) / one.frequence_vente) : false
                 one.jour_restant_peremption = moment(one.date_peremption).diff(moment(), "d")
