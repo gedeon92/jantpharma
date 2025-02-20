@@ -363,10 +363,11 @@ export class ListCommandeComponent implements OnChanges {
     console.warn("cmd",{data:command_to_send,condition:{id_commande:command_to_send.id_commande}});
     // return;
     this.loading_demande_annulation_commande = true;
-    this.api.taf_post('centre_commande/edit_etat_commande', command_to_send, (reponse: any) => {
+    this.api.taf_post('centre_commande/edit_etat_commande', {data:command_to_send,condition:{id_commande:command_to_send.id_commande}}, (reponse: any) => {
       if (reponse.status) {
         console.log('Opération effectuée avec succés sur la table commande. Réponse= ', reponse);
         this.api.Swal_success('Opération effectuée avec succés');
+        this.get_commande();
       } else {
         console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
         alert("L'opération a echoué");
