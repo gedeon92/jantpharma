@@ -217,6 +217,21 @@ export class EditCommandeComponent implements OnInit {
       (reponse: any) => {
         if (reponse.status) {
           this.form_details = reponse.data;
+          this.form_details.les_centre_produit_fini = reponse.data.les_centre_produit_fini.reduce((cumul:any,actu:any)=>{
+            let is_index=cumul.findIndex((one:any)=>one.id_matiere_premiere==actu.id_matiere_premiere);
+            if (is_index!==-1) {
+              cumul[is_index].total_achat+= +actu.total_achat;
+              cumul[is_index].total_vente+= +actu.total_vente;
+              cumul[is_index].quantite_inventaire+= +actu.quantite_inventaire;
+            }else{
+              let copy=Object.assign({},actu);
+              copy.total_achat= +copy.total_achat;
+              copy.total_vente= +copy.total_vente;
+              copy.quantite_inventaire= +copy.quantite_inventaire;
+              cumul.push(copy);
+            }
+            return cumul
+          },[]);
           // this.form_details.les_centre_etat_commandes=(this.api.current_entreprise.id_privilege==8)?this.form_details.les_centre_etat_commandes.find((one:any)=>one.id_etat_commade==7):this.form_details.les_centre_etat_commandes;
           this.displayedServiceItems=this.form_details.les_centre_produit_fini.filter((one:any)=>one.id_type_matiere_premiere==this.f.id_type_matiere_premiere.value)
           if (id_client) {
