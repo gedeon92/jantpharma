@@ -19,6 +19,7 @@ export class EditClientComponent {
   cb_edit_client = new EventEmitter()
   form_details: any = {}
   loading_get_details_add_client_form = false
+  sexe:any=['M','F']
   constructor(private formBuilder: FormBuilder, public api: ApiService) {
 
   }
@@ -33,10 +34,8 @@ export class EditClientComponent {
       nom: [client_to_edit.nom, Validators.required],
       prenom: [client_to_edit.prenom, Validators.required],
       date_naissance: [client_to_edit.date_naissance],
-      id_carte_assurance: [client_to_edit.id_carte_assurance],
-      taux_couverture: [client_to_edit.taux_couverture],
       telephone: [client_to_edit.telephone],
-      id_assurance: [client_to_edit.id_assurance],
+      sexe: [client_to_edit.sexe],
       // telephone: [client_to_edit.telephone],
       // adresse: [client_to_edit.adresse]
     });
@@ -65,7 +64,7 @@ export class EditClientComponent {
   }
   edit_client(client: any) {
     this.loading_edit_client = true;
-    this.api.taf_post("facturation_client/edit", client, (reponse: any) => {
+    this.api.taf_post("centre_client/edit", client, (reponse: any) => {
       if (reponse.status) {
         this.cb_edit_client.emit({
           new_data: JSON.parse(client.data)
