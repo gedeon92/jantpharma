@@ -330,7 +330,12 @@ export class ApiService {
     "vente.edit": [1, 5, 6,8,9],
     "vente.chiffrage": [1, 5],
     "vente.acompte": [1, 7, 5, 6],
+
+    // module cenre
     "dashboard.global": [1, 5],
+    "approvisionnement.add": [1, 5],
+    "approvisionnement.edit": [1, 5],
+
 
     // gestion des utilisateurs
     "utilisateur.edit": [1],
