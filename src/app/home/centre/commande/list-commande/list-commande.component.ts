@@ -227,7 +227,7 @@ export class ListCommandeComponent implements OnChanges {
         // case 3:// commande
         //   return [1, 2, 4, 5].indexOf(one.id_etat_commande) != -1 && +one.total_accompte == 0
         case 4:// commande
-          return [3].indexOf(one.id_etat_commande) != -1
+          return [3,7].indexOf(one.id_etat_commande) != -1
         default:// vente incorrect
           return [null].indexOf(one.id_etat_commande) != -1
       }
