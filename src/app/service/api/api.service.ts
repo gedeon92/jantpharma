@@ -40,7 +40,7 @@ export class ApiService {
   full_menu: any[] = [
     {
       menu_header: "Commerciale",
-      privileges: [2],
+      privileges: [2],//privilege du module
       items: [
         {
           text: "Dashboard",
@@ -109,27 +109,27 @@ export class ApiService {
     },
     {
       menu_header: "Centre Hospitalier",
-      privileges: [1],
+      privileges: [1],//privilege du module
       items: [
         {
           text: "Dashboard",
           path: "/home/centre/dashboard",
           icone: "bi bi-speedometer",
-          privileges: [1,5],
+          privileges: [1,5,8],
           items: []
         },
         {
           text: "Produits",
           path: "/home/centre/produit",
           icone: "bi bi-box-seam",
-          privileges: [1, 5, 6],
+          privileges: [1, 5, 6,8],
           items: []
         },
         {
           text: "Clients",
           path: "/home/centre/client",
           icone: "bi bi-people",
-          privileges: [1, 5, 6],
+          privileges: [1, 5, 6,8],
           items: []
         },
         // {
@@ -143,14 +143,14 @@ export class ApiService {
           text: "Achats",
           path: "/home/centre/approvisionnement",
           icone: "bi bi-box-arrow-in-down",
-          privileges: [1, 5,6],
+          privileges: [1, 5,6,8],
           items: []
         },
         {
           text: "Inventaire",
           path: "/home/centre/controle",
           icone: "bi bi-lock",
-          privileges: [1,5],
+          privileges: [1,5,8],
           items: []
         },
         // {
@@ -164,14 +164,14 @@ export class ApiService {
           text: "Stock",
           path: "/home/centre/stock",
           icone: "bi bi-shop",
-          privileges: [1, 5, 6],
+          privileges: [1, 5, 6,8],
           items: []
         },
         {
           text: "Vente",
           path: "/home/centre/vente",
           icone: "bi bi-cart",
-          privileges: [1, 5, 6, 7],
+          privileges: [1, 5, 6, 7,8],
           items: []
         },
       ]
@@ -197,7 +197,7 @@ export class ApiService {
     // },
     {
       menu_header: "Caisse",
-      privileges: [1,2],
+      privileges: [1,2],//privilege du module
       items: [
         // {
         //   text: "Tableau de bord",
@@ -210,7 +210,7 @@ export class ApiService {
           text: "Procés verbal",
           path: "/home/caisse/pv",
           icone: "bi bi-file-earmark-text",
-          privileges: [1, 2, 3, 4, 5],
+          privileges: [1, 2, 3, 4, 5,8],
           items: []
         },
         // {
@@ -224,41 +224,41 @@ export class ApiService {
           text: "Mode de paiement",
           path: "/home/caisse/mode_paiement",
           icone: "bi bi-graph-up-arrow",
-          privileges: [1, 5],
+          privileges: [1, 5,8],
           items: []
         },
         {
           text: "Caisse",
           path: "/home/caisse/caisse",
           icone: "bi bi-box",
-          privileges: [1, 5],
+          privileges: [1, 5,8],
           items: []
         },
         {
           text: "Session",
           path: "/home/caisse/session",
           icone: "bi bi-hourglass-split",
-          privileges: [1, 5],
+          privileges: [1, 5,8],
           items: []
         },
       ]
     },
     {
       menu_header: "Pointage",
-      privileges: [1,2],
+      privileges: [1,2],//privilege du module
       items: [
         {
           text: "Tableau de bord",
           path: "/home/pointage/dashboard",
           icone: "bi bi-speedometer2",
-          privileges: [1, 5],
+          privileges: [1, 5,8],
           items: []
         },
         {
           text: "Pointage",
           path: "/home/pointage",
           icone: "bi bi-hand-thumbs-up",
-          privileges: [1, 5],
+          privileges: [1, 5,8],
           items: []
         },
         // {
@@ -272,7 +272,7 @@ export class ApiService {
     },
     {
       menu_header: "Paramétrages",
-      privileges: [1,2],
+      privileges: [1,2],//privilege du module
       items: [
         {
           text: "Rappel",
@@ -322,12 +322,12 @@ export class ApiService {
 
   les_droits: any = {
     // Gestion de la parti commerciale
-    "produit.add": [1, 5,6],
-    "produit.edit": [1, 5,6],
-    "stock.add": [1, 5],
-    "stock.edit": [1, 5],
-    "vente.add": [1, 5, 6],
-    "vente.edit": [1, 5, 6],
+    "produit.add": [1, 5,6,8],
+    "produit.edit": [1, 5,6,8],
+    "stock.add": [1, 5,8],
+    "stock.edit": [1, 5,8],
+    "vente.add": [1, 5, 6,8],
+    "vente.edit": [1, 5, 6,8],
     "vente.chiffrage": [1, 5],
     "vente.acompte": [1, 7, 5, 6],
 
@@ -338,12 +338,12 @@ export class ApiService {
     // les routes
     "/home/profil": [1, 2, 3, 4, 5, 6, 7, 8],
     "/home/pointage": [1, 2, 3, 4, 5, 6, 7, 8],
-    "/home/comptabilite/cheque": [1, 5],
-    "/home/caisse/pv": [1, 2, 3, 4, 5],
-    "/home/caisse/mode_paiement": [1, 5],
-    "/home/caisse/session": [1, 5],
-    "/home/caisse/caisse": [1, 5],
-    "/home/pointage/dashboard": [1, 5],
+    "/home/comptabilite/cheque": [1, 5,8],
+    "/home/caisse/pv": [1, 2, 3, 4, 5,8],
+    "/home/caisse/mode_paiement": [1, 5,8],
+    "/home/caisse/session": [1, 5,8],
+    "/home/caisse/caisse": [1, 5,8],
+    "/home/pointage/dashboard": [1, 5,8],
     "/home/entreprise": [1],
     "/home/utilisateur": [1],
   }
