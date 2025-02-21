@@ -139,7 +139,7 @@
   <div class="d-flex justify-content-end position-static">
     <div class="d-flex w-50 justify-content-between">
       <!-- champs telephone avec une gestion de la validité -->
-      <!-- <div class="form-group me-2">
+      <div class="form-group me-2" *ngIf="api.can('etat_commande.edit')">
         <label>Etat de la vente</label>
         <select [ngClass]="{ 'is-invalid': submitted && f.id_etat_commande.errors }" class="form-select"
           formControlName="id_etat_commande">
@@ -155,13 +155,13 @@
             ce champ est obligatoire
           </div>
         </div>
-      </div> -->
+      </div>
       <div class="me-2">
         Montant total :
         <input class="form-control" type="text" [value]="stats.montant_total" disabled="" />
       </div>
       <!-- id_mode_de_paiement field avec un control de validite -->
-      <div class="form-group col-sm-6 me-2">
+      <div class="form-group col-sm-3 me-2">
         <label>Mode de paiement</label>
         <select class="form-select" aria-label="Default select example" formControlName="id_mode_de_paiement"
           [ngClass]="{

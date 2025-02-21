@@ -155,7 +155,7 @@
               <i *ngIf="api.can('vente.edit')" class='bi bi-pencil'></i>
             </button>
             <button class="btn btn-sm btn-danger " title="Annuler"
-            (click)="demande_annulation_commande(one_commande)">
+            (click)="demande_annulation_commande(one_commande)" *ngIf="!(filter.section==4)">
             <i class="bi bi-file-zip-fill"></i>
           </button>
 
