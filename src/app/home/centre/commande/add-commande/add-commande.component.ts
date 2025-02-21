@@ -196,8 +196,9 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.api.taf_post("centre_commande/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
+        // this.displayedItems = reponse.data.les_centre_produit_fini;
         this.displayedItems = reponse.data.les_centre_produit_fini.reduce((cumul:any,actu:any)=>{
-          let is_index=cumul.findIndex((one:any)=>one.id_matiere_premiere==actu.id_matiere_premiere);
+          let is_index=cumul.findIndex((one:any)=>(one.id_matiere_premiere==actu.id_matiere_premiere && actu.id_type_matiere_premiere==1));
           if (is_index!==-1) {
             cumul[is_index].total_achat+= +actu.total_achat;
             cumul[is_index].total_vente+= +actu.total_vente;
@@ -319,7 +320,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   updateDisplayedItems() {
     const start = this.currentIndex * this.pageSize;
     const end = start + this.pageSize;
-    this.displayedItems = this.form_details.les_centre_produit_fini.slice(start, end);
+    this.displayedItems = this.form_details.les_centre_produit_fini!.slice(start, end);
   }
 
   onSearch(query: any) {
