@@ -1,0 +1,84 @@
+<form [formGroup]="reactiveForm_edit_detail_approvisionnement " (ngSubmit)="onSubmit_edit_detail_approvisionnement ()"
+    #form_edit_detail_approvisionnement="ngForm" class="row">
+   <!-- champs id_approvisionnement avec un control de validite : clé étrangère liée à la colonne id_approvisionnement de la table approvisionnement -->
+   <div class="form-group col-sm-6">
+    <label>Approvisionnement *</label>
+    <select [ngClass]="{ 'is-invalid': submitted && f.id_approvisionnement.errors }" class="form-select"
+        formControlName="id_approvisionnement">
+        <option value="" disabled>choisir un approvisionnement</option>
+        <option [value]="one_approvisionnement.id_approvisionnement"
+            *ngFor="let one_approvisionnement of form_details.les_approvisionnements">
+        {{"A°" +one_approvisionnement.id_approvisionnement +" "+one_approvisionnement.date_arrive|date:"dd-MM-YYYY"}}
+        </option>
+    </select>
+    <div *ngIf="submitted && f.id_approvisionnement.errors" class="invalid-feedback">
+        <div *ngIf="f.id_approvisionnement.errors.required">Approvisionnement est obligatoire</div>
+    </div>
+</div>
+    <!-- champs id_type_oac avec un control de validite : clé étrangère liée à la colonne id_type_oac de la table type_oac -->
+    <div class="form-group col-sm-6">
+        <label>Souche *</label>
+        <select [ngClass]="{ 'is-invalid': submitted && f.id_type_oac.errors }" class="form-select"
+            formControlName="id_type_oac">
+            <option value="" disabled>choisir une souche</option>
+            <option [value]="one_type_oac.id_type_oac" *ngFor="let one_type_oac of form_details.les_types_oac">
+                {{one_type_oac.libelle}}</option>
+        </select>
+        <div *ngIf="submitted && f.id_type_oac.errors" class="invalid-feedback">
+            <div *ngIf="f.id_type_oac.errors.required">Souche est obligatoire</div>
+        </div>
+    </div>
+    <!-- champs duree_de_stockage avec une gestion de la validité -->
+    <div class="form-group col-sm-6">
+        <label>Durée de stockage *</label>
+        <input class="form-control" type="text" formControlName="duree_de_stockage" placeholder="duree_de_stockage"
+            [ngClass]="{ 'is-invalid': submitted && f.duree_de_stockage.errors }" />
+        <div *ngIf="submitted && f.duree_de_stockage.errors" class="invalid-feedback">
+            <div *ngIf="f.duree_de_stockage.errors.required"> durée de stockage est obligatoire </div>
+        </div>
+    </div>
+    <!-- champs age avec une gestion de la validité -->
+    <div class="form-group col-sm-6">
+        <label>Äge *</label>
+        <input class="form-control" type="text" formControlName="age" placeholder="age"
+            [ngClass]="{ 'is-invalid': submitted && f.age.errors }" />
+        <div *ngIf="submitted && f.age.errors" class="invalid-feedback">
+            <div *ngIf="f.age.errors.required"> age est obligatoire </div>
+        </div>
+    </div>
+    <!-- champs lot avec une gestion de la validité -->
+    <div class="form-group col-sm-6">
+        <label>Lot *</label>
+        <input class="form-control" type="text" formControlName="lot" placeholder="lot"
+            [ngClass]="{ 'is-invalid': submitted && f.lot.errors }" />
+        <div *ngIf="submitted && f.lot.errors" class="invalid-feedback">
+            <div *ngIf="f.lot.errors.required"> lot est obligatoire </div>
+        </div>
+    </div>
+    <!-- champs quantite avec une gestion de la validité -->
+    <div class="form-group col-sm-6">
+        <label>Quantité * </label>
+        <input class="form-control" type="text" formControlName="quantite" placeholder="quantite"
+            [ngClass]="{ 'is-invalid': submitted && f.quantite.errors }" />
+        <div *ngIf="submitted && f.quantite.errors" class="invalid-feedback">
+            <div *ngIf="f.quantite.errors.required"> quantite est obligatoire </div>
+        </div>
+    </div>
+    <!-- champs oac_casse avec une gestion de la validité -->
+    <div class="form-group col-sm-6">
+        <label>Nombre d'OAC cassé</label>
+        <input class="form-control" type="text" formControlName="oac_casse" placeholder="oac_casse"
+            [ngClass]="{ 'is-invalid': submitted && f.oac_casse.errors }" />
+        <div *ngIf="submitted && f.oac_casse.errors" class="invalid-feedback">
+            <div *ngIf="f.oac_casse.errors.required"> oac_casse est obligatoire </div>
+        </div>
+    </div>
+ </form>
+<!-- vous pouvez valider votre formulaire n\'importe ou -->
+
+<div class="text-center m-2">
+    <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_detail_approvisionnement "
+        (click)="form_edit_detail_approvisionnement .ngSubmit.emit()">{{loading_edit_detail_approvisionnement ?"En cours
+        ...":"Valider"}}</button>
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_detail_approvisionnement ()">Vider</button>
+</div>

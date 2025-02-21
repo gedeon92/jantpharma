@@ -1,0 +1,62 @@
+<form [formGroup]="reactiveForm_edit_fournisseur" (ngSubmit)="onSubmit_edit_fournisseur()"
+  #form_edit_fournisseur="ngForm" class="row">
+  <!-- nom field avec un control de validite -->
+  <div class="form-group col-sm-12">
+    <label>Nom <span class="text-danger">*</span></label>
+    <input class="form-control" type="text" formControlName="nom" placeholder="nom"
+      [ngClass]="{ 'is-invalid': submitted && f.nom.errors }" />
+    <div *ngIf="submitted && f.nom.errors" class="invalid-feedback">
+      <div *ngIf="f.nom.errors.required">nom est obligatoire</div>
+    </div>
+  </div>
+  <!-- email field avec un control de validite -->
+  <div class="form-group col-sm-12">
+    <label>Email </label>
+    <input class="form-control" type="text" formControlName="email" placeholder="email"
+      [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
+    <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+      <div *ngIf="f.email.errors.required">email est obligatoire</div>
+    </div>
+  </div>
+  <!-- telephone field avec un control de validite -->
+  <div class="form-group col-sm-12">
+    <label>Téléphone </label>
+    <input class="form-control" type="text" formControlName="telephone" placeholder="telephone"
+      [ngClass]="{ 'is-invalid': submitted && f.telephone.errors }" inputmode="numeric" pattern="[0-9]*"  digitOnly/>
+    <div *ngIf="submitted && f.telephone.errors" class="invalid-feedback">
+      <div *ngIf="f.telephone.errors.required">Téléphone est obligatoire</div>
+      <div *ngIf="f.telephone.errors.pattern">
+        Le numéro de téléphone est invalide
+      </div>
+    </div>
+  </div>
+  <!-- adresse field avec un control de validite -->
+  <div class="form-group col-sm-12">
+    <label>Adresse </label>
+    <input class="form-control" type="text" formControlName="adresse" placeholder="adresse"
+      [ngClass]="{ 'is-invalid': submitted && f.adresse.errors }" />
+    <div *ngIf="submitted && f.adresse.errors" class="invalid-feedback">
+      <div *ngIf="f.adresse.errors.required">Adresse est obligatoire</div>
+    </div>
+  </div>
+  <!-- pays field avec un control de validite -->
+  <div class="form-group col-sm-12">
+    <label>Pays </label>
+    <input class="form-control" type="text" formControlName="pays" placeholder="pays"
+      [ngClass]="{ 'is-invalid': submitted && f.pays.errors }" />
+    <div *ngIf="submitted && f.pays.errors" class="invalid-feedback">
+      <div *ngIf="f.pays.errors.required">Pays est obligatoire</div>
+    </div>
+  </div>
+</form>
+<!-- vous pouvez valider votre formulaire n'importe ou -->
+
+<div class="text-center m-2">
+  <button type="button" class="btn btn-primary m-2" [disabled]="reactiveForm_edit_fournisseur.pristine"
+    (click)="form_edit_fournisseur.ngSubmit.emit()">
+    {{ loading_edit_fournisseur ? "En cours ..." : "Valider" }}
+  </button>
+  <button class="btn btn-secondary m-2" type="reset" (click)="onReset_edit_fournisseur()">
+    Vider
+  </button>
+</div>

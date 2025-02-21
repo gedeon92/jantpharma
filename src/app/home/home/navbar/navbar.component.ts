@@ -4,6 +4,7 @@ import { ApiService } from '../../../service/api/api.service';
 import { NotificationService } from '../../../service/notification/notification.service';
 
 import { SwUpdate, VersionEvent } from '@angular/service-worker';
+import { Router } from '@angular/router';
 declare function initialize(): any;
 
 @Component({
@@ -15,7 +16,7 @@ export class NavbarComponent {
   id_entreprise: string = ""
   granted: boolean = false
   loading_update=false
-  constructor(public api: ApiService, public not: NotificationService, private swUpdate: SwUpdate) {
+  constructor(public api: ApiService, public not: NotificationService, private swUpdate: SwUpdate,private router:Router) {
     this.granted = Notification.permission === "granted"
     if (swUpdate.isEnabled) {
       // Abonnez-vous aux événements de mise à jour
@@ -68,6 +69,11 @@ export class NavbarComponent {
 
     this.api.loading_get_utilisateur = true
     setTimeout(() => {
+      if (this.api.current_entreprise.id_type_entreprise==1) {
+        this.router.navigate(["/home/centre"]);
+      }else if (this.api.current_entreprise.id_type_entreprise==2) {
+        this.router.navigate(["/home/facturation"]);
+      }
       this.api.loading_get_utilisateur = false
     }, 500);
     this.api.custom_menu()

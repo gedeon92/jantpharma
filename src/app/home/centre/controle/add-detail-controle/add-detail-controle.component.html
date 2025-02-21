@@ -1,0 +1,113 @@
+<div class="modal-header" data-bs-theme="ligth">
+    <h1 class="modal-title fs-5">Ajouter des articles à l'inventaire</h1>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body" style="height: 50vh;overflow-y: auto;">
+    <form [formGroup]="reactiveForm_add_centre_controle" (ngSubmit)="onSubmit_add_centre_controle()"
+        #form_add_centre_controle="ngForm" class="row">
+        <div class=" mt-3">
+            <table class="table table-bordered bordered-dark">
+                <thead>
+                    <tr>
+                        <th class="fw-bold">Produit</th>
+                        <th class="fw-bold">Entrepot</th>
+                        <th class="fw-bold">Quantité</th>
+                        <th class="fw-bold">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="5" class="text-center" *ngIf="f.les_details.controls.length==0">
+                            <button class="btn btn-primary" type="button" (click)="onAddForm()">
+                                <i class="bi bi-plus-square-dotted me-1"></i>
+                                Ajouter un produit
+                            </button>
+                        </td>
+                    </tr>
+                    <ng-container formArrayName="les_details">
+                        <ng-container *ngFor="let one_detail_control of f.les_details.controls; let i = index; let un = first; let last = last" [formGroupName]="i">
+                            <tr>
+                                <td>
+                                    <ng-select class="ngs" [ngClass]="{
+                          'is-invalid':
+                            submitted &&
+                            one_detail_control.controls.id_matiere_premiere.errors
+                        }" formControlName="id_matiere_premiere" (change)="on_change(one_detail_control)">
+                                        <ng-option value="" disabled="true"> Rechercher un produit</ng-option>
+                                        <ng-option [value]="item.id_matiere_premiere"
+                                            *ngFor="let item of form_details.les_centre_produit_fini">
+                                            {{ item.libelle+" - "+(item.reference||"") }}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="
+                          submitted &&
+                          one_detail_control.controls.id_matiere_premiere.errors
+                        " class="invalid-feedback">
+                                        <div *ngIf="
+                            one_detail_control.controls.id_matiere_premiere.errors
+                              .required
+                          ">
+                                            Le produit est obligatoire
+                                        </div>
+                                    </div>
+                                    <i *ngIf="last"
+                                        class="bi bi-plus-square-dotted me-1 text-danger d-flex justify-content-center align-items-center"
+                                        (click)="onAddForm()"></i>
+                                </td>
+
+
+                              <td>
+                                  <ng-select class="" [ngClass]="{'is-invalid':submitted &&one_detail_control.controls.id_entrepot.errors}" formControlName="id_entrepot" (change)="on_change(one_detail_control)" style="width: 300px;">
+                                      <ng-option value="" disabled="true"> Rechercher un entrepot</ng-option>
+                                      <ng-option [value]="item.id_entrepot"
+                                          *ngFor="let item of form_details.les_entrepots">{{ item.nom }}
+                                      </ng-option>
+                                  </ng-select>
+                                  <div *ngIf="submitted &&one_detail_control.controls.id_entrepot.errors" class="invalid-feedback">
+                                      <div *ngIf="one_detail_control.controls.id_entrepot.errors.required">L'entrepot est obligatoire</div>
+                                  </div>
+                              </td>
+
+
+
+                                <td>
+                                    <input class="form-control" type="number" formControlName="quantite" placeholder=""
+                                        [ngClass]="{
+                          'is-invalid':
+                            submitted &&
+                            one_detail_control.controls.quantite.errors
+                        }" inputmode="numeric" pattern="[0-9]*" digitOnly />
+                                    <div *ngIf="
+                          submitted &&
+                          one_detail_control.controls.quantite.errors
+                        " class="invalid-feedback">
+                                        <div *ngIf="one_detail_control.controls.quantite.errors.required">
+                                            Quantité est obligatoire
+                                        </div>
+                                        <div *ngIf="one_detail_control.controls.quantite.errors.pattern">
+                                            Ce champs ne prend que des chiffre supérieur à 0
+                                        </div>
+
+                                    </div>
+                                </td>
+                                <td>
+                                    <i class="bx bx-trash me-1 text-danger" style="cursor: pointer;"
+                                        (click)="onRemoveForm(i)"></i>
+                                </td>
+                            </tr>
+                        </ng-container>
+                    </ng-container>
+                </tbody>
+            </table>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-primary m-2"
+        [disabled]="loading_add_centre_controle || loading_get_details"
+        (click)="form_add_centre_controle.ngSubmit.emit()">
+        {{ loading_add_centre_controle ? "En cours ..." : "Valider" }}
+    </button>
+    <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_centre_controle()">Vider</button>
+    <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+</div>

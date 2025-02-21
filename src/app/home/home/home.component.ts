@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ApiService } from '../../service/api/api.service';
 import { SioService } from '../../service/sio/sio.service';
 import { NotificationService } from '../../service/notification/notification.service';
+import { Router } from '@angular/router';
 declare function initialize(): any;
 @Component({
   selector: 'app-home',
@@ -11,7 +12,7 @@ declare function initialize(): any;
   styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit {
-  constructor(public api: ApiService) {
+  constructor(public api: ApiService, private router:Router) {
   }
   ngOnInit(): void {
     let id_utilisateur = this.api.token.user_connected.id_utilisateur
@@ -36,6 +37,11 @@ export class HomeComponent implements OnInit {
         console.log("this.api.current_entreprise= ", this.api.current_entreprise)
         this.api.custom_menu()
         setTimeout(() => {
+          if (this.api.current_entreprise.id_type_entreprise==1) {
+            this.router.navigate(["/home/centre"]);
+          }else if (this.api.current_entreprise.id_type_entreprise==2) {
+            this.router.navigate(["/home/facturation"]);
+          }
           initialize()
         }, 1500);
         console.log("Opération effectuée avec succés sur la table utilisateur. Réponse= eeer", reponse);

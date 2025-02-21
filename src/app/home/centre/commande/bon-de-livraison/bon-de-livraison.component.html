@@ -1,0 +1,56 @@
+<div class="px-4 mt-4 all-to-print" id="print-ticket-de-caisse" style="font-family: 'Courier', monospace;">
+  @if (selected_commande) {
+  <div class="receipt">
+    <div class="text-center">
+      <img [src]="api.files_base_url+api.current_entreprise.logo_entreprise">
+    </div>
+    <div class="brand">
+      <h3>CENTRE MEDICAL DE THIAROYE</h3>
+      <p>THIAROYE - Sénégal</p>
+    </div>
+    <hr>
+    <div class="details">
+      <p><strong>RECU N°:</strong> {{generate_facture_id(selected_commande.id_commande)}}</p>
+      <p><strong>Code Patient:</strong> 0000</p>
+      <p><strong>Patient:</strong> {{selected_commande.id_client?(selected_commande.prenom_client+' '+selected_commande.nom_client):"Anonyme"}}</p>
+      <p><strong>Age:</strong> {{ get_age()? get_age():""}}</p>
+      <p><strong>Sexe:</strong> {{selected_commande.sexe?selected_commande.sexe:""}}</p>
+      <p><strong>Date:</strong> {{(selected_commande.date_heure | date: "dd-MM-yyyy" )+" "+(selected_commande.created_at | date: "HH:mm" )}}</p>
+      <p><strong>Service:</strong> {{selected_commande.nom_service}}</p>
+      <p><strong>Référence PEC:</strong></p>
+    </div>
+    <hr>
+    <!-- Liste des articles -->
+    <div class="items" style="font-size: 12px; margin-bottom: 10px;">
+      <p style="text-align: center; font-weight: bold; text-transform: uppercase;">Articles</p>
+      <div class="d-flex" style="border-bottom: 1px solid #ccc; padding: 5px 0; align-items: center;">
+        <span style="flex: 2; text-align: left;">Libelle</span>
+        <span style="flex: 1; text-align: center;">PU x QTE</span>
+        <span style="flex: 1; text-align: right;">Total</span>
+      </div>
+      @for (une_vente of selected_commande.les_details; track $index) {
+      <div class="d-flex" style="border-bottom: 1px solid #ccc; padding: 5px 0; align-items: center;">
+        <span style="flex: 2; text-align: left;">{{ une_vente.libelle }}</span>
+        <span style="flex: 1; text-align: center;">{{ une_vente.prix_ui | number : "1.0-0" : "FR-fr" }} x {{
+          une_vente.quantite }}</span>
+        <span style="flex: 1; text-align: right;">{{ +une_vente.prix_ui * +une_vente.quantite | number : "1.0-0"
+          : "FR-fr" }}</span>
+      </div>
+      }
+    </div>
+    <hr>
+    <div class="details">
+      <p><strong>Montant total facture:</strong> {{(selected_commande.montant_a_payer|number:'1.0-0':'FR-fr')}} XOF</p>
+      <p><strong>Montant PAF payé:</strong> {{(selected_commande.montant_a_payer|number:'1.0-0':'FR-fr')}} XOF</p>
+    </div>
+    <hr>
+    <div class="details">
+      <p><strong>Agent de facturation:</strong> {{api.infos.utilisateur.prenom+" "+api.infos.utilisateur.nom}}</p>
+      <p><strong>Caissier:</strong> {{api.infos.utilisateur.prenom+" "+api.infos.utilisateur.nom}}</p>
+    </div>
+    <div class="footer">
+      <p>Bonne Guérison</p>
+    </div>
+  </div>
+  }
+</div>

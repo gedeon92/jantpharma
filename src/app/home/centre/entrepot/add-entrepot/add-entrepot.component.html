@@ -1,0 +1,65 @@
+<form
+  [formGroup]="reactiveForm_add_entrepot"
+  (ngSubmit)="onSubmit_add_entrepot()"
+  #form_add_entrepot="ngForm"
+  class="row"
+>
+  <!-- champs id_type_entrepot avec un control de validite : clé étrangère liée à la colonne id_type_entrepot de la table type_entrepot -->
+  <div class="form-group col-sm-6">
+    <label>Type entrepot <span class="text-danger">*</span></label>
+    <select
+      [ngClass]="{ 'is-invalid': submitted && f.id_type_entrepot.errors }"
+      class="form-select"
+      formControlName="id_type_entrepot"
+    >
+      <option value="" disabled>Sélectionnez le Type d'entrepot</option>
+      <option
+        [value]="one_type_entrepot.id_type_entrepot"
+        *ngFor="let one_type_entrepot of form_details.les_centre_type_entrepots"
+      >
+        {{ one_type_entrepot.libelle }}
+      </option>
+    </select>
+    <div
+      *ngIf="submitted && f.id_type_entrepot.errors"
+      class="invalid-feedback"
+    >
+      <div *ngIf="f.id_type_entrepot.errors.required">
+        ce champ est obligatoire
+      </div>
+    </div>
+  </div>
+  <!-- nom field avec un control de validite -->
+  <div class="form-group col-sm-6">
+    <label>Nom <span class="text-danger">*</span></label>
+    <input
+      class="form-control"
+      type="text"
+      formControlName="nom"
+      placeholder="nom"
+      [ngClass]="{ 'is-invalid': submitted && f.nom.errors }"
+    />
+    <div *ngIf="submitted && f.nom.errors" class="invalid-feedback">
+      <div *ngIf="f.nom.errors.required">nom est obligatoire</div>
+    </div>
+  </div>
+</form>
+<!-- vous pouvez valider votre formulaire n'importe ou -->
+
+<div class="text-center m-2">
+  <button
+    type="button"
+    class="btn btn-primary m-2"
+    [disabled]="loading_add_entrepot"
+    (click)="form_add_entrepot.ngSubmit.emit()"
+  >
+    {{ loading_add_entrepot ? "En cours ..." : "Valider" }}
+  </button>
+  <button
+    class="btn btn-secondary m-2"
+    type="reset"
+    (click)="onReset_add_entrepot()"
+  >
+    Vider
+  </button>
+</div>

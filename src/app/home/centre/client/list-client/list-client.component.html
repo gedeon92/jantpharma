@@ -1,0 +1,82 @@
+<!-- entete -->
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <h3>Patients - {{ les_clients.length }}</h3>
+  <div class="d-flex">
+    <div class="form-group me-2">
+      <input placeholder="rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
+        (input)="filter_change()" />
+    </div>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_client">
+      <i class='bi bi-plus-square-dotted'></i>
+      Ajouter Patient
+    </button>
+  </div>
+</div>
+<!-- list -->
+<div class="table-responsive">
+  <table class="table table-striped text-nowrap table-bordered">
+    <thead>
+      <tr>
+        <th class="fw-bold text-center" scope="col">Indetifiant</th>
+        <th class="fw-bold text-center" scope="col">Nom complet</th>
+        <th class="fw-bold text-center" scope="col">Telephone</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="list.length === 0 || loading_get_client ">
+        <td [attr.colspan]="5" class="text-center my-5">
+          @if (loading_get_client) {
+          Chargement en cours ...
+          }@else if (list.length==0) {
+          Pas de données
+          }
+        </td>
+      </tr>
+      <tr *ngFor="let one_client of list| paginate : { itemsPerPage: 100, currentPage: p }">
+        <td>
+          <i class="bi bi-pencil ms-2" data-bs-toggle="modal" data-bs-target="#modal_edit_client" title="Modifier"
+            (click)="on_click_edit(one_client)" style="cursor: pointer;"></i>
+          {{ "Cl°" + one_client.id_client }}
+        </td>
+        <td>
+          <button (click)="clique_client(one_client)" class="btn btn-outline-primary">
+            {{ one_client.prenom +' '+one_client.nom}}
+          </button>
+        </td>
+        <td>{{ (one_client.telephone)}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<pagination-controls (pageChange)="p = $event" previousLabel="Précédent" nextLabel="Suivant"></pagination-controls>
+<!-- ajout -->
+<div class="modal fade" id="modal_add_client" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header" data-bs-theme="ligth">
+        <h1 class="modal-title fs-5">Ajouter Patient</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" #closseAddClientModal
+          aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <app-add-client (cb_add_client)="after_add($event)"></app-add-client>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- modification -->
+<div class="modal fade" id="modal_edit_client" data-bs-backdrop="static">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header" data-bs-theme="ligth">
+        <h1 class="modal-title fs-5">Modifier Patient</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" #closseEditClientModal
+          (click)="on_close_modal_edit()"></button>
+      </div>
+      <div class="modal-body">
+        <app-edit-client *ngIf="client_to_edit" (cb_edit_client)="after_edit($event)"
+          [client_to_edit]="client_to_edit"></app-edit-client>
+      </div>
+    </div>
+  </div>
+</div>

@@ -48,7 +48,7 @@ import { ListTransfertComponent } from './transfert/list-transfert/list-transfer
 import { AddTransfertComponent } from './transfert/add-transfert/add-transfert.component';
 import { EditTransfertComponent } from './transfert/edit-transfert/edit-transfert.component';
 import { ListStockComponent } from './stock/list-stock/list-stock.component';
-import { DetailClientComponent } from './client/detail-client/detail-client.component';
+import { DetailClientComponent } from './/client/detail-client/detail-client.component';
 import { AddAccompteComponent } from './accompte/add-accompte/add-accompte.component';
 import { NgxPrintModule } from 'ngx-print';
 import { ListControleComponent } from './controle/list-controle/list-controle.component';
@@ -175,6 +175,7 @@ import { ApprovisionnementParMoisComponent } from './facturation-dashboard/appro
     PickListModule,
     ToggleButtonModule,
     NgxPrintModule,
+    // SharedmoduleModule
 ]
 })
 export class FacturationModule { }

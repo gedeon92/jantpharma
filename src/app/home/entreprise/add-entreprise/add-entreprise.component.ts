@@ -37,7 +37,8 @@ export class AddEntrepriseComponent {
       email: [""],
       registre_commerce: [""],
       nom_entreprise_donneur_ordre: [""],
-      logo_entreprise_donneur_ordre: [""]
+      logo_entreprise_donneur_ordre: [""],
+      id_type_entreprise: [""],
     });
   }
 

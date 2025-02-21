@@ -1,0 +1,31 @@
+<div class="table-responsive table-pagination mt-3">
+    <table class="table text-center table-bordered " style="border-style: solid; border-color: rgba(0, 0, 0, 0.144);">
+        <thead>
+            <tr>
+                <th scope="col">Produit </th>
+                <th scope="col">PU</th>
+                <th scope="col">Qantité</th>
+                <th scope="col">Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngIf="selected_commande.les_details.length > 0">
+                <tr
+                    *ngFor="let one_q of selected_commande.les_details; let i = index; let prem = first ; let last = last ">
+                    <td>
+                        {{one_q.libelle}}
+                    </td>
+                    <td>
+                        {{one_q.prix_ui}}
+                    </td>
+                    <td>
+                        {{one_q.quantite}}
+                    </td>
+                    <td>
+                        <!-- {{one_q.created_at|date:"dd-MM-YYYY HH:mm"}} -->
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </table>
+</div>

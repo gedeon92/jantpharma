@@ -40,6 +40,7 @@ export class ApiService {
   full_menu: any[] = [
     {
       menu_header: "Commerciale",
+      privileges: [2],//privilege du module
       items: [
         {
           text: "Dashboard",
@@ -130,6 +131,75 @@ export class ApiService {
         },
       ]
     },
+    {
+      menu_header: "Centre Hospitalier",
+      privileges: [1],//privilege du module
+      items: [
+        {
+          text: "Dashboard",
+          path: "/home/centre/dashboard",
+          icone: "bi bi-speedometer",
+          privileges: [1,5,8,9],
+          items: []
+        },
+        {
+          text: "Produits",
+          path: "/home/centre/produit",
+          icone: "bi bi-box-seam",
+          privileges: [1, 5, 6,8,9],
+          items: []
+        },
+        {
+          text: "Patients",
+          path: "/home/centre/client",
+          icone: "bi bi-people",
+          privileges: [1, 5, 6,8,9],
+          items: []
+        },
+        // {
+        //   text: "Comptes",
+        //   path: "/home/centre/compte",
+        //   icone: "bi bi-person-circle",
+        //   privileges: [1, 5, 6],
+        //   items: []
+        // },
+        {
+          text: "Achats",
+          path: "/home/centre/approvisionnement",
+          icone: "bi bi-box-arrow-in-down",
+          privileges: [1, 5,6,8],
+          items: []
+        },
+        {
+          text: "Inventaire",
+          path: "/home/centre/controle",
+          icone: "bi bi-lock",
+          privileges: [1,5,8],
+          items: []
+        },
+        // {
+        //   text: "Transfert",
+        //   path: "/home/centre/transfert",
+        //   icone: "bi bi-graph-up-arrow",
+        //   privileges: [1, 5],
+        //   items: []
+        // },
+        {
+          text: "Stock",
+          path: "/home/centre/stock",
+          icone: "bi bi-shop",
+          privileges: [1, 5, 6,8,9],
+          items: []
+        },
+        {
+          text: "Vente",
+          path: "/home/centre/vente",
+          icone: "bi bi-cart",
+          privileges: [1, 5, 6, 7,8,9],
+          items: []
+        },
+      ]
+    },
     // {
     //   menu_header: "Comptabilité",
     //   items: [
@@ -151,6 +221,7 @@ export class ApiService {
     // },
     {
       menu_header: "Caisse",
+      privileges: [1,2],//privilege du module
       items: [
         // {
         //   text: "Tableau de bord",
@@ -163,7 +234,7 @@ export class ApiService {
           text: "Procés verbal",
           path: "/home/caisse/pv",
           icone: "bi bi-file-earmark-text",
-          privileges: [1, 2, 3, 4, 5],
+          privileges: [1, 2, 3, 4, 5,8,9],
           items: []
         },
         // {
@@ -177,40 +248,41 @@ export class ApiService {
           text: "Mode de paiement",
           path: "/home/caisse/mode_paiement",
           icone: "bi bi-graph-up-arrow",
-          privileges: [1, 5],
+          privileges: [1, 5,8,9],
           items: []
         },
         {
           text: "Caisse",
           path: "/home/caisse/caisse",
           icone: "bi bi-box",
-          privileges: [1, 5],
+          privileges: [1, 5,8,9],
           items: []
         },
         {
           text: "Session",
           path: "/home/caisse/session",
           icone: "bi bi-hourglass-split",
-          privileges: [1, 5],
+          privileges: [1, 5,8,9],
           items: []
         },
       ]
     },
     {
       menu_header: "Pointage",
+      privileges: [1,2],//privilege du module
       items: [
         {
           text: "Tableau de bord",
           path: "/home/pointage/dashboard",
           icone: "bi bi-speedometer2",
-          privileges: [1, 5],
+          privileges: [1, 5,8,9],
           items: []
         },
         {
           text: "Pointage",
           path: "/home/pointage",
           icone: "bi bi-hand-thumbs-up",
-          privileges: [1, 5],
+          privileges: [1, 5,8,9],
           items: []
         },
         // {
@@ -224,6 +296,7 @@ export class ApiService {
     },
     {
       menu_header: "Paramétrages",
+      privileges: [1,2],//privilege du module
       items: [
         {
           text: "Rappel",
@@ -271,14 +344,26 @@ export class ApiService {
 
   les_droits: any = {
     // Gestion de la parti commerciale
-    "produit.add": [1, 5,6],
-    "produit.edit": [1, 5,6],
-    "stock.add": [1, 5],
-    "stock.edit": [1, 5],
-    "vente.add": [1, 5, 6],
-    "vente.edit": [1, 5, 6],
+    "produit.add": [1, 5,6,8],
+    "produit.edit": [1, 5,6,8],
+    "stock.add": [1, 5,8],
+    "stock.edit": [1, 5,8],
+    "vente.add": [1, 5, 6,8,9],
+    "vente.edit": [1, 5, 6,8,9],
     "vente.chiffrage": [1, 5],
     "vente.acompte": [1, 7, 5, 6],
+
+    // module cenre
+    "dashboard.global": [1, 5],
+    "approvisionnement.add": [1, 5],
+    "approvisionnement.edit": [1, 5],
+    "fournisseur.add": [1, 5],
+    "fournisseur.edit": [1, 5],
+    "entrepot.add": [1, 5],
+    "entrepot.edit": [1, 5],
+    "etat_commande.add": [1, 5],
+    "etat_commande.edit": [1, 5],
+
 
     // gestion des utilisateurs
     "utilisateur.edit": [1],
@@ -287,12 +372,12 @@ export class ApiService {
     // les routes
     "/home/profil": [1, 2, 3, 4, 5, 6, 7, 8],
     "/home/pointage": [1, 2, 3, 4, 5, 6, 7, 8],
-    "/home/comptabilite/cheque": [1, 5],
-    "/home/caisse/pv": [1, 2, 3, 4, 5],
-    "/home/caisse/mode_paiement": [1, 5],
-    "/home/caisse/session": [1, 5],
-    "/home/caisse/caisse": [1, 5],
-    "/home/pointage/dashboard": [1, 5],
+    "/home/comptabilite/cheque": [1, 5,8],
+    "/home/caisse/pv": [1, 2, 3, 4, 5,8],
+    "/home/caisse/mode_paiement": [1, 5,8],
+    "/home/caisse/session": [1, 5,8],
+    "/home/caisse/caisse": [1, 5,8],
+    "/home/pointage/dashboard": [1, 5,8],
     "/home/entreprise": [1],
     "/home/utilisateur": [1],
   }
@@ -680,13 +765,15 @@ export class ApiService {
     console.log("agent", this.token.token_decoded.taf_data)
     let id_type_utilisateur = this.current_entreprise.id_utilisateur || 0
     let id_privilege = this.current_entreprise.id_privilege || 0
-    console.log("id_privilege", id_privilege)
+    let id_type_entreprise = this.current_entreprise.id_type_entreprise || 0
+    console.log("id_type_entreprise", id_privilege)
     this.menu = this.full_menu.map((one: any) => {
       let res = Object.assign({}, one)
       res.items = one.items.filter((one_item: any) => {
         let is_vide = one_item.privileges.length == 0
         let es_dans_privileges = one_item.privileges.indexOf(id_privilege) != -1
-        return is_vide || es_dans_privileges
+        let es_dans_type_entreprise = one.privileges.indexOf(id_type_entreprise) != -1
+        return is_vide || (es_dans_privileges&&es_dans_type_entreprise)
       }).map((one_item: any) => {
         let res2 = Object.assign({}, one_item)
         res2.items = one_item.items.filter((one_sub_item: any) => {

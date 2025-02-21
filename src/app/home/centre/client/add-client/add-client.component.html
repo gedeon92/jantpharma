@@ -1,0 +1,56 @@
+<form [formGroup]="reactiveForm_add_client" (ngSubmit)="onSubmit_add_client()" #form_add_client="ngForm" class="row">
+  <!-- champs prenom avec une gestion de la validité -->
+  <div class="form-group col-sm-6">
+    <label>Prénom <span class="text-danger">*</span></label>
+    <input class="form-control" type="text" formControlName="prenom" placeholder="ex : sidi"
+      [ngClass]="{ 'is-invalid': submitted && f.prenom.errors }" />
+    <div *ngIf="submitted && f.prenom.errors" class="invalid-feedback">
+      <div *ngIf="f.prenom.errors.required">Prénom est obligatoire</div>
+    </div>
+  </div>
+  <!-- champs nom avec une gestion de la validité -->
+  <div class="form-group col-sm-6">
+    <label>Nom <span class="text-danger">*</span></label>
+    <input class="form-control" type="text" formControlName="nom" placeholder="ex : diop"
+      [ngClass]="{ 'is-invalid': submitted && f.nom.errors }" />
+    <div *ngIf="submitted && f.nom.errors" class="invalid-feedback">
+      <div *ngIf="f.nom.errors.required">Nom est obligatoire</div>
+    </div>
+  </div>
+  <!-- champs Date naissance avec une gestion de la validité -->
+  <div class="form-group col-sm-6 mt-2">
+    <label>Date de naissance</label>
+    <input class="form-control" type="date" formControlName="date_naissance" placeholder="ex : "
+      [ngClass]="{ 'is-invalid': submitted && f.date_naissance.errors }" />
+    <div *ngIf="submitted && f.date_naissance.errors" class="invalid-feedback">
+      <div *ngIf="f.date_naissance.errors.required">Date de naissance est obligatoire</div>
+    </div>
+  </div>
+  <!-- champs Telephone avec une gestion de la validité -->
+  <div class="form-group col-sm-6 mt-2">
+    <label>Telephone</label>
+    <input class="form-control" type="text" formControlName="telephone" placeholder="ex : "
+      [ngClass]="{ 'is-invalid': submitted && f.telephone.errors }" />
+  </div>
+
+  <!-- champs sexe avec une gestion de la validité -->
+  <div class="form-group col-sm-12 mt-2" >
+    <label>Sexe</label>
+    <select name="" id="" class="form-select" formControlName="sexe">
+      @for (item of sexe; track $index) {
+        <option [value]="item">{{item}}</option>
+      }
+    </select>
+  </div>
+</form>
+<!-- vous pouvez valider votre formulaire n\'importe ou -->
+
+<div class="text-center m-2">
+  <button type="button" class="btn btn-primary m-2" [disabled]="loading_add_client"
+    (click)="form_add_client.ngSubmit.emit()">
+    {{ loading_add_client ? "En cours ..." : "Valider" }}
+  </button>
+  <button class="btn btn-secondary m-2" type="reset" (click)="onReset_add_client()">
+    Vider
+  </button>
+</div>

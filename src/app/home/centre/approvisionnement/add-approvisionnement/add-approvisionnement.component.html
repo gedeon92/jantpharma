@@ -1,0 +1,196 @@
+<div class="modal-header" data-bs-theme="ligth">
+  <h1 class="modal-title fs-5">Ajouter un achat</h1>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+  <form [formGroup]="reactiveForm_add_approvisionnement" (ngSubmit)="onSubmit_add_approvisionnement()"
+    #form_add_approvisionnement="ngForm" class="row">
+    <!-- fournisseur -->
+    <div class="form-group col-sm-6" *ngIf="api.can('approvisionnement.add')">
+      <label>Fournisseur <span class="text-danger">*</span></label>
+      <ng-select [ngClass]="{
+        'is-invalid': submitted && f.id_fournisseur.errors
+      }" class="" formControlName="id_fournisseur">
+        <ng-option value="" disabled>Choisir le fournisseur</ng-option>
+        <ng-option [value]="item.id_fournisseur" *ngFor="let item of form_details.les_centre_fournisseurs">
+          {{ item.nom }}
+        </ng-option>
+      </ng-select>
+      <div *ngIf="submitted && f.id_fournisseur.errors" class="invalid-feedback">
+        <div *ngIf="f.id_fournisseur.errors.required">
+          Fournisseur est obligatoire
+        </div>
+      </div>
+    </div>
+    <!-- bon_de_livraison field avec un control de validite -->
+    <div class="form-group col-sm-3" *ngIf="api.can('approvisionnement.add')">
+      <label>N°Facture <span class="text-danger">*</span></label>
+      <input class="form-control" type="text" formControlName="bon_de_livraison"
+        placeholder="Ex: BL0001" [ngClass]="{ 'is-invalid': submitted && f.bon_de_livraison.errors }" />
+      <div *ngIf="submitted && f.bon_de_livraison.errors" class="invalid-feedback">
+        <div *ngIf="f.bon_de_livraison.errors.required">
+          Bon de livraison est obligatoire
+        </div>
+      </div>
+    </div>
+    <!-- date_arrivee field avec un control de validite -->
+    <div class="form-group col-sm-3">
+      <label>Date <span class="text-danger">*</span></label>
+      <input class="form-control" type="date" formControlName="date_arrivee" placeholder="date_arrivee"
+        [ngClass]="{ 'is-invalid': submitted && f.date_arrivee.errors }" />
+      <div *ngIf="submitted && f.date_arrivee.errors" class="invalid-feedback">
+        <div *ngIf="f.date_arrivee.errors.required">
+          date d'arrivée est obligatoire
+        </div>
+      </div>
+    </div>
+    <!-- champs telephone avec une gestion de la validité -->
+    <div class="form-group col-sm-3" *ngIf="api.can('approvisionnement.add')">
+      <label>Etat de l'achat</label>
+      <select [ngClass]="{ 'is-invalid': submitted && f.id_etat_approvisionnement.errors }" class="form-select"
+        formControlName="id_etat_approvisionnement">
+        <option value="">Choisir l'état de l'achat</option>
+        @for (item of form_details.les_etat_approvisionnements ;track $index) {
+        <option [value]="item.id_etat_approvisionnement">{{ item.titre }}</option>
+        }
+      </select>
+      <div *ngIf="submitted && f.id_etat_approvisionnement.errors" class="invalid-feedback">
+        <div *ngIf="f.id_etat_approvisionnement.errors.required">ce champ est obligatoire</div>
+      </div>
+    </div>
+    <!-- champs telephone avec une gestion de la validité -->
+    <div class="form-group col-sm-4" *ngIf="api.can('approvisionnement.add')">
+      <label>Importez une Facture</label>
+      <input class="form-control" type="file" (change)="onFileChange($event)" accept=".xls, .xlsx" />
+    </div>
+    <!-- <div class="form-group col-sm-5">
+      <label>Factures LABOREX</label>
+      <div>
+        <button type="button" [disabled]="loading_telechargement" class="btn btn-outline-secondary" (click)="downloadAndParseExcel()">Télécharger de {{index+1}}/{{les_factures.length}}</button>
+      </div>
+    </div> -->
+    <!-- <div class="form-group col-sm-5">
+      <label>Importation Automatique</label>
+      <div>
+        <button type="button" [disabled]="loading_telechargement" class="btn btn-outline-secondary"
+          (click)="uploadAll()">{{loading_upload?"En cours ... ":
+          ("Télécharger de "+index_fichier+" / "+les_fichiers.length)}}</button>
+      </div>
+    </div> -->
+    <div class="mt-3">
+      <table class="table table-bordered border-dark">
+        <thead>
+          <tr>
+            <th>Produit <span class="text-danger">*</span></th>
+            <th>Quantite <span class="text-danger">*</span></th>
+            <th *ngIf="api.can('approvisionnement.add')">PU <b class="text-success" >en FCFA</b> </th>
+            <th *ngIf="api.can('approvisionnement.add')">Date <b class="text-danger" >Péremption</b> </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="loading_get_details_add_approvisionnement_form">
+            <td [attr.colspan]="4" class="text-center p-5">
+              Chargement en cours...
+            </td>
+          </tr>
+          <ng-container formArrayName="les_details">
+            <ng-container *ngFor="
+              let one_detail_control of f.les_details.controls;
+              let i = index;
+              let un = first;
+              let last = last
+            " [formGroupName]="i">
+              <tr>
+                <td>
+                  <ng-select [ngClass]="{
+                      'is-invalid': submitted && one_detail_control.controls.id_matiere_premiere.errors
+                    }" class="ngs" formControlName="id_matiere_premiere">
+                    <ng-option value="" disabled>Choisir le Produit</ng-option>
+                    <!-- <ng-option value="0">Nouveau Produit => {{one_detail_control.controls.mp.value.libelle}} </ng-option> -->
+                    <ng-option *ngFor="let one of form_details.les_centre_matiere_premieres"
+                      [value]="one.id_matiere_premiere"
+                      [disabled]="api.is_already_selected(one.id_matiere_premiere,f?.les_details.value,'id_matiere_premiere')==one.id_matiere_premiere">
+                      {{one.libelle}}
+                    </ng-option>
+                  </ng-select>
+                  <div *ngIf="submitted && one_detail_control.controls.id_matiere_premiere.errors"
+                    class="invalid-feedback">
+                    <div *ngIf="one_detail_control.controls.id_matiere_premiere.errors.required">
+                      Ce champ est obligatoire
+                    </div>
+                  </div>
+                  <div class="text-center mt-1">
+                    <i *ngIf="last" class="bi bi-plus-square-dotted me-1 text-danger" style="cursor: pointer"
+                      (click)="onAddForm()"></i>
+                    <i *ngIf="!un" class="bi bi-trash text-danger" style="cursor: pointer"
+                      (click)="onRemoveForm(i)"></i>
+                  </div>
+                </td>
+                <td>
+                  <input class="form-control" type="number" formControlName="quantite" placeholder="Ex: 100" [ngClass]="{
+                    'is-invalid':
+                      submitted && one_detail_control.controls.quantite.errors
+                  }" inputmode="numeric" pattern="^\d+([,\.]\d{1,2})?$" digitOnly />
+                  <div *ngIf="
+                    submitted && one_detail_control.controls.quantite.errors
+                  " class="invalid-feedback">
+                    <div *ngIf="one_detail_control.controls.quantite.errors.required">
+                      quantite est obligatoire
+                    </div>
+                  </div>
+                </td>
+                <td *ngIf="api.can('approvisionnement.add')">
+                  <input class="form-control" type="number" formControlName="prix_unitaire" placeholder="10000"
+                    [ngClass]="{
+                    'is-invalid':
+                      submitted &&
+                      one_detail_control.controls.prix_unitaire.errors
+                  }" inputmode="numeric" pattern="^\d+([,\.]\d{1,2})?$" digitOnly />
+                  <div *ngIf="
+                    submitted &&
+                    one_detail_control.controls.prix_unitaire.errors
+                  " class="invalid-feedback">
+                    <div *ngIf="
+                      one_detail_control.controls.prix_unitaire.errors.required
+                    ">
+                      prix est obligatoire
+                    </div>
+                  </div>
+                </td>
+                <td *ngIf="api.can('approvisionnement.add')">
+                  <input (change)="reactiveForm_add_approvisionnement.updateValueAndValidity()" class="form-control"
+                    type="date" formControlName="date_peremption" [ngClass]="{
+                    'is-invalid':submitted &&one_detail_control.controls.date_peremption.errors}" />
+                  <div *ngIf=" submitted && one_detail_control.controls.date_peremption.errors"
+                    class="invalid-feedback">
+                    <div *ngIf="one_detail_control.controls.date_peremption.errors.required">
+                      Date de péremption obligatoire
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+    <div class="d-flex justify-content-end">
+      <div class="d-flex">
+        <div class="me-2">
+          Montant total <b class="text-success">en FCFA</b>
+          <input class="form-control" type="text" [value]="stats.montant_total" disabled="" />
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+<!-- vous pouvez valider votre formulaire n'importe ou -->
+<div class="modal-footer">
+  <button type="button" class="btn btn-primary" [disabled]="loading_add_approvisionnement"
+    (click)="form_add_approvisionnement.ngSubmit.emit()">
+    {{ loading_add_approvisionnement ? "En cours ..." : "Valider" }}
+  </button>
+  <button class="btn btn-secondary ms-2" type="reset" (click)="onReset_add_approvisionnement()">
+    Vider
+  </button>
+</div>
