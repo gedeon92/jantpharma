@@ -81,7 +81,8 @@ export class EditCommandeComponent implements OnInit {
       ),
     });
     this.stats.accompte = this.commande_to_edit.accompte
-    this.reactiveForm_edit_commande.valueChanges.subscribe((data: any) => {
+    this.reactiveForm_edit_commande.valueChanges.subscribe(() => {
+      let data=this.reactiveForm_edit_commande.getRawValue();
       console.log("data = ", data)
       if (data.tva) {
         let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
@@ -117,7 +118,7 @@ export class EditCommandeComponent implements OnInit {
     return this.formBuilder.group({
       id_matiere_premiere: [detail?.id_matiere_premiere || '', Validators.required],
       quantite: [detail?.quantite || '1'],
-      prix_ui: [detail?.prix_ui || ''],
+      prix_ui: [{value:detail?.prix_ui ,disabled:true}],
       created_at: [detail?.created_at || this.api.format_current_date().jma3_hour],
     });
   }

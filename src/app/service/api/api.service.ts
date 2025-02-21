@@ -339,6 +339,8 @@ export class ApiService {
     "fournisseur.edit": [1, 5],
     "entrepot.add": [1, 5],
     "entrepot.edit": [1, 5],
+    "etat_commande.add": [1, 5],
+    "etat_commande.edit": [1, 5],
 
 
     // gestion des utilisateurs
