@@ -142,7 +142,7 @@
         <label>Etat de la vente</label>
         <select [ngClass]="{ 'is-invalid': submitted && f.id_etat_commande.errors }" class="form-select"
           formControlName="id_etat_commande">
-          <option value="" [defaultSelected]="">
+          <option value="">
             Choisir l'état de la vente
           </option>
           <option *ngFor="let item of form_details.les_centre_etat_commandes" [value]="item.id_etat_commande">
