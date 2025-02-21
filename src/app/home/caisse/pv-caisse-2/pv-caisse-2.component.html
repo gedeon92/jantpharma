@@ -1,34 +1,176 @@
-<!-- entete -->
-<div class="d-flex align-items-center justify-content-between">
-    <div class="fs-1">Procés verbaux - {{les_caisse_pv_caisse_2s.length}}</div>
-    <div class="d-flex">
-        <button (click)="openModal_add_caisse_pv_caisse_2()" class="btn btn-primary"> Ouverture de caisse </button>
+<div class="container-fluid p-0" *ngIf="les_mode_de_paiements.length > 0">
+    <div class="d-flex align-items-center justify-content-between">
+        <div class="fs-1">Statistiques données journaliére</div>
+        <div class="d-flex">
+            <button (click)="openModal_add_caisse_pv_caisse_2()" class="btn btn-primary">
+                <i class="bi bi-eye-fill">Caisse</i>
+            </button>
+        </div>
     </div>
-</div>
-<!-- list -->
-<div class="table-responsive">
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th scope="col">jour</th>
-                <th scope="col">caisse</th>
-                <th scope="col">fond de caisse</th>
-                <th scope="col">actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @for (one_caisse_pv_caisse_2 of les_caisse_pv_caisse_2s; track $index) {
-            <tr>
-                <td>{{api.format_date(one_caisse_pv_caisse_2.jour).jma2}}</td>
-                <td>{{one_caisse_pv_caisse_2.libelle}}</td>
-                <td>{{one_caisse_pv_caisse_2.fond_de_caisse}}</td>
-                <td>
-                    <p-toast></p-toast>
-                    <p-splitButton label="Action" icon="pi pi-cog" [model]="getActionsForItem(one_caisse_pv_caisse_2)">
-                    </p-splitButton>
-                </td>
-            </tr>
-            }
-        </tbody>
-    </table>
+    <div class="row text-center">
+        <!-- Card 1 -->
+        <div class="col-md-3 col-4">
+            <div class="card p-3 border-0 shadow-sm">
+                <div class="d-flex align-items-center">
+                    <div class="icon bg-primary text-white rounded-circle d-flex justify-content-center align-items-center"
+                        style="width: 40px; height: 40px;">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+                    <div class="ms-3 text-start">
+                        <h5 class="mb-0">{{ +stats.total_encaissement | number: '1.0-0':'fr' }}</h5>
+                        <small class="">Total encaissement</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-3 col-4">
+            <div class="card p-3 border-0 shadow-sm">
+                <div class="d-flex align-items-center">
+                    <div class="icon bg-success text-white rounded-circle d-flex justify-content-center align-items-center"
+                        style="width: 40px; height: 40px;">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+                    <div class="ms-3 text-start">
+                        <h5 class="mb-0"> {{+stats.total_en_caisse | number: '1.0-0':'fr' }} </h5>
+                        <small class="">Total en caisse</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-3 col-4">
+            <div class="card p-3 border-0 shadow-sm">
+                <div class="d-flex align-items-center">
+                    <div class="icon bg-dark text-white rounded-circle d-flex justify-content-center align-items-center"
+                        style="width: 40px; height: 40px;">
+                        <i class="bi bi-cash"></i>
+                    </div>
+                    <div class="ms-3 text-start">
+                        <h5 class="mb-0">{{+stats.fond_de_daisse | number: '1.0-0':'fr' }}</h5>
+                        <small class="">Fond de caisse</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-6">
+            <div class="row">
+                <div class="col-12 col-md-6">
+                    <div class="card p-3 border-0 shadow-sm">
+                        <div class="table-responsive">
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Mode de paiement</th>
+                                        <th>Somme théorique</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let one_mode of les_mode_de_paiements">
+                                        <td>
+                                            <a class="btn-link clique" (click)="clique_mode_current(one_mode)">
+                                                {{one_mode.libelle}}
+                                            </a>
+                                        </td>
+                                        <td>{{one_mode.somme_theorique| number: '1.0-0':'fr'}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row d-flex">
+                <!-- Chart -->
+                <div class="col-12">
+                    <div class="card p-3 border-0 shadow-sm" id="chart">
+                        <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart"
+                            [labels]="chartOptions.labels" [title]="chartOptions.title"
+                            [dataLabels]="chartOptions.dataLabels">
+                        </apx-chart>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="col-12 d-flex flex-column" style="height: 100%;">
+                <div class="card h_line p-3 border-0 shadow-sm" style="flex: 1;">
+                    <div class="table-responsive" style="height: 100%;">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Facture</th>
+                                    <th>Montant</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let one_facture of mode_current?.les_accomptes">
+                                    <td>{{"F° " +one_facture.id_commande}}</td>
+                                    <td>{{one_facture.montant| number: '1.0-0':'fr'}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- list -->
+    <div class="">
+        <table class="table table-striped table-responsive">
+            <thead>
+                <tr>
+                    <th scope="col">jour</th>
+                    <th scope="col">Utilsateur</th>
+                    <th scope="col">fond de caisse</th>
+                    <th scope="col">actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (one_caisse_pv_caisse_2 of les_caisse_pv_caisse_2s; track $index) {
+                <tr>
+                    <td>{{api.format_date(one_caisse_pv_caisse_2.jour).jma2}}</td>
+                    <td>{{one_caisse_pv_caisse_2.nom_utilisateur}}</td>
+                    <td>{{one_caisse_pv_caisse_2.fond_de_caisse}}</td>
+                    <td>
+                        <div class="btn-group">
+                            <!-- Bouton principal -->
+                            <button type="button" class="btn btn-primary">
+                                Action
+                            </button>
+                            <!-- Bouton pour le menu déroulant -->
+                            <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="visually-hidden">Toggle Dropdown</span>
+                            </button>
+                            <!-- Menu déroulant -->
+                            <ul class="dropdown-menu">
+                                <!-- Option 1 avec icône -->
+                                <li>
+                                    <button [disabled]="one_caisse_pv_caisse_2.cloturer == 1" class="dropdown-item"
+                                        (click)="openModal_cloture_caisse_pv_caisse_2(one_caisse_pv_caisse_2)">
+                                        <i class="bi bi-check-circle me-2"></i> Clôturer
+                                    </button>
+                                </li>
+                                <!-- Option 2 avec icône -->
+                                <li>
+                                    <button class="dropdown-item"
+                                        (click)="openModal_voir_caisse_pv_caisse_2(one_caisse_pv_caisse_2)">
+                                        <i class="bi bi-info-circle me-2"></i> Voir
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
 </div>

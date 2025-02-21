@@ -16,7 +16,7 @@
             #form_add_caisse_pv_caisse_2="ngForm" class="row g-3">
 
             <!-- id_caisse field avec un control de validite -->
-            <div class="form-group col-sm-6">
+            <!-- <div class="form-group col-sm-6">
                 <label for="id_caisse">Caisse rattachée <span class="text-danger">*</span>:</label>
                 <ng-select formControlName="id_caisse" id="id_caisse"
                     [ngClass]="{ 'is-invalid': submitted && f.id_caisse.errors }">
@@ -29,10 +29,19 @@
                 <div *ngIf="submitted && f.id_caisse.errors" class="invalid-feedback">
                     <div *ngIf="f.id_caisse.errors.required">La caisse est obligatoire</div>
                 </div>
-            </div>
+            </div> -->
 
+            <div class="form-group col-sm-12">
+                <label for="jour"> Jour <span class="text-danger">*</span>:</label>
+                <input class="form-control" type="date" formControlName="jour" id="jour"
+                placeholder="jour"
+                [ngClass]="{ 'is-invalid': submitted && f.jour.errors }">
+                <div *ngIf="submitted && f.jour.errors" class="invalid-feedback">
+                    <div *ngIf="f.jour.errors.required">Jour est obligatoire</div>
+                </div>
+            </div>
             <!-- fond_de_caisse field avec un control de validite -->
-            <div class="form-group col-sm-6">
+            <div class="form-group col-sm-12">
                 <label for="fond_de_caisse">Fond de caisse <span class="text-danger">*</span>:</label>
                 <p-inputNumber type="" formControlName="fond_de_caisse" id="fond_de_caisse"
                     placeholder="Fond de caisse"

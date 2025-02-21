@@ -8,10 +8,10 @@
     <div class="menu-inner-shadow"></div>
 
     <ul class="menu-inner py-1">
-        <li class="menu-header small text-uppercase">
-        </li>
         <ng-container *ngFor="let un_menu of api.menu">
-            <!-- Dashboard -->
+            <li class="menu-header small text-uppercase">
+            {{un_menu.menu_header}}
+            </li>
             <ng-container *ngFor="let un_item of un_menu.items">
                 <li *ngIf="un_item.items.length == 0" class="menu-item" [routerLinkActive]="'active'"
                     [routerLinkActiveOptions]="{exact:true}">

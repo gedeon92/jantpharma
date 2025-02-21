@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, input, OnInit } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { OuvertureComponent } from './ouverture/ouverture.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -7,10 +7,15 @@ import { MenuItem, MessageService } from 'primeng/api';
 import { SplitButtonModule } from 'primeng/splitbutton';
 import { ToastModule } from 'primeng/toast';
 import { ClotureComponent } from './cloture/cloture.component';
+import moment from 'moment';
+import { CommonModule } from '@angular/common';
+import { NgApexchartsModule } from 'ng-apexcharts';
+import { AddPvCaisseComponent } from './add-pv-caisse/add-pv-caisse.component';
+import { DetailsPvCaisseComponent } from './details-pv-caisse/details-pv-caisse.component';
 @Component({
   selector: 'app-pv-caisse-2',
   standalone: true,
-  imports: [ButtonModule, SplitButtonModule, ToastModule],
+  imports: [ButtonModule, SplitButtonModule, ToastModule, CommonModule, NgApexchartsModule],
   templateUrl: './pv-caisse-2.component.html',
   styleUrl: './pv-caisse-2.component.scss',
   providers: [MessageService]
@@ -18,14 +23,23 @@ import { ClotureComponent } from './cloture/cloture.component';
 export class PvCaisse2Component implements OnInit {
   loading_get_caisse_pv_caisse_2 = false
   les_caisse_pv_caisse_2s: any[] = []
+  loading_get_accompte = false
+  les_accomptes: any[] = []
+  chartOptions: any
+  mode_current: any
+  les_mode_de_paiements: any[] = []
   actions: MenuItem[] = [
-    { label: 'Clôturer la caisse', icon: 'pi pi-lock', command: (event) => this.cloturerCaisse(event) },
+    { label: 'Clôturer la caisse', icon: 'pi pi-lock' },
     { label: 'Voir', icon: 'pi pi-eye', command: () => this.view() },
     { label: 'Valider', icon: 'pi pi-check', command: () => this.validate() },
     { label: 'Vérifier', icon: 'pi pi-search', command: () => this.verify() },
     { label: 'Modifier', icon: 'pi pi-pencil', command: () => this.modify() }
   ];
-
+  stats = {
+    total_encaissement: 0,
+    total_en_caisse: 0,
+    fond_de_daisse: 0
+  }
   getActionsForItem(item: any): MenuItem[] {
     return this.actions.map(action => ({ ...action, data: item }));
   }
@@ -42,6 +56,7 @@ export class PvCaisse2Component implements OnInit {
     this.api.taf_post("caisse_pv_caisse_2/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.les_caisse_pv_caisse_2s = reponse.data
+        this.get_accompte()
         console.log("Opération effectuée avec succés sur la table caisse_pv_caisse_2. Réponse= ", reponse);
       } else {
         console.log("L'opération sur la table caisse_pv_caisse_2 a échoué. Réponse= ", reponse);
@@ -56,7 +71,7 @@ export class PvCaisse2Component implements OnInit {
     let options: any = {
       centered: true,
       scrollable: true,
-      size: "xl"//'sm' | 'lg' | 'xl' | string
+      size: "lg"//'sm' | 'lg' | 'xl' | string
     }
     const modalRef = this.modalService.open(OuvertureComponent, { ...options, backdrop: 'static' })
     modalRef.result.then((result: any) => {
@@ -87,19 +102,16 @@ export class PvCaisse2Component implements OnInit {
   modify() {
     this.messageService.add({ severity: 'info', summary: 'Modifier', detail: 'Item modified' });
   }
-  cloturerCaisse(event: any) {
-    let one_pv = event.item.data
-    console.log('Clôturer la caisse pour le procès-verbal:', one_pv);
-    this.openModal_edit_caisse_pv_caisse_2(one_pv)
-  }
-  openModal_edit_caisse_pv_caisse_2(one_caisse_pv_caisse_2: any) {
+
+  openModal_cloture_caisse_pv_caisse_2(one_caisse_pv_caisse_2: any) {
     let options: any = {
       centered: true,
       scrollable: true,
       size: "xl"//'sm' | 'lg' | 'xl' | string
     }
-    const modalRef = this.modalService.open(ClotureComponent, { ...options, backdrop: 'static', })
+    const modalRef = this.modalService.open(AddPvCaisseComponent, { ...options, backdrop: 'static', })
     modalRef.componentInstance.one_pv = one_caisse_pv_caisse_2;
+    modalRef.componentInstance.les_modes_de_paiements = this.les_mode_de_paiements;
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {
@@ -109,5 +121,103 @@ export class PvCaisse2Component implements OnInit {
       }
     })
   }
+  openModal_voir_caisse_pv_caisse_2(one_caisse_pv_caisse_2: any) {
+    let options: any = {
+      centered: true,
+      scrollable: true,
+      size: "xl"//'sm' | 'lg' | 'xl' | string
+    }
+    const modalRef = this.modalService.open(DetailsPvCaisseComponent, { ...options, backdrop: 'static', })
+    modalRef.componentInstance.one_pv_caisse = one_caisse_pv_caisse_2;
+    modalRef.result.then((result: any) => {
+      console.log('Modal closed with:', result);
+      if (result?.status) {
+        this.get_caisse_pv_caisse_2()
+      } else {
 
+      }
+    })
+  }
+  get_accompte() {
+    let params: any = {
+      id_entreprise: this.api.current_entreprise.id_entreprise,
+      date_heure: moment().format("YYYY-MM-DD"),
+    };
+    if (this.api.current_entreprise.id_privilege != 5 && this.api.current_entreprise.id_privilege != 1) {
+      params.id_utilisateur = this.api.current_entreprise.id_utilisateur;
+    }
+    this.loading_get_accompte = true;
+
+    this.api.taf_post("caisse_pv_caisse_2/get_form_details_2", params, (reponse: any) => {
+      if (reponse.status) {
+        this.les_accomptes = reponse.data;
+        this.les_mode_de_paiements = reponse.les_mode_de_paiements.map((one: any) => {
+          one.les_accomptes = this.les_accomptes.filter((un: any) => +un.id_mode_de_paiement == +one.id_mode_de_paiement);
+          return one;
+        });
+        this.les_mode_de_paiements.push({
+          id_mode_de_paiement: 0,
+          libelle: "Payer via compte",
+          les_accomptes: this.les_accomptes.filter((one: any) => one.id_compte)
+        });
+
+        this.les_mode_de_paiements.map((one: any) => {
+          one.somme_theorique = one.les_accomptes?.reduce((prev: number, actu: any) => {
+            return prev + (+actu.montant || 0); // Ajout d'une valeur par défaut
+          }, 0);
+          return one;
+        });
+
+        this.calcul_statistique(this.les_mode_de_paiements);
+        this.createChart(this.les_mode_de_paiements);
+        this.mode_current = this.les_mode_de_paiements[0];
+        console.log("les_accomptes",this.les_accomptes)
+        console.log("les_mode_de_paiements", this.les_mode_de_paiements);
+        console.log("Opération effectuée avec succès sur la table accompte. Réponse= ", reponse);
+      } else {
+        console.log("L'opération sur la table accompte a échoué. Réponse= ", reponse);
+        this.api.Swal_error("L'opération a échoué");
+      }
+
+      this.loading_get_accompte = false;
+    }, (error: any) => {
+      console.error("Erreur réseau ou API :", error);
+      this.loading_get_accompte = false;
+    });
+  }
+
+  createChart(les_mode_de_paiements: any[]) {
+    const labels = les_mode_de_paiements.map(mode => mode.libelle);
+    const data = les_mode_de_paiements.map(mode => mode.somme_theorique);
+
+    this.chartOptions = {
+      chart: {
+        type: 'pie',
+        height: 350
+      },
+      series: data, // Data for the pie chart
+      labels: labels, // Labels for the slices
+      colors: ['#546E7A', '#33B2DF', '#FF5733', '#FFC300', '#DAF7A6'], // Five colors
+      title: {
+        text: 'Graphique des Modes de Paiement',
+        align: 'left'
+      },
+      dataLabels: {
+        enabled: true
+      }
+    };
+  }
+  calcul_statistique(data: any[]) {
+    this.stats.total_encaissement = data?.reduce((prev: number, actu: any) => {
+      return prev + +actu.somme_theorique
+    }, 0)
+    let current_pv = this.les_caisse_pv_caisse_2s.find((one: any) => one.jour === moment().format("YYYY-MM-DD"))
+    this.stats.fond_de_daisse = current_pv?.fond_de_caisse || 0
+    let mode_espece = data?.find((one: any) => +one.id_mode_de_paiement === 1)
+    // console.log("mode_espece",mode_espece)
+    this.stats.total_en_caisse = (+this.stats.fond_de_daisse + +mode_espece.somme_theorique) || 0
+  }
+  clique_mode_current(one: any) {
+    this.mode_current = one
+  }
 }

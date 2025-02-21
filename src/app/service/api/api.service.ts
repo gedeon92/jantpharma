@@ -30,6 +30,21 @@ export class ApiService {
   }
   menu: any[] = []
   les_utilisateurs: any[] = []
+  billetsData = [
+    { value: 10000 },
+    { value: 5000 },
+    { value: 2000 },
+    { value: 1000 },
+    { value: 500 }
+  ];
+  piecesData = [
+    { value: 500 },
+    { value: 250 },
+    { value: 200 },
+    { value: 100 },
+    { value: 50 },
+    { value: 25 }
+  ];
   mode: any = {
     status: true// true = online et false = offline
   }
@@ -962,100 +977,6 @@ export class ApiService {
   // toast(message: string, summary: string = 'Alert', severity: string = 'secondary') {
   //   this.messageService.add({ detail: message, severity: severity, summary: summary });
   // }
-<<<<<<< HEAD
-  // {
-  //   menu_header: "Comptabilité",
-  //   items: [
-  //     // {
-  //     //   text: "Tableau de bord",
-  //     //   path: "/home/comptabilite/dashboard",
-  //     //   icone: "bi bi-speedometer2",
-  //     //   privileges: [],
-  //     //   items: []
-  //     // },
-  //     {
-  //       text: "Chèque",
-  //       path: "/home/comptabilite/cheque",
-  //       icone: "bi bi-wallet2",
-  //       privileges: [1],
-  //       items: []
-  //     },
-  //   ]
-  // },
-  // {
-  //   menu_header: "Caisse",
-  //   items: [
-  //     // {
-  //     //   text: "Tableau de bord",
-  //     //   path: "/home/caisse/dashboard",
-  //     //   icone: "bi bi-speedometer2",
-  //     //   privileges: [],
-  //     //   items: []
-  //     // },
-  //     {
-  //       text: "Procés verbal",
-  //       path: "/home/caisse/pv",
-  //       icone: "bi bi-file-earmark-text",
-  //       privileges: [1, 2, 3, 4, 5],
-  //       items: []
-  //     },
-  //     // {
-  //     //   text: "Procés verbal 2",
-  //     //   path: "/home/caisse/ma_caisse",
-  //     //   icone: "bi bi-file-earmark-text",
-  //     //   privileges: [1, 5, 7],
-  //     //   items: []
-  //     // },
-  //     {
-  //       text: "Mode de paiement",
-  //       path: "/home/caisse/mode_paiement",
-  //       icone: "bi bi-graph-up-arrow",
-  //       privileges: [1, 5],
-  //       items: []
-  //     },
-  //     {
-  //       text: "Caisse",
-  //       path: "/home/caisse/caisse",
-  //       icone: "bi bi-box",
-  //       privileges: [1, 5],
-  //       items: []
-  //     },
-  //     {
-  //       text: "Session",
-  //       path: "/home/caisse/session",
-  //       icone: "bi bi-hourglass-split",
-  //       privileges: [1, 5],
-  //       items: []
-  //     },
-  //   ]
-  // },
-  // {
-  //   menu_header: "Pointage",
-  //   items: [
-  //     {
-  //       text: "Tableau de bord",
-  //       path: "/home/pointage/dashboard",
-  //       icone: "bi bi-speedometer2",
-  //       privileges: [1, 5],
-  //       items: []
-  //     },
-  //     {
-  //       text: "Pointage",
-  //       path: "/home/pointage",
-  //       icone: "bi bi-hand-thumbs-up",
-  //       privileges: [1, 5],
-  //       items: []
-  //     },
-  //     // {
-  //     //   text: "Equipe",
-  //     //   path: "/home/pointage/equipe",
-  //     //   icone: "bi bi-person",
-  //     //   privileges: [],
-  //     //   items: []
-  //     // },
-  //   ]
-  // },
-=======
 
   // pour les graph
   genererMoisEntreDeuxDates(dateDebut: string, dateFin: string): string[] {
@@ -1078,5 +999,4 @@ export class ApiService {
 
     return moisEntreDates;
   }
->>>>>>> 7c70e7dccfffe84d3de3a4f81da9ef93be4c935e
 }

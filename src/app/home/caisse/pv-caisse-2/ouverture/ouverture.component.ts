@@ -23,13 +23,13 @@ export class OuvertureComponent {
   constructor(private formBuilder: FormBuilder, public api: ApiService, public activeModal: NgbActiveModal) { }
 
   ngOnInit(): void {
-    this.get_details_add_caisse_pv_caisse_2_form()
+    // this.get_details_add_caisse_pv_caisse_2_form()
     this.init_form()
   }
   init_form() {
     this.reactiveForm_add_caisse_pv_caisse_2 = this.formBuilder.group({
       jour: [moment().format("YYYY-MM-DD"), Validators.required],
-      id_caisse: ["", Validators.required],
+      // id_caisse: ["", Validators.required],
       fond_de_caisse: ["", Validators.required]
     });
   }
