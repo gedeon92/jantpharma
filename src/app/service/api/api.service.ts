@@ -570,14 +570,14 @@ export class ApiService {
   async taf_post(path: string, data_to_send: any, on_success: Function, on_error: Function) {
     let segments = path.split("/")
     let dernier = segments[segments.length - 1]
-    if (dernier.includes("get")) {// reception
-      // let reponse_offline = await this.get_from_local_storage(path)
-      let reponse_offline = await this.idb.get_from_indexedDB(path)
-      if (reponse_offline != null) {
-        on_success(reponse_offline)
-        console.log("On charge les données locales en attendant = ", reponse_offline)
-      }
-    }
+    // if (dernier.includes("get")) {// reception
+    //   // let reponse_offline = await this.get_from_local_storage(path)
+    //   let reponse_offline = await this.idb.get_from_indexedDB(path)
+    //   if (reponse_offline != null) {
+    //     on_success(reponse_offline)
+    //     console.log("On charge les données locales en attendant = ", reponse_offline)
+    //   }
+    // }
 
     let api_url = this.taf_base_url + path;
     const httpOptions = {
