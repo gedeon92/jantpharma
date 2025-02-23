@@ -103,7 +103,7 @@
         <th class="fw-bold text-center" scope="col">Facture</th>
         <th class="fw-bold text-center" scope="col">Reste/Total</th>
         <!-- <th class="fw-bold text-center" scope="col">Réduction(10%)</th> -->
-        <th class="fw-bold text-center" scope="col" class="text-center">Impression</th>
+        <th class="fw-bold text-center" scope="col" class="text-center" *ngIf="!(filter.section==4)">Impression</th>
         <th class="fw-bold text-center" scope="col" class="text-center" *ngIf="filter.section==4">Etat</th>
         <th class="fw-bold text-center" scope="col" class="text-center">Actions</th>
       </tr>
@@ -146,7 +146,7 @@
               <input type="checkbox" class="form-control form-check-input" role="switch" id="reduction" [checked]="one_commande.reduction == 1" disabled>
             </div>
           </td> -->
-          <td class="text-center">
+          <td class="text-center" *ngIf="!(filter.section==4)">
             <button class="btn btn-primary btn-sm me-2" (click)="print_bordereau(false,one_commande,false)"><i
                 class="bi bi-printer-fill fs-6 m-0 p-0"></i></button>
           </td>
