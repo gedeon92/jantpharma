@@ -73,7 +73,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.reactiveForm_add_commande = this.formBuilder.group({
       id_client: [""],
       id_mode_de_paiement: ["1"],
-      id_etat_commande: [4, Validators.required],
+      id_etat_commande: [2, Validators.required],
       tva: [""],
       reduction: [""],
       date_heure: [moment(this.select_date).format("YYYY-MM-DD"), Validators.required],
