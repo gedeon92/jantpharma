@@ -101,6 +101,7 @@
         <th class="fw-bold text-center" scope="col">Date</th>
         <th class="fw-bold text-center" scope="col">Patient</th>
         <th class="fw-bold text-center" scope="col">Facture</th>
+        <th class="fw-bold text-center" scope="col">Service</th>
         <th class="fw-bold text-center" scope="col">Reste/Total</th>
         <!-- <th class="fw-bold text-center" scope="col">Réduction(10%)</th> -->
         <th class="fw-bold text-center" scope="col" class="text-center" *ngIf="!(filter.section==4)">Impression</th>
@@ -133,6 +134,7 @@
           </td>
           <td [title]="get_article_titles(one_commande)" class="text-truncate">{{
             "F°"+one_commande.id_commande.toString().padStart(4,'0') }}</td>
+          <td  class="text-truncate">{{one_commande.nom_service }}</td>
           <td class="d-flex justify-content-between align-items-center fs-5">
             <span class="badge text-black fw-bold">
               <i class="bi bi-circle-fill" [ngClass]="{'text-success':one_commande.etat_paiement_couleur}"></i>
