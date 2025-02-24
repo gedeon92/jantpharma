@@ -187,7 +187,7 @@
 <!-- vous pouvez valider votre formulaire n'importe ou -->
 
 <div class="modal-footer">
-  <button type="button" class="btn btn-primary m-2" [disabled]="reactiveForm_edit_commande.pristine"
+  <button type="button" class="btn btn-primary m-2"
     (click)="form_edit_commande.ngSubmit.emit()">
     {{ loading_edit_commande ? "En cours ..." : "Valider" }}
   </button>

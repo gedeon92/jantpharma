@@ -140,7 +140,7 @@ export class ApiService {
         //   items: []
         // },
         {
-          text: "Achats",
+          text: "Approvisionnement",
           path: "/home/centre/approvisionnement",
           icone: "bi bi-box-arrow-in-down",
           privileges: [1, 5,6,8],
