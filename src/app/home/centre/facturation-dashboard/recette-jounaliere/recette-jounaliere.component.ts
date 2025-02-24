@@ -24,15 +24,21 @@ export class RecetteJounaliereComponent {
     if (changes?.les_commandes_input?.currentValue) {
       this.les_commandes_input = changes.les_commandes_input.currentValue;
       // this.init_chart(this.les_commandes_input);
-      this.init_chart(this.les_commandes_input);
+      if (this.les_commandes_input) {
+        this.init_chart(this.les_commandes_input);
+      }
     }
     if (changes?.les_type_matiere_premieres_input?.currentValue) {
       this.les_type_matiere_premieres_input = changes.les_type_matiere_premieres_input.currentValue;
-      // this.init_chart(this.les_commandes_input);
+      if (this.les_commandes_input) {
+        this.init_chart(this.les_commandes_input);
+      }
     }
     if (changes?.input_filter?.currentValue) {
       this.input_filter = changes.input_filter.currentValue;
-      this.init_chart(this.les_commandes_input);
+      if (this.les_commandes_input) {
+        this.init_chart(this.les_commandes_input);
+      }
     }
   }
   ngOnInit(): void {
