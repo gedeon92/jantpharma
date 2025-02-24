@@ -28,7 +28,7 @@ export class RecetteJounaliereComponent {
     }
     if (changes?.les_type_matiere_premieres_input?.currentValue) {
       this.les_type_matiere_premieres_input = changes.les_type_matiere_premieres_input.currentValue;
-      this.init_chart(this.les_commandes_input);
+      // this.init_chart(this.les_commandes_input);
     }
     if (changes?.input_filter?.currentValue) {
       this.input_filter = changes.input_filter.currentValue;
@@ -55,89 +55,173 @@ export class RecetteJounaliereComponent {
     });
 
     let chart_data = les_categories.map((one_cat: any) => ventesParService[one_cat] || 0);
+    // console.warn("log log",this.les_categories)
+    // console.warn("log log matiere",this.les_type_matiere_premieres_input.map((one: any) => one.libelle))
+    // console.warn("log log vente",ventesParService)
 
     var options = {
       series: [{
         name: '',
-        data: chart_data,
+        data: chart_data
       }],
-      annotations: {
-        points: [{
-          x: 'Bananas',
-          seriesIndex: 0,
-          label: {
-            borderColor: '#775DD0',
-            offsetY: 0,
-            style: {
-              color: '#fff',
-              background: '#775DD0',
-            },
-            text: 'Bananas are good',
-          }
-        }]
-      },
       chart: {
         height: 350,
         type: 'bar',
       },
+      colors:['#4CAF50'],
       plotOptions: {
         bar: {
           borderRadius: 10,
-          columnWidth: '50%',
+          dataLabels: {
+            position: 'top', // top, center, bottom
+          },
         }
       },
       dataLabels: {
-        enabled: false
-      },
-      stroke: {
-        width: 0
-      },
-      grid: {
-        row: {
-          colors: ['#fff', '#f2f2f2']
+        enabled: true,
+        formatter: function (val: any) {
+          return ((val )  +" F CFA");
+        },
+        offsetY: -20,
+        style: {
+          fontSize: '12px',
+          colors: ["#304758"]
         }
       },
+
       xaxis: {
-        labels: {
-          rotate: -45
+        categories: this.les_type_matiere_premieres_input.map((one: any) => one.libelle),
+        position: 'bottom',
+        axisBorder: {
+          show: false
         },
-        categories: les_categories,
-        tickPlacement: 'on'
+        axisTicks: {
+          show: false
+        },
+        crosshairs: {
+          fill: {
+            type: 'gradient',
+            gradient: {
+              colorFrom: '#D8E3F0',
+              colorTo: '#BED1E6',
+              stops: [0, 100],
+              opacityFrom: 0.4,
+              opacityTo: 0.5,
+            }
+          }
+        },
+        tooltip: {
+          enabled: true,
+        }
       },
       yaxis: {
-        title: {
-          text: 'Recette journalière en F CFA',
+        axisBorder: {
+          show: false
         },
+        axisTicks: {
+          show: false,
+        },
+        labels: {
+          show: false,
+          formatter: function (val: any) {
+            return new Intl.NumberFormat('fr-FR', {
+              useGrouping: true,
+            }).format(val) + " F CFA";
+          },
+        }
+
       },
-      fill: {
-        type: 'gradient',
-        gradient: {
-          shade: 'light',
-          type: "horizontal",
-          shadeIntensity: 0.25,
-          gradientToColors: undefined,
-          inverseColors: true,
-          opacityFrom: 0.85,
-          opacityTo: 0.85,
-          stops: [50, 0, 100]
-        },
-        title: {
-          text: 'Volume de ventes par mois',
-          // floating: true,
-          offsetY: 13,
-          align: 'center',
-          style: {
-            color: '#444'
-          }
+      title: {
+        text: 'Volume de ventes par mois',
+        // floating: true,
+        offsetY: 13,
+        align: 'center',
+        style: {
+          color: '#444'
         }
       }
     };
-
 
     if (this.chart) {
       this.chart.destroy();
     }
     this.chart = new ApexCharts(document.querySelector("#recette_journaliere"), options);
     this.chart.render();
+    // var options = {
+    //   series: [{
+    //     name: '',
+    //     data: chart_data,
+    //   }],
+    //   annotations: {
+    //     points: [{
+    //       x: 'Bananas',
+    //       seriesIndex: 0,
+    //       label: {
+    //         borderColor: '#775DD0',
+    //         offsetY: 0,
+    //         style: {
+    //           color: '#fff',
+    //           background: '#775DD0',
+    //         },
+    //         text: 'Bananas are good',
+    //       }
+    //     }]
+    //   },
+    //   chart: {
+    //     height: 350,
+    //     type: 'bar',
+    //   },
+    //   plotOptions: {
+    //     bar: {
+    //       borderRadius: 10,
+    //       columnWidth: '50%',
+    //     }
+    //   },
+    //   dataLabels: {
+    //     enabled: false
+    //   },
+    //   stroke: {
+    //     width: 0
+    //   },
+    //   grid: {
+    //     row: {
+    //       colors: ['#fff', '#f2f2f2']
+    //     }
+    //   },
+    //   xaxis: {
+    //     labels: {
+    //       rotate: -45
+    //     },
+    //     categories: les_categories,
+    //     tickPlacement: 'on'
+    //   },
+    //   yaxis: {
+    //     title: {
+    //       text: 'Recette journalière en F CFA',
+    //     },
+    //   },
+    //   fill: {
+    //     type: 'gradient',
+    //     gradient: {
+    //       shade: 'light',
+    //       type: "horizontal",
+    //       shadeIntensity: 0.25,
+    //       gradientToColors: undefined,
+    //       inverseColors: true,
+    //       opacityFrom: 0.85,
+    //       opacityTo: 0.85,
+    //       stops: [50, 0, 100]
+    //     },
+    //     title: {
+    //       text: 'Volume de ventes par mois',
+    //       // floating: true,
+    //       offsetY: 13,
+    //       align: 'center',
+    //       style: {
+    //         color: '#444'
+    //       }
+    //     }
+    //   }
+    // };
   }
 }
