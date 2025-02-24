@@ -3,7 +3,7 @@ import { ApiService } from '../../../../service/api/api.service';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxPrintService, PrintOptions } from 'ngx-print';
 import moment from 'moment';
-import { DetailsCommandeComponent } from '../../../facturation/commande/details-commande/details-commande.component';
+import { DetailsCommandeComponent } from '../../commande/details-commande/details-commande.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { ListTransactionCompteComponent } from '../../../facturation/transaction-compte/list-transaction-compte/list-transaction-compte.component';
@@ -57,7 +57,7 @@ export class DetailClientComponent implements OnInit {
     this.filter.id_entreprise = this.api.current_entreprise.id_entreprise
     this.filter.id_client = this.id_client
     this.loading_get_client = true;
-    this.api.taf_post("facturation_client/get_profil", this.filter, (reponse: any) => {
+    this.api.taf_post("centre_client/get_profil", this.filter, (reponse: any) => {
       if (reponse.status) {
         this.les_commandes = this.api.transformer_commande(reponse.data)
         console.warn('fff',this.les_commandes)
