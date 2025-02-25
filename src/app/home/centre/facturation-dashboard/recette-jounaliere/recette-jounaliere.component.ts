@@ -26,12 +26,14 @@ export class RecetteJounaliereComponent {
       // this.init_chart(this.les_commandes_input);
       if (this.les_commandes_input) {
         this.init_chart(this.les_commandes_input);
+        this.chart.update();
       }
     }
     if (changes?.les_type_matiere_premieres_input?.currentValue) {
       this.les_type_matiere_premieres_input = changes.les_type_matiere_premieres_input.currentValue;
       if (this.les_commandes_input) {
         this.init_chart(this.les_commandes_input);
+        this.chart.update();
       }
     }
     if (changes?.input_filter?.currentValue) {
