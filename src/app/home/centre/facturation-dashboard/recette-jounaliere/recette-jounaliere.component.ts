@@ -45,11 +45,11 @@ export class RecetteJounaliereComponent {
         // this.chart.update();
       }
     }
-    if (this.chart) {
-      this.chart.updateSeries([{
-        data: this.chart_data
-      }])
-    }
+    // if (this.chart) {
+    //   this.chart.updateSeries([{
+    //     data: this.chart_data
+    //   }])
+    // }
   }
   ngOnInit(): void {
     // this.get_commande()

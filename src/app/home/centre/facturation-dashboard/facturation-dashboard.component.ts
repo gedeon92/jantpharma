@@ -47,11 +47,11 @@ export class FacturationDashboardComponent implements OnInit{
   les_type_matiere_premieres:any=[];
 
   get_commande() {
-    Block.dots(".loaderchart");
+    // Block.dots(".loaderchart");
     this.loading_get_commande = true;
     this.api.taf_post("centre_commande/get_dashboard", this.filter, (reponse: any) => {
       if (reponse.status) {
-        Block.remove(".loaderchart");
+        // Block.remove(".loaderchart");
         this.les_commandes = this.api.transformer_commande(reponse.data);
         this.les_type_matiere_premieres = reponse.les_type_matiere_premieres;
         // if (this.les_commandes) {
@@ -60,13 +60,13 @@ export class FacturationDashboardComponent implements OnInit{
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         console.log("commandes= ", this.les_commandes);
       } else {
-        Block.remove(".loaderchart");
+        // Block.remove(".loaderchart");
         console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
         alert("L'opération a echoué")
       }
       this.loading_get_commande = false;
     }, (error: any) => {
-      Block.remove(".loaderchart");
+      // Block.remove(".loaderchart");
       this.loading_get_commande = false;
     })
   }
