@@ -10,8 +10,16 @@
 <div class="row pb-4 loaderchart">
   <!-- recette journaliere -->
   <div class=" col-sm-12 bg-white shadow-sm rounded-1 border-light border-1 mb-3">
-    <div class="d-flex justify-content-end mt-2">
-      <div class="d-flex align-items-center col-sm-6 mb-2">
+    <div class="d-flex justify-content-between mt-2">
+      <div class="col-sm-5">
+        <select class="form-select" aria-label="Default select example">
+          <option selected>Sélectionner la session</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="d-flex align-items-center col-sm-5 mb-2">
         <div class="input-group ">
           <button class="btn btn-secondary" (click)="date_substract()">
             <i class="bi bi-arrow-left-square-fill"></i>
