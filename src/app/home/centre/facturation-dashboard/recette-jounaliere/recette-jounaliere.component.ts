@@ -90,7 +90,9 @@ export class RecetteJounaliereComponent {
       dataLabels: {
         enabled: true,
         formatter: function (val: any) {
-          return ((val) + " F CFA");
+          return new Intl.NumberFormat('fr-FR', {
+            useGrouping: true,
+          }).format(val) + " F CFA";
         },
         offsetY: -20,
         style: {
