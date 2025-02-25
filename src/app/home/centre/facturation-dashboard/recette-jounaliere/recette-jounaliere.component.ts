@@ -14,6 +14,7 @@ export class RecetteJounaliereComponent {
   @Input() les_type_matiere_premieres_input: any = [];
   chart: any;
   les_categories: any = [];
+  chart_data:any=[];
   @Input() input_filter: any;
   @Output() change_waiting = new EventEmitter();
   constructor(private api: ApiService) {
@@ -24,24 +25,30 @@ export class RecetteJounaliereComponent {
     if (changes?.les_commandes_input?.currentValue) {
       this.les_commandes_input = changes.les_commandes_input.currentValue;
       // this.init_chart(this.les_commandes_input);
-      if (this.les_commandes_input) {
-        this.chart.update();
-        this.init_chart(this.les_commandes_input);
-      }
+      this.init_chart(this.les_commandes_input);
+      // if (this.les_commandes_input) {
+      //   this.chart.update();
+      //   this.init_chart(this.les_commandes_input);
+      // }
     }
     if (changes?.les_type_matiere_premieres_input?.currentValue) {
       this.les_type_matiere_premieres_input = changes.les_type_matiere_premieres_input.currentValue;
-      if (this.les_commandes_input) {
-        this.init_chart(this.les_commandes_input);
-        this.chart.update();
-      }
+      // if (this.les_commandes_input) {
+      //   this.init_chart(this.les_commandes_input);
+      //   this.chart.update();
+      // }
     }
     if (changes?.input_filter?.currentValue) {
       this.input_filter = changes.input_filter.currentValue;
       if (this.les_commandes_input) {
         this.init_chart(this.les_commandes_input);
-        this.chart.update();
+        // this.chart.update();
       }
+    }
+    if (this.chart) {
+      this.chart.updateSeries([{
+        data: this.chart_data
+      }])
     }
   }
   ngOnInit(): void {
@@ -64,7 +71,7 @@ export class RecetteJounaliereComponent {
       ventesParService[moisAnnee] += vente.total_accompte;
     });
 
-    let chart_data = les_categories.map((one_cat: any) => ventesParService[one_cat] || 0);
+    this.chart_data = les_categories.map((one_cat: any) => ventesParService[one_cat] || 0);
     // console.warn("log log",this.les_categories)
     // console.warn("log log matiere",this.les_type_matiere_premieres_input.map((one: any) => one.libelle))
     // console.warn("log log vente",ventesParService)
@@ -72,7 +79,7 @@ export class RecetteJounaliereComponent {
     var options = {
       series: [{
         name: '',
-        data: chart_data
+        data: this.chart_data
       }],
       chart: {
         height: 350,
