@@ -38,9 +38,9 @@ export class RecetteJounaliereComponent {
       this.input_filter = changes.input_filter.currentValue;
       if (this.les_commandes_input) {
         this.init_chart(this.les_commandes_input);
+        this.chart.update();
       }
     }
-    this.chart.update();
   }
   ngOnInit(): void {
     // this.get_commande()
@@ -155,81 +155,5 @@ export class RecetteJounaliereComponent {
     }
     this.chart = new ApexCharts(document.querySelector("#recette_journaliere"), options);
     this.chart.render();
-    // var options = {
-    //   series: [{
-    //     name: '',
-    //     data: chart_data,
-    //   }],
-    //   annotations: {
-    //     points: [{
-    //       x: 'Bananas',
-    //       seriesIndex: 0,
-    //       label: {
-    //         borderColor: '#775DD0',
-    //         offsetY: 0,
-    //         style: {
-    //           color: '#fff',
-    //           background: '#775DD0',
-    //         },
-    //         text: 'Bananas are good',
-    //       }
-    //     }]
-    //   },
-    //   chart: {
-    //     height: 350,
-    //     type: 'bar',
-    //   },
-    //   plotOptions: {
-    //     bar: {
-    //       borderRadius: 10,
-    //       columnWidth: '50%',
-    //     }
-    //   },
-    //   dataLabels: {
-    //     enabled: false
-    //   },
-    //   stroke: {
-    //     width: 0
-    //   },
-    //   grid: {
-    //     row: {
-    //       colors: ['#fff', '#f2f2f2']
-    //     }
-    //   },
-    //   xaxis: {
-    //     labels: {
-    //       rotate: -45
-    //     },
-    //     categories: les_categories,
-    //     tickPlacement: 'on'
-    //   },
-    //   yaxis: {
-    //     title: {
-    //       text: 'Recette journalière en F CFA',
-    //     },
-    //   },
-    //   fill: {
-    //     type: 'gradient',
-    //     gradient: {
-    //       shade: 'light',
-    //       type: "horizontal",
-    //       shadeIntensity: 0.25,
-    //       gradientToColors: undefined,
-    //       inverseColors: true,
-    //       opacityFrom: 0.85,
-    //       opacityTo: 0.85,
-    //       stops: [50, 0, 100]
-    //     },
-    //     title: {
-    //       text: 'Volume de ventes par mois',
-    //       // floating: true,
-    //       offsetY: 13,
-    //       align: 'center',
-    //       style: {
-    //         color: '#444'
-    //       }
-    //     }
-    //   }
-    // };
   }
 }

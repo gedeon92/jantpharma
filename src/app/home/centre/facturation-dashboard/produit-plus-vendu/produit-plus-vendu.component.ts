@@ -28,7 +28,7 @@ export class ProduitPlusVenduComponent {
   }
   ngOnInit(): void {
     // this.get_commande()
-    this.chart.update();
+    // this.chart.update();
   }
 
   init_chart(data: any) {
