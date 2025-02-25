@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, SimpleChanges } from '@angular/core';
 import moment from 'moment';
 import { ApiService } from '../../../../service/api/api.service';
 import ApexCharts from 'apexcharts';
@@ -40,11 +40,13 @@ export class RecetteJounaliereComponent {
         this.init_chart(this.les_commandes_input);
       }
     }
+    this.chart.update();
   }
   ngOnInit(): void {
     // this.get_commande()
     // alert("hello")
   }
+
 
   init_chart(data: any) {
     let les_categories: any = this.les_type_matiere_premieres_input.map((one: any) => one.libelle);
@@ -74,7 +76,7 @@ export class RecetteJounaliereComponent {
         height: 350,
         type: 'bar',
       },
-      colors:['#4CAF50'],
+      colors: ['#4CAF50'],
       plotOptions: {
         bar: {
           borderRadius: 10,
@@ -86,7 +88,7 @@ export class RecetteJounaliereComponent {
       dataLabels: {
         enabled: true,
         formatter: function (val: any) {
-          return ((val )  +" F CFA");
+          return ((val) + " F CFA");
         },
         offsetY: -20,
         style: {
