@@ -151,7 +151,7 @@ export class RecetteJounaliereComponent {
 
       },
       title: {
-        text: 'Volume de ventes par mois',
+        text: 'Recette journalière par service',
         // floating: true,
         offsetY: 13,
         align: 'center',
