@@ -121,7 +121,6 @@ export class ListCommandeComponent implements OnChanges {
           }
           return cumul
         },[]);
-        // console.warn("KKKK",this.service_vente)
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         console.log("commandes= ", this.api.les_commandes);
         if (this.allow_to_print) {

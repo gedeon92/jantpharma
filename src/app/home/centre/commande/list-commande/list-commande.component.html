@@ -59,7 +59,19 @@
 </div>
 
 <!-- @if (this.api.can('vente.chiffrage')) { -->
-<div class="row align-items-center mb-2">
+<div class="row g-2 align-items-center mb-2">
+  @for (vente of service_vente; track $index) {
+    <div class="col-md-3" >
+      <div class="card" style="border: var(--primary-color) 1px solid;">
+        <div class="card-body">
+          <h5 class="card-title text-truncate fw-bold"> {{vente.nom_service}}</h5>
+          <p class="card-text">{{(vente.somme_vente|number:'1.0-0':'FR-fr') +" F CFA"}}</p>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+<!-- <div class="row align-items-center mb-2">
   <div class="col-md-4">
     <div class="card">
       <div class="card-body">
@@ -68,14 +80,14 @@
       </div>
     </div>
   </div>
-  <!-- <div class="col-md-4">
+  <div class="col-md-4">
     <div class="card">
       <div class="card-body">
         <h5 class="card-title text-truncate"> Dette client </h5>
         <p class="card-text">{{stats.dette_client|number:'1.0-0':'FR-fr'}}</p>
       </div>
     </div>
-  </div> -->
+  </div>
   <div class="col-md-4">
     <div class="card">
       <div class="card-body">
@@ -92,7 +104,7 @@
       </div>
     </div>
   </div>
-</div>
+</div> -->
 <!-- } -->
 <div class="table-responsive">
   <table class="table table-bordered">
@@ -134,13 +146,14 @@
           </td>
           <td [title]="get_article_titles(one_commande)" class="text-truncate">{{
             "F°"+one_commande.id_commande.toString().padStart(4,'0') }}</td>
-          <td  class="text-truncate">{{one_commande.nom_service }}</td>
+          <td class="text-truncate">{{one_commande.nom_service }}</td>
           <td class="d-flex justify-content-between align-items-center fs-5">
             <span class="badge text-black fw-bold">
               <i class="bi bi-circle-fill" [ngClass]="{'text-success':one_commande.etat_paiement_couleur}"></i>
               {{
               (one_commande.reste_a_payer|number:'1.0-0':'FR-fr') + " / " +
-              (one_commande.tva? (one_commande.montant_ttc|number:'1.0-0':'FR-fr') : (one_commande.montant_a_payer|number:'1.0-0':'FR-fr')) }}
+              (one_commande.tva? (one_commande.montant_ttc|number:'1.0-0':'FR-fr') :
+              (one_commande.montant_a_payer|number:'1.0-0':'FR-fr')) }}
             </span>
           </td>
           <!-- <td class="">
@@ -157,13 +170,14 @@
           </td>
           <td class="d-flex align-items-center justify-content-center">
             <!-- Edit Commande Icon -->
-            <button class="btn btn-sm btn-secondary me-2" title="Modifier la commande" (click)="openModal_edit_commande(one_commande)" >
+            <button class="btn btn-sm btn-secondary me-2" title="Modifier la commande"
+              (click)="openModal_edit_commande(one_commande)">
               <i *ngIf="api.can('vente.edit')" class='bi bi-pencil'></i>
             </button>
-            <button class="btn btn-sm btn-danger " title="Annuler"
-            (click)="demande_annulation_commande(one_commande)" *ngIf="!(filter.section==4)">
-            <i class="bi bi-file-zip-fill"></i>
-          </button>
+            <button class="btn btn-sm btn-danger " title="Annuler" (click)="demande_annulation_commande(one_commande)"
+              *ngIf="!(filter.section==4)">
+              <i class="bi bi-file-zip-fill"></i>
+            </button>
 
             <!-- Régler la facture Button -->
             <!-- <button *ngIf="api.can('vente.acompte')" class="btn btn-light"
