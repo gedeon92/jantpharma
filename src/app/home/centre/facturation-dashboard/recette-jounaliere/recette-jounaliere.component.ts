@@ -18,6 +18,7 @@ export class RecetteJounaliereComponent {
   loading_get_vendeurs=false;
   vendeurs:any=[];
   selected_vendeur_id:any="";
+  somme_vente_journaliere=0;
   @Input() input_filter: any;
   @Output() change_waiting = new EventEmitter();
   date: any = moment().format('YYYY-MM-DD');
@@ -42,12 +43,14 @@ export class RecetteJounaliereComponent {
   }
 
   prepare_chart_data(les_commandes:any){
+    this.somme_vente_journaliere=0;
     let les_categories: any = this.les_type_matiere_premieres_input.map((one: any) => one.libelle);
     let les_ventes_du_jour = les_commandes.filter((one: any) => one.date_heure == this.date)
 
     const ventesParService: { [key: string]: number } = {};
     les_ventes_du_jour.forEach((vente: any) => {
       const moisAnnee = `${vente.nom_service}`;
+      this.somme_vente_journaliere+=vente.montant_total;
       if (!ventesParService[moisAnnee]) {
         ventesParService[moisAnnee] = 0;
       }
@@ -148,7 +151,7 @@ export class RecetteJounaliereComponent {
 
       },
       title: {
-        text: 'Recette journalière par service',
+        text: 'Recette journalière : '+ this.somme_vente_journaliere +' F CFA',
         // floating: true,
         offsetY: 13,
         align: 'center',
@@ -210,7 +213,11 @@ export class RecetteJounaliereComponent {
         data:this.prepare_chart_data(this.les_commandes_input)
       }])
     }
-    // this.init_chart(this.les_commandes_input)
+    this.chart.updateOptions({
+      title: {
+        text: 'Recette journalière : '+ this.somme_vente_journaliere +' F CFA',
+      }
+    })
   }
 }
 
