@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import moment from 'moment';
 import { ApiService } from '../../../../service/api/api.service';
 import ApexCharts from 'apexcharts';
