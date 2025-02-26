@@ -167,13 +167,15 @@ export class RecetteJounaliereComponent {
 
   date_add() {
     this.date = moment(this.date).add(1, 'day').format("YYYY-MM-DD");
-    this.init_chart(this.les_commandes_input)
+    // this.init_chart(this.les_commandes_input)
     console.warn(this.date)
+    this.changed_vendeur()
   }
   date_substract() {
     this.date = moment(this.date).subtract(1, 'day').format("YYYY-MM-DD");
-    this.init_chart(this.les_commandes_input)
+    // this.init_chart(this.les_commandes_input)
     console.warn(this.date)
+    this.changed_vendeur()
   }
 
   get_vendeur() {
