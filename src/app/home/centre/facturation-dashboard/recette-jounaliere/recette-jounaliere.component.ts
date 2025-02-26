@@ -14,10 +14,12 @@ export class RecetteJounaliereComponent {
   @Input() les_type_matiere_premieres_input: any = [];
   chart: any;
   les_categories: any = [];
-  chart_data:any=[];
+  chart_data: any = [];
+  loading_get_vendeurs=false;
+  vendeurs:any=[];
   @Input() input_filter: any;
   @Output() change_waiting = new EventEmitter();
-  date:any=moment().format('YYYY-MM-DD');
+  date: any = moment().format('YYYY-MM-DD');
   constructor(private api: ApiService) {
 
   }
@@ -35,6 +37,7 @@ export class RecetteJounaliereComponent {
   ngOnInit(): void {
     // this.get_commande()
     // alert("hello")
+    this.get_vendeur();
   }
 
 
@@ -146,14 +149,32 @@ export class RecetteJounaliereComponent {
     this.chart.render();
   }
 
-    date_add(){
-      this.date=moment(this.date).add(1,'day').format("YYYY-MM-DD");
-      this.init_chart(this.les_commandes_input)
-      console.warn(this.date)
-    }
-    date_substract(){
-      this.date=moment(this.date).subtract(1,'day').format("YYYY-MM-DD");
-      this.init_chart(this.les_commandes_input)
-      console.warn(this.date)
-    }
+  date_add() {
+    this.date = moment(this.date).add(1, 'day').format("YYYY-MM-DD");
+    this.init_chart(this.les_commandes_input)
+    console.warn(this.date)
+  }
+  date_substract() {
+    this.date = moment(this.date).subtract(1, 'day').format("YYYY-MM-DD");
+    this.init_chart(this.les_commandes_input)
+    console.warn(this.date)
+  }
+
+  get_vendeur() {
+    this.loading_get_vendeurs = true;
+    this.api.taf_post("utilisateur/get_vendeur", {id_entreprise:this.api.current_entreprise.id_entreprise,id_privilege:9}, (reponse: any) => {
+      if (reponse.status) {
+        this.vendeurs = this.api.transformer_commande(reponse.data);
+        console.log("Opération effectuée avec succés sur la table utilisateur. Réponse= ", reponse);
+        console.log("utilisateurs= ", this.vendeurs);
+      } else {
+        console.log("L'opération sur la table utilisateur a échoué. Réponse= ", reponse);
+        alert("L'opération a echoué")
+      }
+      this.loading_get_vendeurs = false;
+    }, (error: any) => {
+      this.loading_get_vendeurs = false;
+    })
+  }
 }
+
