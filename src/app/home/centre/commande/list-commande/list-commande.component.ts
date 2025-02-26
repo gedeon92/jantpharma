@@ -30,6 +30,7 @@ export class ListCommandeComponent implements OnChanges {
   allow_to_print = false;
   select_date: any
   service_vente:any=[];
+  service_vente_total=0;
   filter: any = {
     text: "",
     client: "",
@@ -105,10 +106,11 @@ export class ListCommandeComponent implements OnChanges {
         // vente par vendeur
         let vente_par_vendeur=(this.api.current_entreprise.id_privilege==9)?reponse.data.filter((one:any)=>one.id_utilisateur==this.api.current_entreprise.id_utilisateur):reponse.data
         console.warn("Vente vendeur",vente_par_vendeur);
-
+        this.service_vente_total=0;
         this.api.les_commandes = this.api.transformer_commande(vente_par_vendeur);
         this.service_vente=this.api.les_commandes.reduce((cumul:any,actu:any)=>{
           let is_index=cumul.findIndex((one:any)=>one.id_type_matiere_premiere==actu.id_type_matiere_premiere);
+          this.service_vente_total+= +actu.montant_total;
           if (is_index!==-1) {
             cumul[is_index].somme_vente+= +actu.montant_total
           }else{

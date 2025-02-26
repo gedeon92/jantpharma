@@ -58,7 +58,15 @@
   </div>
 </div>
 
-<!-- @if (this.api.can('vente.chiffrage')) { -->
+<!-- Chiffrage -->
+<div class="card shadow-sm mb-2">
+  <div class="card-body d-flex flex-column align-items-center">
+    <h5 class="card-title text-primary">Total des ventes</h5>
+    <p class="card-text fs-3 fw-bold text-dark">
+      {{ (service_vente_total||0) | number: '1.0-0' :"fr" }} FCFA
+    </p>
+  </div>
+</div>
 <div class="row g-2 align-items-center mb-2">
   @for (vente of service_vente; track $index) {
     <div class="col-md-3" >
@@ -71,41 +79,6 @@
     </div>
   }
 </div>
-<!-- <div class="row align-items-center mb-2">
-  <div class="col-md-4">
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title text-truncate"> Chiffre d'affaire global</h5>
-        <p class="card-text">{{stats.chiffre_affaire|number:'1.0-0':'FR-fr'}}</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4">
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title text-truncate"> Dette client </h5>
-        <p class="card-text">{{stats.dette_client|number:'1.0-0':'FR-fr'}}</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4">
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title text-truncate"> Chiffre d'affaire recouvré </h5>
-        <p class="card-text">{{stats.chiffre_affaire_encaisse|number:'1.0-0':'FR-fr'}}</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4">
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title text-truncate"> Bénéfice </h5>
-        <p class="card-text">{{stats.benefice|number:'1.0-0':'FR-fr'}}</p>
-      </div>
-    </div>
-  </div>
-</div> -->
-<!-- } -->
 <div class="table-responsive">
   <table class="table table-bordered">
     <thead>
