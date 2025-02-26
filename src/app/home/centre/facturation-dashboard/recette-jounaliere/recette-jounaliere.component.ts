@@ -17,6 +17,7 @@ export class RecetteJounaliereComponent {
   chart_data: any = [];
   loading_get_vendeurs=false;
   vendeurs:any=[];
+  selected_vendeur_id:any="";
   @Input() input_filter: any;
   @Output() change_waiting = new EventEmitter();
   date: any = moment().format('YYYY-MM-DD');
@@ -175,6 +176,11 @@ export class RecetteJounaliereComponent {
     }, (error: any) => {
       this.loading_get_vendeurs = false;
     })
+  }
+
+  changed_vendeur(){
+    console.log("vendeur",this.selected_vendeur_id)
+    this.init_chart(this.les_commandes_input)
   }
 }
 

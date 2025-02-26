@@ -1,7 +1,7 @@
 <div class="d-flex justify-content-between mt-2">
   <div class="col-sm-5">
-    <select class="form-select" aria-label="Default select example">
-      <option selected>Sélectionner la session</option>
+    <select class="form-select" aria-label="Default select example" [(ngModel)]="selected_vendeur_id" (change)="changed_vendeur()">
+      <option value="">Sélectionner la session</option>
       @for (vendeur of vendeurs; track $index) {
         <option [value]="vendeur.id_utilisateur">{{vendeur.prenom+" "+vendeur.nom}}</option>
       }
