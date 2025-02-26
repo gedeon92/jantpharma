@@ -151,7 +151,9 @@ export class RecetteJounaliereComponent {
 
       },
       title: {
-        text: 'Recette journalière : '+ this.somme_vente_journaliere +' F CFA',
+        text: 'Recette journalière : ' + new Intl.NumberFormat('fr-FR', {
+          useGrouping: true,
+        }).format(this.somme_vente_journaliere) + " F CFA",
         // floating: true,
         offsetY: 13,
         align: 'center',
@@ -215,7 +217,9 @@ export class RecetteJounaliereComponent {
     }
     this.chart.updateOptions({
       title: {
-        text: 'Recette journalière : '+ this.somme_vente_journaliere +' F CFA',
+        text: 'Recette journalière : '+ new Intl.NumberFormat('fr-FR', {
+          useGrouping: true,
+        }).format(this.somme_vente_journaliere) + " F CFA"
       }
     })
   }
