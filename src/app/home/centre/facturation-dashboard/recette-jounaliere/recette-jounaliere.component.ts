@@ -196,11 +196,11 @@ export class RecetteJounaliereComponent {
   }
 
   changed_vendeur(){
-    console.log("vendeur",this.selected_vendeur_id)
+    // console.log("vendeur",this.selected_vendeur_id)
     if (this.selected_vendeur_id) {
       let commande_par_vendeur=this.les_commandes_input.filter((one:any)=>one.id_utilisateur==this.selected_vendeur_id);
-      console.log("commande par vendeur",commande_par_vendeur)
-      console.log("commande par vendeur",this.prepare_chart_data(commande_par_vendeur))
+      // console.log("commande par vendeur",commande_par_vendeur)
+      // console.log("commande par vendeur",this.prepare_chart_data(commande_par_vendeur))
       // this.init_chart([])
       this.chart.updateSeries([{
         data:this.prepare_chart_data(commande_par_vendeur)
