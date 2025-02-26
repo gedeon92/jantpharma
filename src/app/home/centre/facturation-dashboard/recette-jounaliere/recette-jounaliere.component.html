@@ -1,6 +1,6 @@
 <div class="d-flex justify-content-between mt-2">
   <div class="col-sm-5">
-    <select class="form-select" aria-label="Default select example" [(ngModel)]="selected_vendeur_id" (change)="changed_vendeur()">
+    <select class="form-select" aria-label="Default select example" [(ngModel)]="selected_vendeur_id" (change)="changed_vendeur()" [disabled]="!(api.can('voir.sessions'))">
       <option value="">Toutes les sessions</option>
       @for (vendeur of vendeurs; track $index) {
         <option [value]="vendeur.id_utilisateur">{{vendeur.prenom+" "+vendeur.nom}}</option>

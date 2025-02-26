@@ -22,7 +22,7 @@ export class RecetteJounaliereComponent {
   @Input() input_filter: any;
   @Output() change_waiting = new EventEmitter();
   date: any = moment().format('YYYY-MM-DD');
-  constructor(private api: ApiService) {
+  constructor(public api: ApiService) {
 
   }
   ngOnChanges(changes: any): void {
@@ -37,6 +37,10 @@ export class RecetteJounaliereComponent {
 
   }
   ngOnInit(): void {
+    if (this.api.current_entreprise.id_privilege==9) {
+      this.selected_vendeur_id=this.api.current_entreprise.id_utilisateur;
+      this.changed_vendeur();
+    }
     // this.get_commande()
     // alert("hello")
     this.get_vendeur();

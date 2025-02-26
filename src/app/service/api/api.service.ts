@@ -46,7 +46,7 @@ export class ApiService {
           text: "Dashboard",
           path: "/home/facturation/dashboard",
           icone: "bi bi-speedometer",
-          privileges: [1,5],
+          privileges: [1, 5],
           items: []
         },
         {
@@ -74,7 +74,7 @@ export class ApiService {
           text: "Achats",
           path: "/home/facturation/approvisionnement",
           icone: "bi bi-box-arrow-in-down",
-          privileges: [1, 5,6],
+          privileges: [1, 5, 6],
           items: []
         },
         {
@@ -115,21 +115,21 @@ export class ApiService {
           text: "Dashboard",
           path: "/home/centre/dashboard",
           icone: "bi bi-speedometer",
-          privileges: [1,5,8,9],
+          privileges: [1, 5, 8, 9],
           items: []
         },
         {
           text: "Produits",
           path: "/home/centre/produit",
           icone: "bi bi-box-seam",
-          privileges: [1, 5, 6,8,9],
+          privileges: [1, 5, 6, 8, 9],
           items: []
         },
         {
           text: "Patients",
           path: "/home/centre/client",
           icone: "bi bi-people",
-          privileges: [1, 5, 6,8,9],
+          privileges: [1, 5, 6, 8, 9],
           items: []
         },
         // {
@@ -143,14 +143,14 @@ export class ApiService {
           text: "Approvisionnement",
           path: "/home/centre/approvisionnement",
           icone: "bi bi-box-arrow-in-down",
-          privileges: [1, 5,6,8],
+          privileges: [1, 5, 6, 8],
           items: []
         },
         {
           text: "Inventaire",
           path: "/home/centre/controle",
           icone: "bi bi-lock",
-          privileges: [1,5,8],
+          privileges: [1, 5, 8],
           items: []
         },
         // {
@@ -164,14 +164,14 @@ export class ApiService {
           text: "Stock",
           path: "/home/centre/stock",
           icone: "bi bi-shop",
-          privileges: [1, 5, 6,8,9],
+          privileges: [1, 5, 6, 8, 9],
           items: []
         },
         {
           text: "Vente",
           path: "/home/centre/vente",
           icone: "bi bi-cart",
-          privileges: [1, 5, 6, 7,8,9],
+          privileges: [1, 5, 6, 7, 8, 9],
           items: []
         },
       ]
@@ -197,7 +197,7 @@ export class ApiService {
     // },
     {
       menu_header: "Caisse",
-      privileges: [1,2],//privilege du module
+      privileges: [1, 2],//privilege du module
       items: [
         // {
         //   text: "Tableau de bord",
@@ -210,7 +210,7 @@ export class ApiService {
           text: "Procés verbal",
           path: "/home/caisse/pv",
           icone: "bi bi-file-earmark-text",
-          privileges: [1, 2, 3, 4, 5,8,9],
+          privileges: [1, 2, 3, 4, 5, 8, 9],
           items: []
         },
         // {
@@ -224,41 +224,41 @@ export class ApiService {
           text: "Mode de paiement",
           path: "/home/caisse/mode_paiement",
           icone: "bi bi-graph-up-arrow",
-          privileges: [1, 5,8,9],
+          privileges: [1, 5, 8, 9],
           items: []
         },
         {
           text: "Caisse",
           path: "/home/caisse/caisse",
           icone: "bi bi-box",
-          privileges: [1, 5,8,9],
+          privileges: [1, 5, 8, 9],
           items: []
         },
         {
           text: "Session",
           path: "/home/caisse/session",
           icone: "bi bi-hourglass-split",
-          privileges: [1, 5,8,9],
+          privileges: [1, 5, 8, 9],
           items: []
         },
       ]
     },
     {
       menu_header: "Pointage",
-      privileges: [1,2],//privilege du module
+      privileges: [1, 2],//privilege du module
       items: [
         {
           text: "Tableau de bord",
           path: "/home/pointage/dashboard",
           icone: "bi bi-speedometer2",
-          privileges: [1, 5,8,9],
+          privileges: [1, 5, 8, 9],
           items: []
         },
         {
           text: "Pointage",
           path: "/home/pointage",
           icone: "bi bi-hand-thumbs-up",
-          privileges: [1, 5,8,9],
+          privileges: [1, 5, 8, 9],
           items: []
         },
         // {
@@ -272,7 +272,7 @@ export class ApiService {
     },
     {
       menu_header: "Paramétrages",
-      privileges: [1,2],//privilege du module
+      privileges: [1, 2],//privilege du module
       items: [
         {
           text: "Rappel",
@@ -322,14 +322,15 @@ export class ApiService {
 
   les_droits: any = {
     // Gestion de la parti commerciale
-    "produit.add": [1, 5,6,8],
-    "produit.edit": [1, 5,6,8],
-    "stock.add": [1, 5,8],
-    "stock.edit": [1, 5,8],
-    "vente.add": [1, 5, 6,8,9],
-    "vente.edit": [1, 5, 6,8,9],
+    "produit.add": [1, 5, 6, 8],
+    "produit.edit": [1, 5, 6, 8],
+    "stock.add": [1, 5, 8],
+    "stock.edit": [1, 5, 8],
+    "vente.add": [1, 5, 6, 8, 9],
+    "vente.edit": [1, 5, 6, 8, 9],
     "vente.chiffrage": [1, 5],
     "vente.acompte": [1, 7, 5, 6],
+
 
     // module cenre
     "dashboard.global": [1, 5],
@@ -341,7 +342,7 @@ export class ApiService {
     "entrepot.edit": [1, 5],
     "etat_commande.add": [1, 5],
     "etat_commande.edit": [1, 5],
-
+    "voir.sessions": [1, 7, 5],
 
     // gestion des utilisateurs
     "utilisateur.edit": [1],
@@ -350,12 +351,12 @@ export class ApiService {
     // les routes
     "/home/profil": [1, 2, 3, 4, 5, 6, 7, 8],
     "/home/pointage": [1, 2, 3, 4, 5, 6, 7, 8],
-    "/home/comptabilite/cheque": [1, 5,8],
-    "/home/caisse/pv": [1, 2, 3, 4, 5,8],
-    "/home/caisse/mode_paiement": [1, 5,8],
-    "/home/caisse/session": [1, 5,8],
-    "/home/caisse/caisse": [1, 5,8],
-    "/home/pointage/dashboard": [1, 5,8],
+    "/home/comptabilite/cheque": [1, 5, 8],
+    "/home/caisse/pv": [1, 2, 3, 4, 5, 8],
+    "/home/caisse/mode_paiement": [1, 5, 8],
+    "/home/caisse/session": [1, 5, 8],
+    "/home/caisse/caisse": [1, 5, 8],
+    "/home/pointage/dashboard": [1, 5, 8],
     "/home/entreprise": [1],
     "/home/utilisateur": [1],
   }
@@ -514,7 +515,7 @@ export class ApiService {
   version: any = {
     id: "1.0.0"
   }
-  constructor(private http: HttpClient, private route: Router,private idb:IdbService) { }
+  constructor(private http: HttpClient, private route: Router, private idb: IdbService) { }
   // sauvegardes
   get_from_local_storage(key: string): any {
     let res: any = localStorage.getItem(this.local_storage_prefixe + key);
@@ -751,7 +752,7 @@ export class ApiService {
         let is_vide = one_item.privileges.length == 0
         let es_dans_privileges = one_item.privileges.indexOf(id_privilege) != -1
         let es_dans_type_entreprise = one.privileges.indexOf(id_type_entreprise) != -1
-        return is_vide || (es_dans_privileges&&es_dans_type_entreprise)
+        return is_vide || (es_dans_privileges && es_dans_type_entreprise)
       }).map((one_item: any) => {
         let res2 = Object.assign({}, one_item)
         res2.items = one_item.items.filter((one_sub_item: any) => {
@@ -802,12 +803,12 @@ export class ApiService {
       return res
     }, [])
       .map((one: any) => {
-        one.montant_total=0;
+        one.montant_total = 0;
         let data_grouped_by_details_commande = one.les_details = one.les_details.reduce((res: any[], actu: any) => {
           // verifier si
           const newEntry = Object.assign({}, actu)
           let actu_existe_index = res.findIndex((one2: any) => one2.id_detail_commande == actu.id_detail_commande)// -1 s'il n'existe pas
-          one.montant_total+=(+actu.quantite* +actu.prix_ui)||0;
+          one.montant_total += (+actu.quantite * +actu.prix_ui) || 0;
           if (actu_existe_index !== -1) {
             res[actu_existe_index].les_details.push({
               id_accompte: one.id_accompte,
@@ -840,7 +841,7 @@ export class ApiService {
         }, 0)
 
         if (one.reduction) {
-          one.montant_a_payer=+one.montant_a_payer - (+one.montant_a_payer*0.10);
+          one.montant_a_payer = +one.montant_a_payer - (+one.montant_a_payer * 0.10);
         }
         one.reste_a_payer = +one.montant_a_payer - +one.total_accompte
         if (one.tva) {
