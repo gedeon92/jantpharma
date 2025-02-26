@@ -164,7 +164,7 @@ export class RecetteJounaliereComponent {
     this.loading_get_vendeurs = true;
     this.api.taf_post("utilisateur/get_vendeur", {id_entreprise:this.api.current_entreprise.id_entreprise,id_privilege:9}, (reponse: any) => {
       if (reponse.status) {
-        this.vendeurs = this.api.transformer_commande(reponse.data);
+        this.vendeurs = reponse.data.les_utilisateurs;
         console.log("Opération effectuée avec succés sur la table utilisateur. Réponse= ", reponse);
         console.log("utilisateurs= ", this.vendeurs);
       } else {
