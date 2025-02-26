@@ -101,7 +101,11 @@ export class ListCommandeComponent implements OnChanges {
         }, []);
 
         console.log("les_statistiques", this.les_statistiques)
-        this.api.les_commandes = this.api.transformer_commande(reponse.data)
+        // vente par vendeur
+        let vente_par_vendeur=(this.api.current_entreprise.id_privilege==9)?reponse.data.filter((one:any)=>one.id_utilisateur==this.api.current_entreprise.id_utilisateur):reponse.data
+        console.warn("Vente vendeur",vente_par_vendeur);
+
+        this.api.les_commandes = this.api.transformer_commande(vente_par_vendeur)
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         console.log("commandes= ", this.api.les_commandes);
         if (this.allow_to_print) {
