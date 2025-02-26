@@ -41,11 +41,9 @@ export class RecetteJounaliereComponent {
     this.get_vendeur();
   }
 
-
-  init_chart(data: any) {
+  prepare_chart_data(les_commandes:any){
     let les_categories: any = this.les_type_matiere_premieres_input.map((one: any) => one.libelle);
-
-    let les_ventes_du_jour = this.les_commandes_input.filter((one: any) => one.date_heure == this.date)
+    let les_ventes_du_jour = les_commandes.filter((one: any) => one.date_heure == this.date)
 
     const ventesParService: { [key: string]: number } = {};
     les_ventes_du_jour.forEach((vente: any) => {
@@ -56,7 +54,24 @@ export class RecetteJounaliereComponent {
       ventesParService[moisAnnee] += vente.total_accompte;
     });
 
-    this.chart_data = les_categories.map((one_cat: any) => ventesParService[one_cat] || 0);
+    return les_categories.map((one_cat: any) => ventesParService[one_cat] || 0);
+  }
+
+  init_chart(data: any) {
+    // let les_categories: any = this.les_type_matiere_premieres_input.map((one: any) => one.libelle);
+
+    // let les_ventes_du_jour = this.les_commandes_input.filter((one: any) => one.date_heure == this.date)
+
+    // const ventesParService: { [key: string]: number } = {};
+    // les_ventes_du_jour.forEach((vente: any) => {
+    //   const moisAnnee = `${vente.nom_service}`;
+    //   if (!ventesParService[moisAnnee]) {
+    //     ventesParService[moisAnnee] = 0;
+    //   }
+    //   ventesParService[moisAnnee] += vente.total_accompte;
+    // });
+
+    this.chart_data = this.prepare_chart_data(this.les_commandes_input);
 
     var options = {
       series: [{
@@ -180,7 +195,20 @@ export class RecetteJounaliereComponent {
 
   changed_vendeur(){
     console.log("vendeur",this.selected_vendeur_id)
-    this.init_chart(this.les_commandes_input)
+    if (this.selected_vendeur_id) {
+      let commande_par_vendeur=this.les_commandes_input.filter((one:any)=>one.id_utilisateur==this.selected_vendeur_id);
+      console.log("commande par vendeur",commande_par_vendeur)
+      console.log("commande par vendeur",this.prepare_chart_data(commande_par_vendeur))
+      // this.init_chart([])
+      this.chart.updateSeries([{
+        data:this.prepare_chart_data(commande_par_vendeur)
+      }])
+    }else{
+      this.chart.updateSeries([{
+        data:this.prepare_chart_data(this.les_commandes_input)
+      }])
+    }
+    // this.init_chart(this.les_commandes_input)
   }
 }
 
