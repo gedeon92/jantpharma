@@ -17,7 +17,7 @@ export class RecetteJounaliereComponent {
   chart_data:any=[];
   @Input() input_filter: any;
   @Output() change_waiting = new EventEmitter();
-  date:any;
+  date:any=moment().format('YYYY-MM-DD');
   constructor(private api: ApiService) {
 
   }
