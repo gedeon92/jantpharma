@@ -292,7 +292,7 @@ export class ApiService {
           text: "Utilisateurs",
           path: "/home/utilisateur",
           icone: "bi bi-person",
-          privileges: [1],
+          privileges: [1,5],
           items: []
         },
         {
