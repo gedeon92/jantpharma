@@ -40,7 +40,7 @@
         </td>
         <td>
           <button (click)="clique_client(one_client)" class="btn btn-outline-primary">
-            {{ one_client.prenom +' '+one_client.nom}}
+            {{ one_client.prenom +' '+one_client.nom.toUpperCase()}}
           </button>
         </td>
         <td>{{ (one_client.telephone)}}</td>
