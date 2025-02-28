@@ -104,25 +104,25 @@ export class ListCommandeComponent implements OnChanges {
 
         console.log("les_statistiques", this.les_statistiques)
         // vente par vendeur
-        let vente_par_vendeur=(this.api.current_entreprise.id_privilege==9)?reponse.data.filter((one:any)=>one.id_utilisateur==this.api.current_entreprise.id_utilisateur):reponse.data
-        console.warn("Vente vendeur",vente_par_vendeur);
-        this.service_vente_total=0;
-        this.api.les_commandes = this.api.transformer_commande(vente_par_vendeur);
-        this.service_vente=this.api.les_commandes.reduce((cumul:any,actu:any)=>{
-          let is_index=cumul.findIndex((one:any)=>one.id_type_matiere_premiere==actu.id_type_matiere_premiere);
-          this.service_vente_total+= +actu.montant_total;
-          if (is_index!==-1) {
-            cumul[is_index].somme_vente+= +actu.montant_total
-          }else{
-            let donne={
-              nom_service:actu.nom_service,
-              somme_vente:+actu.montant_total,
-              id_type_matiere_premiere:actu.id_type_matiere_premiere
-            }
-            cumul.push(donne)
-          }
-          return cumul
-        },[]);
+        this.api.les_commandes = this.api.transformer_commande((this.api.current_entreprise.id_privilege==9)?reponse.data.filter((one:any)=>one.id_utilisateur==this.api.current_entreprise.id_utilisateur):reponse.data);
+        // console.warn("Vente vendeur",vente_par_vendeur);
+        // this.api.les_commandes = this.api.transformer_commande(vente_par_vendeur);
+        // this.service_vente_total=0;
+        // this.service_vente=this.api.les_commandes.reduce((cumul:any,actu:any)=>{
+        //   let is_index=cumul.findIndex((one:any)=>one.id_type_matiere_premiere==actu.id_type_matiere_premiere);
+        //   this.service_vente_total+= +actu.montant_total;
+        //   if (is_index!==-1) {
+        //     cumul[is_index].somme_vente+= +actu.montant_total
+        //   }else{
+        //     let donne={
+        //       nom_service:actu.nom_service,
+        //       somme_vente:+actu.montant_total,
+        //       id_type_matiere_premiere:actu.id_type_matiere_premiere
+        //     }
+        //     cumul.push(donne)
+        //   }
+        //   return cumul
+        // },[]);
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         console.log("commandes= ", this.api.les_commandes);
         if (this.allow_to_print) {
@@ -201,6 +201,22 @@ export class ListCommandeComponent implements OnChanges {
       let date_fin = !this.filter.date_fin || moment(one_commande.date_heure).isSameOrBefore(this.filter.date_fin, 'day');
       return text && date_debut && date_fin && id_etat
     })
+    this.service_vente_total=0;
+    this.service_vente=this.list.reduce((cumul:any,actu:any)=>{
+      let is_index=cumul.findIndex((one:any)=>one.id_type_matiere_premiere==actu.id_type_matiere_premiere);
+      this.service_vente_total+= +actu.montant_total;
+      if (is_index!==-1) {
+        cumul[is_index].somme_vente+= +actu.montant_total
+      }else{
+        let donne={
+          nom_service:actu.nom_service,
+          somme_vente:+actu.montant_total,
+          id_type_matiere_premiere:actu.id_type_matiere_premiere
+        }
+        cumul.push(donne)
+      }
+      return cumul
+    },[]);
   }
   is_in_section(data: any[]) {
     return data.filter((one: any) => {
