@@ -201,26 +201,6 @@ export class ListCommandeComponent implements OnChanges {
       let date_fin = !this.filter.date_fin || moment(one_commande.date_heure).isSameOrBefore(this.filter.date_fin, 'day');
       return text && date_debut && date_fin && id_etat
     })
-    this.stats = this.list.reduce((res: any, actu: any) => {
-      res.chiffre_affaire += actu.montant_a_payer
-      res.dette_client += +actu.reste_a_payer
-      // res.chiffre_affaire_encaisse += actu.accompte
-      // res.benefice += actu.prix_achat ? (+actu.prix_ui - actu.prix_achat) * actu.quantite : 0
-      res.chiffre_affaire_encaisse += actu.les_details.reduce((sum: number, one_detail: any) => {
-        return one_detail.les_details[one_detail.les_details.length - 1].cumul_acompte
-      }, 0)
-      res.benefice += actu.les_details.reduce((prev: number, actu: any) => {
-        return prev + ((actu.prix_achat && actu.prix_defaut) ? (+actu.prix_defaut - actu.prix_achat) * actu.quantite : 0)
-      }, 0)
-      return res
-    }, {
-      chiffre_affaire: 0,
-      nombre_produit: 0,
-      nombre_vente: 0,
-      dette_client: 0,
-      chiffre_affaire_encaisse: 0,
-      benefice: 0
-    })
   }
   is_in_section(data: any[]) {
     return data.filter((one: any) => {
@@ -333,15 +313,9 @@ export class ListCommandeComponent implements OnChanges {
       console.log('Modal closed with:', result);
       if (result?.status) {
         let new_data = this.api.transformer_commande(result.data)[0]
-        // console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         console.log("new_data on listCommande= ", new_data);
-        // mettre à jour les données actuelles
-        // let index = this.api.les_commandes.findIndex((one: any) => one.id_commande == new_data.id_commande)
-        // this.api.les_commandes[index] = new_data
         this.get_commande();
-        // this.section_change(this.filter.section || 1)
       } else {
-        // this.section_change(this.filter.section || 1)
       }
     })
   }

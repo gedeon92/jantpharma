@@ -3,9 +3,6 @@
     <li class="nav-item" (click)="section_change(1)">
       <a class="nav-link active" [ngClass]="{'active':filter.section==1}">Vente</a>
     </li>
-    <!-- <li class="nav-item" (click)="section_change(2)">
-      <a class="nav-link" [ngClass]="{'active':filter.section==2}">Devis</a>
-    </li> -->
     <li class="nav-item" (click)="section_change(4)">
       <a class="nav-link" [ngClass]="{'active':filter.section==4}">Annulé</a>
   </ul>
@@ -44,13 +41,6 @@
       </div>
     </div>
     }
-    <!-- <div class="form-group col-sm-3 me-2" *ngIf="filter.section==1">
-      <select name="id_etat" class="form-select" [(ngModel)]="filter.id_etat" (change)="filter_change()">
-        <option value="">Tous les états</option>
-        <option value="1">Dette</option>
-        <option value="2">Sans Dette</option>
-      </select>
-    </div> -->
     <div class="form-group col-sm-3">
       <input placeholder="rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
         (input)="filter_change()" />
@@ -129,11 +119,6 @@
               (one_commande.montant_a_payer|number:'1.0-0':'FR-fr')) }}
             </span>
           </td>
-          <!-- <td class="">
-            <div class="form-check form-switch p-0 text-center">
-              <input type="checkbox" class="form-control form-check-input" role="switch" id="reduction" [checked]="one_commande.reduction == 1" disabled>
-            </div>
-          </td> -->
           <td class="text-center" *ngIf="!(filter.section==4)">
             <button class="btn btn-primary btn-sm me-2" (click)="print_bordereau(false,one_commande,false)"><i
                 class="bi bi-printer-fill fs-6 m-0 p-0"></i></button>
@@ -151,14 +136,6 @@
               *ngIf="!(filter.section==4)">
               <i class="bi bi-file-zip-fill"></i>
             </button>
-
-            <!-- Régler la facture Button -->
-            <!-- <button *ngIf="api.can('vente.acompte')" class="btn btn-light"
-              [class.disabled]="one_commande.reste_a_payer <= 0"
-              [attr.disabled]="one_commande.reste_a_payer <= 0 ? true : null"
-              (click)="one_commande.reste_a_payer > 0 && openModal_add_accompte(one_commande)">
-              Régler la facture
-            </button> -->
           </td>
 
         </tr>
