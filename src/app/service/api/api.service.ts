@@ -207,7 +207,7 @@ export class ApiService {
         //   items: []
         // },
         {
-          text: "Procés verbal",
+          text: "Procès verbal",
           path: "/home/caisse/pv",
           icone: "bi bi-file-earmark-text",
           privileges: [1, 2, 3, 4, 5, 8, 9],
@@ -293,7 +293,7 @@ export class ApiService {
           path: "/home/utilisateur",
           icone: "bi bi-person",
           privileges: [1,5],
-          items: []  
+          items: []
         },
         {
           text: "Mon profil",
