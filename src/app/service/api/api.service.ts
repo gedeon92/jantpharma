@@ -344,6 +344,10 @@ export class ApiService {
     "etat_commande.edit": [1, 5],
     "voir.sessions": [1, 7, 5],
 
+    // pv caisse module
+    "caisse.verifier": [1, 5],
+    "caisse.valider": [1, 5],
+
     // gestion des utilisateurs
     "utilisateur.edit": [1],
     "utilisateur.list": [1],
