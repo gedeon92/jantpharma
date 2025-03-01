@@ -104,7 +104,7 @@
           <td class="d-flex justify-content-between align-items-center">
             <a class="btn btn-outline btn-link text-primary" (click)="openModal_detail_commande(one_commande)"
               title="Voir le détail de la commande">
-              {{ one_commande.id_client?(one_commande.prenom_client+' '+one_commande.nom_client.toUpperCase()):"Anonyme" }}
+              {{ one_commande.id_client?(one_commande.prenom_client.toUpperCase()+' '+one_commande.nom_client.toUpperCase()):"Anonyme" }}
             </a>
           </td>
           <td [title]="get_article_titles(one_commande)" class="text-truncate">{{

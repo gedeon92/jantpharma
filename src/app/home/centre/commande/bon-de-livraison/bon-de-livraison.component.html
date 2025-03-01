@@ -12,7 +12,7 @@
     <div class="details">
       <p><strong>RECU N°:</strong> {{generate_facture_id(selected_commande.id_commande)}}</p>
       <p><strong>Code Patient:</strong> 0000</p>
-      <p><strong>Patient:</strong> {{selected_commande.id_client?(selected_commande.prenom_client+' '+selected_commande.nom_client):"Anonyme"}}</p>
+      <p><strong>Patient:</strong> {{selected_commande.id_client?(selected_commande.prenom_client.toUpperCase()+' '+selected_commande.nom_client.toUpperCase()):"Anonyme"}}</p>
       <p><strong>Age:</strong> {{ get_age()? get_age():""}}</p>
       <p><strong>Sexe:</strong> {{selected_commande.sexe?selected_commande.sexe:""}}</p>
       <p><strong>Date:</strong> {{(selected_commande.date_heure | date: "dd-MM-yyyy" )+" "+(selected_commande.created_at | date: "HH:mm" )}}</p>
