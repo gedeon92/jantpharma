@@ -105,24 +105,6 @@ export class ListCommandeComponent implements OnChanges {
         console.log("les_statistiques", this.les_statistiques)
         // vente par vendeur
         this.api.les_commandes = this.api.transformer_commande((this.api.current_entreprise.id_privilege==9)?reponse.data.filter((one:any)=>one.id_utilisateur==this.api.current_entreprise.id_utilisateur):reponse.data);
-        // console.warn("Vente vendeur",vente_par_vendeur);
-        // this.api.les_commandes = this.api.transformer_commande(vente_par_vendeur);
-        // this.service_vente_total=0;
-        // this.service_vente=this.api.les_commandes.reduce((cumul:any,actu:any)=>{
-        //   let is_index=cumul.findIndex((one:any)=>one.id_type_matiere_premiere==actu.id_type_matiere_premiere);
-        //   this.service_vente_total+= +actu.montant_total;
-        //   if (is_index!==-1) {
-        //     cumul[is_index].somme_vente+= +actu.montant_total
-        //   }else{
-        //     let donne={
-        //       nom_service:actu.nom_service,
-        //       somme_vente:+actu.montant_total,
-        //       id_type_matiere_premiere:actu.id_type_matiere_premiere
-        //     }
-        //     cumul.push(donne)
-        //   }
-        //   return cumul
-        // },[]);
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         console.log("commandes= ", this.api.les_commandes);
         if (this.allow_to_print) {
