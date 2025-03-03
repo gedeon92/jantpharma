@@ -32,6 +32,7 @@ export class RecetteJounaliereComponent {
     id_entreprise: this.api.current_entreprise.id_entreprise,
     id_privilege: 9
   }
+  date_period_choice = 1;
   constructor(public api: ApiService) {
 
   }
@@ -265,6 +266,26 @@ export class RecetteJounaliereComponent {
       // Block.remove(".loaderchart");
       this.loading_recette_info = false;
     })
+  }
+
+  date_change() {
+    this.get_recette_info()
+  }
+
+  date_period_choice_change() {
+    if (this.date_period_choice == 1) {//Aujourd'hui
+      this.filter.date_debut = this.filter.date_fin = this.api.format_current_date().jma3;
+    } else if (this.date_period_choice == 2) {// Semaine
+      this.filter.date_debut = moment(this.api.format_current_date().jma3).startOf("W").format("YYYY-MM-DD");
+      this.filter.date_fin = moment(this.api.format_current_date().jma3).endOf("W").format("YYYY-MM-DD");
+    } else if (this.date_period_choice == 3) {// Mois
+      this.filter.date_debut = moment(this.api.format_current_date().jma3).startOf("M").format("YYYY-MM-DD");
+      this.filter.date_fin = moment(this.filter.date_debut).endOf("M").format("YYYY-MM-DD");
+    } else if (this.date_period_choice == 4) {// Autres
+      // this.filter.date_debut=this.filter.date_fin;
+    }
+    this.get_recette_info()
+    // console.warn("date",this.filter)
   }
 }
 
