@@ -77,18 +77,6 @@ export class RecetteJounaliereComponent {
   }
 
   init_chart(data: any) {
-    // let les_categories: any = this.les_type_matiere_premieres.map((one: any) => one.libelle);
-
-    // let les_ventes_du_jour = this.les_commandes.filter((one: any) => one.date_heure == this.date)
-
-    // const ventesParService: { [key: string]: number } = {};
-    // les_ventes_du_jour.forEach((vente: any) => {
-    //   const moisAnnee = `${vente.nom_service}`;
-    //   if (!ventesParService[moisAnnee]) {
-    //     ventesParService[moisAnnee] = 0;
-    //   }
-    //   ventesParService[moisAnnee] += vente.total_accompte;
-    // });
 
     this.chart_data = this.prepare_chart_data(this.les_commandes);
 
@@ -249,7 +237,9 @@ export class RecetteJounaliereComponent {
         this.les_commandes = this.api.transformer_commande(reponse.data.les_commandes);
         this.les_type_matiere_premieres = reponse.data.les_type_matiere_premieres;
         this.vendeurs = reponse.data.les_utilisateurs;
-        this.init_chart(this.les_commandes);
+        if (!this.chart) {
+          this.init_chart(this.les_commandes);
+        }
         // if (this.les_commandes) {
         //   this.init_chart(this.les_commandes);
         // }
