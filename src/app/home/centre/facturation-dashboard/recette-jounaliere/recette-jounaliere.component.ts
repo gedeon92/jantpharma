@@ -174,18 +174,18 @@ export class RecetteJounaliereComponent {
     this.chart.render();
   }
 
-  date_add() {
-    this.date = moment(this.date).add(1, 'day').format("YYYY-MM-DD");
-    // this.init_chart(this.les_commandes)
-    console.warn(this.date)
-    this.changed_vendeur()
-  }
-  date_substract() {
-    this.date = moment(this.date).subtract(1, 'day').format("YYYY-MM-DD");
-    // this.init_chart(this.les_commandes)
-    console.warn(this.date)
-    this.changed_vendeur()
-  }
+  // date_add() {
+  //   this.date = moment(this.date).add(1, 'day').format("YYYY-MM-DD");
+  //   // this.init_chart(this.les_commandes)
+  //   console.warn(this.date)
+  //   this.changed_vendeur()
+  // }
+  // date_substract() {
+  //   this.date = moment(this.date).subtract(1, 'day').format("YYYY-MM-DD");
+  //   // this.init_chart(this.les_commandes)
+  //   console.warn(this.date)
+  //   this.changed_vendeur()
+  // }
 
   // get_vendeur() {
   //   this.loading_get_vendeurs = true;
@@ -215,6 +215,7 @@ export class RecetteJounaliereComponent {
         data: this.prepare_chart_data(commande_par_vendeur)
       }])
     } else {
+      console.warn("hello",this.prepare_chart_data(this.les_commandes))
       this.chart.updateSeries([{
         data: this.prepare_chart_data(this.les_commandes)
       }])
