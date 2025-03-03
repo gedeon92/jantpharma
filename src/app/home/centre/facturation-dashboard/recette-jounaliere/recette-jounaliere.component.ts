@@ -236,6 +236,7 @@ export class RecetteJounaliereComponent {
       if (reponse.status) {
         // Block.remove(".loaderchart");
         this.les_commandes = this.api.transformer_commande(reponse.data.les_commandes);
+        console.warn("hello",this.les_commandes)
         this.les_type_matiere_premieres = reponse.data.les_type_matiere_premieres;
         this.vendeurs = reponse.data.les_utilisateurs;
         if (!this.chart) {
