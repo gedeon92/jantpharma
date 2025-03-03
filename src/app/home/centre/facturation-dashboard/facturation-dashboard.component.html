@@ -10,8 +10,7 @@
 <div class="row pb-4 loaderchart">
   <!-- recette journaliere -->
   <div class=" col-sm-12 bg-white shadow-sm rounded-1 border-light border-1 mb-3">
-    <app-recette-jounaliere  [les_commandes_input]="les_commandes"
-      [les_type_matiere_premieres_input]="les_type_matiere_premieres" *ngIf="les_type_matiere_premieres.length>0 && les_commandes.length>0"></app-recette-jounaliere>
+    <app-recette-jounaliere ></app-recette-jounaliere>
   </div>
 
   @if (api.can("dashboard.global")) {
