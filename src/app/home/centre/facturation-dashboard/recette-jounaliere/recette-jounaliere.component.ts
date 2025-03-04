@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import moment from 'moment';
 import { ApiService } from '../../../../service/api/api.service';
 import ApexCharts from 'apexcharts';
@@ -10,7 +10,7 @@ import { Block } from 'notiflix';
   templateUrl: './recette-jounaliere.component.html',
   styleUrl: './recette-jounaliere.component.scss'
 })
-export class RecetteJounaliereComponent {
+export class RecetteJounaliereComponent implements OnInit{
   // @Input()
   les_commandes: any = [];
   // @Input()
@@ -23,7 +23,7 @@ export class RecetteJounaliereComponent {
   selected_vendeur_id: any = "";
   somme_vente_journaliere = 0;
   loading_recette_info = false;
-  @Input() input_filter: any;
+  // @Input() input_filter: any;
   @Output() change_waiting = new EventEmitter();
   date: any = moment().format('YYYY-MM-DD');
   filter: any = {
@@ -36,17 +36,17 @@ export class RecetteJounaliereComponent {
   constructor(public api: ApiService) {
 
   }
-  ngOnChanges(changes: any): void {
-    console.log('changes', changes)
-    // if (changes?.les_commandes?.currentValue) {
-    //   this.les_commandes = changes.les_commandes.currentValue;
-    //   this.init_chart(this.les_commandes);
-    // }
-    // if (changes?.les_type_matiere_premieres?.currentValue) {
-    //   this.les_type_matiere_premieres = changes.les_type_matiere_premieres.currentValue;
-    // }
+  // ngOnChanges(changes: any): void {
+  //   console.log('changes', changes)
+  //   // if (changes?.les_commandes?.currentValue) {
+  //   //   this.les_commandes = changes.les_commandes.currentValue;
+  //   //   this.init_chart(this.les_commandes);
+  //   // }
+  //   // if (changes?.les_type_matiere_premieres?.currentValue) {
+  //   //   this.les_type_matiere_premieres = changes.les_type_matiere_premieres.currentValue;
+  //   // }
 
-  }
+  // }
   ngOnInit(): void {
     if (this.api.current_entreprise.id_privilege == 9) {
       this.selected_vendeur_id = this.api.current_entreprise.id_utilisateur;
@@ -61,10 +61,9 @@ export class RecetteJounaliereComponent {
   prepare_chart_data(les_commandes: any) {
     this.somme_vente_journaliere = 0;
     let les_categories: any = this.les_type_matiere_premieres.map((one: any) => one.libelle);
-    let les_ventes_du_jour = les_commandes.filter((one: any) => one.date_heure == this.date)
 
     const ventesParService: { [key: string]: number } = {};
-    les_ventes_du_jour.forEach((vente: any) => {
+    les_commandes.forEach((vente: any) => {
       const moisAnnee = `${vente.nom_service}`;
       this.somme_vente_journaliere += vente.montant_total;
       if (!ventesParService[moisAnnee]) {
@@ -174,48 +173,15 @@ export class RecetteJounaliereComponent {
     this.chart.render();
   }
 
-  // date_add() {
-  //   this.date = moment(this.date).add(1, 'day').format("YYYY-MM-DD");
-  //   // this.init_chart(this.les_commandes)
-  //   console.warn(this.date)
-  //   this.changed_vendeur()
-  // }
-  // date_substract() {
-  //   this.date = moment(this.date).subtract(1, 'day').format("YYYY-MM-DD");
-  //   // this.init_chart(this.les_commandes)
-  //   console.warn(this.date)
-  //   this.changed_vendeur()
-  // }
-
-  // get_vendeur() {
-  //   this.loading_get_vendeurs = true;
-  //   this.api.taf_post("utilisateur/get_vendeur", { id_entreprise: this.api.current_entreprise.id_entreprise, id_privilege: 9 }, (reponse: any) => {
-  //     if (reponse.status) {
-  //       this.vendeurs = reponse.data.les_utilisateurs;
-  //       console.log("Opération effectuée avec succés sur la table utilisateur. Réponse= ", reponse);
-  //       console.log("utilisateurs= ", this.vendeurs);
-  //     } else {
-  //       console.log("L'opération sur la table utilisateur a échoué. Réponse= ", reponse);
-  //       alert("L'opération a echoué")
-  //     }
-  //     this.loading_get_vendeurs = false;
-  //   }, (error: any) => {
-  //     this.loading_get_vendeurs = false;
-  //   })
-  // }
 
   changed_vendeur() {
     // console.log("vendeur",this.selected_vendeur_id)
     if (this.selected_vendeur_id) {
       let commande_par_vendeur = this.les_commandes.filter((one: any) => one.id_utilisateur == this.selected_vendeur_id);
-      // console.log("commande par vendeur",commande_par_vendeur)
-      // console.log("commande par vendeur",this.prepare_chart_data(commande_par_vendeur))
-      // this.init_chart([])
       this.chart.updateSeries([{
         data: this.prepare_chart_data(commande_par_vendeur)
       }])
     } else {
-      console.warn("hello",this.prepare_chart_data(this.les_commandes))
       this.chart.updateSeries([{
         data: this.prepare_chart_data(this.les_commandes)
       }])
@@ -236,15 +202,12 @@ export class RecetteJounaliereComponent {
       if (reponse.status) {
         // Block.remove(".loaderchart");
         this.les_commandes = this.api.transformer_commande(reponse.data.les_commandes);
-        console.warn("hello",this.les_commandes)
+        // console.warn("hello",this.les_commandes)
         this.les_type_matiere_premieres = reponse.data.les_type_matiere_premieres;
         this.vendeurs = reponse.data.les_utilisateurs;
         if (!this.chart) {
           this.init_chart(this.les_commandes);
         }
-        // if (this.les_commandes) {
-        //   this.init_chart(this.les_commandes);
-        // }
         this.changed_vendeur();
         console.log("Opération effectuée avec succés sur la table recette. Réponse= ", reponse);
         // console.log("commandes= ", this.les_commandes);
@@ -279,5 +242,6 @@ export class RecetteJounaliereComponent {
     this.get_recette_info()
     // console.warn("date",this.filter)
   }
+
 }
 
