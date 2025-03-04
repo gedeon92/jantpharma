@@ -191,15 +191,22 @@ export class RecetteJounaliereComponent implements OnInit {
       this.recette_chart.updateSeries([{
         data: this.prepare_recette_chart_data(commande_par_vendeur)
       }])
+
+      this.produit_vendu_par_service_chart.updateOptions({
+        labels:this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.libelle),
+        series:this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.montant_total)
+      })
     } else {
       this.recette_chart.updateSeries([{
         data: this.prepare_recette_chart_data(this.les_commandes)
       }])
-      this.produit_vendu_par_service_chart.updateOptions([{
+
+      this.produit_vendu_par_service_chart.updateOptions({
         labels:this.prepare_produit_vendu_par_service_chart_data(this.les_commandes).map((one: any) => one.libelle),
         series:this.prepare_produit_vendu_par_service_chart_data(this.les_commandes).map((one: any) => one.montant_total)
-      }])
+      })
     }
+
     this.recette_chart.updateOptions({
       title: {
         text: 'Recette journalière : ' + new Intl.NumberFormat('fr-FR', {
