@@ -53,14 +53,14 @@ export class RecetteJounaliereComponent implements OnInit {
         let is_index = cumul.findIndex((one_find: any) => one_find.id_matiere_premiere == one_actu.id_matiere_premiere)
         if (is_index !== -1) {
           cumul[is_index].quantite += +one_actu.quantite
-          cumul[is_index].montant_total=+cumul[is_index].quantite * +one_actu.prix_defaut
+          cumul[is_index].montant_total = +cumul[is_index].quantite * +one_actu.prix_defaut
         } else {
           cumul.push({
             id_matiere_premiere: one_actu.id_matiere_premiere,
             libelle: one_actu.libelle,
             quantite: +one_actu.quantite,
             prix_defaut: +one_actu.prix_defaut,
-            montant_total:+one_actu.quantite * +one_actu.prix_defaut
+            montant_total: +one_actu.quantite * +one_actu.prix_defaut
           })
         }
         return one_actu
@@ -193,17 +193,24 @@ export class RecetteJounaliereComponent implements OnInit {
       }])
 
       this.produit_vendu_par_service_chart.updateOptions({
-        labels:this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.libelle),
-        series:this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.montant_total)
+        labels: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.libelle),
+        series: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.montant_total)
       })
-    } else {
+    } else if (this.selected_service_id) {
+      let commande_par_vendeur = this.les_commandes.filter((one: any) => one.id_type_matiere_premiere == this.selected_service_id);
+
+      this.produit_vendu_par_service_chart.updateOptions({
+        labels: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.libelle),
+        series: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.montant_total)
+      })
+    }else {
       this.recette_chart.updateSeries([{
         data: this.prepare_recette_chart_data(this.les_commandes)
       }])
 
       this.produit_vendu_par_service_chart.updateOptions({
-        labels:this.prepare_produit_vendu_par_service_chart_data(this.les_commandes).map((one: any) => one.libelle),
-        series:this.prepare_produit_vendu_par_service_chart_data(this.les_commandes).map((one: any) => one.montant_total)
+        labels: this.prepare_produit_vendu_par_service_chart_data(this.les_commandes).map((one: any) => one.libelle),
+        series: this.prepare_produit_vendu_par_service_chart_data(this.les_commandes).map((one: any) => one.montant_total)
       })
     }
 
@@ -269,13 +276,12 @@ export class RecetteJounaliereComponent implements OnInit {
 
 
   // recette_chart
-
   init_produit_vendu_par_service_chart() {
     // console.log("vendu", data)
     // alert("hello")
     let produits: any = [];
     produits = this.prepare_produit_vendu_par_service_chart_data(this.les_commandes);
-    console.warn("com com",this.prepare_produit_vendu_par_service_chart_data(this.les_commandes))
+    console.warn("com com", this.prepare_produit_vendu_par_service_chart_data(this.les_commandes))
     // trie par desc pour trouver les produits les plus vendu
     // produits.sort((a: any, b: any) => b.quantite - a.quantite);
     let labels = produits.map((one: any) => one.libelle);
