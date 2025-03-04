@@ -7,7 +7,7 @@
 </div>
 
 
-<div class="row pb-4 loaderchart">
+<div class="row pb-4 ">
   <!-- recette journaliere -->
   <div class=" col-sm-12 bg-white shadow-sm rounded-1 border-light border-1 mb-3">
     <app-recette-jounaliere ></app-recette-jounaliere>
@@ -27,16 +27,16 @@
     </div>
   </div>
   <!-- vente par mois -->
-  <div class=" col-sm-12 bg-white shadow-sm rounded-1 border-light border-1 mb-3">
+  <div class=" col-sm-12 bg-white shadow-sm rounded-1 border-light border-1 mb-3 loaderchart">
     <app-vente-par-mois [input_filter]="this.filter" [les_commandes_input]="les_commandes" *ngIf="les_commandes.length>0"></app-vente-par-mois>
   </div>
   <!-- produit plus vendu -->
-  <div class="col-sm-5 shadow-sm rounded-1 border-light border-1 d-flex justify-content-center align-items-center">
+  <div class="col-sm-5 shadow-sm rounded-1 border-light border-1 d-flex justify-content-center align-items-center loaderchart">
     <app-produit-plus-vendu [les_commandes_input]="les_commandes" *ngIf="les_commandes.length>0"></app-produit-plus-vendu>
   </div>
   <div class="col-sm-1"></div>
   <!-- quantité d'approvisonnement -->
-  <div class="col-sm-6 shadow-sm rounded-1 border-light border-1">
+  <div class="col-sm-6 shadow-sm rounded-1 border-light border-1 loaderchart">
     <app-approvisionnement-par-mois [input_filter]="this.filter"
       [les_approvisionnement_input]="les_approvisionnement" *ngIf="les_approvisionnement.length>0"></app-approvisionnement-par-mois>
   </div>
