@@ -206,11 +206,11 @@ export class RecetteJounaliereComponent implements OnInit {
   }
 
   get_recette_info() {
-    // Block.dots(".loaderrecette_chart");
+    Block.dots(".loaderrecette_chart");
     this.loading_recette_info = true;
     this.api.taf_post("centre_commande/get_recette_journaliere", this.filter, (reponse: any) => {
       if (reponse.status) {
-        // Block.remove(".loaderrecette_chart");
+        Block.remove(".loaderrecette_chart");
         this.les_commandes = this.api.transformer_commande(reponse.data.les_commandes);
         // console.warn("hello",this.les_commandes)
         this.les_type_matiere_premieres = reponse.data.les_type_matiere_premieres;
@@ -225,13 +225,13 @@ export class RecetteJounaliereComponent implements OnInit {
         console.log("Opération effectuée avec succés sur la table recette. Réponse= ", reponse);
         // console.log("commandes= ", this.les_commandes);
       } else {
-        // Block.remove(".loaderrecette_chart");
+        Block.remove(".loaderrecette_chart");
         console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
         alert("L'opération a echoué")
       }
       this.loading_recette_info = false;
     }, (error: any) => {
-      // Block.remove(".loaderrecette_chart");
+      Block.remove(".loaderrecette_chart");
       this.loading_recette_info = false;
     })
   }
