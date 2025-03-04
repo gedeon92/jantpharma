@@ -186,7 +186,14 @@ export class RecetteJounaliereComponent implements OnInit {
 
   changed_vendeur() {
     // console.log("vendeur",this.selected_vendeur_id)
-    if (this.selected_vendeur_id) {
+    if (this.selected_vendeur_id && this.selected_service_id) {
+      let commande_par_vendeur = this.les_commandes.filter((one: any) => (one.id_utilisateur == this.selected_vendeur_id && one.id_type_matiere_premiere == this.selected_service_id));
+
+      this.produit_vendu_par_service_chart.updateOptions({
+        labels: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.libelle),
+        series: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.montant_total)
+      })
+    }else if (this.selected_vendeur_id) {
       let commande_par_vendeur = this.les_commandes.filter((one: any) => one.id_utilisateur == this.selected_vendeur_id);
       this.recette_chart.updateSeries([{
         data: this.prepare_recette_chart_data(commande_par_vendeur)
