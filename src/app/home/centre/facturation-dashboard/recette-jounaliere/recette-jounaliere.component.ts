@@ -23,6 +23,7 @@ export class RecetteJounaliereComponent implements OnInit {
   selected_vendeur_id: any = "";
   selected_service_id: any = "";
   somme_vente_journaliere = 0;
+  somme_vente_par_service = 0;
   loading_recette_info = false;
   produit_vendu_par_service_chart: any;
   // @Input() input_filter: any;
@@ -48,12 +49,14 @@ export class RecetteJounaliereComponent implements OnInit {
   }
 
   prepare_produit_vendu_par_service_chart_data(les_commandes: any) {
-    return les_commandes.reduce((cumul: any[], actu: any) => {
+    this.somme_vente_par_service = 0;
+    let data = les_commandes.reduce((cumul: any[], actu: any) => {
       actu.les_details.map((one_actu: any) => {
         let is_index = cumul.findIndex((one_find: any) => one_find.id_matiere_premiere == one_actu.id_matiere_premiere)
         if (is_index !== -1) {
           cumul[is_index].quantite += +one_actu.quantite
           cumul[is_index].montant_total = +cumul[is_index].quantite * +one_actu.prix_defaut
+          // this.somme_vente_par_service += +cumul[is_index].montant_total;
         } else {
           cumul.push({
             id_matiere_premiere: one_actu.id_matiere_premiere,
@@ -62,11 +65,16 @@ export class RecetteJounaliereComponent implements OnInit {
             prix_defaut: +one_actu.prix_defaut,
             montant_total: +one_actu.quantite * +one_actu.prix_defaut
           })
+          // this.somme_vente_par_service = +actu.montant_total;
         }
         return one_actu
-      });
+      })
       return cumul
-    }, []).sort((a: any, b: any) => b.quantite - a.quantite).slice(0, 5)
+    }, [])
+    let object: any = {};
+    object.data = data.map((one: any) => one.montant_total);
+    object.categories = data.map((one: any) => one.libelle);
+    return object;
   }
   prepare_recette_chart_data(les_commandes: any) {
     this.somme_vente_journaliere = 0;
@@ -185,47 +193,85 @@ export class RecetteJounaliereComponent implements OnInit {
 
 
   changed_vendeur() {
-    // console.log("vendeur",this.selected_vendeur_id)
+    console.log("vendeur", this.selected_vendeur_id)
     if (this.selected_vendeur_id && this.selected_service_id) {
       let commande_par_vendeur = this.les_commandes.filter((one: any) => (one.id_utilisateur == this.selected_vendeur_id && one.id_type_matiere_premiere == this.selected_service_id));
 
+      this.produit_vendu_par_service_chart.updateSeries([
+        {
+          data: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).data
+        }
+      ]);
+
       this.produit_vendu_par_service_chart.updateOptions({
-        labels: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.libelle),
-        series: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.montant_total)
-      })
-    }else if (this.selected_vendeur_id) {
+        xaxis: {
+          categories: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).categories
+        }
+      });
+
+    } else if (this.selected_vendeur_id) {
       let commande_par_vendeur = this.les_commandes.filter((one: any) => one.id_utilisateur == this.selected_vendeur_id);
       this.recette_chart.updateSeries([{
         data: this.prepare_recette_chart_data(commande_par_vendeur)
       }])
 
+      this.produit_vendu_par_service_chart.updateSeries([
+        {
+          data: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).data
+        }
+      ]);
+
       this.produit_vendu_par_service_chart.updateOptions({
-        labels: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.libelle),
-        series: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.montant_total)
-      })
+        xaxis: {
+          categories: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).categories
+        }
+      });
+
     } else if (this.selected_service_id) {
       let commande_par_vendeur = this.les_commandes.filter((one: any) => one.id_type_matiere_premiere == this.selected_service_id);
 
+      this.produit_vendu_par_service_chart.updateSeries([
+        {
+          data: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).data
+        }
+      ]);
+
       this.produit_vendu_par_service_chart.updateOptions({
-        labels: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.libelle),
-        series: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).map((one: any) => one.montant_total)
-      })
-    }else {
+        xaxis: {
+          categories: this.prepare_produit_vendu_par_service_chart_data(commande_par_vendeur).categories
+        }
+      });
+
+    } else {
       this.recette_chart.updateSeries([{
         data: this.prepare_recette_chart_data(this.les_commandes)
       }])
 
-      this.produit_vendu_par_service_chart.updateOptions({
-        labels: this.prepare_produit_vendu_par_service_chart_data(this.les_commandes).map((one: any) => one.libelle),
-        series: this.prepare_produit_vendu_par_service_chart_data(this.les_commandes).map((one: any) => one.montant_total)
-      })
-    }
+      this.produit_vendu_par_service_chart.updateSeries([
+        {
+          data: this.prepare_produit_vendu_par_service_chart_data(this.les_commandes).data
+        }
+      ]);
 
+      this.produit_vendu_par_service_chart.updateOptions({
+        xaxis: {
+          categories: this.prepare_produit_vendu_par_service_chart_data(this.les_commandes).categories
+        }
+      });
+
+    }
     this.recette_chart.updateOptions({
       title: {
         text: 'Recette journalière : ' + new Intl.NumberFormat('fr-FR', {
           useGrouping: true,
         }).format(this.somme_vente_journaliere) + " F CFA"
+      }
+    })
+    this.produit_vendu_par_service_chart.updateOptions({
+      title: {
+        text: 'Recette journalière : ' + new Intl.NumberFormat('fr-FR', {
+          useGrouping: true,
+        }).format(this.somme_vente_par_service) + " F CFA"
       }
     })
   }
@@ -284,40 +330,88 @@ export class RecetteJounaliereComponent implements OnInit {
 
   // recette_chart
   init_produit_vendu_par_service_chart() {
-    // console.log("vendu", data)
-    // alert("hello")
-    let produits: any = [];
-    produits = this.prepare_produit_vendu_par_service_chart_data(this.les_commandes);
-    // trie par desc pour trouver les produits les plus vendu
-    // produits.sort((a: any, b: any) => b.quantite - a.quantite);
-    let labels = produits.map((one: any) => one.libelle);
-    let series = produits.map((one: any) => one.montant_total);
+    let data = this.prepare_produit_vendu_par_service_chart_data(this.les_commandes);
     var options = {
-      series: series,
-      chart: {
-        width: 500,
-        type: 'pie',
-      },
-      legend: {
-        position: 'bottom'
-      },
-      labels: labels,
-      responsive: [{
-        breakpoint: 480,
-        options: {
-          chart: {
-            width: 200
-          },
-          legend: {
-            position: 'bottom'
-          }
-        }
+      series: [{
+        name: '',
+        data: data.data
       }],
+      chart: {
+        height: 350,
+        type: 'bar',
+      },
+      colors: ['#4CAF50'],
+      plotOptions: {
+        bar: {
+          borderRadius: 10,
+          dataLabels: {
+            position: 'top', // top, center, bottom
+          },
+        }
+      },
+      dataLabels: {
+        enabled: true,
+        formatter: function (val: any) {
+          return new Intl.NumberFormat('fr-FR', {
+            useGrouping: true,
+          }).format(val);
+        },
+        offsetY: -20,
+        style: {
+          fontSize: '12px',
+          colors: ["#304758"],
+          fontWeight: 'bold',
+        }
+      },
 
+      xaxis: {
+        categories: data.categories,
+        position: 'bottom',
+        axisBorder: {
+          show: false
+        },
+        axisTicks: {
+          show: false
+        },
+        crosshairs: {
+          fill: {
+            type: 'gradient',
+            gradient: {
+              colorFrom: '#D8E3F0',
+              colorTo: '#BED1E6',
+              stops: [0, 100],
+              opacityFrom: 0.4,
+              opacityTo: 0.5,
+            }
+          }
+        },
+        tooltip: {
+          enabled: true,
+        }
+      },
+      yaxis: {
+        axisBorder: {
+          show: false
+        },
+        axisTicks: {
+          show: false,
+        },
+        labels: {
+          show: false,
+          formatter: function (val: any) {
+            return new Intl.NumberFormat('fr-FR', {
+              useGrouping: true,
+            }).format(val) + " F CFA";
+          },
+        }
+
+      },
       title: {
-        text: 'Produits vendus par service',
+        text: 'Produits vendu par service : ' + new Intl.NumberFormat('fr-FR', {
+          useGrouping: true,
+        }).format(this.somme_vente_journaliere) + " F CFA",
         // floating: true,
-        offsetY: 5,
+        offsetY: 13,
         align: 'center',
         style: {
           color: '#444'
