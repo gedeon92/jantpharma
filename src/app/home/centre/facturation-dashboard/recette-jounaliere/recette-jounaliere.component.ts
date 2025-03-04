@@ -15,9 +15,9 @@ export class RecetteJounaliereComponent implements OnInit{
   les_commandes: any = [];
   // @Input()
   les_type_matiere_premieres: any = [];
-  chart: any;
+  rectte_chart: any;
   les_categories: any = [];
-  chart_data: any = [];
+  rectte_chart_data: any = [];
   loading_get_vendeurs = false;
   vendeurs: any = [];
   selected_vendeur_id: any = "";
@@ -40,7 +40,7 @@ export class RecetteJounaliereComponent implements OnInit{
   //   console.log('changes', changes)
   //   // if (changes?.les_commandes?.currentValue) {
   //   //   this.les_commandes = changes.les_commandes.currentValue;
-  //   //   this.init_chart(this.les_commandes);
+  //   //   this.init_rectte_chart(this.les_commandes);
   //   // }
   //   // if (changes?.les_type_matiere_premieres?.currentValue) {
   //   //   this.les_type_matiere_premieres = changes.les_type_matiere_premieres.currentValue;
@@ -58,7 +58,7 @@ export class RecetteJounaliereComponent implements OnInit{
     // this.get_vendeur();
   }
 
-  prepare_chart_data(les_commandes: any) {
+  prepare_recette_chart_data(les_commandes: any) {
     this.somme_vente_journaliere = 0;
     let les_categories: any = this.les_type_matiere_premieres.map((one: any) => one.libelle);
 
@@ -75,14 +75,14 @@ export class RecetteJounaliereComponent implements OnInit{
     return les_categories.map((one_cat: any) => ventesParService[one_cat] || 0);
   }
 
-  init_chart(data: any) {
+  init_rectte_chart(data: any) {
 
-    this.chart_data = this.prepare_chart_data(this.les_commandes);
+    this.rectte_chart_data = this.prepare_recette_chart_data(this.les_commandes);
 
     var options = {
       series: [{
         name: '',
-        data: this.chart_data
+        data: this.rectte_chart_data
       }],
       chart: {
         height: 350,
@@ -166,11 +166,11 @@ export class RecetteJounaliereComponent implements OnInit{
       }
     };
 
-    if (this.chart) {
-      this.chart.destroy();
+    if (this.rectte_chart) {
+      this.rectte_chart.destroy();
     }
-    this.chart = new ApexCharts(document.querySelector("#recette_journaliere"), options);
-    this.chart.render();
+    this.rectte_chart = new ApexCharts(document.querySelector("#recette_journaliere"), options);
+    this.rectte_chart.render();
   }
 
 
@@ -178,15 +178,15 @@ export class RecetteJounaliereComponent implements OnInit{
     // console.log("vendeur",this.selected_vendeur_id)
     if (this.selected_vendeur_id) {
       let commande_par_vendeur = this.les_commandes.filter((one: any) => one.id_utilisateur == this.selected_vendeur_id);
-      this.chart.updateSeries([{
-        data: this.prepare_chart_data(commande_par_vendeur)
+      this.rectte_chart.updateSeries([{
+        data: this.prepare_recette_chart_data(commande_par_vendeur)
       }])
     } else {
-      this.chart.updateSeries([{
-        data: this.prepare_chart_data(this.les_commandes)
+      this.rectte_chart.updateSeries([{
+        data: this.prepare_recette_chart_data(this.les_commandes)
       }])
     }
-    this.chart.updateOptions({
+    this.rectte_chart.updateOptions({
       title: {
         text: 'Recette journalière : ' + new Intl.NumberFormat('fr-FR', {
           useGrouping: true,
@@ -196,29 +196,29 @@ export class RecetteJounaliereComponent implements OnInit{
   }
 
   get_recette_info() {
-    // Block.dots(".loaderchart");
+    // Block.dots(".loaderrectte_chart");
     this.loading_recette_info = true;
     this.api.taf_post("centre_commande/get_recette_journaliere", this.filter, (reponse: any) => {
       if (reponse.status) {
-        // Block.remove(".loaderchart");
+        // Block.remove(".loaderrectte_chart");
         this.les_commandes = this.api.transformer_commande(reponse.data.les_commandes);
         // console.warn("hello",this.les_commandes)
         this.les_type_matiere_premieres = reponse.data.les_type_matiere_premieres;
         this.vendeurs = reponse.data.les_utilisateurs;
-        if (!this.chart) {
-          this.init_chart(this.les_commandes);
+        if (!this.rectte_chart) {
+          this.init_rectte_chart(this.les_commandes);
         }
         this.changed_vendeur();
         console.log("Opération effectuée avec succés sur la table recette. Réponse= ", reponse);
         // console.log("commandes= ", this.les_commandes);
       } else {
-        // Block.remove(".loaderchart");
+        // Block.remove(".loaderrectte_chart");
         console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
         alert("L'opération a echoué")
       }
       this.loading_recette_info = false;
     }, (error: any) => {
-      // Block.remove(".loaderchart");
+      // Block.remove(".loaderrectte_chart");
       this.loading_recette_info = false;
     })
   }
@@ -243,5 +243,7 @@ export class RecetteJounaliereComponent implements OnInit{
     // console.warn("date",this.filter)
   }
 
+
+  // rectte_chart
 }
 
