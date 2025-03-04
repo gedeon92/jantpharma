@@ -1,6 +1,6 @@
 <div class="loaderchart">
   <div class="d-flex justify-content-between mt-2">
-    <div class="col-sm-5">
+    <div class="col-sm-3">
       <select class="form-select" aria-label="Default select example" [(ngModel)]="selected_vendeur_id"
         (change)="changed_vendeur()" [disabled]="!(api.can('voir.sessions'))">
         <option value="">Toutes les sessions</option>
@@ -35,8 +35,39 @@
       </div>
       }
     </div>
+    <div class="col-sm-3">
+      <select class="form-select" aria-label="Default select example" [(ngModel)]="selected_service_id"
+        (change)="changed_vendeur()" [disabled]="!(api.can('voir.sessions'))">
+        <option value="">Tous les services</option>
+        @for (service of les_type_matiere_premieres; track $index) {
+        <option [value]="service.id_type_matiere_premiere">{{service.libelle}}</option>
+        }
+      </select>
+    </div>
     <!-- </div> -->
   </div>
-  <div id="recette_journaliere"></div>
-  <div id="chart_produit_plus_vendu_par_service"></div>
+  <div class="d-flex justify-content-between mt-2">
+    <div class="col-sm-6">
+      <div id="recette_journaliere"></div>
+    </div>
+    <div class="col-sm-6 d-flex justify-content-center align-items-center">
+      <div id="chart_produit_vendu_par_service"></div>
+    </div>
+  </div>
+  <!-- <div class=" mt-4">
+    <div class="d-flex justify-content-between mt-2">
+      <div class="col-sm-5">
+        <select class="form-select" aria-label="Default select example" [(ngModel)]="selected_service_id"
+          (change)="changed_vendeur()" [disabled]="!(api.can('voir.sessions'))">
+          <option value="">Tous les services</option>
+          @for (service of les_type_matiere_premieres; track $index) {
+          <option [value]="service.id_type_matiere_premiere">{{service.libelle}}</option>
+          }
+        </select>
+      </div>
+    </div>
+    <div class="w-50 m-auto">
+      <div class="" id="chart_produit_vendu_par_service"></div>
+    </div>
+  </div> -->
 </div>

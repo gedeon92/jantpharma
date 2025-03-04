@@ -10,19 +10,21 @@ import { Block } from 'notiflix';
   templateUrl: './recette-jounaliere.component.html',
   styleUrl: './recette-jounaliere.component.scss'
 })
-export class RecetteJounaliereComponent implements OnInit{
+export class RecetteJounaliereComponent implements OnInit {
   // @Input()
   les_commandes: any = [];
   // @Input()
   les_type_matiere_premieres: any = [];
-  rectte_chart: any;
+  recette_chart: any;
   les_categories: any = [];
-  rectte_chart_data: any = [];
+  recette_chart_data: any;
   loading_get_vendeurs = false;
   vendeurs: any = [];
   selected_vendeur_id: any = "";
+  selected_service_id: any = "";
   somme_vente_journaliere = 0;
   loading_recette_info = false;
+  produit_vendu_par_service_chart: any;
   // @Input() input_filter: any;
   @Output() change_waiting = new EventEmitter();
   date: any = moment().format('YYYY-MM-DD');
@@ -36,28 +38,33 @@ export class RecetteJounaliereComponent implements OnInit{
   constructor(public api: ApiService) {
 
   }
-  // ngOnChanges(changes: any): void {
-  //   console.log('changes', changes)
-  //   // if (changes?.les_commandes?.currentValue) {
-  //   //   this.les_commandes = changes.les_commandes.currentValue;
-  //   //   this.init_rectte_chart(this.les_commandes);
-  //   // }
-  //   // if (changes?.les_type_matiere_premieres?.currentValue) {
-  //   //   this.les_type_matiere_premieres = changes.les_type_matiere_premieres.currentValue;
-  //   // }
 
-  // }
   ngOnInit(): void {
     if (this.api.current_entreprise.id_privilege == 9) {
       this.selected_vendeur_id = this.api.current_entreprise.id_utilisateur;
       // this.changed_vendeur();
     }
     this.get_recette_info();
-    // this.get_commande()
-    // alert("hello")
-    // this.get_vendeur();
   }
 
+  prepare_produit_vendu_par_service_chart_data(les_commandes: any) {
+    return les_commandes.reduce((cumul: any[], actu: any) => {
+      actu.les_details.map((one_actu: any) => {
+        let is_index = cumul.findIndex((one_find: any) => one_find.id_matiere_premiere == one_actu.id_matiere_premiere)
+        if (is_index !== -1) {
+          cumul[is_index].quantite += +one_actu.quantite
+        } else {
+          cumul.push({
+            id_matiere_premiere: one_actu.id_matiere_premiere,
+            libelle: one_actu.libelle,
+            quantite: +one_actu.quantite
+          })
+        }
+        return one_actu
+      })
+      return cumul
+    }, [])
+  }
   prepare_recette_chart_data(les_commandes: any) {
     this.somme_vente_journaliere = 0;
     let les_categories: any = this.les_type_matiere_premieres.map((one: any) => one.libelle);
@@ -75,14 +82,14 @@ export class RecetteJounaliereComponent implements OnInit{
     return les_categories.map((one_cat: any) => ventesParService[one_cat] || 0);
   }
 
-  init_rectte_chart(data: any) {
+  init_recette_chart() {
 
-    this.rectte_chart_data = this.prepare_recette_chart_data(this.les_commandes);
+    this.recette_chart_data = this.prepare_recette_chart_data(this.les_commandes);
 
     var options = {
       series: [{
         name: '',
-        data: this.rectte_chart_data
+        data: this.recette_chart_data
       }],
       chart: {
         height: 350,
@@ -166,11 +173,11 @@ export class RecetteJounaliereComponent implements OnInit{
       }
     };
 
-    if (this.rectte_chart) {
-      this.rectte_chart.destroy();
+    if (this.recette_chart) {
+      this.recette_chart.destroy();
     }
-    this.rectte_chart = new ApexCharts(document.querySelector("#recette_journaliere"), options);
-    this.rectte_chart.render();
+    this.recette_chart = new ApexCharts(document.querySelector("#recette_journaliere"), options);
+    this.recette_chart.render();
   }
 
 
@@ -178,15 +185,18 @@ export class RecetteJounaliereComponent implements OnInit{
     // console.log("vendeur",this.selected_vendeur_id)
     if (this.selected_vendeur_id) {
       let commande_par_vendeur = this.les_commandes.filter((one: any) => one.id_utilisateur == this.selected_vendeur_id);
-      this.rectte_chart.updateSeries([{
+      this.recette_chart.updateSeries([{
         data: this.prepare_recette_chart_data(commande_par_vendeur)
       }])
     } else {
-      this.rectte_chart.updateSeries([{
+      this.recette_chart.updateSeries([{
         data: this.prepare_recette_chart_data(this.les_commandes)
       }])
+      // this.produit_vendu_par_service_chart.updateSeries([{
+      //   data: this.prepare_produit_vendu_par_service_chart_data(this.les_commandes)
+      // }])
     }
-    this.rectte_chart.updateOptions({
+    this.recette_chart.updateOptions({
       title: {
         text: 'Recette journalière : ' + new Intl.NumberFormat('fr-FR', {
           useGrouping: true,
@@ -196,29 +206,32 @@ export class RecetteJounaliereComponent implements OnInit{
   }
 
   get_recette_info() {
-    // Block.dots(".loaderrectte_chart");
+    // Block.dots(".loaderrecette_chart");
     this.loading_recette_info = true;
     this.api.taf_post("centre_commande/get_recette_journaliere", this.filter, (reponse: any) => {
       if (reponse.status) {
-        // Block.remove(".loaderrectte_chart");
+        // Block.remove(".loaderrecette_chart");
         this.les_commandes = this.api.transformer_commande(reponse.data.les_commandes);
         // console.warn("hello",this.les_commandes)
         this.les_type_matiere_premieres = reponse.data.les_type_matiere_premieres;
         this.vendeurs = reponse.data.les_utilisateurs;
-        if (!this.rectte_chart) {
-          this.init_rectte_chart(this.les_commandes);
+        if (!this.recette_chart) {
+          this.init_recette_chart();
+        }
+        if (!this.produit_vendu_par_service_chart) {
+          this.init_produit_vendu_par_service_chart();
         }
         this.changed_vendeur();
         console.log("Opération effectuée avec succés sur la table recette. Réponse= ", reponse);
         // console.log("commandes= ", this.les_commandes);
       } else {
-        // Block.remove(".loaderrectte_chart");
+        // Block.remove(".loaderrecette_chart");
         console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
         alert("L'opération a echoué")
       }
       this.loading_recette_info = false;
     }, (error: any) => {
-      // Block.remove(".loaderrectte_chart");
+      // Block.remove(".loaderrecette_chart");
       this.loading_recette_info = false;
     })
   }
@@ -244,6 +257,56 @@ export class RecetteJounaliereComponent implements OnInit{
   }
 
 
-  // rectte_chart
+  // recette_chart
+
+  init_produit_vendu_par_service_chart() {
+    // console.log("vendu", data)
+    // alert("hello")
+    let produits: any = [];
+    produits = this.prepare_produit_vendu_par_service_chart_data(this.les_commandes);
+    // trie par desc pour trouver les produits les plus vendu
+    produits.sort((a: any, b: any) => b.quantite - a.quantite);
+    let labels = produits.slice(0, 5).map((one: any) => one.libelle);
+    let series = produits.slice(0, 5).map((one: any) => one.quantite);
+    var options = {
+      series: series,
+      chart: {
+        width: 500,
+        type: 'pie',
+      },
+      legend: {
+        position: 'bottom'
+      },
+      labels: labels,
+      responsive: [{
+        breakpoint: 480,
+        options: {
+          chart: {
+            width: 200
+          },
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }],
+      title: {
+        text: 'Produits vendus par service',
+        // floating: true,
+        offsetY: 5,
+        align: 'center',
+        style: {
+          color: '#444'
+        }
+      }
+    };
+    if (this.produit_vendu_par_service_chart) {
+      this.produit_vendu_par_service_chart.destroy();
+    }
+    this.produit_vendu_par_service_chart = new ApexCharts(document.querySelector("#chart_produit_vendu_par_service"), options);
+    this.produit_vendu_par_service_chart.render();
+  }
 }
+
+
+
 
