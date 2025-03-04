@@ -288,7 +288,6 @@ export class RecetteJounaliereComponent implements OnInit {
     // alert("hello")
     let produits: any = [];
     produits = this.prepare_produit_vendu_par_service_chart_data(this.les_commandes);
-    console.warn("com com", this.prepare_produit_vendu_par_service_chart_data(this.les_commandes))
     // trie par desc pour trouver les produits les plus vendu
     // produits.sort((a: any, b: any) => b.quantite - a.quantite);
     let labels = produits.map((one: any) => one.libelle);
