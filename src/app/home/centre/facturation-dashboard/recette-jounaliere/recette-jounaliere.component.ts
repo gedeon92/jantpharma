@@ -72,6 +72,9 @@ export class RecetteJounaliereComponent implements OnInit {
       return cumul
     }, [])
     let object: any = {};
+    this.somme_vente_par_service = data.reduce((cumul: any, one: any) => {
+      return cumul + one.montant_total
+    }, 0)
     object.data = data.map((one: any) => one.montant_total);
     object.categories = data.map((one: any) => one.libelle);
     return object;
