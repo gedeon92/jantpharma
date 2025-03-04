@@ -175,7 +175,7 @@ export class RecetteJounaliereComponent implements OnInit {
 
       },
       title: {
-        text: 'Recette journalière : ' + new Intl.NumberFormat('fr-FR', {
+        text: 'Recette : ' + new Intl.NumberFormat('fr-FR', {
           useGrouping: true,
         }).format(this.somme_vente_journaliere) + " F CFA",
         // floating: true,
@@ -265,7 +265,7 @@ export class RecetteJounaliereComponent implements OnInit {
     }
     this.recette_chart.updateOptions({
       title: {
-        text: 'Recette journalière : ' + new Intl.NumberFormat('fr-FR', {
+        text: 'Recette : ' + new Intl.NumberFormat('fr-FR', {
           useGrouping: true,
         }).format(this.somme_vente_journaliere) + " F CFA"
       }
