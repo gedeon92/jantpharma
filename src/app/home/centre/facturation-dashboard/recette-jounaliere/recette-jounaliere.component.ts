@@ -66,7 +66,7 @@ export class RecetteJounaliereComponent implements OnInit {
         return one_actu
       });
       return cumul
-    }, []).sort((a: any, b: any) => b.quantite - a.quantite)
+    }, []).sort((a: any, b: any) => b.quantite - a.quantite).slice(0, 5)
   }
   prepare_recette_chart_data(les_commandes: any) {
     this.somme_vente_journaliere = 0;
@@ -195,9 +195,10 @@ export class RecetteJounaliereComponent implements OnInit {
       this.recette_chart.updateSeries([{
         data: this.prepare_recette_chart_data(this.les_commandes)
       }])
-      // this.produit_vendu_par_service_chart.updateSeries([{
-      //   data: this.prepare_produit_vendu_par_service_chart_data(this.les_commandes)
-      // }])
+      this.produit_vendu_par_service_chart.updateOptions([{
+        labels:this.prepare_produit_vendu_par_service_chart_data(this.les_commandes).map((one: any) => one.libelle),
+        series:this.prepare_produit_vendu_par_service_chart_data(this.les_commandes).map((one: any) => one.montant_total)
+      }])
     }
     this.recette_chart.updateOptions({
       title: {
@@ -270,8 +271,8 @@ export class RecetteJounaliereComponent implements OnInit {
     console.warn("com com",this.prepare_produit_vendu_par_service_chart_data(this.les_commandes))
     // trie par desc pour trouver les produits les plus vendu
     // produits.sort((a: any, b: any) => b.quantite - a.quantite);
-    let labels = produits.slice(0, 10).map((one: any) => one.libelle);
-    let series = produits.slice(0, 10).map((one: any) => one.montant_total);
+    let labels = produits.map((one: any) => one.libelle);
+    let series = produits.map((one: any) => one.montant_total);
     var options = {
       series: series,
       chart: {
