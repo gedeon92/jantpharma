@@ -53,17 +53,20 @@ export class RecetteJounaliereComponent implements OnInit {
         let is_index = cumul.findIndex((one_find: any) => one_find.id_matiere_premiere == one_actu.id_matiere_premiere)
         if (is_index !== -1) {
           cumul[is_index].quantite += +one_actu.quantite
+          cumul[is_index].montant_total=+cumul[is_index].quantite * +one_actu.prix_defaut
         } else {
           cumul.push({
             id_matiere_premiere: one_actu.id_matiere_premiere,
             libelle: one_actu.libelle,
-            quantite: +one_actu.quantite
+            quantite: +one_actu.quantite,
+            prix_defaut: +one_actu.prix_defaut,
+            montant_total:+one_actu.quantite * +one_actu.prix_defaut
           })
         }
         return one_actu
-      })
+      });
       return cumul
-    }, [])
+    }, []).sort((a: any, b: any) => b.quantite - a.quantite)
   }
   prepare_recette_chart_data(les_commandes: any) {
     this.somme_vente_journaliere = 0;
@@ -264,10 +267,11 @@ export class RecetteJounaliereComponent implements OnInit {
     // alert("hello")
     let produits: any = [];
     produits = this.prepare_produit_vendu_par_service_chart_data(this.les_commandes);
+    console.warn("com com",this.prepare_produit_vendu_par_service_chart_data(this.les_commandes))
     // trie par desc pour trouver les produits les plus vendu
-    produits.sort((a: any, b: any) => b.quantite - a.quantite);
-    let labels = produits.slice(0, 5).map((one: any) => one.libelle);
-    let series = produits.slice(0, 5).map((one: any) => one.quantite);
+    // produits.sort((a: any, b: any) => b.quantite - a.quantite);
+    let labels = produits.slice(0, 10).map((one: any) => one.libelle);
+    let series = produits.slice(0, 10).map((one: any) => one.quantite);
     var options = {
       series: series,
       chart: {
