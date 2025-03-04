@@ -271,7 +271,7 @@ export class RecetteJounaliereComponent implements OnInit {
     // trie par desc pour trouver les produits les plus vendu
     // produits.sort((a: any, b: any) => b.quantite - a.quantite);
     let labels = produits.slice(0, 10).map((one: any) => one.libelle);
-    let series = produits.slice(0, 10).map((one: any) => one.quantite);
+    let series = produits.slice(0, 10).map((one: any) => one.montant_total);
     var options = {
       series: series,
       chart: {
@@ -293,6 +293,7 @@ export class RecetteJounaliereComponent implements OnInit {
           }
         }
       }],
+
       title: {
         text: 'Produits vendus par service',
         // floating: true,
