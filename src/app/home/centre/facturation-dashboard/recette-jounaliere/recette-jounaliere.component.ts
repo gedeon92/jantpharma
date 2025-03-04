@@ -269,7 +269,7 @@ export class RecetteJounaliereComponent implements OnInit {
     })
     this.produit_vendu_par_service_chart.updateOptions({
       title: {
-        text: 'Recette journalière : ' + new Intl.NumberFormat('fr-FR', {
+        text: 'Produits vendu par service : ' + new Intl.NumberFormat('fr-FR', {
           useGrouping: true,
         }).format(this.somme_vente_par_service) + " F CFA"
       }
