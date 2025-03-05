@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from '../../../service/api/api.service';
 import moment from 'moment';
+import { Block } from 'notiflix';
 
 
 @Component({
@@ -20,6 +21,8 @@ export class FacturationDashboardComponent implements OnInit{
   loading_get_commande=false;
   loading_get_approvisionnement=false;
   les_approvisionnement:any=[];
+  les_commandes:any=[];
+  les_type_matiere_premieres:any=[];
   constructor(public api:ApiService){
 
   }
@@ -42,13 +45,14 @@ export class FacturationDashboardComponent implements OnInit{
     this.get_commande()
     this.get_approvisionnement()
   }
-  les_commandes:any=[];
-  les_type_matiere_premieres:any=[];
+
 
   get_commande() {
+    Block.dots(".loaderchart");
     this.loading_get_commande = true;
     this.api.taf_post("centre_commande/get_dashboard", this.filter, (reponse: any) => {
       if (reponse.status) {
+        Block.remove(".loaderchart");
         this.les_commandes = this.api.transformer_commande(reponse.data);
         this.les_type_matiere_premieres = reponse.les_type_matiere_premieres;
         // if (this.les_commandes) {
@@ -57,11 +61,13 @@ export class FacturationDashboardComponent implements OnInit{
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         console.log("commandes= ", this.les_commandes);
       } else {
+        Block.remove(".loaderchart");
         console.log("L'opération sur la table commande a échoué. Réponse= ", reponse);
         alert("L'opération a echoué")
       }
       this.loading_get_commande = false;
     }, (error: any) => {
+      Block.remove(".loaderchart");
       this.loading_get_commande = false;
     })
   }

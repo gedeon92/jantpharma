@@ -7,52 +7,38 @@
 </div>
 
 
-<div class="row pb-4">
+<div class="row pb-4 ">
   <!-- recette journaliere -->
   <div class=" col-sm-12 bg-white shadow-sm rounded-1 border-light border-1 mb-3">
-    <div class="d-flex justify-content-end mt-2">
-      <div class="d-flex align-items-center col-sm-6 mb-2">
-        <div class="input-group ">
-          <button class="btn btn-secondary" (click)="date_substract()" [disabled]='!api.can("dashboard.global")'>
-            <i class="bi bi-arrow-left-square-fill"></i>
-          </button>
-          <input  type="date" class="form-control" id="exampleFormControlInput1"
-            [(ngModel)]="date"  [disabled]='!api.can("dashboard.global")' />
-            <button class="btn btn-secondary" (click)="date_add()" [disabled]='!api.can("dashboard.global")' >
-              <i class="bi bi-arrow-right-square-fill"></i>
-            </button>
-        </div>
-      </div>
-    </div>
-    <app-recette-jounaliere [input_filter]="this.date" [les_commandes_input]="les_commandes" [les_type_matiere_premieres_input]="les_type_matiere_premieres"></app-recette-jounaliere>
+    <app-recette-jounaliere ></app-recette-jounaliere>
   </div>
 
   @if (api.can("dashboard.global")) {
-    <div class="d-flex justify-content-end">
-      <div class="d-flex align-items-center col-sm-6 mb-2">
-        <i class="bi bi-x-square fs-4 me-1" (click)="date_period_reset()"></i>
-        <div class="input-group ">
-          <input [max]="filter.date_fin" type="date" class="form-control" id="exampleFormControlInput1"
-            [(ngModel)]="filter.date_debut" (input)="date_change()" />
-          <span class="input-group-text">au</span>
-          <input [min]="filter.date_debut" type="date" class="form-control" id="exampleFormControlInput1"
-            [(ngModel)]="filter.date_fin" (input)="date_change()" />
-        </div>
+  <div class="d-flex justify-content-end">
+    <div class="d-flex align-items-center col-sm-6 mb-2">
+      <i class="bi bi-x-square fs-4 me-1" (click)="date_period_reset()"></i>
+      <div class="input-group ">
+        <input [max]="filter.date_fin" type="date" class="form-control" id="exampleFormControlInput1"
+          [(ngModel)]="filter.date_debut" (input)="date_change()" />
+        <span class="input-group-text">au</span>
+        <input [min]="filter.date_debut" type="date" class="form-control" id="exampleFormControlInput1"
+          [(ngModel)]="filter.date_fin" (input)="date_change()" />
       </div>
     </div>
-    <!-- vente par mois -->
-    <div class=" col-sm-12 bg-white shadow-sm rounded-1 border-light border-1 mb-3">
-      <app-vente-par-mois [input_filter]="this.filter" [les_commandes_input]="les_commandes"></app-vente-par-mois>
-    </div>
-    <!-- produit plus vendu -->
-    <div class="col-sm-5 shadow-sm rounded-1 border-light border-1 d-flex justify-content-center align-items-center">
-      <app-produit-plus-vendu [les_commandes_input]="les_commandes"></app-produit-plus-vendu>
-    </div>
-    <div class="col-sm-1"></div>
-    <!-- quantité d'approvisonnement -->
-    <div class="col-sm-6 shadow-sm rounded-1 border-light border-1">
-      <app-approvisionnement-par-mois [input_filter]="this.filter"
-        [les_approvisionnement_input]="les_approvisionnement"></app-approvisionnement-par-mois>
-    </div>
+  </div>
+  <!-- vente par mois -->
+  <div class=" col-sm-12 bg-white shadow-sm rounded-1 border-light border-1 mb-3 loaderchart">
+    <app-vente-par-mois [input_filter]="this.filter" [les_commandes_input]="les_commandes" *ngIf="les_commandes.length>0"></app-vente-par-mois>
+  </div>
+  <!-- produit plus vendu -->
+  <div class="col-sm-5 shadow-sm rounded-1 border-light border-1 d-flex justify-content-center align-items-center loaderchart">
+    <app-produit-plus-vendu [les_commandes_input]="les_commandes" *ngIf="les_commandes.length>0"></app-produit-plus-vendu>
+  </div>
+  <div class="col-sm-1"></div>
+  <!-- quantité d'approvisonnement -->
+  <div class="col-sm-6 shadow-sm rounded-1 border-light border-1 loaderchart">
+    <app-approvisionnement-par-mois [input_filter]="this.filter"
+      [les_approvisionnement_input]="les_approvisionnement" *ngIf="les_approvisionnement.length>0"></app-approvisionnement-par-mois>
+  </div>
   }
 </div>

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, SimpleChanges } from '@angular/core';
 import { ApiService } from '../../../../service/api/api.service';
 import moment from 'moment';
 import ApexCharts from 'apexcharts';
@@ -22,11 +22,13 @@ export class ProduitPlusVenduComponent {
     if (changes.les_commandes_input.currentValue) {
       this.les_commandes_input = changes.les_commandes_input.currentValue;
       this.init_chart(this.les_commandes_input);
+      this.chart.update();
     }
 
   }
   ngOnInit(): void {
     // this.get_commande()
+    // this.chart.update();
   }
 
   init_chart(data: any) {
