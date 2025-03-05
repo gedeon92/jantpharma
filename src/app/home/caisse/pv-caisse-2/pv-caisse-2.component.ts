@@ -12,6 +12,7 @@ import { CommonModule } from '@angular/common';
 import { NgApexchartsModule } from 'ng-apexcharts';
 import { AddPvCaisseComponent } from './add-pv-caisse/add-pv-caisse.component';
 import { DetailsPvCaisseComponent } from './details-pv-caisse/details-pv-caisse.component';
+import { AddCaisseDepenseComponent } from '../caisse-depense/add-caisse-depense/add-caisse-depense.component';
 @Component({
   selector: 'app-pv-caisse-2',
   standalone: true,
@@ -95,7 +96,7 @@ export class PvCaisse2Component implements OnInit {
       scrollable: true,
       size: "lg"//'sm' | 'lg' | 'xl' | string
     }
-    const modalRef = this.modalService.open(OuvertureComponent, { ...options, backdrop: 'static' })
+    const modalRef = this.modalService.open(AddCaisseDepenseComponent, { ...options, backdrop: 'static' })
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {

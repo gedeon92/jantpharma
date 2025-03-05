@@ -9,6 +9,9 @@ import { ListCaisseSessionComponent } from './caisse-session/list-caisse-session
 import { AddCaisseSessionComponent } from './caisse-session/add-caisse-session/add-caisse-session.component';
 import { EditCaisseSessionComponent } from './caisse-session/edit-caisse-session/edit-caisse-session.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { AddCaisseDepenseComponent } from './caisse-depense/add-caisse-depense/add-caisse-depense.component';
+import { EditCaisseDepenseComponent } from './caisse-depense/edit-caisse-depense/edit-caisse-depense.component';
+import { ListCaisseDepenseComponent } from './caisse-depense/list-caisse-depense/list-caisse-depense.component';
 
 
 @NgModule({
@@ -18,7 +21,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     EditCaisseCaisseComponent,
     ListCaisseSessionComponent,
     AddCaisseSessionComponent,
-    EditCaisseSessionComponent
+    EditCaisseSessionComponent,
+    AddCaisseDepenseComponent,
+    EditCaisseDepenseComponent,
+    ListCaisseDepenseComponent
   ],
   imports: [
     CommonModule,
