@@ -155,11 +155,11 @@ export class PvCaisse2Component implements OnInit {
           one.les_accomptes = this.les_accomptes.filter((un: any) => +un.id_mode_de_paiement == +one.id_mode_de_paiement);
           return one;
         });
-        this.les_mode_de_paiements.push({
-          id_mode_de_paiement: 0,
-          libelle: "Payer via compte",
-          les_accomptes: this.les_accomptes.filter((one: any) => one.id_compte)
-        });
+        // this.les_mode_de_paiements.push({
+        //   id_mode_de_paiement: 0,
+        //   libelle: "Payer via compte",
+        //   les_accomptes: this.les_accomptes.filter((one: any) => one.id_compte)
+        // });
 
         this.les_mode_de_paiements.map((one: any) => {
           one.somme_theorique = one.les_accomptes?.reduce((prev: number, actu: any) => {

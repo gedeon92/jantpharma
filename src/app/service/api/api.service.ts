@@ -213,6 +213,13 @@ export class ApiService {
           privileges: [1, 5, 6, 7, 8, 9],
           items: []
         },
+        {
+          text: "Procès verbal",
+          path: "/home/caisse/ma_caisse",
+          icone: "bi bi-file-earmark-text",
+          privileges: [1, 2, 3, 4, 5, 8, 9],
+          items: []
+        },
       ]
     },
     // {
