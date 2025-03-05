@@ -55,7 +55,9 @@ export class PvCaisse2Component implements OnInit {
     this.loading_get_caisse_pv_caisse_2 = true;
     this.api.taf_post("caisse_pv_caisse_2/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
-        this.les_caisse_pv_caisse_2s = reponse.data
+        // vente par vendeur
+        this.les_caisse_pv_caisse_2s = ((this.api.current_entreprise.id_privilege==9)?reponse.data.filter((one:any)=>one.id_utilisateur==this.api.current_entreprise.id_utilisateur):reponse.data);
+        // this.les_caisse_pv_caisse_2s = reponse.data
         this.get_accompte()
         console.log("Opération effectuée avec succés sur la table caisse_pv_caisse_2. Réponse= ", reponse);
       } else {
