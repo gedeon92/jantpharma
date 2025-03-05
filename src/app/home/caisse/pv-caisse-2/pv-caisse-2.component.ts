@@ -68,6 +68,10 @@ export class PvCaisse2Component implements OnInit {
     })
   }
   openModal_add_caisse_pv_caisse_2() {
+    if (!(this.les_caisse_pv_caisse_2s[0].cloturer)) {
+      this.api.Swal_info("Veuillez clôturer la derniere session");
+      return;
+    }
     let options: any = {
       centered: true,
       scrollable: true,
