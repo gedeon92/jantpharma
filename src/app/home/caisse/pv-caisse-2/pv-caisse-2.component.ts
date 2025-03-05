@@ -89,6 +89,22 @@ export class PvCaisse2Component implements OnInit {
       }
     })
   }
+  openModal_add_caisse_depense() {
+    let options: any = {
+      centered: true,
+      scrollable: true,
+      size: "lg"//'sm' | 'lg' | 'xl' | string
+    }
+    const modalRef = this.modalService.open(OuvertureComponent, { ...options, backdrop: 'static' })
+    modalRef.result.then((result: any) => {
+      console.log('Modal closed with:', result);
+      if (result?.status) {
+        this.get_caisse_pv_caisse_2()
+      } else {
+
+      }
+    })
+  }
   onActionClick() {
     this.messageService.add({ severity: 'info', summary: 'Action', detail: 'Button clicked' });
   }
