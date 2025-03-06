@@ -174,8 +174,8 @@ export class PvCaisse2Component implements OnInit {
 
     this.api.taf_post("caisse_pv_caisse_2/get_form_details_2", params, (reponse: any) => {
       if (reponse.status) {
-        this.les_accomptes = reponse.data;
-        this.les_mode_de_paiements = reponse.les_mode_de_paiements.map((one: any) => {
+        this.les_accomptes = reponse.data.les_acomptes;
+        this.les_mode_de_paiements = reponse.data.les_mode_de_paiements.map((one: any) => {
           one.les_accomptes = this.les_accomptes.filter((un: any) => +un.id_mode_de_paiement == +one.id_mode_de_paiement);
           return one;
         });
