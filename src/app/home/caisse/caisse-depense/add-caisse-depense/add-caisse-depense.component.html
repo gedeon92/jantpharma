@@ -31,7 +31,7 @@
       <div class="form-group col-sm-12">
         <!-- <div class="mb-3"> -->
           <label>Motif <span class="text-danger">*</span></label>
-          <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" formControlName="motif"></textarea>
+          <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" formControlName="motif" [ngClass]="{ 'is-invalid': submitted && f.motif.errors }"></textarea>
         <!-- </div> -->
         <div *ngIf="submitted && f.motif.errors" class="invalid-feedback">
           <div *ngIf="f.motif.errors.required">Le motif est obligatoire </div>
