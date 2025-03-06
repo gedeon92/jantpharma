@@ -1,5 +1,5 @@
 <div class="modal-header" data-bs-theme="ligth">
-  <h1 class="modal-title fs-5">Clôture de caisse</h1>
+  <h1 class="modal-title fs-5">Déclarer une dépense</h1>
   <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
 </div>
 <div class="modal-body">
@@ -8,23 +8,33 @@
 
     <form [formGroup]="reactiveForm_add_caisse_depense " (ngSubmit)="onSubmit_add_caisse_depense ()"
       #form_add_caisse_depense="ngForm" class="row">
+      <!-- date field avec un control de validite -->
+      <div class="form-group col-sm-6">
+        <label>Date <span class="text-danger">*</span></label>
+        <input class="form-control" type="date" formControlName="date" placeholder="date"
+          [ngClass]="{ 'is-invalid': submitted && f.date.errors }" />
+        <div *ngIf="submitted && f.date.errors" class="invalid-feedback">
+          <div *ngIf="f.date.errors.required"> La date est obligatoire </div>
+        </div>
+      </div>
 
       <!-- montant field avec un control de validite -->
       <div class="form-group col-sm-6">
-        <label>montant</label>
+        <label>Montant <span class="text-danger">*</span></label>
         <input class="form-control" type="text" formControlName="montant" placeholder="montant"
           [ngClass]="{ 'is-invalid': submitted && f.montant.errors }" />
         <div *ngIf="submitted && f.montant.errors" class="invalid-feedback">
-          <div *ngIf="f.montant.errors.required"> montant est obligatoire </div>
+          <div *ngIf="f.montant.errors.required"> Le montant est obligatoire </div>
         </div>
       </div>
       <!-- motif field avec un control de validite -->
-      <div class="form-group col-sm-6">
-        <label>motif</label>
-        <input class="form-control" type="text" formControlName="motif" placeholder="motif"
-          [ngClass]="{ 'is-invalid': submitted && f.motif.errors }" />
+      <div class="form-group col-sm-12">
+        <!-- <div class="mb-3"> -->
+          <label>Motif <span class="text-danger">*</span></label>
+          <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" formControlName="motif"></textarea>
+        <!-- </div> -->
         <div *ngIf="submitted && f.motif.errors" class="invalid-feedback">
-          <div *ngIf="f.motif.errors.required"> motif est obligatoire </div>
+          <div *ngIf="f.motif.errors.required">Le motif est obligatoire </div>
         </div>
       </div>
       <!-- champs id_caisse_pv_caisse_2 avec un control de validite : clé étrangère liée à la colonne id_caisse_pv_caisse_2 de la table caisse_pv_caisse_2 -->
@@ -38,15 +48,7 @@
             <div *ngIf="f.id_caisse_pv_caisse_2.errors.required">ce champ est obligatoire</div>
           </div>
         </div> -->
-      <!-- date field avec un control de validite -->
-      <div class="form-group col-sm-6">
-        <label>date</label>
-        <input class="form-control" type="text" formControlName="date" placeholder="date"
-          [ngClass]="{ 'is-invalid': submitted && f.date.errors }" />
-        <div *ngIf="submitted && f.date.errors" class="invalid-feedback">
-          <div *ngIf="f.date.errors.required"> date est obligatoire </div>
-        </div>
-      </div>
+
 
     </form>
     <!-- vous pouvez valider votre formulaire n'importe ou -->

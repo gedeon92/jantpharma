@@ -24,11 +24,10 @@ export class AddCaisseDepenseComponent {
   }
   init_form() {
     this.reactiveForm_add_caisse_depense = this.formBuilder.group({
-      montant: [""],
-      motif: [""],
+      montant: ["",Validators.required],
+      motif: ["",Validators.required],
       id_caisse_pv_caisse_2: [""],
-      date: ["", Validators.required],
-      updated_at: ["", Validators.required]
+      date: [this.api.format_current_date().jma3, Validators.required],
     });
   }
 
