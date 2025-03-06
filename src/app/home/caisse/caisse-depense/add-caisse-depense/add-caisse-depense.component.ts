@@ -58,14 +58,16 @@ export class AddCaisseDepenseComponent {
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table caisse_depense. Réponse= ", reponse);
         this.onReset_add_caisse_depense()
-        alert("Opération éffectuée avec succés")
+        // alert("Opération éffectuée avec succés")
+        this.api.Swal_success("Opération éffectuée avec succés")
         this.cb_add_caisse_depense.emit({
           status: true,
           caisse_depense: reponse.data
         })
       } else {
         console.log("L'opération sur la table caisse_depense a échoué. Réponse= ", reponse);
-        alert("L'opération a echoué")
+        // alert("L'opération a echoué")
+        this.api.Swal_error("L'opération a echoué")
       }
     }, (error: any) => {
       this.loading_add_caisse_depense = false;
