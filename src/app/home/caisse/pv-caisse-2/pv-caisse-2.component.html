@@ -113,7 +113,7 @@
                             </thead>
                             <tbody>
                                 <tr *ngFor="let one_facture of mode_current?.les_accomptes">
-                                    <td>{{"F° " +one_facture.id_commande}}</td>
+                                    <td>{{"F° " +one_facture.id_commande.toString().padStart(4,'0')}}</td>
                                     <td>{{one_facture.montant| number: '1.0-0':'fr'}}</td>
                                 </tr>
                             </tbody>

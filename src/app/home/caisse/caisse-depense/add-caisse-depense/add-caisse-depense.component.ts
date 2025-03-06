@@ -2,6 +2,7 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { ApiService } from '../../../../service/api/api.service';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 @Component({
   selector: 'app-add-caisse-depense',
   templateUrl: './add-caisse-depense.component.html',
@@ -15,7 +16,7 @@ export class AddCaisseDepenseComponent {
   loading_add_caisse_depense: boolean = false
   form_details: any = {}
   loading_get_details_add_caisse_depense_form = false
-  constructor(private formBuilder: FormBuilder, public api: ApiService) { }
+  constructor(private formBuilder: FormBuilder, public api: ApiService,public activeModal: NgbActiveModal) { }
 
   ngOnInit(): void {
     this.get_details_add_caisse_depense_form()
