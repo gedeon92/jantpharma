@@ -39,7 +39,8 @@ export class PvCaisse2Component implements OnInit {
   stats = {
     total_encaissement: 0,
     total_en_caisse: 0,
-    fond_de_daisse: 0
+    fond_de_daisse: 0,
+    total_depense: 0
   }
   getActionsForItem(item: any): MenuItem[] {
     return this.actions.map(action => ({ ...action, data: item }));
