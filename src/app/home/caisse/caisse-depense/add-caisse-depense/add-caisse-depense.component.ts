@@ -64,6 +64,7 @@ export class AddCaisseDepenseComponent {
           status: true,
           caisse_depense: reponse.data
         })
+        this.activeModal.close();
       } else {
         console.log("L'opération sur la table caisse_depense a échoué. Réponse= ", reponse);
         // alert("L'opération a echoué")
