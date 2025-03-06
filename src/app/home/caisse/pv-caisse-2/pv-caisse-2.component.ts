@@ -97,6 +97,7 @@ export class PvCaisse2Component implements OnInit {
       size: "lg"//'sm' | 'lg' | 'xl' | string
     }
     const modalRef = this.modalService.open(AddCaisseDepenseComponent, { ...options, backdrop: 'static' })
+    modalRef.componentInstance.session_courante_id=this.les_caisse_pv_caisse_2s[0].id_caisse_pv_caisse_2;
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {

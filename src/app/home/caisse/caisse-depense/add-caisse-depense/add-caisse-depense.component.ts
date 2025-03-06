@@ -1,5 +1,5 @@
 
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, input, Output } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { ApiService } from '../../../../service/api/api.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -16,17 +16,19 @@ export class AddCaisseDepenseComponent {
   loading_add_caisse_depense: boolean = false
   form_details: any = {}
   loading_get_details_add_caisse_depense_form = false
+  @Input()session_courante_id:any;
   constructor(private formBuilder: FormBuilder, public api: ApiService,public activeModal: NgbActiveModal) { }
 
   ngOnInit(): void {
     this.get_details_add_caisse_depense_form()
     this.init_form()
+    console.warn("input id_session",this.session_courante_id)
   }
   init_form() {
     this.reactiveForm_add_caisse_depense = this.formBuilder.group({
       montant: ["",Validators.required],
       motif: ["",Validators.required],
-      id_caisse_pv_caisse_2: [""],
+      id_caisse_pv_caisse_2: [this.session_courante_id,Validators.required],
       date: [this.api.format_current_date().jma3, Validators.required],
     });
   }
