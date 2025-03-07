@@ -13,10 +13,11 @@ import { NgApexchartsModule } from 'ng-apexcharts';
 import { AddPvCaisseComponent } from './add-pv-caisse/add-pv-caisse.component';
 import { DetailsPvCaisseComponent } from './details-pv-caisse/details-pv-caisse.component';
 import { AddCaisseDepenseComponent } from '../caisse-depense/add-caisse-depense/add-caisse-depense.component';
+import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-pv-caisse-2',
   standalone: true,
-  imports: [ButtonModule, SplitButtonModule, ToastModule, CommonModule, NgApexchartsModule],
+  imports: [ButtonModule, SplitButtonModule, ToastModule, CommonModule, NgApexchartsModule,FormsModule],
   templateUrl: './pv-caisse-2.component.html',
   styleUrl: './pv-caisse-2.component.scss',
   providers: [MessageService]

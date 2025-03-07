@@ -30,7 +30,7 @@ import { ListCaisseDepenseComponent } from './caisse-depense/list-caisse-depense
     CommonModule,
     CaisseRoutingModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ]
 })
 export class CaisseModule { }
