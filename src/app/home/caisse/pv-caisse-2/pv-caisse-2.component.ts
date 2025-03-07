@@ -28,6 +28,7 @@ export class PvCaisse2Component implements OnInit {
   les_accomptes: any[] = []
   chartOptions: any
   mode_current: any
+  date=moment().format("YYYY-MM-DD");
   les_mode_de_paiements: any[] = []
   actions: MenuItem[] = [
     { label: 'Clôturer la caisse', icon: 'pi pi-lock' },
@@ -163,10 +164,15 @@ export class PvCaisse2Component implements OnInit {
       }
     })
   }
+
+  date_change(date:any){
+    this.date=date;
+    this.get_accompte();
+  }
   get_accompte() {
     let params: any = {
       id_entreprise: this.api.current_entreprise.id_entreprise,
-      date_heure: moment().format("YYYY-MM-DD"),
+      date_heure: this.date,
     };
     if (this.api.current_entreprise.id_privilege != 5 && this.api.current_entreprise.id_privilege != 1) {
       params.id_utilisateur = this.api.current_entreprise.id_utilisateur;
