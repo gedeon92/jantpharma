@@ -32,6 +32,7 @@ export class PvCaisse2Component implements OnInit {
   date=moment().format("YYYY-MM-DD");
   les_mode_de_paiements: any[] = []
   vendeurs:any=[];
+  selected_vendeur_id:any="";
   actions: MenuItem[] = [
     { label: 'Clôturer la caisse', icon: 'pi pi-lock' },
     { label: 'Voir', icon: 'pi pi-eye', command: () => this.view() },
@@ -54,6 +55,10 @@ export class PvCaisse2Component implements OnInit {
 
   }
   ngOnInit(): void {
+    if (this.api.current_entreprise.id_privilege == 9) {
+      this.selected_vendeur_id = this.api.current_entreprise.id_utilisateur;
+      // this.changed_vendeur();
+    }
     this.get_caisse_pv_caisse_2()
   }
   get_caisse_pv_caisse_2() {

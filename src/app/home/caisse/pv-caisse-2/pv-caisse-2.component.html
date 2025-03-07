@@ -21,7 +21,7 @@
 
     <div class="col-sm-6">
       <label for="exampleFormControlInput1" class="form-label">Session</label>
-      <select class="form-select" aria-label="Default select example" [disabled]="!(api.can('voir.sessions'))">
+      <select class="form-select" aria-label="Default select example" [disabled]="!(api.can('voir.sessions'))" [(ngModel)]="selected_vendeur_id">
         <option value="">Toutes les sessions</option>
         @for (vendeur of vendeurs; track $index) {
         <option [value]="vendeur.id_utilisateur">{{vendeur.prenom+" "+vendeur.nom}}</option>
