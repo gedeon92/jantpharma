@@ -16,7 +16,7 @@
   <div class="row mb-2">
     <div class="col-sm-6">
       <label for="exampleFormControlInput1" class="form-label">Date</label>
-      <input type="date" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" [(ngModel)]="date">
+      <input type="date" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" [(ngModel)]="date" (change)="get_accompte()">
     </div>
 
     <div class="col-sm-6">
