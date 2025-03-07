@@ -43,7 +43,7 @@ export class PvCaisse2Component implements OnInit {
   stats = {
     total_encaissement: 0,
     total_en_caisse: 0,
-    fond_de_daisse: 0,
+    fond_de_caisse: 0,
     total_depense: 0
   }
   getActionsForItem(item: any): MenuItem[] {
@@ -279,10 +279,10 @@ export class PvCaisse2Component implements OnInit {
       return prev + +actu.somme_theorique
     }, 0)
     let current_pv = this.les_caisse_pv_caisse_2s.find((one: any) => one.jour === this.date)
-    this.stats.fond_de_daisse = current_pv?.fond_de_caisse || 0
+    this.stats.fond_de_caisse = current_pv?.fond_de_caisse || 0
     let mode_espece = data?.find((one: any) => +one.id_mode_de_paiement === 1)
     // console.log("mode_espece",mode_espece)
-    this.stats.total_en_caisse = (+this.stats.fond_de_daisse + +mode_espece.somme_theorique) || 0
+    this.stats.total_en_caisse = (+this.stats.fond_de_caisse + +mode_espece.somme_theorique) || 0
   }
   clique_mode_current(one: any) {
     this.mode_current = one
