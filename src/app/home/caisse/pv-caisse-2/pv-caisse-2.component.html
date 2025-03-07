@@ -170,7 +170,7 @@
       <tbody>
         @for (one_caisse_pv_caisse_2 of les_caisse_pv_caisse_2s; track $index) {
         <tr>
-          <td (click)="date_change(one_caisse_pv_caisse_2.jour)">{{api.format_date(one_caisse_pv_caisse_2.jour).jma2}}
+          <td (click)="date_change(one_caisse_pv_caisse_2.jour);(selected_vendeur_id=one_caisse_pv_caisse_2.id_utilisateur)">{{api.format_date(one_caisse_pv_caisse_2.jour).jma2}}
           </td>
           <td>{{one_caisse_pv_caisse_2.nom_utilisateur}}</td>
           <td>{{one_caisse_pv_caisse_2.fond_de_caisse| number: '1.0-0':'fr'}}</td>
