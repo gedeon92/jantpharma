@@ -17,7 +17,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-pv-caisse-2',
   standalone: true,
-  imports: [ButtonModule, SplitButtonModule, ToastModule, CommonModule, NgApexchartsModule,FormsModule],
+  imports: [ButtonModule, SplitButtonModule, ToastModule, CommonModule, NgApexchartsModule, FormsModule],
   templateUrl: './pv-caisse-2.component.html',
   styleUrl: './pv-caisse-2.component.scss',
   providers: [MessageService]
@@ -29,10 +29,10 @@ export class PvCaisse2Component implements OnInit {
   les_accomptes: any[] = []
   chartOptions: any
   mode_current: any
-  date=moment().format("YYYY-MM-DD");
+  date = moment().format("YYYY-MM-DD");
   les_mode_de_paiements: any[] = []
-  vendeurs:any=[];
-  selected_vendeur_id:any="";
+  vendeurs: any = [];
+  selected_vendeur_id: any = "";
   actions: MenuItem[] = [
     { label: 'Clôturer la caisse', icon: 'pi pi-lock' },
     { label: 'Voir', icon: 'pi pi-eye', command: () => this.view() },
@@ -66,7 +66,7 @@ export class PvCaisse2Component implements OnInit {
     this.api.taf_post("caisse_pv_caisse_2/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         // vente par vendeur
-        this.les_caisse_pv_caisse_2s = ((this.api.current_entreprise.id_privilege==9)?reponse.data.les_caisse_pv_caisse_2s.filter((one:any)=>one.id_utilisateur==this.api.current_entreprise.id_utilisateur):reponse.data.les_caisse_pv_caisse_2s);
+        this.les_caisse_pv_caisse_2s = ((this.api.current_entreprise.id_privilege == 9) ? reponse.data.les_caisse_pv_caisse_2s.filter((one: any) => one.id_utilisateur == this.api.current_entreprise.id_utilisateur) : reponse.data.les_caisse_pv_caisse_2s);
         this.vendeurs = reponse.data.les_utilisateurs;
         // this.les_caisse_pv_caisse_2s = reponse.data
         this.get_accompte()
@@ -81,7 +81,7 @@ export class PvCaisse2Component implements OnInit {
     })
   }
   openModal_add_caisse_pv_caisse_2() {
-    if (!(this.les_caisse_pv_caisse_2s[0]?.cloturer) && (this.les_caisse_pv_caisse_2s.length>0)) {
+    if (!(this.les_caisse_pv_caisse_2s[0]?.cloturer) && (this.les_caisse_pv_caisse_2s.length > 0)) {
       this.api.Swal_info("Veuillez clôturer la derniere session");
       return;
     }
@@ -107,7 +107,7 @@ export class PvCaisse2Component implements OnInit {
       size: "lg"//'sm' | 'lg' | 'xl' | string
     }
     const modalRef = this.modalService.open(AddCaisseDepenseComponent, { ...options, backdrop: 'static' })
-    modalRef.componentInstance.session_courante_id=this.les_caisse_pv_caisse_2s[0].id_caisse_pv_caisse_2;
+    modalRef.componentInstance.session_courante_id = this.les_caisse_pv_caisse_2s[0].id_caisse_pv_caisse_2;
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {
@@ -173,8 +173,8 @@ export class PvCaisse2Component implements OnInit {
     })
   }
 
-  date_change(date:any){
-    this.date=date;
+  date_change(date: any) {
+    this.date = date;
     this.get_accompte();
   }
   get_accompte() {
@@ -182,35 +182,40 @@ export class PvCaisse2Component implements OnInit {
       id_entreprise: this.api.current_entreprise.id_entreprise,
       date_heure: this.date,
     };
-    if (this.api.current_entreprise.id_privilege != 5 && this.api.current_entreprise.id_privilege != 1) {
-      params.id_utilisateur = this.api.current_entreprise.id_utilisateur;
+    if (this.selected_vendeur_id) {
+      params.id_utilisateur = this.selected_vendeur_id;
     }
+    // if (this.api.current_entreprise.id_privilege != 5 && this.api.current_entreprise.id_privilege != 1) {
+    //   params.id_utilisateur = this.api.current_entreprise.id_utilisateur;
+    // }
     this.loading_get_accompte = true;
 
     this.api.taf_post("caisse_pv_caisse_2/get_form_details_2", params, (reponse: any) => {
       if (reponse.status) {
         this.les_accomptes = reponse.data.les_acomptes;
-        this.les_mode_de_paiements = reponse.data.les_mode_de_paiements.map((one: any) => {
-          one.les_accomptes = this.les_accomptes.filter((un: any) => +un.id_mode_de_paiement == +one.id_mode_de_paiement);
-          return one;
-        });
-        // this.les_mode_de_paiements.push({
-        //   id_mode_de_paiement: 0,
-        //   libelle: "Payer via compte",
-        //   les_accomptes: this.les_accomptes.filter((one: any) => one.id_compte)
+        this.les_mode_de_paiements =reponse.data.les_mode_de_paiements;
+        //  reponse.data.les_mode_de_paiements.map((one: any) => {
+        //   one.les_accomptes = this.les_accomptes.filter((un: any) => +un.id_mode_de_paiement == +one.id_mode_de_paiement);
+        //   return one;
+        // });
+        // // this.les_mode_de_paiements.push({
+        // //   id_mode_de_paiement: 0,
+        // //   libelle: "Payer via compte",
+        // //   les_accomptes: this.les_accomptes.filter((one: any) => one.id_compte)
+        // // });
+
+        // this.les_mode_de_paiements.map((one: any) => {
+        //   one.somme_theorique = one.les_accomptes?.reduce((prev: number, actu: any) => {
+        //     return prev + (+actu.montant || 0); // Ajout d'une valeur par défaut
+        //   }, 0);
+        //   return one;
         // });
 
-        this.les_mode_de_paiements.map((one: any) => {
-          one.somme_theorique = one.les_accomptes?.reduce((prev: number, actu: any) => {
-            return prev + (+actu.montant || 0); // Ajout d'une valeur par défaut
-          }, 0);
-          return one;
-        });
-
-        this.calcul_statistique(this.les_mode_de_paiements);
-        this.createChart(this.les_mode_de_paiements);
-        this.mode_current = this.les_mode_de_paiements[0];
-        console.log("les_accomptes",this.les_accomptes)
+        // this.calcul_statistique(this.les_mode_de_paiements);
+        // this.createChart(this.les_mode_de_paiements);
+        // this.mode_current = this.les_mode_de_paiements[0];
+        this.filter_by_vendeur();
+        console.log("les_accomptes", this.les_accomptes)
         console.log("les_mode_de_paiements", this.les_mode_de_paiements);
         console.log("Opération effectuée avec succès sur la table accompte. Réponse= ", reponse);
       } else {
@@ -225,6 +230,29 @@ export class PvCaisse2Component implements OnInit {
     });
   }
 
+  filter_by_vendeur() {
+    let donnees=[];
+    if (this.selected_vendeur_id) {
+      donnees=this.les_mode_de_paiements
+    }else{
+      donnees=Object.assign([],this.les_mode_de_paiements);
+    }
+    this.les_mode_de_paiements = this.les_mode_de_paiements.map((one: any) => {
+      one.les_accomptes = this.les_accomptes.filter((un: any) => +un.id_mode_de_paiement == +one.id_mode_de_paiement);
+      return one;
+    });
+
+    this.les_mode_de_paiements.map((one: any) => {
+      one.somme_theorique = one.les_accomptes?.reduce((prev: number, actu: any) => {
+        return prev + (+actu.montant || 0); // Ajout d'une valeur par défaut
+      }, 0);
+      return one;
+    });
+
+    this.calcul_statistique(this.les_mode_de_paiements);
+    this.createChart(this.les_mode_de_paiements);
+    this.mode_current = this.les_mode_de_paiements[0];
+  }
   createChart(les_mode_de_paiements: any[]) {
     const labels = les_mode_de_paiements.map(mode => mode.libelle);
     const data = les_mode_de_paiements.map(mode => mode.somme_theorique);
