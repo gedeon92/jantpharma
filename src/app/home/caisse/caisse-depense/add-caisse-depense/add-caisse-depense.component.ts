@@ -30,6 +30,7 @@ export class AddCaisseDepenseComponent {
       motif: ["",Validators.required],
       id_caisse_pv_caisse_2: [this.session_courante_id,Validators.required],
       date: [this.api.format_current_date().jma3, Validators.required],
+      id_entreprise: [this.api.current_entreprise.id_entreprise],
     });
   }
 

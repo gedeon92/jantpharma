@@ -30,6 +30,7 @@ export class PvCaisse2Component implements OnInit {
   mode_current: any
   date=moment().format("YYYY-MM-DD");
   les_mode_de_paiements: any[] = []
+  vendeurs:any=[];
   actions: MenuItem[] = [
     { label: 'Clôturer la caisse', icon: 'pi pi-lock' },
     { label: 'Voir', icon: 'pi pi-eye', command: () => this.view() },
@@ -59,7 +60,8 @@ export class PvCaisse2Component implements OnInit {
     this.api.taf_post("caisse_pv_caisse_2/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         // vente par vendeur
-        this.les_caisse_pv_caisse_2s = ((this.api.current_entreprise.id_privilege==9)?reponse.data.filter((one:any)=>one.id_utilisateur==this.api.current_entreprise.id_utilisateur):reponse.data);
+        this.les_caisse_pv_caisse_2s = ((this.api.current_entreprise.id_privilege==9)?reponse.data.les_caisse_pv_caisse_2s.filter((one:any)=>one.id_utilisateur==this.api.current_entreprise.id_utilisateur):reponse.data.les_caisse_pv_caisse_2s);
+        this.vendeurs = reponse.data.les_utilisateurs;
         // this.les_caisse_pv_caisse_2s = reponse.data
         this.get_accompte()
         console.log("Opération effectuée avec succés sur la table caisse_pv_caisse_2. Réponse= ", reponse);

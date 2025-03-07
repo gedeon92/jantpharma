@@ -13,6 +13,14 @@
             </button>
         </div>
     </div>
+    <div class="col-sm-3">
+      <select class="form-select" aria-label="Default select example"  [disabled]="!(api.can('voir.sessions'))">
+        <option value="">Toutes les sessions</option>
+        @for (vendeur of vendeurs; track $index) {
+        <option [value]="vendeur.id_utilisateur">{{vendeur.prenom+" "+vendeur.nom}}</option>
+        }
+      </select>
+    </div>
     <div class="row text-center">
         <!-- Card 1 -->
         <div class="col-md-3 col-3">
