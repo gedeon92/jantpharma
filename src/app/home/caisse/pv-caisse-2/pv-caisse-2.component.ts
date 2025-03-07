@@ -278,7 +278,7 @@ export class PvCaisse2Component implements OnInit {
     this.stats.total_encaissement = data?.reduce((prev: number, actu: any) => {
       return prev + +actu.somme_theorique
     }, 0)
-    let current_pv = this.les_caisse_pv_caisse_2s.find((one: any) => one.jour === moment().format("YYYY-MM-DD"))
+    let current_pv = this.les_caisse_pv_caisse_2s.find((one: any) => one.jour === this.date)
     this.stats.fond_de_daisse = current_pv?.fond_de_caisse || 0
     let mode_espece = data?.find((one: any) => +one.id_mode_de_paiement === 1)
     // console.log("mode_espece",mode_espece)
