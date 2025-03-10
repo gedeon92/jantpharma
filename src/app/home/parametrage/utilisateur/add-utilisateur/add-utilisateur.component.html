@@ -11,9 +11,13 @@
       <select [ngClass]="{ 'is-invalid': submitted && f.id_entreprise.errors }" class="form-select"
         formControlName="id_entreprise">
         <option value="" disabled>Sélectionnez le Type utilisateur</option>
-        <option [value]="one_entreprise.id_entreprise" *ngFor="let one_entreprise of form_details.les_entreprises">
-          {{ one_entreprise.nom }}
-        </option>
+        <!-- @for (one_entreprise of form_details.les_entreprise; track $index) { -->
+          <!-- @if ((+this.api.current_entreprise.id_privilege!=1) && (+this.api.current_entreprise.id_entreprise== +one_entreprise.id_entreprise)) { -->
+            <option [value]="one_entreprise.id_entreprise" *ngFor="let one_entreprise of form_details.les_entreprise">
+              {{ one_entreprise.nom }}
+            </option>
+          <!-- } -->
+        <!-- } -->
       </select>
       <div *ngIf="submitted && f.id_entreprise.errors" class="invalid-feedback">
         <div *ngIf="f.id_entreprise.errors.required">
