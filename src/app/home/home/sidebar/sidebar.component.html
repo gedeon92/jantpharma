@@ -20,13 +20,13 @@
                         <div data-i18n="Analytics">{{un_item.text}}</div>
                     </a>
                 </li>
-                <li *ngIf="un_item.items.length > 0" class="menu-item" [class.menu-toggle]="un_item.items.length > 0">
+                <li *ngIf="un_item.items.length > 0" class="menu-item">
                     <a href="javascript:void(0);" class="menu-link menu-toggle">
                         <i class="menu-icon tf-icons bx" [class]="un_item.icone"></i>
                         <div class="text-truncate" data-i18n="Dashboards">{{un_item.text}}</div>
                     </a>
 
-                    <ul *ngIf="un_item.items && un_item.items.length > 0" class="menu-sub">
+                    <!-- <ul *ngIf="un_item.items && un_item.items.length > 0" class="menu-sub">
                         <li *ngFor="let sous_item of un_item.items" class="menu-item">
                             <a [routerLink]="[sous_item.path]" class="menu-link" [routerLinkActive]="'active'"
                                 [routerLinkActiveOptions]="{ exact: true }">
@@ -34,7 +34,7 @@
                                 <div data-i18n="Analytics">{{ sous_item.text }}</div>
                             </a>
                         </li>
-                    </ul>
+                    </ul> -->
                 </li>
             </ng-container>
         </ng-container>

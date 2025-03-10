@@ -69,36 +69,12 @@ export class ApiService {
           path: "/home/facturation/produit",
           icone: "bi bi-box-seam",
           privileges: [1, 5, 6],
-          items: [
-            {
-              text: "Produits",
-              path: "/home/facturation/produit",
-              icone: "bi bi-box-seam",
-              privileges: [1, 5, 6]
-            },
-            {
-              text: "Clients",
-              path: "/home/facturation/client",
-              icone: "bi bi-people",
-              privileges: [1, 5, 6]
-            },
-            {
-              text: "Achats",
-              path: "/home/facturation/approvisionnement",
-              icone: "bi bi-box-arrow-in-down",
-              privileges: [1, 5]
-            },
-            {
-              text: "Vente",
-              path: "/home/facturation/vente",
-              icone: "bi bi-cart",
-              privileges: [1, 5, 6, 7]
-            }
-          ]
+          items: []
         },
         {
-          text: "Inventaire & Stock",
-          icone: "bi bi-archive",
+          text: "Clients",
+          path: "/home/facturation/client",
+          icone: "bi bi-people",
           privileges: [1, 5, 6],
           items: []
         },
