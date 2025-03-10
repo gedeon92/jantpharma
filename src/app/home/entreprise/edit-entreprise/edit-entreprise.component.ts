@@ -36,8 +36,8 @@ export class EditEntrepriseComponent {
       contact: [entreprise_to_edit.contact, Validators.required],
       email: [entreprise_to_edit.email],
       registre_commerce: [entreprise_to_edit.registre_commerce],
-      nom_entreprise_donneur_ordre: [entreprise_to_edit.nom_entreprise_donneur_ordre],
-      logo_entreprise_donneur_ordre: [entreprise_to_edit.logo_entreprise_donneur_ordre],
+      // nom_entreprise_donneur_ordre: [entreprise_to_edit.nom_entreprise_donneur_ordre],
+      // logo_entreprise_donneur_ordre: [entreprise_to_edit.logo_entreprise_donneur_ordre],
       id_type_entreprise: [entreprise_to_edit.id_type_entreprise],
     });
   }

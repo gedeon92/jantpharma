@@ -36,8 +36,8 @@ export class AddEntrepriseComponent {
       created_by: [this.api.current_entreprise.id_utilisateur_entreprise, Validators.required],
       email: [""],
       registre_commerce: [""],
-      nom_entreprise_donneur_ordre: [""],
-      logo_entreprise_donneur_ordre: [""],
+      // nom_entreprise_donneur_ordre: [""],
+      // logo_entreprise_donneur_ordre: [""],
       id_type_entreprise: [""],
     });
   }
