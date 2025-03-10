@@ -3,7 +3,7 @@ import { ApiService } from '../../../../service/api/api.service';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgxPrintService, PrintOptions } from 'ngx-print';
 import moment from 'moment';
-import { DetailsCommandeComponent } from '../../../centre/commande/details-commande/details-commande.component';
+import { DetailsCommandeComponent } from '../../commande/details-commande/details-commande.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 // import { ListTransactionCompteComponent } from '../../transaction-compte/list-transaction-compte/list-transaction-compte.component';
