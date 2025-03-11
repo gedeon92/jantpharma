@@ -50,10 +50,11 @@ export class ListControleComponent {
       size: "xl"//'sm' | 'lg' | 'xl' | string
     }
     const modalRef = this.modalService.open(AddControleComponent, { ...options, backdrop: 'static' })
-    modalRef.componentInstance.min_date =  moment(this.api.format_date(this.les_facturation_controles[0].date).jma3).add(1,'d').format('YYYY-MM-DD') ;
+    modalRef.componentInstance.min_date =  moment(this.api.format_date(this.les_facturation_controles[0]?.date).jma3).add(1,'d').format('YYYY-MM-DD') ;
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {
+        // console.warn("result",result);
         this.get_facturation_controle();
       } else {
       }

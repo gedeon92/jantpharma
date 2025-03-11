@@ -96,7 +96,7 @@ export class ApiService {
           text: "Inventaire",
           path: "/home/facturation/controle",
           icone: "bi bi-lock",
-          privileges: [1],
+          privileges: [1,5,6],
           items: []
         },
         // {
