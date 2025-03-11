@@ -22,7 +22,7 @@ export class AddutilisateurComponent {
   }
   init_form() {
     this.reactiveForm_add_utilisateur = this.formBuilder.group({
-      id_entreprise: ["", Validators.required],
+      id_entreprise: [this.api.current_entreprise.id_entreprise, Validators.required],
       id_privilege: ["", Validators.required],
       prenom: ["", Validators.required],
       nom: ["", Validators.required],

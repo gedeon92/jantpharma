@@ -162,6 +162,7 @@ export class ListStockComponent {
               o.les_details_2 = o.les_details.reduce((res: any[], actu: any) => {
                 let a = Object.assign({}, actu);
                 let date_existe_index = res.findIndex((one: any) => (one.date_peremption == a.date_peremption) || moment(one.date_peremption).isSame(a.date_peremption, "D")); // -1 s'il n'existe pas
+                // let date_existe_index = res.findIndex((one: any) => one.id_detail_approvisionnement==a.id_detail_approvisionnement); // -1 s'il n'existe pas
                 if (date_existe_index != -1) {
                   res[date_existe_index].quantite_restante = +res[date_existe_index].quantite_restante + +a.quantite_restante
                   res[date_existe_index].total_achat = +res[date_existe_index].total_achat + +a.total_achat

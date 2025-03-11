@@ -5,7 +5,7 @@
 <div class="modal-body">
   <form [formGroup]="reactiveForm_edit_utilisateur" (ngSubmit)="onSubmit_edit_utilisateur()"
     #form_edit_utilisateur="ngForm" class="row">
-    <div class="form-group col-sm-6">
+    <!-- <div class="form-group col-sm-6">
       <label>Entreprise <span class="text-danger">*</span></label>
       <select [ngClass]="{ 'is-invalid': submitted && f.id_entreprise.errors }" class="form-select"
         formControlName="id_entreprise">
@@ -19,9 +19,9 @@
           ce champ est obligatoire
         </div>
       </div>
-    </div>
+    </div> -->
     <!-- champs id_privilege avec un control de validite : clé étrangère liée à la colonne id_privilege de la table privilege -->
-    <div class="form-group col-sm-6">
+    <div class="form-group col-sm-12">
       <label>Privilège <span class="text-danger">*</span></label>
       <select [ngClass]="{ 'is-invalid': submitted && f.id_privilege.errors }" class="form-select"
         formControlName="id_privilege">

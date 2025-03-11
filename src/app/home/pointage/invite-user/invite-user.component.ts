@@ -28,7 +28,7 @@ export class InviteUserComponent implements OnInit{
     this.reactiveForm_invite_user = this.formBuilder.group({
       // les_details: [this.createForm()]
       email: ["", Validators.required],
-      id_entreprise: ["", Validators.required],
+      id_entreprise: [this.api.current_entreprise.id_entreprise, Validators.required],
       id_privilege: ["", Validators.required],
     });
   }
