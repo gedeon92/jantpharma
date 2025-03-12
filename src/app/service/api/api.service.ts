@@ -5,7 +5,6 @@ import { JwtHelperService } from '@auth0/angular-jwt';
 import moment from 'moment';
 import 'moment/locale/fr';
 import Swal from 'sweetalert2';
-import { MessageService } from 'primeng/api';
 import { IdbService } from '../idb/idb.service';
 
 
@@ -13,7 +12,6 @@ import { IdbService } from '../idb/idb.service';
   providedIn: 'root'
 })
 export class ApiService {
-  local_storage_prefixe = "pharma.jant.tech.";
   taf_base_url = "https://pharma.jant.tech/taf/";
   files_base_url = "https://pharma.jant.tech/logo/";
   network: any = {
@@ -96,7 +94,7 @@ export class ApiService {
           text: "Inventaire",
           path: "/home/facturation/controle",
           icone: "bi bi-lock",
-          privileges: [1,5,6],
+          privileges: [1, 5, 6],
           items: []
         },
         // {
@@ -308,13 +306,13 @@ export class ApiService {
           path: "/home/entreprise",
           icone: "bi bi-bank",
           privileges: [1],
-          items : []
+          items: []
         },
         {
           text: "Utilisateurs",
           path: "/home/utilisateur",
           icone: "bi bi-person",
-          privileges: [1,5],
+          privileges: [1, 5],
           items: []
         },
         {
@@ -544,19 +542,20 @@ export class ApiService {
   }
   constructor(private http: HttpClient, private route: Router, private idb: IdbService) { }
   // sauvegardes
-  get_from_local_storage(key: string): any {
-    let res: any = localStorage.getItem(this.local_storage_prefixe + key);
+  async get_from_local_storage(key: string): Promise<any> {
     try {
-      return JSON.parse(res)
+      let res: any = await this.idb.get_from_indexedDB(key)
+      return res
     } catch (error) {
-      return ""
+      console.error("erreur de recuperation", error)
+      return null
     }
   }
-  save_on_local_storage(key: string, value: any) {
-    localStorage.setItem(this.local_storage_prefixe + key, JSON.stringify(value));
+  async save_on_local_storage(key: string, value: any): Promise<void> {
+    await this.idb.save_on_indexedDB(key, value);
   }
-  delete_from_local_storage(key: string) {
-    localStorage.setItem(this.local_storage_prefixe + key, 'null');
+  async delete_from_local_storage(key: string) {
+    await this.idb.delete_from_indexedDB(key);
   }
 
   async get_token() {

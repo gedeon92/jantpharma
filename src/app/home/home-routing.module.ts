@@ -5,6 +5,7 @@ import { ProfilComponent } from './parametrage/utilisateur/profil/profil.compone
 import { ListPrivilegeComponent } from './parametrage/privilege/list-privilege/list-privilege.component';
 import { ListEntrepriseComponent } from './entreprise/list-entreprise/list-entreprise.component';
 import { ListRappelComponent } from './parametrage/rappel/list-rappel/list-rappel.component';
+import { LaboratoireComponent } from './laboratoire/laboratoire/laboratoire.component';
 
 const routes: Routes = [
   { path: "", pathMatch: "full", redirectTo: "utilisateur" },
@@ -54,6 +55,7 @@ const routes: Routes = [
     children: [
       {
         path: "",
+        component:LaboratoireComponent,
         loadChildren: () => import("./production/production.module").then((m) => m.ProductionModule)
       }
     ],
@@ -64,6 +66,15 @@ const routes: Routes = [
       {
         path: "",
         loadChildren: () => import("./centre/centre.module").then((m) => m.CentreModule)
+      }
+    ],
+  },
+  {
+    path: "laboratoire",
+    children: [
+      {
+        path: "",
+        loadChildren: () => import("./laboratoire/laboratoire.module").then((m) => m.LaboratoireModule)
       }
     ],
   },
