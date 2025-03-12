@@ -249,7 +249,7 @@ export class ListMatierePremiereComponent {
     var attribut_status:number=0;
     if (type=='archiver') {
       attribut_status=0;
-      if (!await this.api.Swal_confirm('Êtes vous sûr de vouloir archiver','L\'produit ne pourra plus être commandé')) {
+      if (!await this.api.Swal_confirm('Êtes vous sûr de vouloir archiver','Le produit ne pourra plus être commandé')) {
         return;
       }
     }else if (type=='desarchiver') {
