@@ -1,12 +1,60 @@
 <form [formGroup]="reactiveForm_add_client" (ngSubmit)="onSubmit_add_client()" #form_add_client="ngForm" class="row">
   <div class=" col-sm-12 mb-3">
     <div class="tabs-choises d-flex justify-content-between w-50 p-3 m-auto">
+      <button (click)="tabs_choice=3;updateValidators()" [ngClass]="{'tabs-choises_button_active':tabs_choice==3}"
+        type="button">Client</button>
       <button (click)="tabs_choice=1;updateValidators()" [ngClass]="{'tabs-choises_button_active':tabs_choice==1}"
         type="button">Carnet</button>
       <button (click)="tabs_choice=2;updateValidators()" [ngClass]="{'tabs-choises_button_active':tabs_choice==2}"
         type="button">Assurance</button>
     </div>
   </div>
+
+  @if (tabs_choice==3) {
+  <!-- nom field avec un control de validite -->
+  <div class="form-group col-sm-6">
+    <label>Nom de l'entreprise <span class="text-danger">*</span></label>
+    <input class="form-control" type="text" formControlName="nom_entreprise" placeholder="Exemple: Ndiaye"
+      [ngClass]="{ 'is-invalid': submitted && f.nom_entreprise.errors }" />
+    <div *ngIf="submitted && f.nom_entreprise.errors" class="invalid-feedback">
+      <div *ngIf="f.nom_entreprise.errors.required">Le nom de l'entreprise est obligatoire</div>
+    </div>
+  </div>
+  <!-- email field avec un control de validite -->
+  <div class="form-group col-sm-6">
+    <label>Email </label>
+    <input class="form-control" type="text" formControlName="email" placeholder="Exemple: email@gmail.com"
+      [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
+    <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+      <div *ngIf="f.email.errors.required">Email est obligatoire</div>
+    </div>
+  </div>
+  <!-- telephone field avec un control de validite -->
+  <div class="form-group col-sm-6">
+    <label>Téléphone </label>
+    <input class="form-control" type="text" formControlName="telephone" placeholder="Exemple: 781112233"
+      [ngClass]="{ 'is-invalid': submitted && f.telephone.errors }" inputmode="numeric" pattern="[0-9]*" digitOnly />
+    <div *ngIf="submitted && f.telephone.errors" class="invalid-feedback">
+      <div *ngIf="f.telephone.errors.required">Téléphone est obligatoire</div>
+      <div *ngIf="f.telephone.errors.pattern">
+        Le numéro de téléphone est invalide
+      </div>
+    </div>
+  </div>
+  <!-- adresse field avec un control de validite -->
+  <div class="form-group col-sm-6">
+    <label>Adresse </label>
+    <input class="form-control" type="text" formControlName="adresse" placeholder="Exemple: Dakar"
+      [ngClass]="{ 'is-invalid': submitted && f.adresse.errors }" />
+    <div *ngIf="submitted && f.adresse.errors" class="invalid-feedback">
+      <div *ngIf="f.adresse.errors.required">Adresse est obligatoire</div>
+    </div>
+  </div>
+  }
+
+  @if (tabs_choice==2 || tabs_choice==1) {
+
+
   <!-- champs prenom avec une gestion de la validité -->
   <div class="form-group col-sm-6">
     <label>Prénom <span class="text-danger">*</span></label>
@@ -40,9 +88,9 @@
     <input class="form-control" type="text" formControlName="telephone" placeholder="ex : "
       [ngClass]="{ 'is-invalid': submitted && f.telephone.errors }" />
   </div>
+  }
+
   @if (tabs_choice==2) {
-
-
   <!-- champs id_client avec un control de validite : clé étrangère liée à la colonne id_client de la table client -->
   <div class="form-group col-sm-12 mt-2">
     <label> Assurance <span class="text-danger">*</span></label>

@@ -24,7 +24,7 @@
         <th class="fw-bold text-center" scope="col">Indetifiant</th>
         <th class="fw-bold text-center" scope="col">Nom complet</th>
         <th class="fw-bold text-center" scope="col">Telephone</th>
-        <th class="fw-bold text-center" scope="col">Type</th>
+        <!-- <th class="fw-bold text-center" scope="col">Type</th> -->
       </tr>
     </thead>
     <tbody>
@@ -45,11 +45,11 @@
         </td>
         <td>
           <button (click)="clique_client(one_client)" class="btn btn-outline-primary">
-            {{ one_client.prenom +' '+one_client.nom}}
+            {{ ((one_client.prenom||'') +' '+(one_client.nom||'')) + (one_client.nom_entreprise)}}
           </button>
         </td>
         <td>{{ (one_client.telephone)}}</td>
-        <td>{{ (one_client.libelle)?one_client.libelle+' ('+one_client.taux_couverture+'%)':'Carnet'}}</td>
+        <!-- <td>{{ (one_client.libelle)?one_client.libelle+' ('+one_client.taux_couverture+'%)':'Carnet'}}</td> -->
       </tr>
     </tbody>
   </table>
