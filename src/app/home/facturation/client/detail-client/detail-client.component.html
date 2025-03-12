@@ -5,9 +5,10 @@
                 Retour
             </div>
         </div>
-        <div class="w-50 m-auto border-1 border-secondary rounded-2 shadow-sm p-4">
+        <div class="w-50 m-auto border-1 border-secondary rounded-2 shadow-sm p-4 text-center">
           <h3 class="m-0 fs-4 text-uppercase text-center" *ngIf="selected_client?.nom">{{ ((selected_client?.prenom||'') +"  " +((selected_client?.nom||'').toUpperCase())) }} </h3>
           <h3 class="m-0 fs-4 text-uppercase text-center" *ngIf="selected_client?.nom_entreprise">{{ (selected_client?.nom_entreprise||'') }} </h3>
+          <span *ngIf="selected_client?.telephone">{{selected_client?.telephone}}</span>
         </div>
         <div class="d-flex">
             <!-- <ng-container *ngIf="!selected_client?.id_compte">
