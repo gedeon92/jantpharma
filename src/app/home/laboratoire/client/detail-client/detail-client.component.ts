@@ -5,10 +5,14 @@ import { NgxPrintService, PrintOptions } from 'ngx-print';
 import moment from 'moment';
 import { DetailsCommandeComponent } from '../../commande/details-commande/details-commande.component';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Location } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { NgSelectModule } from '@ng-select/ng-select';
 // import { ListTransactionCompteComponent } from '../../transaction-compte/list-transaction-compte/list-transaction-compte.component';
 
 @Component({
+  standalone: true,
+    imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule],
   selector: 'app-detail-client',
   templateUrl: './detail-client.component.html',
   styleUrl: './detail-client.component.scss'

@@ -2,7 +2,12 @@ import { Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild, viewChil
 import { ApiService } from '../../../../service/api/api.service';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EditAccompteComponent } from '../../accompte/edit-accompte/edit-accompte.component';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule } from '@angular/forms';
+import { NgSelectModule } from '@ng-select/ng-select';
 @Component({
+  standalone: true,
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule],
   selector: 'app-details-commande',
   templateUrl: './details-commande.component.html',
   styleUrl: './details-commande.component.scss'
@@ -47,7 +52,7 @@ export class DetailsCommandeComponent implements OnInit {
     this.loading_get_commande = true;
     this.api.taf_post("facturation_commande/get2", { id_commande: id_commande }, (reponse: any) => {
       if (reponse.status) {
-        // this.api.les_commandes 
+        // this.api.les_commandes
         let new_data = this.api.transformer_commande(reponse.data)
         // console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         console.log("new_data= ", new_data)

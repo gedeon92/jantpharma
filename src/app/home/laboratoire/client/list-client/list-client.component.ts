@@ -3,7 +3,12 @@ import { ApiService } from '../../../../service/api/api.service';
 import { DetailClientComponent } from '../detail-client/detail-client.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { NgSelectModule } from '@ng-select/ng-select';
 @Component({
+  standalone: true,
+    imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule],
   selector: 'app-list-client',
   templateUrl: './list-client.component.html',
   styleUrls: ['./list-client.component.scss']
@@ -62,7 +67,7 @@ export class ListClientComponent {
 
     }
   }
-  
+
   after_edit(params: any) {
     this.CT_MOI = true;
     this.closseEditClientModal.nativeElement.click();

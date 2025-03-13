@@ -1,8 +1,12 @@
 
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ApiService } from '../../../../service/api/api.service';
+import { CommonModule } from '@angular/common';
+import { NgSelectModule } from '@ng-select/ng-select';
 @Component({
+  standalone: true,
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule],
   selector: 'app-edit-detail-commande',
   templateUrl: './edit-detail-commande.component.html',
   styleUrls: ['./edit-detail-commande.component.scss']
