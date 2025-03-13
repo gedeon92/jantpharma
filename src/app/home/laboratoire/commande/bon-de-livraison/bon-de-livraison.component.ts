@@ -23,7 +23,7 @@ export class BonDeLivraisonComponent implements OnChanges {
   stats: any = {
     total: 0
   }
-  constructor(private renderer: Renderer2, public api: LaboratoireService) { }
+  constructor(private renderer: Renderer2, public api: LaboratoireService, public api1:ApiService) { }
   ngOnChanges(changes: SimpleChanges): void {
     console.log("changes = ", changes)
     if (changes["sans_cadre"]) {

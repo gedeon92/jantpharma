@@ -33,7 +33,7 @@
       </div>
     </div>
   </div>
-  <div *ngIf="api.can('vente.acompte')" class="form-group col-sm-2">
+  <div *ngIf="api1.can('vente.acompte')" class="form-group col-sm-2">
     <label class="">Réduction (10%)  </label>
     <br>
     <div class="form-check form-switch p-0 py-2">
@@ -105,7 +105,7 @@
                   <ng-option value="" disabled="true">Rechercher un produit </ng-option>
                   <ng-option [value]="item.id_detail_approvisionnement"
                     *ngFor="let item of form_details.les_facturation_produit_fini"
-                    [disabled]="api.is_already_selected(item.id_detail_approvisionnement, f?.les_details.value, 'id_detail_approvisionnement') == item.id_detail_approvisionnement">
+                    [disabled]="api1.is_already_selected(item.id_detail_approvisionnement, f?.les_details.value, 'id_detail_approvisionnement') == item.id_detail_approvisionnement">
                     {{ (+item.total_achat - +item.total_vente)+' · ' +item.libelle + ' · ' +(item.prix_defaut|number:'1.0-0':'FR-fr') + ' f · '+ ((item.date_peremption|date:"dd MMM")||"")+ ' · ' + ((item.date_arrivee|date:"dd MMM")||"") }}
                   </ng-option>
                 </ng-select>

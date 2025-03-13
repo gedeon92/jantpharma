@@ -5,11 +5,14 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { LaboratoireService } from '../../../service/laboratoire/laboratoire.service';
+import { VenteParMoisComponent } from './vente-par-mois/vente-par-mois.component';
+import { ProduitPlusVenduComponent } from './produit-plus-vendu/produit-plus-vendu.component';
+import { ApprovisionnementParMoisComponent } from './approvisionnement-par-mois/approvisionnement-par-mois.component';
 
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule],
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule,VenteParMoisComponent,ProduitPlusVenduComponent,ApprovisionnementParMoisComponent],
   selector: 'app-facturation-dashboard',
   templateUrl: './facturation-dashboard.component.html',
   styleUrl: './facturation-dashboard.component.scss'

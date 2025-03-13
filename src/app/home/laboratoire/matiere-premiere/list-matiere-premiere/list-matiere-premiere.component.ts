@@ -49,7 +49,7 @@ export class ListMatierePremiereComponent {
   pageSize: number = 100;
   isSearching: boolean = false;
 
-  constructor(public api: LaboratoireService, private modalService: NgbModal, public printService: NgxPrintService) {
+  constructor(public api: LaboratoireService, public api1:ApiService, private modalService: NgbModal, public printService: NgxPrintService) {
 
   }
 

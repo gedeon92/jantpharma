@@ -21,10 +21,10 @@
         <a class="btn btn-success me-1" (click)="exporter_excel()">
           <i class="bi bi-download "></i> Excel
         </a>
-        <a routerLink="/home/facturation/produit/type_produit" class="btn btn-outline-primary me-1" *ngIf="api.can('produit.add')">
+        <a routerLink="/home/facturation/produit/type_produit" class="btn btn-outline-primary me-1" *ngIf="api1.can('produit.add')">
           <i class="bi bi-arrow-right "></i> Catégorie
         </a>
-        <button class="btn btn-primary" (click)="openModal_add_article()" *ngIf="api.can('produit.add')">
+        <button class="btn btn-primary" (click)="openModal_add_article()" *ngIf="api1.can('produit.add')">
           <i class='bi bi-plus-square-dotted'></i> Produit
         </button>
       </div>
@@ -57,9 +57,9 @@
           <!-- <th class="fw-bold" scope="col">Code Cip</th> -->
           <th class="fw-bold" scope="col">Code bar</th>
           <!-- <th class="fw-bold" scope="col">Catégorie</th> -->
-          <th class="fw-bold" scope="col" [hidden]="api.hide_on_print" *ngIf="api.can('produit.add')">Prix.Achat</th>
+          <th class="fw-bold" scope="col" [hidden]="api.hide_on_print" *ngIf="api1.can('produit.add')">Prix.Achat</th>
           <th class="fw-bold" scope="col">Prix.Vente</th>
-          <th class="fw-bold" scope="col" [hidden]="api.hide_on_print" *ngIf="api.can('produit.add')">actions</th>
+          <th class="fw-bold" scope="col" [hidden]="api.hide_on_print" *ngIf="api1.can('produit.add')">actions</th>
         </tr>
       </thead>
       <tbody>
@@ -82,14 +82,14 @@
           <!-- <td class="text-start">{{ one_matiere_premiere.code_cip }}</td> -->
           <td class="text-start">{{ one_matiere_premiere.code_bar }}</td>
           <!-- <td class="text-start">{{ one_matiere_premiere.libelle_type_matiere_premiere }}</td> -->
-          <td [hidden]="api.hide_on_print" *ngIf="api.can('produit.add')" class="text-center">
+          <td [hidden]="api.hide_on_print" *ngIf="api1.can('produit.add')" class="text-center">
             {{(one_matiere_premiere.prix_achat||"")|number:'1.0-2':'FR-fr' }}
           </td>
           <td class="">{{(one_matiere_premiere.prix||one_matiere_premiere.prix_defaut||"")|number:'1.0-2':'FR-fr' }}
             <!-- <i class="bi bi-pencil float-end" (click)="openModal_edit_prix(one_matiere_premiere)"
               [hidden]="api.hide_on_print" *ngIf="api.can('produit.add')"></i> -->
           </td>
-          <td class="" [hidden]="api.hide_on_print" *ngIf="api.can('produit.add')">
+          <td class="" [hidden]="api.hide_on_print" *ngIf="api1.can('produit.add')">
             <button class="btn btn-sm btn-warning" title="Modifier"
               (click)="openModal_edit_article(one_matiere_premiere)">
               <i class="bi bi-pencil"></i>

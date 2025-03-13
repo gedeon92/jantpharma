@@ -10,7 +10,7 @@
       <a class="nav-link" [ngClass]="{'active':filter.section==4}">Annulé</a>
   </ul>
   <div class="d-flex">
-    <button *ngIf="api.can('vente.add')" class="btn btn-primary text-nowrap" (click)="openModal_add_commande()">
+    <button *ngIf="api1.can('vente.add')" class="btn btn-primary text-nowrap" (click)="openModal_add_commande()">
       <i class='bi bi-plus-square-dotted'></i>
       Vente
     </button>
@@ -58,7 +58,7 @@
   </div>
 </div>
 
-@if (this.api.can('vente.chiffrage')) {
+@if (this.api1.can('vente.chiffrage')) {
 <div class="row align-items-center mb-2">
   <div class="col-md-3">
     <div class="card">
@@ -159,7 +159,7 @@
           </td>
           <td class="d-flex align-items-center justify-content-center">
             <!-- Edit Commande Icon -->
-            <i *ngIf="api.can('vente.edit')" class='bi bi-pencil fs-5 me-3 clique'
+            <i *ngIf="api1.can('vente.edit')" class='bi bi-pencil fs-5 me-3 clique'
               (click)="openModal_edit_commande(one_commande)" title="Modifier la commande">
             </i>
 

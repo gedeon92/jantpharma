@@ -89,7 +89,7 @@
               <span class="badge text-black fw-bold">{{ one_matiere_premiere.quantite_restante }}</span>
             </div>
           </td>
-          <td class="" *ngIf="api.can('stock.add') && columns[4].visible">
+          <td class="" *ngIf="api1.can('stock.add') && columns[4].visible">
             <div class="position-relative" style="max-width: 80px; cursor: pointer;"
               (dblclick)="show_input_label(one_matiere_premiere,'show')">
               <input type="text" class="form-control text-center m-auto" style="max-width: 80px;"

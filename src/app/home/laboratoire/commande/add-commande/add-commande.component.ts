@@ -50,7 +50,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   pageSize: number = 100;
   isSearching: boolean = false;
 
-  constructor(private formBuilder: FormBuilder, public api: LaboratoireService, private printService: NgxPrintService, public activeModal: NgbActiveModal, private sio: SioService) { }
+  constructor(private formBuilder: FormBuilder, public api: LaboratoireService,public api1:ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal, private sio: SioService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log("changes= ", changes)

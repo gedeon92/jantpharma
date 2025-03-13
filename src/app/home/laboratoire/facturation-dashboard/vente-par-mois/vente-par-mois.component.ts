@@ -9,7 +9,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
-    imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule],
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule],
   selector: 'app-vente-par-mois',
   templateUrl: './vente-par-mois.component.html',
   styleUrl: './vente-par-mois.component.scss'
@@ -18,20 +18,20 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
   @Input()
   les_commandes_input: any = [];
   chart: any;
-  les_categories:any=[];
+  les_categories: any = [];
   @Input() input_filter: any;
   @Output() change_waiting = new EventEmitter();
-  constructor(private api: LaboratoireService,public api1:ApiService) {
+  constructor(private api: LaboratoireService, public api1: ApiService) {
 
   }
   ngOnChanges(changes: any): void {
     console.log('changes', changes)
     if (changes.les_commandes_input.currentValue) {
-      this.les_commandes_input=changes.les_commandes_input.currentValue;
+      this.les_commandes_input = changes.les_commandes_input.currentValue;
       this.init_chart(this.les_commandes_input);
     }
     if (changes?.input_filter?.currentValue) {
-      this.input_filter=changes.input_filter.currentValue;
+      this.input_filter = changes.input_filter.currentValue;
     }
   }
   ngOnInit(): void {
@@ -51,8 +51,8 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
       somme_totale_vente += vente.montant_total;
       ventesParMois[moisAnnee] += vente.montant_total; // Ajoute le montant au mois correspondant
     });
-    this.les_categories = this.api1.genererMoisEntreDeuxDates(this.input_filter.date_debut,this.input_filter.date_fin);
-    const seriesData = this.les_categories.map((mois:any) => ventesParMois[mois] || 0);
+    this.les_categories = this.api1.genererMoisEntreDeuxDates(this.input_filter.date_debut, this.input_filter.date_fin);
+    const seriesData = this.les_categories.map((mois: any) => ventesParMois[mois] || 0);
     // console.warn("mois", seriesData)
 
 
@@ -65,7 +65,7 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
         height: 350,
         type: 'bar',
       },
-      colors:['#4CAF50'],
+      colors: ['#4CAF50'],
       plotOptions: {
         bar: {
           borderRadius: 10,
