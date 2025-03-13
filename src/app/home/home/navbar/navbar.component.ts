@@ -73,6 +73,8 @@ export class NavbarComponent {
         this.router.navigate(["/home/centre"]);
       }else if (this.api.current_entreprise.id_type_entreprise==2) {
         this.router.navigate(["/home/facturation"]);
+      }else if (this.api.current_entreprise.id_type_entreprise==3) {
+        this.router.navigate(["/home/laboratoire"]);
       }
       this.api.loading_get_utilisateur = false
     }, 500);
