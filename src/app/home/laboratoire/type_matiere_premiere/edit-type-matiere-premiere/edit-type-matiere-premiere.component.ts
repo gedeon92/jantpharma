@@ -60,7 +60,7 @@ export class EditTypeMatierePremiereComponent {
   edit_type_matiere_premiere(type_matiere_premiere: any) {
     console.warn("edit type", type_matiere_premiere)
     this.loading_edit_type_matiere_premiere = true;
-    this.api.taf_post("facturation_type_matiere_premiere/edit", type_matiere_premiere, (reponse: any) => {
+    this.api.taf_post("type_matiere_premiere/edit", type_matiere_premiere, (reponse: any) => {
       if (reponse.status) {
         this.cb_edit_type_matiere_premiere.emit({
           new_data: type_matiere_premiere.data
@@ -79,7 +79,7 @@ export class EditTypeMatierePremiereComponent {
   }
   get_details_add_type_matiere_premiere_form() {
     this.loading_get_details_add_type_matiere_premiere_form = true;
-    this.api.taf_post("facturation_type_matiere_premiere/get_form_details", {}, (reponse: any) => {
+    this.api.taf_post("type_matiere_premiere/get_form_details", {}, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table type_matiere_premiere. Réponse= ", reponse);

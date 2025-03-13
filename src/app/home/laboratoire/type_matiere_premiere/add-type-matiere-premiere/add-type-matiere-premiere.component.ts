@@ -53,7 +53,7 @@ export class AddTypeMatierePremiereComponent {
   }
   add_type_matiere_premiere(type_matiere_premiere: any) {
     this.loading_add_type_matiere_premiere = true;
-    this.api.taf_post("facturation_type_matiere_premiere/add", type_matiere_premiere, (reponse: any) => {
+    this.api.taf_post("type_matiere_premiere/add", type_matiere_premiere, (reponse: any) => {
       this.loading_add_type_matiere_premiere = false;
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table type_matiere_premiere. Réponse= ", reponse);
@@ -74,7 +74,7 @@ export class AddTypeMatierePremiereComponent {
 
   get_details_add_type_matiere_premiere_form() {
     this.loading_get_details_add_type_matiere_premiere_form = true;
-    this.api.taf_post("facturation_type_matiere_premiere/get_form_details", {}, (reponse: any) => {
+    this.api.taf_post("type_matiere_premiere/get_form_details", {}, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table type_matiere_premiere. Réponse= ", reponse);

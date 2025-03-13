@@ -39,7 +39,7 @@ export class ListFournisseurComponent {
   }
   get_fournisseur() {
     this.loading_get_fournisseur = true;
-    this.api.taf_post("facturation_fournisseur/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("fournisseur/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.les_fournisseurs = reponse.data;
         this.get_les_fournisseur(this.les_fournisseurs)
@@ -80,7 +80,7 @@ export class ListFournisseurComponent {
   }
   delete_fournisseur(fournisseur: any) {
     this.loading_delete_fournisseur = true;
-    this.api.taf_post("facturation_fournisseur/delete", fournisseur, (reponse: any) => {
+    this.api.taf_post("fournisseur/delete", fournisseur, (reponse: any) => {
       //when success
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table fournisseur . Réponse = ", reponse)

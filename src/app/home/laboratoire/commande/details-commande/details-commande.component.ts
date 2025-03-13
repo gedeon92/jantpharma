@@ -51,7 +51,7 @@ export class DetailsCommandeComponent implements OnInit {
   }
   get_one_commande(id_commande: number) {
     this.loading_get_commande = true;
-    this.api.taf_post("facturation_commande/get2", { id_commande: id_commande }, (reponse: any) => {
+    this.api.taf_post("commande/get2", { id_commande: id_commande }, (reponse: any) => {
       if (reponse.status) {
         // this.api.les_commandes
         let new_data = this.api1.transformer_commande(reponse.data)

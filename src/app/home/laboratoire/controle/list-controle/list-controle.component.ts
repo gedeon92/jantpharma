@@ -33,7 +33,7 @@ export class ListControleComponent {
   }
   get_facturation_controle() {
     this.loading_get_facturation_controle = true;
-    this.api.taf_post("facturation_controle/get", {id_entreprise:this.api.current_entreprise.id_entreprise}, (reponse: any) => {
+    this.api.taf_post("controle/get", {id_entreprise:this.api.current_entreprise.id_entreprise}, (reponse: any) => {
       if (reponse.status) {
         this.les_facturation_controles = reponse.data
         this.filter_change()

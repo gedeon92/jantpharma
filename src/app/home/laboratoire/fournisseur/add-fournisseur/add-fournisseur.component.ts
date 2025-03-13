@@ -58,7 +58,7 @@ export class AddFournisseurComponent {
   }
   add_fournisseur(fournisseur: any) {
     this.loading_add_fournisseur = true;
-    this.api.taf_post("facturation_fournisseur/add", fournisseur, (reponse: any) => {
+    this.api.taf_post("fournisseur/add", fournisseur, (reponse: any) => {
       this.loading_add_fournisseur = false;
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table fournisseur. Réponse= ", reponse);
@@ -79,7 +79,7 @@ export class AddFournisseurComponent {
 
   get_details_add_fournisseur_form() {
     this.loading_get_details_add_fournisseur_form = true;
-    this.api.taf_post("facturation_fournisseur/get_form_details", {}, (reponse: any) => {
+    this.api.taf_post("fournisseur/get_form_details", {}, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table fournisseur. Réponse= ", reponse);

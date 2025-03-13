@@ -54,7 +54,7 @@ export class FacturationDashboardComponent implements OnInit {
 
   get_commande() {
     this.loading_get_commande = true;
-    this.api.taf_post("facturation_commande/get", this.filter, (reponse: any) => {
+    this.api.taf_post("commande/get", this.filter, (reponse: any) => {
       if (reponse.status) {
         this.les_commandes = this.api1.transformer_commande(reponse.data);
         // if (this.les_commandes) {
@@ -73,7 +73,7 @@ export class FacturationDashboardComponent implements OnInit {
   }
   get_approvisionnement() {
     this.loading_get_approvisionnement = true;
-    this.api.taf_post("facturation_approvisionnement/get_dashboard.php", this.filter, (reponse: any) => {
+    this.api.taf_post("approvisionnement/get_dashboard.php", this.filter, (reponse: any) => {
       if (reponse.status) {
         this.les_approvisionnement = reponse.data;
         console.log("Opération effectuée avec succés sur la table approvisionnement. Réponse= ", reponse);

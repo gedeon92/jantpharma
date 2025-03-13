@@ -322,7 +322,7 @@ export class EditCommandeComponent implements OnInit {
     this.loading_get_les_entrepots = true
     if (one_detail_control.value.id_matiere_premiere) {
       // alert(id_matiere_premiere)
-      this.api.taf_post("facturation_matiere_premiere/get_entrepots", { id_entreprise: this.api.current_entreprise.id_entreprise, id_matiere_premiere: one_detail_control.value.id_matiere_premiere }, (reponse: any) => {
+      this.api.taf_post("matiere_premiere/get_entrepots", { id_entreprise: this.api.current_entreprise.id_entreprise, id_matiere_premiere: one_detail_control.value.id_matiere_premiere }, (reponse: any) => {
         if (reponse.status) {
           this.les_entrepots = reponse.data
           let id_entrepot_defaut = this.les_entrepots[0].id_entrepot

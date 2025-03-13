@@ -54,7 +54,7 @@ export class AddEntrepotComponent {
   }
   add_entrepot(entrepot: any) {
     this.loading_add_entrepot = true;
-    this.api.taf_post("facturation_entrepot/add", entrepot, (reponse: any) => {
+    this.api.taf_post("entrepot/add", entrepot, (reponse: any) => {
       this.loading_add_entrepot = false;
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table entrepot. Réponse= ", reponse);
@@ -75,7 +75,7 @@ export class AddEntrepotComponent {
 
   get_details_add_entrepot_form() {
     this.loading_get_details_add_entrepot_form = true;
-    this.api.taf_post("facturation_entrepot/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("entrepot/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table entrepot. Réponse= ", reponse);

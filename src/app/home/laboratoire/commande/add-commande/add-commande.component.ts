@@ -197,7 +197,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   add_commande(commande: any) {
     // commande.id_etat_commande = 1;
     this.loading_add_commande = true;
-    this.api.taf_post("facturation_commande/add3", commande, (reponse: any) => {
+    this.api.taf_post("commande/add3", commande, (reponse: any) => {
       this.loading_add_commande = false;
       if (reponse.status) {
         this.print_ticket();
@@ -217,7 +217,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
 
   get_details_add_commande_form(id_client?: number) {
     this.loading_get_details_add_commande_form = true;
-    this.api.taf_post("facturation_commande/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("commande/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         this.displayedItems = reponse.data.les_facturation_produit_fini.slice(0, 500);

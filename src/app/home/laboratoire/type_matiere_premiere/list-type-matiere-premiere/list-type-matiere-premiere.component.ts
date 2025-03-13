@@ -40,7 +40,7 @@ export class ListTypeMatierePremiereComponent {
   }
   get_type_matiere_premiere() {
     this.loading_get_type_matiere_premiere = true;
-    this.api.taf_post("facturation_type_matiere_premiere/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("type_matiere_premiere/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.les_type_matiere_premieres = reponse.data
         this.get_les_types_matiere_premiere(this.les_type_matiere_premieres)

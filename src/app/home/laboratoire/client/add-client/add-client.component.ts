@@ -69,7 +69,7 @@ export class AddClientComponent {
   }
   add_client(client: any) {
     this.loading_add_client = true;
-    this.api.taf_post("facturation_client/add", client, (reponse: any) => {
+    this.api.taf_post("client/add", client, (reponse: any) => {
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table client. Réponse= ", reponse);
         this.onReset_add_client()
@@ -89,7 +89,7 @@ export class AddClientComponent {
   }
   get_details_add_client_form() {
     this.loading_get_details_add_client_form = true;
-    this.api.taf_post("facturation_client/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("client/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table client. Réponse= ", reponse);

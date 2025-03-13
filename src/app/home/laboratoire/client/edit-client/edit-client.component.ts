@@ -73,7 +73,7 @@ export class EditClientComponent {
   }
   edit_client(client: any) {
     this.loading_edit_client = true;
-    this.api.taf_post("facturation_client/edit", client, (reponse: any) => {
+    this.api.taf_post("client/edit", client, (reponse: any) => {
       if (reponse.status) {
         this.cb_edit_client.emit({
           new_data: JSON.parse(client.data)
@@ -92,7 +92,7 @@ export class EditClientComponent {
   }
   get_details_add_client_form() {
     this.loading_get_details_add_client_form = true;
-    this.api.taf_post("facturation_client/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("client/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
 

@@ -63,7 +63,7 @@ export class DetailClientComponent implements OnInit {
     this.filter.id_entreprise = this.api.current_entreprise.id_entreprise
     this.filter.id_client = this.id_client
     this.loading_get_client = true;
-    this.api.taf_post("facturation_client/get_profil", this.filter, (reponse: any) => {
+    this.api.taf_post("client/get_profil", this.filter, (reponse: any) => {
       if (reponse.status) {
         this.les_commandes = this.api1.transformer_commande(reponse.data)
         console.warn('fff',this.les_commandes)
@@ -159,7 +159,7 @@ export class DetailClientComponent implements OnInit {
       id_client: this.id_client
     }
     this.loading_add_facturation_client_compte = true;
-    this.api.taf_post("facturation_client_compte/add", facturation_client_compte, (reponse: any) => {
+    this.api.taf_post("client_compte/add", facturation_client_compte, (reponse: any) => {
       this.loading_add_facturation_client_compte = false;
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table facturation_client_compte. Réponse= ", reponse);

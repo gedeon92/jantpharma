@@ -60,7 +60,7 @@ export class EditControleComponent {
   }
   edit_facturation_controle(facturation_controle: any) {
     this.loading_edit_facturation_controle = true;
-    this.api.taf_post("facturation_controle/edit", facturation_controle, (reponse: any) => {
+    this.api.taf_post("controle/edit", facturation_controle, (reponse: any) => {
       if (reponse.status) {
         this.activeModal.close(reponse)
         console.log("Opération effectuée avec succés sur la table facturation_controle. Réponse= ", reponse);
@@ -78,7 +78,7 @@ export class EditControleComponent {
   }
   get_details_edit_facturation_controle_form() {
     this.loading_get_details_edit_facturation_controle_form = true;
-    this.api.taf_post("facturation_controle/get_form_details", {}, (reponse: any) => {
+    this.api.taf_post("controle/get_form_details", {}, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table facturation_controle. Réponse= ", reponse);

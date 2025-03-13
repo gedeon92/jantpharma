@@ -83,7 +83,7 @@ export class EditDetailCommandeComponent {
   }
   edit_detail_commande(detail_commande: any) {
     this.loading_edit_detail_commande = true;
-    this.api.taf_post("facturation_detail_commande/edit", detail_commande, (reponse: any) => {
+    this.api.taf_post("detail_commande/edit", detail_commande, (reponse: any) => {
       if (reponse.status) {
         this.cb_edit_detail_commande.emit({
           new_data: detail_commande.data

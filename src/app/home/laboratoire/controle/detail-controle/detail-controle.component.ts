@@ -322,7 +322,7 @@ export class DetailControleComponent implements OnInit {
 
   add_facturation_detail_controle(facturation_controle: any) {
     this.loading_add_facturation_detail_controle = true;
-    this.api.taf_post("facturation_detail_controle/add", facturation_controle, (reponse: any) => {
+    this.api.taf_post("detail_controle/add", facturation_controle, (reponse: any) => {
       this.loading_add_facturation_detail_controle = false;
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table facturation_detail_controle. Réponse= ", reponse);
@@ -339,7 +339,7 @@ export class DetailControleComponent implements OnInit {
 
   get_facturation_detail_controle() {
     this.loading_get_facturation_detail_controle = true;
-    this.api.taf_post("facturation_controle/get_inventaire", { id_controle: this.id_controle }, (reponse: any) => {
+    this.api.taf_post("controle/get_inventaire", { id_controle: this.id_controle }, (reponse: any) => {
       if (reponse.status) {
         reponse.data.les_articles = this.api1.transformer_article(reponse.data.les_articles)
         this.details = reponse.data
@@ -372,7 +372,7 @@ export class DetailControleComponent implements OnInit {
         }, []);
       });
       this.loading_add_facturation_detail_controle = true;
-      this.api.taf_post("facturation_detail_controle/cloture_inventaire", { les_details: articles, id_controle: this.id_controle }, (reponse: any) => {
+      this.api.taf_post("detail_controle/cloture_inventaire", { les_details: articles, id_controle: this.id_controle }, (reponse: any) => {
         if (reponse.status) {
           this.get_matiere_premiere();
           this.get_controle(this.id_controle)
@@ -391,7 +391,7 @@ export class DetailControleComponent implements OnInit {
 
   get_controle(id_controle: any) {
     this.loading_get_facturation_controle = true
-    this.api.taf_post("facturation_controle/get", { id_controle: this.id_controle }, (reponse: any) => {
+    this.api.taf_post("controle/get", { id_controle: this.id_controle }, (reponse: any) => {
       if (reponse.status) {
         this.controle = reponse.data[0];
         if (this.controle.etat) {

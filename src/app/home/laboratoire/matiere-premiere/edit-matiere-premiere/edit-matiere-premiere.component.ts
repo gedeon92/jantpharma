@@ -87,7 +87,7 @@ export class EditMatierePremiereComponent {
   }
   edit_matiere_premiere(matiere_premiere: any) {
     this.loading_edit_matiere_premiere = true;
-    this.api.taf_post("facturation_matiere_premiere/edit", matiere_premiere, (reponse: any) => {
+    this.api.taf_post("matiere_premiere/edit", matiere_premiere, (reponse: any) => {
       if (reponse.status) {
         this.activeModal.close(reponse)
         console.log("Opération effectuée avec succés sur la table matiere_premiere. Réponse= ", reponse);
@@ -104,7 +104,7 @@ export class EditMatierePremiereComponent {
   }
   get_details_add_matiere_premiere_form() {
     this.loading_get_details_add_matiere_premiere_form = true;
-    this.api.taf_post("facturation_matiere_premiere/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("matiere_premiere/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
 

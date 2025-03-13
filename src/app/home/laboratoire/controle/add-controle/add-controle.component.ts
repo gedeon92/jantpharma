@@ -74,7 +74,7 @@ export class AddControleComponent {
   }
   add_facturation_controle(facturation_controle: any) {
     this.loading_add_facturation_controle = true;
-    this.api.taf_post("facturation_controle/add", facturation_controle, (reponse: any) => {
+    this.api.taf_post("controle/add", facturation_controle, (reponse: any) => {
       this.loading_add_facturation_controle = false;
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table facturation_controle. Réponse= ", reponse);
@@ -95,7 +95,7 @@ export class AddControleComponent {
   }
   get_details() {
     this.loading_get_details = true;
-    this.api.taf_post("facturation_controle/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("controle/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table facturation_controle. Réponse= ", reponse);
