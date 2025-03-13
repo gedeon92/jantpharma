@@ -196,6 +196,75 @@ export class ApiService {
         },
       ]
     },
+    {
+      menu_header: "Laboratoire",
+      privileges: [3],//privilege du module
+      items: [
+        {
+          text: "Dashboard",
+          path: "/home/laboratoire/dashboard",
+          icone: "bi bi-speedometer",
+          privileges: [1, 5],
+          items: []
+        },
+        {
+          text: "Produits",
+          path: "/home/laboratoire/produit",
+          icone: "bi bi-box-seam",
+          privileges: [1, 5, 6],
+          items: []
+        },
+        {
+          text: "Clients",
+          path: "/home/laboratoire/client",
+          icone: "bi bi-people",
+          privileges: [1, 5, 6],
+          items: []
+        },
+        // {
+        //   text: "Comptes",
+        //   path: "/home/laboratoire/compte",
+        //   icone: "bi bi-person-circle",
+        //   privileges: [1, 5, 6],
+        //   items: []
+        // },
+        {
+          text: "Achats",
+          path: "/home/laboratoire/approvisionnement",
+          icone: "bi bi-box-arrow-in-down",
+          privileges: [1, 5, 6],
+          items: []
+        },
+        {
+          text: "Inventaire",
+          path: "/home/laboratoire/controle",
+          icone: "bi bi-lock",
+          privileges: [1, 5, 6],
+          items: []
+        },
+        // {
+        //   text: "Transfert",
+        //   path: "/home/laboratoire/transfert",
+        //   icone: "bi bi-graph-up-arrow",
+        //   privileges: [1, 5],
+        //   items: []
+        // },
+        {
+          text: "Stock",
+          path: "/home/laboratoire/stock",
+          icone: "bi bi-shop",
+          privileges: [1, 5, 6],
+          items: []
+        },
+        {
+          text: "Vente",
+          path: "/home/laboratoire/vente",
+          icone: "bi bi-cart",
+          privileges: [1, 5, 6, 7],
+          items: []
+        },
+      ]
+    },
     // {
     //   menu_header: "Comptabilité",
     //   items: [

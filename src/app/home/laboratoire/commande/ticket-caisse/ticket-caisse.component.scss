@@ -1,0 +1,92 @@
+
+
+ .articles{
+  font-size: 14px;
+ }
+
+  body {
+    font-family: monospace;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .brand {
+    display: flex;
+    justify-content: center;
+    img {
+      height: 100px;
+      border-radius: 50%;
+    }
+  }
+
+  .all-to-print {
+    display: none;
+  }
+
+  .receipt {
+    width: 300px;
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  .receipt h1,
+  .receipt h2,
+  .receipt p {
+    margin: 0;
+    text-align: center;
+  }
+  .receipt h1 {
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+  .receipt h2 {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .receipt p {
+    font-size: 14px;
+    color: #555;
+  }
+  .details,
+  .items {
+    margin-top: 10px;
+  }
+  .details p,
+  .items p {
+    margin: 0;
+  }
+  .items table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  .items th,
+  .items td {
+    text-align: right;
+    // padding: 4px 0;
+  }
+  .items th {
+    text-align: left;
+    font-weight: normal;
+  }
+  .total {
+    margin-top: 15px;
+    text-align: right;
+  }
+  .total strong {
+    font-size: 14px;
+  }
+  .footer {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+  }
+
+  .footer p{
+    font-size: 14px;
+  }

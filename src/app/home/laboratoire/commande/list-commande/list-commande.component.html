@@ -1,0 +1,184 @@
+<div class="d-flex align-items-center justify-content-between mb-2">
+  <ul class="nav nav-tabs fs-4">
+    <li class="nav-item" (click)="section_change(1)">
+      <a class="nav-link active" [ngClass]="{'active':filter.section==1}">Vente</a>
+    </li>
+    <li class="nav-item" (click)="section_change(2)">
+      <a class="nav-link" [ngClass]="{'active':filter.section==2}">Devis</a>
+    </li>
+    <li class="nav-item" (click)="section_change(4)">
+      <a class="nav-link" [ngClass]="{'active':filter.section==4}">Annulé</a>
+  </ul>
+  <div class="d-flex">
+    <button *ngIf="api1.can('vente.add')" class="btn btn-primary text-nowrap" (click)="openModal_add_commande()">
+      <i class='bi bi-plus-square-dotted'></i>
+      Vente
+    </button>
+  </div>
+</div>
+<div class="d-flex justify-content-between mb-2">
+  <h3>
+    {{ list.length+"/"+les_commandes.length }}
+  </h3>
+  <div class="d-flex justify-content-between w-75">
+    @if (date_period_choice!=4) {
+    <div class="form-group col-sm-6 me-2">
+      <select name="id_etat" class="form-select" [(ngModel)]="date_period_choice"
+        (change)="date_period_choice_change()">
+        <option value="1">Aujourd'hui</option>
+        <option value="2">Semaine</option>
+        <option value="3">Mois</option>
+        <option value="4">Autres</option>
+      </select>
+    </div>
+    }
+    @if (date_period_choice==4) {
+    <div class="d-flex align-items-center col-sm-6">
+      <i class="bi bi-x-square fs-4 me-1" (click)="date_period_choice=1;date_period_choice_change()"></i>
+      <div class="input-group me-2">
+        <input [max]="filter.date_fin" type="date" class="form-control" id="exampleFormControlInput1"
+          [(ngModel)]="filter.date_debut" (input)="date_change()" />
+        <span class="input-group-text">au</span>
+        <input [min]="filter.date_debut" type="date" class="form-control" id="exampleFormControlInput1"
+          [(ngModel)]="filter.date_fin" (input)="date_change()" />
+      </div>
+    </div>
+    }
+    <div class="form-group col-sm-3 me-2" *ngIf="filter.section==1">
+      <select name="id_etat" class="form-select" [(ngModel)]="filter.id_etat" (change)="filter_change()">
+        <option value="">Tous les états</option>
+        <option value="1">Dette</option>
+        <option value="2">Sans Dette</option>
+      </select>
+    </div>
+    <div class="form-group col-sm-3">
+      <input placeholder="rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
+        (input)="filter_change()" />
+    </div>
+  </div>
+</div>
+
+@if (this.api1.can('vente.chiffrage')) {
+<div class="row align-items-center mb-2">
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title text-truncate"> Chiffre d'affaire global</h5>
+        <p class="card-text">{{stats.chiffre_affaire|number:'1.0-0':'FR-fr'}}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title text-truncate"> Dette client </h5>
+        <p class="card-text">{{stats.dette_client|number:'1.0-0':'FR-fr'}}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title text-truncate"> Chiffre d'affaire recouvré </h5>
+        <p class="card-text">{{stats.chiffre_affaire_encaisse|number:'1.0-0':'FR-fr'}}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title text-truncate"> Bénéfice </h5>
+        <p class="card-text">{{stats.benefice|number:'1.0-0':'FR-fr'}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+}
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th class="fw-bold text-center" scope="col">Date</th>
+        <th class="fw-bold text-center" scope="col">Client</th>
+        <th class="fw-bold text-center" scope="col">Facture</th>
+        <th class="fw-bold text-center" scope="col">Reste/Total</th>
+        <th class="fw-bold text-center" scope="col">Réduction(10%)</th>
+        <th class="fw-bold text-center" scope="col" class="text-center">Impression</th>
+        <th class="fw-bold text-center" scope="col" class="text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="list.length === 0 || loading_get_commande ">
+        <td [attr.colspan]="7" class="text-center">
+          @if (loading_get_commande) {
+          Chargement en cours ...
+          }@else if (list.length==0) {
+          <div class="text-center my-5">
+            Pas de données
+          </div>
+          }
+        </td>
+      </tr>
+      <ng-container *ngFor="let one_commande of list | paginate: { itemsPerPage: 100, currentPage: p }">
+        <tr>
+          <td>
+            {{ (one_commande.date_heure | date: "dd-MM-yyyy" )+" "+(one_commande.created_at | date: "HH:mm" )}}
+          </td>
+          <td class="d-flex justify-content-between align-items-center">
+            <a class="btn btn-outline btn-link text-primary" (click)="openModal_detail_commande(one_commande)"
+              title="Voir le détail de la commande">
+              {{ one_commande.id_client?(one_commande.prenom_client+' '+one_commande.nom_client):"Anonyme" }}
+            </a>
+          </td>
+          <td [title]="get_article_titles(one_commande)" class="text-truncate">{{
+            "F°"+one_commande.id_commande.toString().padStart(4,'0') }}</td>
+          <td class="d-flex justify-content-between align-items-center fs-5">
+            <span class="badge text-black fw-bold">
+              <i class="bi bi-circle-fill" [ngClass]="{'text-warning': one_commande.id_client,'text-success':one_commande.etat_paiement_couleur}"></i>
+              {{
+              (one_commande.id_client&& one_commande.id_carte_assurance!=null)?'Assurance'
+              + " / " +
+              ((one_commande.tva? (one_commande.montant_ttc|number:'1.0-0':'FR-fr') : (one_commande.montant_a_payer|number:'1.0-0':'FR-fr')))
+              :
+              (one_commande.id_client&& one_commande.id_carte_assurance==null)?'Compte'
+              + " / " +
+              ((one_commande.tva? (one_commande.montant_ttc|number:'1.0-0':'FR-fr') : (one_commande.montant_a_payer|number:'1.0-0':'FR-fr')))
+              :
+              (one_commande.reste_a_payer|number:'1.0-0':'FR-fr') + " / " +
+              (one_commande.tva? (one_commande.montant_ttc|number:'1.0-0':'FR-fr') : (one_commande.montant_a_payer|number:'1.0-0':'FR-fr')) }}
+            </span>
+          </td>
+          <td class="">
+            <div class="form-check form-switch p-0 text-center">
+              <input type="checkbox" class="form-control form-check-input" role="switch" id="reduction" [checked]="one_commande.reduction == 1" disabled>
+            </div>
+          </td>
+          <td class="text-center">
+            <button class="btn btn-primary btn-sm me-2" (click)="print_bordereau(false,one_commande,false)"><i
+                class="bi bi-printer-fill fs-6 m-0 p-0"></i></button>
+          </td>
+          <td class="d-flex align-items-center justify-content-center">
+            <!-- Edit Commande Icon -->
+            <i *ngIf="api1.can('vente.edit')" class='bi bi-pencil fs-5 me-3 clique'
+              (click)="openModal_edit_commande(one_commande)" title="Modifier la commande">
+            </i>
+
+            <!-- Régler la facture Button -->
+            <!-- <button *ngIf="api.can('vente.acompte')" class="btn btn-light"
+              [class.disabled]="one_commande.reste_a_payer <= 0"
+              [attr.disabled]="one_commande.reste_a_payer <= 0 ? true : null"
+              (click)="one_commande.reste_a_payer > 0 && openModal_add_accompte(one_commande)">
+              Régler la facture
+            </button> -->
+          </td>
+
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+</div>
+
+<pagination-controls (pageChange)="p = $event" previousLabel="Précédent" nextLabel="Suivant"></pagination-controls>
+<br><br>
+<app-bon-de-livraison [selected_commande]="selected_commande" [sans_cadre]="sans_cadre"
+  [sans_prix]="sans_prix"></app-bon-de-livraison>

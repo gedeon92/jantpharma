@@ -1,0 +1,44 @@
+<div class="modal-header" data-bs-theme="ligth">
+    <h1 class="modal-title fs-5">Détails : <i class="bi bi-calendar3"></i>
+        {{selected_commande.date_heure|date:"dd-MM-YYYY" }} {{" - "+ (selected_commande.montant_a_payer|number:'1.0-0':'FR-fr') +' f cfa'}}
+        <span *ngIf="selected_commande.reduction"> - Réduction (10%)</span>
+      </h1>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close({one_com : selected_commande})"></button>
+</div>
+<div class="modal-body">
+    <div class="w-50 m-auto border-1 border-secondary rounded-2 shadow-sm p-4">
+        <h3 class="m-0 fs-4 text-uppercase text-center">{{ selected_commande.id_client?(selected_commande.prenom_client +"  " +(selected_commande.nom_client || "")):"Anonyme" }} </h3>
+    </div>
+
+    <div class="table-responsive table-pagination mt-3">
+        <table class="table text-center table-bordered "
+            style="border-style: solid; border-color: rgba(0, 0, 0, 0.144);">
+            <thead>
+                <tr>
+                    <th scope="col">Désignation </th>
+                    <th scope="col">PU</th>
+                    <th scope="col">Qté</th>
+                    <th scope="col">Montant Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngIf="selected_commande.les_details.length > 0">
+                    <tr
+                        *ngFor="let one_q of selected_commande.les_details; let i = index; let prem = first ; let last = last ">
+                        <td class="text-start">
+                            {{one_q.libelle}}
+                        </td>
+                        <td>
+                            {{one_q.prix_ui|number:'1.0-0':'FR-fr'}}
+                        </td>
+                        <td>
+                            {{one_q.quantite}}
+                        </td>
+                        <td>
+                            {{(one_q.quantite*one_q.prix_ui)|number:'1.0-0':'FR-fr'}}
+                        </td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+    </div>

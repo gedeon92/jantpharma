@@ -50,7 +50,7 @@ export class ListApprovisionnementComponent {
 
   get_approvisionnement() {
     this.loading_get_approvisionnement = true;
-    this.api.taf_post("facturation_approvisionnement/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
+    this.api.taf_post("approvisionnement/get", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.les_approvisionnements = reponse.data.reduce((res: any[], actu: any) => {
           // verifier si
