@@ -9,6 +9,7 @@ import { NgxPrintService, PrintOptions } from 'ngx-print';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule],
@@ -48,7 +49,7 @@ export class ListMatierePremiereComponent {
   pageSize: number = 100;
   isSearching: boolean = false;
 
-  constructor(public api: ApiService, private modalService: NgbModal, public printService: NgxPrintService) {
+  constructor(public api: LaboratoireService, private modalService: NgbModal, public printService: NgxPrintService) {
 
   }
 

@@ -5,6 +5,7 @@ import { ApiService } from '../../../../service/api/api.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CommonModule } from '@angular/common';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule],
@@ -27,7 +28,7 @@ export class AddMatierePremiereComponent {
       symbole: "f"
     }
   }
-  constructor(private formBuilder: FormBuilder, public api: ApiService, public activeModal: NgbActiveModal) { }
+  constructor(private formBuilder: FormBuilder, public api: LaboratoireService, public activeModal: NgbActiveModal) { }
 
   ngOnInit(): void {
     this.get_details_add_matiere_premiere_form()

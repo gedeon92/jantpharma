@@ -4,6 +4,7 @@ import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angula
 import { ApiService } from '../../../../service/api/api.service';
 import { CommonModule } from '@angular/common';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, NgSelectModule, CommonModule],
@@ -41,7 +42,7 @@ export class EditDetailCommandeComponent {
   cb_edit_detail_commande = new EventEmitter()
   form_details: any = {}
   loading_get_details_add_detail_commande_form = false
-  constructor(private formBuilder: FormBuilder, public api: ApiService) {
+  constructor(private formBuilder: FormBuilder, public api: LaboratoireService) {
 
   }
   ngOnInit(): void {

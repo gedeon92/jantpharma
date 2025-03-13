@@ -6,6 +6,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { AddEntrepotComponent } from '../add-entrepot/add-entrepot.component';
 import { EditEntrepotComponent } from '../edit-entrepot/edit-entrepot.component';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule,AddEntrepotComponent,EditEntrepotComponent,NgxPaginationModule],
@@ -34,7 +35,7 @@ export class ListEntrepotComponent {
   }
   p: number = 1;
 
-  constructor(public api: ApiService,) {
+  constructor(public api: LaboratoireService,) {
 
   }
   ngOnInit(): void {

@@ -4,6 +4,7 @@ import { ApiService } from '../../../../service/api/api.service';
 import { ToWords } from 'to-words';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, NgSelectModule, CommonModule],
@@ -22,7 +23,7 @@ export class BonDeLivraisonComponent implements OnChanges {
   stats: any = {
     total: 0
   }
-  constructor(private renderer: Renderer2, public api: ApiService) { }
+  constructor(private renderer: Renderer2, public api: LaboratoireService) { }
   ngOnChanges(changes: SimpleChanges): void {
     console.log("changes = ", changes)
     if (changes["sans_cadre"]) {

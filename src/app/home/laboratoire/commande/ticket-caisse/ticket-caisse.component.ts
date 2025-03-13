@@ -3,6 +3,7 @@ import { ApiService } from '../../../../service/api/api.service';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 
 @Component({
   standalone: true,
@@ -18,7 +19,7 @@ export class TicketCaisseComponent implements OnInit, OnChanges {
   @Input() ticket_data: any;
   // @Input() list: any;
   // @Input() commande: any;
-  constructor(public api: ApiService) {
+  constructor(public api: LaboratoireService) {
 
   }
   ngOnInit(): void {

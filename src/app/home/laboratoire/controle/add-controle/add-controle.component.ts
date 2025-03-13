@@ -4,6 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ApiService } from '../../../../service/api/api.service';
 import { CommonModule } from '@angular/common';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 
 @Component({
   standalone: true,
@@ -20,7 +21,7 @@ export class AddControleComponent {
   loading_get_details_add_facturation_controle_form = false
   loading_get_details = false
   @Input() min_date: any;
-  constructor(private formBuilder: FormBuilder, public api: ApiService, public activeModal: NgbActiveModal) { }
+  constructor(private formBuilder: FormBuilder, public api: LaboratoireService,public api1:ApiService, public activeModal: NgbActiveModal) { }
 
   ngOnInit(): void {
     this.get_details()
@@ -29,7 +30,7 @@ export class AddControleComponent {
   }
   init_form() {
     this.reactiveForm_add_facturation_controle = this.formBuilder.group({
-      date: [this.api.format_current_date().jma3, Validators.required],
+      date: [this.api1.format_current_date().jma3, Validators.required],
       titre: [""],
       commentaire: [""],
       // les_details: this.formBuilder.array([this.createForm()]),

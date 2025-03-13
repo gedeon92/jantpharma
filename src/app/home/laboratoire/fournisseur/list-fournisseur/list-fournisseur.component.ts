@@ -6,6 +6,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { EditFournisseurComponent } from '../edit-fournisseur/edit-fournisseur.component';
 import { AddFournisseurComponent } from '../add-fournisseur/add-fournisseur.component';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule,NgxPaginationModule,EditFournisseurComponent,AddFournisseurComponent],
@@ -30,7 +31,7 @@ export class ListFournisseurComponent {
   }
   p: number = 1;
 
-  constructor(public api: ApiService,) {
+  constructor(public api: LaboratoireService,) {
 
   }
   ngOnInit(): void {

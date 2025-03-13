@@ -13,6 +13,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CommonModule } from '@angular/common';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { AddClientComponent } from '../../client/add-client/add-client.component';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, NgSelectModule, CommonModule,AddClientComponent,FormsModule],
@@ -63,7 +64,8 @@ export class EditCommandeComponent implements OnInit {
   un_client: any
   constructor(
     private formBuilder: FormBuilder,
-    public api: ApiService,
+    public api: LaboratoireService,
+    public api1:ApiService,
     public activeModal: NgbActiveModal
   ) { }
   ngOnInit(): void {
@@ -164,7 +166,7 @@ export class EditCommandeComponent implements OnInit {
       id_detail_approvisionnement: [detail?.id_detail_approvisionnement || '', Validators.required],
       quantite: [detail?.quantite || '1'],
       prix_ui: [detail?.prix_ui || ''],
-      created_at: [detail?.created_at || this.api.format_current_date().jma3_hour],
+      created_at: [detail?.created_at || this.api1.format_current_date().jma3_hour],
     });
   }
 

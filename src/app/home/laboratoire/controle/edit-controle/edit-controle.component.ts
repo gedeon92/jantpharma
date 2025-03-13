@@ -5,6 +5,7 @@ import { ApiService } from '../../../../service/api/api.service';
 import moment from 'moment';
 import { CommonModule } from '@angular/common';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 
 @Component({
   standalone: true,
@@ -22,7 +23,7 @@ export class EditControleComponent {
 
   loading_get_details_edit_facturation_controle_form = false
   form_details: any
-  constructor(private formBuilder: FormBuilder, public api: ApiService, public activeModal: NgbActiveModal) { }
+  constructor(private formBuilder: FormBuilder, public api: LaboratoireService, public activeModal: NgbActiveModal) { }
   ngOnInit(): void {
     // this.get_details_edit_facturation_controle_form()
     this.update_form(this.facturation_controle_to_edit)

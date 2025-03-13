@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { ApiService } from '../../../../service/api/api.service';
 import { CommonModule } from '@angular/common';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 
 @Component({
   standalone: true,
@@ -19,7 +20,7 @@ export class AddTypeMatierePremiereComponent {
   loading_add_type_matiere_premiere: boolean = false
   form_details: any = {}
   loading_get_details_add_type_matiere_premiere_form = false
-  constructor(private formBuilder: FormBuilder, public api: ApiService) { }
+  constructor(private formBuilder: FormBuilder, public api: LaboratoireService) { }
 
   ngOnInit(): void {
     //this.get_details_add_type_matiere_premiere_form()

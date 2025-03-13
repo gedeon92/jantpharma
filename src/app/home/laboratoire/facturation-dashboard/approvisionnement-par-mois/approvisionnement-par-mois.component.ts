@@ -5,6 +5,7 @@ import moment from 'moment';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule],
@@ -18,7 +19,7 @@ export class ApprovisionnementParMoisComponent {
   @Input() input_filter: any;
   chart: any;
   les_categories: any = [];
-  constructor(private api: ApiService) {
+  constructor(private api: LaboratoireService,public api1:ApiService) {
 
   }
   ngOnChanges(changes: any): void {
@@ -48,7 +49,7 @@ export class ApprovisionnementParMoisComponent {
       }
       ventesParMois[moisAnnee] += vente.quantite; // Ajoute le montant au mois correspondant
     });
-    this.les_categories = this.api.genererMoisEntreDeuxDates(this.input_filter.date_debut, this.input_filter.date_fin);
+    this.les_categories = this.api1.genererMoisEntreDeuxDates(this.input_filter.date_debut, this.input_filter.date_fin);
     const seriesData = this.les_categories.map((mois: any) => ventesParMois[mois] || 0);
     // console.warn('par appro',seriesData)
     var options = {

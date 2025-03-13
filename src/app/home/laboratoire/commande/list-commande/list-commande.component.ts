@@ -16,6 +16,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { BonDeLivraisonComponent } from '../bon-de-livraison/bon-de-livraison.component';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 
 @Component({
   standalone: true,
@@ -61,7 +62,7 @@ export class ListCommandeComponent implements OnChanges {
     benefice: 0
   }
   date_period_choice = 1;
-  constructor(public api: ApiService, private printService: NgxPrintService, private modalService: NgbModal, private sio: SioService) { }
+  constructor(public api: LaboratoireService,public api1:ApiService, private printService: NgxPrintService, private modalService: NgbModal, private sio: SioService) { }
 
 
   ngOnInit(): void {
@@ -106,7 +107,7 @@ export class ListCommandeComponent implements OnChanges {
         }, []);
 
         console.log("les_statistiques", this.les_statistiques)
-        this.api.les_commandes = this.api.transformer_commande(reponse.data)
+        this.api.les_commandes = this.api1.transformer_commande(reponse.data)
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         console.log("commandes= ", this.api.les_commandes);
         this.section_change(this.filter.section || 1)
@@ -160,12 +161,12 @@ export class ListCommandeComponent implements OnChanges {
   }
   date_period_choice_change() {
     if (this.date_period_choice == 1) {//Aujourd'hui
-      this.filter.date_debut = this.filter.date_fin = this.api.format_current_date().jma3;
+      this.filter.date_debut = this.filter.date_fin = this.api1.format_current_date().jma3;
     } else if (this.date_period_choice == 2) {// Semaine
-      this.filter.date_debut = moment(this.api.format_current_date().jma3).startOf("W").format("YYYY-MM-DD");
-      this.filter.date_fin = moment(this.api.format_current_date().jma3).endOf("W").format("YYYY-MM-DD");
+      this.filter.date_debut = moment(this.api1.format_current_date().jma3).startOf("W").format("YYYY-MM-DD");
+      this.filter.date_fin = moment(this.api1.format_current_date().jma3).endOf("W").format("YYYY-MM-DD");
     } else if (this.date_period_choice == 3) {// Mois
-      this.filter.date_debut = moment(this.api.format_current_date().jma3).startOf("M").format("YYYY-MM-DD");
+      this.filter.date_debut = moment(this.api1.format_current_date().jma3).startOf("M").format("YYYY-MM-DD");
       this.filter.date_fin = moment(this.filter.date_debut).endOf("M").format("YYYY-MM-DD");
     } else if (this.date_period_choice == 4) {// Autres
       // this.filter.date_debut=this.filter.date_fin;
@@ -316,7 +317,7 @@ export class ListCommandeComponent implements OnChanges {
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {
-        let new_data = this.api.transformer_commande(result.data)[0]
+        let new_data = this.api1.transformer_commande(result.data)[0]
         // console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         console.log("new_data on listCommande= ", new_data);
         // mettre à jour les données actuelles

@@ -9,6 +9,7 @@ import { SioService } from '../../../../service/sio/sio.service';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { CommonModule } from '@angular/common';
 import { AddClientComponent } from '../../client/add-client/add-client.component';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, NgSelectModule, CommonModule,FormsModule,AddClientComponent],
@@ -49,7 +50,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   pageSize: number = 100;
   isSearching: boolean = false;
 
-  constructor(private formBuilder: FormBuilder, public api: ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal, private sio: SioService) { }
+  constructor(private formBuilder: FormBuilder, public api: LaboratoireService, private printService: NgxPrintService, public activeModal: NgbActiveModal, private sio: SioService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log("changes= ", changes)

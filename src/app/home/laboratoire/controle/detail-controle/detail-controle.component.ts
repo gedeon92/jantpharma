@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 
 @Component({
   standalone: true,
@@ -77,7 +78,7 @@ export class DetailControleComponent implements OnInit {
   loading_add_facturation_detail_controle = false;
   p: number = 1;
 
-  constructor(public api: ApiService, public modalService: NgbModal, public a_route: ActivatedRoute) { }
+  constructor(public api: LaboratoireService,public api1:ApiService ,public modalService: NgbModal, public a_route: ActivatedRoute) { }
   ngOnInit(): void {
     this.a_route.params.subscribe((params: any) => {
       if (params["id_controle"]) {
@@ -340,7 +341,7 @@ export class DetailControleComponent implements OnInit {
     this.loading_get_facturation_detail_controle = true;
     this.api.taf_post("facturation_controle/get_inventaire", { id_controle: this.id_controle }, (reponse: any) => {
       if (reponse.status) {
-        reponse.data.les_articles = this.api.transformer_article(reponse.data.les_articles)
+        reponse.data.les_articles = this.api1.transformer_article(reponse.data.les_articles)
         this.details = reponse.data
         this.filter_change()
         console.log("Opération effectuée avec succés sur la table facturation_detail_controle. Réponse= ", reponse);

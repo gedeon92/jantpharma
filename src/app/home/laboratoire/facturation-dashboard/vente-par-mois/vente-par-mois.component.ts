@@ -6,6 +6,7 @@ import { Colors } from 'chart.js';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
     imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule],
@@ -20,7 +21,7 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
   les_categories:any=[];
   @Input() input_filter: any;
   @Output() change_waiting = new EventEmitter();
-  constructor(private api: ApiService) {
+  constructor(private api: LaboratoireService,public api1:ApiService) {
 
   }
   ngOnChanges(changes: any): void {
@@ -50,7 +51,7 @@ export class VenteParMoisComponent implements OnInit, OnChanges {
       somme_totale_vente += vente.montant_total;
       ventesParMois[moisAnnee] += vente.montant_total; // Ajoute le montant au mois correspondant
     });
-    this.les_categories = this.api.genererMoisEntreDeuxDates(this.input_filter.date_debut,this.input_filter.date_fin);
+    this.les_categories = this.api1.genererMoisEntreDeuxDates(this.input_filter.date_debut,this.input_filter.date_fin);
     const seriesData = this.les_categories.map((mois:any) => ventesParMois[mois] || 0);
     // console.warn("mois", seriesData)
 

@@ -6,6 +6,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { EditTypeMatierePremiereComponent } from '../edit-type-matiere-premiere/edit-type-matiere-premiere.component';
 import { AddTypeMatierePremiereComponent } from '../add-type-matiere-premiere/add-type-matiere-premiere.component';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 
 @Component({
   standalone: true,
@@ -31,7 +32,7 @@ export class ListTypeMatierePremiereComponent {
   }
   p: number = 1;
 
-  constructor(public api: ApiService,) {
+  constructor(public api: LaboratoireService,) {
 
   }
   ngOnInit(): void {

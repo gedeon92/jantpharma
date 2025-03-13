@@ -4,6 +4,7 @@ import moment from 'moment';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { LaboratoireService } from '../../../service/laboratoire/laboratoire.service';
 
 
 @Component({
@@ -24,7 +25,7 @@ export class FacturationDashboardComponent implements OnInit {
   loading_get_commande = false;
   loading_get_approvisionnement = false;
   les_approvisionnement: any = [];
-  constructor(private api: ApiService) {
+  constructor(private api: LaboratoireService, public api1:ApiService) {
 
   }
   ngOnInit(): void {
@@ -52,7 +53,7 @@ export class FacturationDashboardComponent implements OnInit {
     this.loading_get_commande = true;
     this.api.taf_post("facturation_commande/get", this.filter, (reponse: any) => {
       if (reponse.status) {
-        this.les_commandes = this.api.transformer_commande(reponse.data);
+        this.les_commandes = this.api1.transformer_commande(reponse.data);
         // if (this.les_commandes) {
         //   this.init_chart(this.les_commandes);
         // }

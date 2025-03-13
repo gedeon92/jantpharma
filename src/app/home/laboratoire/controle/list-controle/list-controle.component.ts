@@ -10,6 +10,7 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { RouterLink } from '@angular/router';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 
 @Component({
   standalone: true,
@@ -26,7 +27,7 @@ export class ListControleComponent {
     text: "",
   }
   p: number = 1;
-  constructor(public api: ApiService, private modalService: NgbModal) { }
+  constructor(public api: LaboratoireService,public api1:ApiService, private modalService: NgbModal) { }
   ngOnInit(): void {
     this.get_facturation_controle()
   }
@@ -57,7 +58,7 @@ export class ListControleComponent {
       size: "xl"//'sm' | 'lg' | 'xl' | string
     }
     const modalRef = this.modalService.open(AddControleComponent, { ...options, backdrop: 'static' })
-    modalRef.componentInstance.min_date =  moment(this.api.format_date(this.les_facturation_controles[0]?.date).jma3).add(1,'d').format('YYYY-MM-DD') ;
+    modalRef.componentInstance.min_date =  moment(this.api1.format_date(this.les_facturation_controles[0]?.date).jma3).add(1,'d').format('YYYY-MM-DD') ;
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {

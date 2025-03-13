@@ -10,6 +10,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 
 @Component({
   standalone: true,
@@ -108,7 +109,7 @@ export class ListStockComponent {
 
     }
   }
-  constructor(public api: ApiService, private modalService: NgbModal) { }
+  constructor(public api: LaboratoireService, private modalService: NgbModal) { }
 
   ngOnInit(): void {
     this.filter.id_entreprise = this.api.current_entreprise.id_entreprise

@@ -5,6 +5,7 @@ import { EditAccompteComponent } from '../../accompte/edit-accompte/edit-accompt
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, NgSelectModule, CommonModule],
@@ -21,7 +22,7 @@ export class DetailsCommandeComponent implements OnInit {
   stats: any = {
     total: 0
   }
-  constructor(public api: ApiService, public activeModal: NgbActiveModal, private modalService: NgbModal) {
+  constructor(public api: LaboratoireService,public api1:ApiService, public activeModal: NgbActiveModal, private modalService: NgbModal) {
 
   }
 
@@ -53,7 +54,7 @@ export class DetailsCommandeComponent implements OnInit {
     this.api.taf_post("facturation_commande/get2", { id_commande: id_commande }, (reponse: any) => {
       if (reponse.status) {
         // this.api.les_commandes
-        let new_data = this.api.transformer_commande(reponse.data)
+        let new_data = this.api1.transformer_commande(reponse.data)
         // console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         console.log("new_data= ", new_data)
         // mettre à jour les données actuelles
@@ -72,7 +73,7 @@ export class DetailsCommandeComponent implements OnInit {
 
   close_after_edit(event: any) {
     console.log("commande_to_edit = ", this.commande_to_edit)
-    let new_data = this.api.transformer_commande(event.data)[0]
+    let new_data = this.api1.transformer_commande(event.data)[0]
     // console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
     console.log("new_data on detailCommande= ", new_data);
     // mettre à jour les données actuelles

@@ -3,6 +3,7 @@ import { ApiService } from '../../../../service/api/api.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CommonModule } from '@angular/common';
 import moment from 'moment';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 
 @Component({
   selector: 'app-detail-stock',
@@ -33,7 +34,7 @@ export class DetailStockComponent implements OnInit {
     les_ordres: []
   };
   list: any[] = []
-  constructor(public api: ApiService, public activeModal: NgbActiveModal) {
+  constructor(public api: LaboratoireService, public activeModal: NgbActiveModal) {
 
   }
   ngOnInit(): void {
