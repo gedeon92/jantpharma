@@ -64,9 +64,7 @@ export class NavbarComponent {
   }
   entreprise_change() {
     this.api.current_entreprise = this.api.infos.les_entreprises.filter((one: any) => one.id_entreprise == this.id_entreprise)[0]
-
     this.api.save_on_local_storage("old_id_entreprise", this.id_entreprise)
-
     this.api.loading_get_utilisateur = true
     setTimeout(() => {
       if (this.api.current_entreprise.id_type_entreprise==1) {
