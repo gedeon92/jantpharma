@@ -1,0 +1,11 @@
+th,td {
+    vertical-align: middle;
+    text-align: center;
+}
+
+.fixed-left{
+  position:sticky;
+  left: 0;
+  z-index: 1;
+  background-color: white;
+}
