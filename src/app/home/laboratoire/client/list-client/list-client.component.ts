@@ -6,9 +6,13 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { AddClientComponent } from '../add-client/add-client.component';
+import { EditClientComponent } from '../edit-client/edit-client.component';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
-    imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule],
+    imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule,AddClientComponent,EditClientComponent,NgxPaginationModule],
   selector: 'app-list-client',
   templateUrl: './list-client.component.html',
   styleUrls: ['./list-client.component.scss']
@@ -34,7 +38,7 @@ export class ListClientComponent {
   CT_MOI = false;
   loading_invite_user: boolean = false;
 
-  constructor(public api: ApiService, private modalService: NgbModal ,public router: Router) {}
+  constructor(public api: LaboratoireService, private modalService: NgbModal ,public router: Router) {}
 
   ngOnInit(): void {
     this.get_client()

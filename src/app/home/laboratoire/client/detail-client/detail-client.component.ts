@@ -8,11 +8,13 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule, Location } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 // import { ListTransactionCompteComponent } from '../../transaction-compte/list-transaction-compte/list-transaction-compte.component';
 
 @Component({
   standalone: true,
-    imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule],
+    imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule,NgxPaginationModule],
   selector: 'app-detail-client',
   templateUrl: './detail-client.component.html',
   styleUrl: './detail-client.component.scss'
@@ -39,14 +41,14 @@ export class DetailClientComponent implements OnInit {
   filter: any = {
     text: "",
     client: "",
-    date_debut: this.api.format_current_date().jma3,
-    date_fin: this.api.format_current_date().jma3,
+    date_debut: this.api1.format_current_date().jma3,
+    date_fin: this.api1.format_current_date().jma3,
     id_etat_commande: "2",
     section: 1,
     id_etat: ""
   }
   loading_add_facturation_client_compte: boolean = false
-  constructor(public api: ApiService, private printService: NgxPrintService, private modalService: NgbModal, public a_route: ActivatedRoute, private route: Router, private location: Location) {
+  constructor(public api: LaboratoireService,public api1:ApiService, private printService: NgxPrintService, private modalService: NgbModal, public a_route: ActivatedRoute, private route: Router, private location: Location) {
     a_route.params.subscribe((params: any) => {
       console.log("params= ", params)
       this.id_client = params["id_client"]
@@ -63,7 +65,7 @@ export class DetailClientComponent implements OnInit {
     this.loading_get_client = true;
     this.api.taf_post("facturation_client/get_profil", this.filter, (reponse: any) => {
       if (reponse.status) {
-        this.les_commandes = this.api.transformer_commande(reponse.data)
+        this.les_commandes = this.api1.transformer_commande(reponse.data)
         console.warn('fff',this.les_commandes)
         this.selected_client = reponse.info_client[0]
         this.filter_change()

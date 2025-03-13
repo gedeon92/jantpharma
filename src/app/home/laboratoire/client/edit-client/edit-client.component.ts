@@ -4,6 +4,7 @@ import { FormGroup, FormBuilder, Validators, FormsModule, ReactiveFormsModule } 
 import { ApiService } from '../../../../service/api/api.service';
 import { CommonModule } from '@angular/common';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 declare function toggle_password(): any;
 
 @Component({
@@ -23,7 +24,7 @@ export class EditClientComponent {
   cb_edit_client = new EventEmitter()
   form_details: any = {}
   loading_get_details_add_client_form = false
-  constructor(private formBuilder: FormBuilder, public api: ApiService) {
+  constructor(private formBuilder: FormBuilder, public api: LaboratoireService) {
 
   }
   ngOnInit(): void {
