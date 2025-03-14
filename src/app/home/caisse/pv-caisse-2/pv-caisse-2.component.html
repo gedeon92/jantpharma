@@ -144,7 +144,7 @@
               Dépenses
             </h2>
 
-            <table class="table mb-0">
+            <table class="table">
 
               <thead>
                 <tr>
@@ -154,8 +154,8 @@
               </thead>
               <tbody>
                 <tr *ngFor="let depense of les_depenses">
-                  <td class="text-center">{{ depense.motif }}</td>
-                  <td class="text-center">{{ depense.montant | number: '1.0-0':'fr' }}</td>
+                  <td class="text-start">{{ depense.motif }}</td>
+                  <td class="text-start">{{ depense.montant | number: '1.0-0':'fr' }}</td>
                 </tr>
               </tbody>
             </table>
