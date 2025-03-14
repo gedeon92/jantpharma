@@ -195,6 +195,7 @@ export class PvCaisse2Component implements OnInit {
       if (reponse.status) {
         this.les_accomptes = reponse.data.les_acomptes;
         this.les_mode_de_paiements =reponse.data.les_mode_de_paiements;
+        this.les_depenses=reponse.data.les_depenses;
         //  reponse.data.les_mode_de_paiements.map((one: any) => {
         //   one.les_accomptes = this.les_accomptes.filter((un: any) => +un.id_mode_de_paiement == +one.id_mode_de_paiement);
         //   return one;
@@ -284,6 +285,8 @@ export class PvCaisse2Component implements OnInit {
     let mode_espece = data?.find((one: any) => +one.id_mode_de_paiement === 1)
     // console.log("mode_espece",mode_espece)
     this.stats.total_en_caisse = (+this.stats.fond_de_caisse + +mode_espece.somme_theorique) || 0
+
+    this.stats.total_depense = this.les_depenses.reduce((sum, dep) => sum + (dep.montant || 0), 0)
   }
   clique_mode_current(one: any) {
     this.mode_current = one
