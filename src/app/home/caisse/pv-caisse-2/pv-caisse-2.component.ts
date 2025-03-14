@@ -195,7 +195,12 @@ export class PvCaisse2Component implements OnInit {
       if (reponse.status) {
         this.les_accomptes = reponse.data.les_acomptes;
         this.les_mode_de_paiements =reponse.data.les_mode_de_paiements;
-        this.les_depenses=reponse.data.les_depenses;
+
+
+        this.les_depenses= ((this.api.current_entreprise.id_privilege == 9) ? reponse.data.les_depenses.filter((one: any) => one.id_utilisateur == this.api.current_entreprise.id_utilisateur) : reponse.data.les_depenses);
+
+
+        // this.les_depenses=reponse.data.les_depenses;
         //  reponse.data.les_mode_de_paiements.map((one: any) => {
         //   one.les_accomptes = this.les_accomptes.filter((un: any) => +un.id_mode_de_paiement == +one.id_mode_de_paiement);
         //   return one;
