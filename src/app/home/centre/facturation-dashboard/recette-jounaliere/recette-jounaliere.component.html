@@ -37,7 +37,7 @@
     </div>
     <div class="col-sm-3">
       <select class="form-select" aria-label="Default select example" [(ngModel)]="selected_service_id"
-        (change)="changed_vendeur()" [disabled]="!(api.can('voir.sessions'))">
+        (change)="changed_vendeur()">
         <option value="">Tous les services</option>
         @for (service of les_type_matiere_premieres; track $index) {
         <option [value]="service.id_type_matiere_premiere">{{service.libelle}}</option>
