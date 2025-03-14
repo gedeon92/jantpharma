@@ -30,7 +30,7 @@ export class OuvertureComponent {
     this.reactiveForm_add_caisse_pv_caisse_2 = this.formBuilder.group({
       jour: [moment().format("YYYY-MM-DD"), Validators.required],
       // id_caisse: ["", Validators.required],
-      fond_de_caisse: ["", Validators.required]
+      fond_de_caisse: [0, Validators.required]
     });
   }
 

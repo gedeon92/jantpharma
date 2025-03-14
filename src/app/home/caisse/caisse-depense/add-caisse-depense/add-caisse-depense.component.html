@@ -17,9 +17,20 @@
           <div *ngIf="f.date.errors.required"> La date est obligatoire </div>
         </div>
       </div>
-
-      <!-- montant field avec un control de validite -->
       <div class="form-group col-sm-6">
+        <label>Motif <span class="text-danger">*</span></label>
+        <select class="form-control" formControlName="id_caisse_type_depense" [ngClass]="{ 'is-invalid': submitted && f.id_caisse_type_depense.errors }">
+          <option value="">Sélectionnez un motif</option>
+          <option *ngFor="let motif of form_details.motifs" [value]="motif.id_caisse_type_depense">
+            {{ motif.motif }}
+          </option>
+        </select>
+        <div *ngIf="submitted && f.id_caisse_type_depense.errors" class="invalid-feedback">
+          <div *ngIf="f.id_caisse_type_depense.errors.required">Le motif est obligatoire</div>
+        </div>
+    </div>
+      <!-- montant field avec un control de validite -->
+      <div class="form-group col-sm-12">
         <label>Montant <span class="text-danger">*</span></label>
         <input class="form-control" type="text" formControlName="montant" placeholder="montant"
           [ngClass]="{ 'is-invalid': submitted && f.montant.errors }" />
@@ -27,16 +38,7 @@
           <div *ngIf="f.montant.errors.required"> Le montant est obligatoire </div>
         </div>
       </div>
-      <!-- motif field avec un control de validite -->
-      <div class="form-group col-sm-12">
-        <!-- <div class="mb-3"> -->
-          <label>Motif <span class="text-danger">*</span></label>
-          <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" formControlName="motif" [ngClass]="{ 'is-invalid': submitted && f.motif.errors }"></textarea>
-        <!-- </div> -->
-        <div *ngIf="submitted && f.motif.errors" class="invalid-feedback">
-          <div *ngIf="f.motif.errors.required">Le motif est obligatoire </div>
-        </div>
-      </div>
+
       <!-- champs id_caisse_pv_caisse_2 avec un control de validite : clé étrangère liée à la colonne id_caisse_pv_caisse_2 de la table caisse_pv_caisse_2 -->
       <!-- <div class="form-group col-sm-6">
           <label >caisse_pv_caisse_2</label>

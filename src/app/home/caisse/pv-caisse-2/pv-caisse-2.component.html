@@ -9,19 +9,21 @@
         <i class="bi bi-plus-square-dotted"></i> Dépense
       </button>
       <button (click)="openModal_add_caisse_pv_caisse_2()" class="btn btn-primary">
-        <i class="bi bi-plus-square-dotted"></i> Caisse
+        <i class="bi bi-plus-square-dotted"></i> Session
       </button>
     </div>
   </div>
   <div class="row mb-2">
     <div class="col-sm-6">
       <label for="exampleFormControlInput1" class="form-label">Date</label>
-      <input type="date" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" [(ngModel)]="date" (change)="get_accompte()">
+      <input type="date" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com"
+        [(ngModel)]="date" (change)="get_accompte()">
     </div>
 
     <div class="col-sm-6">
       <label for="exampleFormControlInput1" class="form-label">Session</label>
-      <select class="form-select" aria-label="Default select example" [disabled]="!(api.can('voir.sessions'))" [(ngModel)]="selected_vendeur_id" (change)="get_accompte()">
+      <select class="form-select" aria-label="Default select example" [disabled]="!(api.can('voir.sessions'))"
+        [(ngModel)]="selected_vendeur_id" (change)="get_accompte()">
         <option value="">Toutes les sessions</option>
         @for (vendeur of vendeurs; track $index) {
         <option [value]="vendeur.id_utilisateur">{{vendeur.prenom+" "+vendeur.nom}}</option>
@@ -136,6 +138,36 @@
     <div class="col-6">
       <div class="col-12 d-flex flex-column" style="height: 100%;">
         <div class="card h_line p-3 border-0 shadow-sm" style="flex: 1;">
+
+          <div class="table-responsive" style="height: 100%;">
+            <h2 style="text-align: center; font-size: 1.5em; font-weight: bold; margin-bottom: 1px;">
+              Dépenses
+            </h2>
+
+            <table class="table mb-0">
+
+              <thead>
+                <tr>
+                  <th>Motif</th>
+                  <th>Montant</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let depense of les_depenses">
+                  <td class="text-center">{{ depense.motif }}</td>
+                  <td class="text-center">{{ depense.montant | number: '1.0-0':'fr' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- <div class="col-6">
+      <div class="col-12 d-flex flex-column" style="height: 100%;">
+        <div class="card h_line p-3 border-0 shadow-sm" style="flex: 1;">
           <div class="table-responsive" style="height: 100%;">
             <table class="table mb-0">
               <thead>
@@ -154,59 +186,63 @@
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  <!-- list -->
-  <div class="">
-    <table class="table table-striped table-responsive">
-      <thead>
-        <tr>
-          <th scope="col">jour</th>
-          <th scope="col">Utilsateur</th>
-          <th scope="col">fond de caisse</th>
-          <th scope="col">actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (one_caisse_pv_caisse_2 of les_caisse_pv_caisse_2s; track $index) {
-        <tr>
-          <td (click)="date_change(one_caisse_pv_caisse_2.jour);(selected_vendeur_id=one_caisse_pv_caisse_2.id_utilisateur)">{{api.format_date(one_caisse_pv_caisse_2.jour).jma2}}
-          </td>
-          <td (click)="date_change(one_caisse_pv_caisse_2.jour);(selected_vendeur_id=one_caisse_pv_caisse_2.id_utilisateur)">{{one_caisse_pv_caisse_2.nom_utilisateur}}</td>
-          <td>{{one_caisse_pv_caisse_2.fond_de_caisse| number: '1.0-0':'fr'}}</td>
-          <td>
-            <div class="btn-group">
-              <!-- Bouton principal -->
-              <button type="button" class="btn btn-primary">
-                Action
-              </button>
-              <!-- Bouton pour le menu déroulant -->
-              <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split"
-                data-bs-toggle="dropdown" aria-expanded="false">
-                <span class="visually-hidden">Toggle Dropdown</span>
-              </button>
-              <!-- Menu déroulant -->
-              <ul class="dropdown-menu">
-                <!-- Option 1 avec icône -->
-                <li>
-                  <button [disabled]="one_caisse_pv_caisse_2.cloturer == 1" class="dropdown-item"
-                    (click)="openModal_cloture_caisse_pv_caisse_2(one_caisse_pv_caisse_2)">
-                    <i class="bi bi-check-circle me-2"></i> Clôturer
-                  </button>
-                </li>
-                <!-- Option 2 avec icône -->
-                <li>
-                  <button class="dropdown-item" (click)="openModal_voir_caisse_pv_caisse_2(one_caisse_pv_caisse_2)">
-                    <i class="bi bi-info-circle me-2"></i> Voir
-                  </button>
-                </li>
-              </ul>
-            </div>
-          </td>
-        </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-
+    </div> -->
+<!-- </div> -->
+<!-- list -->
+<div class="">
+  <table class="table table-striped table-responsive">
+    <thead>
+      <tr>
+        <th scope="col">jour</th>
+        <th scope="col">Utilsateur</th>
+        <th scope="col">fond de caisse</th>
+        <th scope="col">actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one_caisse_pv_caisse_2 of les_caisse_pv_caisse_2s; track $index) {
+      <tr>
+        <td
+          (click)="date_change(one_caisse_pv_caisse_2.jour);(selected_vendeur_id=one_caisse_pv_caisse_2.id_utilisateur)">
+          {{api.format_date(one_caisse_pv_caisse_2.jour).jma2}}
+        </td>
+        <td
+          (click)="date_change(one_caisse_pv_caisse_2.jour);(selected_vendeur_id=one_caisse_pv_caisse_2.id_utilisateur)">
+          {{one_caisse_pv_caisse_2.nom_utilisateur}}</td>
+        <td>{{one_caisse_pv_caisse_2.fond_de_caisse| number: '1.0-0':'fr'}}</td>
+        <td>
+          <div class="btn-group">
+            <!-- Bouton principal -->
+            <button type="button" class="btn btn-primary">
+              Action
+            </button>
+            <!-- Bouton pour le menu déroulant -->
+            <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="visually-hidden">Toggle Dropdown</span>
+            </button>
+            <!-- Menu déroulant -->
+            <ul class="dropdown-menu">
+              <!-- Option 1 avec icône -->
+              <li>
+                <button [disabled]="one_caisse_pv_caisse_2.cloturer == 1" class="dropdown-item"
+                  (click)="openModal_cloture_caisse_pv_caisse_2(one_caisse_pv_caisse_2)">
+                  <i class="bi bi-check-circle me-2"></i> Clôturer
+                </button>
+              </li>
+              <!-- Option 2 avec icône -->
+              <li>
+                <button class="dropdown-item" (click)="openModal_voir_caisse_pv_caisse_2(one_caisse_pv_caisse_2)">
+                  <i class="bi bi-info-circle me-2"></i> Voir
+                </button>
+              </li>
+            </ul>
+          </div>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
 </div>
+
+<!-- </div> -->
