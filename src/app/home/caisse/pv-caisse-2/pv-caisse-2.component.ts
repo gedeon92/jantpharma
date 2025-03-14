@@ -189,6 +189,7 @@ export class PvCaisse2Component implements OnInit {
     // if (this.api.current_entreprise.id_privilege != 5 && this.api.current_entreprise.id_privilege != 1) {
     //   params.id_utilisateur = this.api.current_entreprise.id_utilisateur;
     // }
+
     this.loading_get_accompte = true;
 
     this.api.taf_post("caisse_pv_caisse_2/get_form_details_2", params, (reponse: any) => {
