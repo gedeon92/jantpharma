@@ -242,6 +242,7 @@ export class PvCaisse2Component implements OnInit {
     let donnees=[];
     if (this.selected_vendeur_id) {
       donnees=this.les_mode_de_paiements
+      this.les_depenses=this.les_depenses.filter((one:any)=>one.id_utilisateur==this.selected_vendeur_id);
     }else{
       donnees=Object.assign([],this.les_mode_de_paiements);
     }
