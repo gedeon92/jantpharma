@@ -228,32 +228,6 @@ export class PvCaisse2Component implements OnInit {
     });
   }
 
-  // filter_by_vendeur() {
-  //   let donnees = [];
-  //   if (this.selected_vendeur_id) {
-  //     donnees = this.les_mode_de_paiements
-  //     this.les_depenses = this.les_depenses.filter((one: any) => one.id_utilisateur == this.selected_vendeur_id);
-  //     this.current_pv = this.les_caisse_pv_caisse_2s?.find((one: any) => one.id_utilisateur==this.selected_vendeur_id)
-  //     // this.les_caisse_pv_caisse_2s=this.les_caisse_pv_caisse_2s.find((one: any) => one.id_utilisateur==this.selected_vendeur_id);
-  //   } else {
-  //     donnees = Object.assign([], this.les_mode_de_paiements);
-  //   }
-  //   this.les_mode_de_paiements = this.les_mode_de_paiements.map((one: any) => {
-  //     one.les_accomptes = this.les_accomptes.filter((un: any) => +un.id_mode_de_paiement == +one.id_mode_de_paiement);
-  //     return one;
-  //   });
-
-  //   this.les_mode_de_paiements.map((one: any) => {
-  //     one.somme_theorique = one.les_accomptes?.reduce((prev: number, actu: any) => {
-  //       return prev + (+actu.montant || 0); // Ajout d'une valeur par défaut
-  //     }, 0);
-  //     return one;
-  //   });
-  //   this.current_pv = this.les_caisse_pv_caisse_2s?.find((one: any) => one.jour === this.date)
-  //   this.calcul_statistique(this.les_mode_de_paiements);
-  //   this.createChart(this.les_mode_de_paiements);
-  //   this.mode_current = this.les_mode_de_paiements[0];
-  // }
   createChart(les_mode_de_paiements: any[]) {
     const labels = les_mode_de_paiements.map(mode => mode.libelle);
     const data = les_mode_de_paiements.map(mode => mode.somme_theorique);
@@ -275,21 +249,7 @@ export class PvCaisse2Component implements OnInit {
       }
     };
   }
-  // calcul_statistique(data: any[]) {
-  //   this.stats.total_encaissement = data?.reduce((prev: number, actu: any) => {
-  //     return prev + +actu.somme_theorique
-  //   }, 0)
-  //   // this.current_pv = this.les_caisse_pv_caisse_2s?.find((one: any) => one.jour === this.date)
-  //   this.stats.fond_de_caisse = this.current_pv?.fond_de_caisse || 0
-  //   let mode_espece = data?.find((one: any) => +one.id_mode_de_paiement === 1)
-  //   console.log("mode_espece", this.current_pv)
-  //   // this.stats.total_en_caisse = (+this.stats.fond_de_caisse + +mode_espece.somme_theorique) || 0
-  //   this.stats.total_en_caisse = data?.reduce((prev: number, actu: any) => {
-  //     return prev + +actu.somme_theorique
-  //   }, 0)
-  //   this.stats.total_en_caisse += +this.stats.fond_de_caisse;
-  //   this.stats.total_depense = this.les_depenses.reduce((sum, dep) => sum + (dep.montant || 0), 0)
-  // }
+
   clique_mode_current(one: any) {
     this.mode_current = one
   }
