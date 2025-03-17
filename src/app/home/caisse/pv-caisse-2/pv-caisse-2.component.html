@@ -111,7 +111,8 @@
                 <tbody>
                   <tr *ngFor="let one_mode of les_mode_de_paiements">
                     <td>
-                      <a class="btn-link clique" (click)="clique_mode_current(one_mode)">
+                      <!-- <a class="btn-link clique" (click)="clique_mode_current(one_mode)"> -->
+                      <a class="btn-link clique" >
                         {{one_mode.libelle}}
                       </a>
                     </td>
@@ -203,11 +204,11 @@
       @for (one_caisse_pv_caisse_2 of les_caisse_pv_caisse_2s; track $index) {
       <tr>
         <td
-          (click)="date_change(one_caisse_pv_caisse_2.jour);(selected_vendeur_id=one_caisse_pv_caisse_2.id_utilisateur)">
+          (click)="date_change(one_caisse_pv_caisse_2.jour);(selected_vendeur_id=one_caisse_pv_caisse_2.id_utilisateur)" style="cursor: pointer;">
           {{api.format_date(one_caisse_pv_caisse_2.jour).jma2}}
         </td>
         <td
-          (click)="date_change(one_caisse_pv_caisse_2.jour);(selected_vendeur_id=one_caisse_pv_caisse_2.id_utilisateur)">
+          (click)="date_change(one_caisse_pv_caisse_2.jour);(selected_vendeur_id=one_caisse_pv_caisse_2.id_utilisateur)" style="cursor: pointer;">
           {{one_caisse_pv_caisse_2.nom_utilisateur}}</td>
         <td>{{one_caisse_pv_caisse_2.fond_de_caisse| number: '1.0-0':'fr'}}</td>
         <td>
