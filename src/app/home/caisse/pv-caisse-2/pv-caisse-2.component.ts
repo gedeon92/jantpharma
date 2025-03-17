@@ -261,14 +261,10 @@ export class PvCaisse2Component implements OnInit {
         (dep: any) => dep.id_utilisateur == this.selected_vendeur_id
       );
 
-      this.current_pv = this.les_caisse_pv_caisse_2s?.find(
-        (pv: any) => pv.id_utilisateur == this.selected_vendeur_id && pv.jour === this.date
-      );
+      this.current_pv = this.les_caisse_pv_caisse_2s?.find((pv: any) => pv.id_utilisateur == this.selected_vendeur_id && pv.jour === this.date);
     } else {
       // Si pas de vendeur sélectionné, on récupère la caisse du jour seulement
-      this.current_pv = this.les_caisse_pv_caisse_2s?.find(
-        (pv: any) => pv.jour === this.date
-      );
+      this.current_pv = this.les_caisse_pv_caisse_2s?.find((pv: any) => pv.jour === this.date);
     }
 
     // Mise à jour des modes de paiements en fonction des acomptes
@@ -298,10 +294,14 @@ export class PvCaisse2Component implements OnInit {
 
   calculerStatistiques() {
     const data = this.les_mode_de_paiements;
+    console.warn(this.les_caisse_pv_caisse_2s?.filter((pv: any) => pv.jour === this.date))
 
     this.stats.total_encaissement = data.reduce((total: number, mode: any) => total + +mode.somme_theorique,0);
 
-    this.stats.fond_de_caisse = this.current_pv?.fond_de_caisse || 0;
+    // this.stats.fond_de_caisse = this.current_pv?.fond_de_caisse || 0;
+    this.stats.fond_de_caisse =this.les_caisse_pv_caisse_2s?.filter((pv: any) => pv.jour === this.date).reduce((cumul:any,actu:any)=>{
+      return +cumul + (+actu.fond_de_caisse||0)
+    },0);
 
     this.stats.total_depense = this.les_depenses.reduce((total: number, depense: any) => total + (+depense.montant || 0),0);
 
