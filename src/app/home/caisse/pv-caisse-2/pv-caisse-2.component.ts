@@ -180,7 +180,11 @@ export class PvCaisse2Component implements OnInit {
     })
   }
 
-  date_change(date: any) {
+  date_change(date: any,id_utilisateur:any) {
+    console.warn(date)
+    if (id_utilisateur) {
+      this.selected_vendeur_id=id_utilisateur
+    }
     this.date = date;
     this.get_accompte();
   }
