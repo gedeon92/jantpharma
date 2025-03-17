@@ -276,9 +276,7 @@ export class PvCaisse2Component implements OnInit {
       // On filtre les acomptes liés à ce mode de paiement et au vendeur sélectionné s'il y en a un
       mode.les_accomptes = this.les_accomptes.filter((acompte: any) => {
         const isSameMode = +acompte.id_mode_de_paiement === +mode.id_mode_de_paiement;
-        const isSameVendeur = this.selected_vendeur_id
-          ? acompte.id_utilisateur == this.selected_vendeur_id
-          : true;
+        const isSameVendeur = this.selected_vendeur_id ? acompte.id_utilisateur == this.selected_vendeur_id : true;
         return isSameMode && isSameVendeur;
       });
 
