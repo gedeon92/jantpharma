@@ -22,9 +22,15 @@
             </ng-container>
         </div>
         <br>
-        <h2 class="text-center border border-dark border-3">PV DE CAISSE
+        <div class="border border-dark border-3">
+
+          <h2 class="text-center mt-2">PV DE CAISSE DU
             {{one_pv_caisse?.date_heure|date:"dd-MM-YYYY"}}
-        </h2>
+          </h2>
+          <h6 class="text-center ">Agent :
+            {{one_pv_caisse?.nom_utilisateur}}
+          </h6>
+        </div>
         <br>
         @if (one_pv_caisse?.valider == 1) {
         <p class="fs-6 readable-text" style="text-align: center;">Le <b>
