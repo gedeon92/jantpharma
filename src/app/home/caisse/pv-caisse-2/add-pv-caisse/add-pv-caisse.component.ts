@@ -257,7 +257,7 @@ export class AddPvCaisseComponent {
       }
     }
     total_en_caisse_reel = sous_total_billet + sous_total_piece;
-    total = total_en_caisse_reel + sous_total_electronique;
+    total = total_en_caisse_reel + sous_total_electronique-depense;
     // Retournez un objet contenant les sous-totaux pour les billets et les pièces
     this.reactiveForm_add_caisse_pv_caisse.get('sous_total_billet')?.setValue(sous_total_billet);
     this.reactiveForm_add_caisse_pv_caisse.get('sous_total_piece')?.setValue(sous_total_piece);
@@ -265,7 +265,7 @@ export class AddPvCaisseComponent {
     //total en caisse reel
     this.reactiveForm_add_caisse_pv_caisse.get('total_en_caisse_reel')?.setValue(sous_total_billet + sous_total_piece);
     this.reactiveForm_add_caisse_pv_caisse.get('depense')?.setValue(depense);
-    this.reactiveForm_add_caisse_pv_caisse.get('total')?.setValue(sous_total_billet + sous_total_piece + sous_total_electronique);
+    this.reactiveForm_add_caisse_pv_caisse.get('total')?.setValue((sous_total_billet + sous_total_piece + sous_total_electronique) - +depense);
     return {
       sous_total_billet,
       sous_total_piece,
