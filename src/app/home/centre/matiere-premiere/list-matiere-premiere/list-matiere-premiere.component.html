@@ -22,7 +22,7 @@
           <i class="bi bi-download "></i> Excel
         </a>
         <a routerLink="/home/centre/produit/type_produit" class="btn btn-outline-primary me-1" *ngIf="api.can('produit.add')">
-          <i class="bi bi-arrow-right "></i> Catégorie
+          <i class="bi bi-arrow-right "></i> Service
         </a>
         <button class="btn btn-primary" (click)="openModal_add_article()" *ngIf="api.can('produit.add')">
           <i class='bi bi-plus-square-dotted'></i> Produit
@@ -39,7 +39,7 @@
       <div class="form-group me-2">
         <ng-select name="type_matiere_premiere" class="ngs2" [(ngModel)]="filter.id_type_matiere_premiere"
           (change)="filter_change(is_articles_archive)">
-          <ng-option value="">Toutes les catégories</ng-option>
+          <ng-option value="">Tous les services</ng-option>
           @for (one of filter.les_type_matiere_premieres; track $index) {
           <ng-option [value]="one.id_type_matiere_premiere">{{ one.libelle_type_matiere_premiere }}</ng-option>
           }

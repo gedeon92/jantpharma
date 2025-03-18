@@ -188,9 +188,9 @@ export class ApiService {
           items: []
         },
         {
-          text: "Procès verbal",
+          text: "Comptabilité",
           path: "/home/caisse/ma_caisse",
-          icone: "bi bi-file-earmark-text",
+          icone: "bi bi-cash-coin",
           privileges: [1, 2, 3, 4, 5, 8, 9],
           items: []
         },

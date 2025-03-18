@@ -5,7 +5,7 @@
     <div class="d-flex justify-content-between ">
       <div class="form-group mx-1">
         <select class="form-select" (change)="filter_change()" [(ngModel)]="filter.id_privilege">
-          <option value="">Toutes les privileges</option>
+          <option value="">Tous les privileges</option>
           @for (one_privilege of details.les_privileges; track $index) {
           <option [value]="one_privilege.id_privilege">
             {{one_privilege.libelle}}
