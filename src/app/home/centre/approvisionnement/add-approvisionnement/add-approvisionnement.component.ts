@@ -374,6 +374,7 @@ export class AddApprovisionnementComponent {
       date_arrivee: [moment().format("YYYY-MM-DD"), Validators.required],
       id_fournisseur: [""],
       id_etat_approvisionnement: [id_etat_approvisionnement, Validators.required],
+      titre:[""],
       les_details: this.formBuilder.array([this.createForm()])
     });
     this.reactiveForm_add_approvisionnement.valueChanges.subscribe((data: any) => {

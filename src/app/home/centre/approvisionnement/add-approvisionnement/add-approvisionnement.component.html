@@ -58,11 +58,20 @@
         <div *ngIf="f.id_etat_approvisionnement.errors.required">ce champ est obligatoire</div>
       </div>
     </div>
+
+    <div class="form-group col-sm-9" *ngIf="api.can('approvisionnement.add')">
+      <label>Titre</label>
+      <input type="text" class="form-control" formControlName="titre"
+        [ngClass]="{ 'is-invalid': submitted && f.titre.errors }" placeholder="Entrez le titre">
+      <div *ngIf="submitted && f.titre.errors" class="invalid-feedback">
+        <div *ngIf="f.titre.errors.required">Le titre est obligatoire</div>
+      </div>
+    </div>
     <!-- champs telephone avec une gestion de la validité -->
-    <div class="form-group col-sm-4" *ngIf="api.can('approvisionnement.add')">
+    <!-- <div class="form-group col-sm-4" *ngIf="api.can('approvisionnement.add')">
       <label>Importez une Facture</label>
       <input class="form-control" type="file" (change)="onFileChange($event)" accept=".xls, .xlsx" />
-    </div>
+    </div> -->
     <!-- <div class="form-group col-sm-5">
       <label>Factures LABOREX</label>
       <div>
