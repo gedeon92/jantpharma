@@ -151,6 +151,7 @@ export class PvCaisse2Component implements OnInit {
     const modalRef = this.modalService.open(AddPvCaisseComponent, { ...options, backdrop: 'static', })
     modalRef.componentInstance.one_pv = one_caisse_pv_caisse_2;
     modalRef.componentInstance.les_modes_de_paiements = this.les_mode_de_paiements;
+    modalRef.componentInstance.depense=this.stats.total_depense;
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {

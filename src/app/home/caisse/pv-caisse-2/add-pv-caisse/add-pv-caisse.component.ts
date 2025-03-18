@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input, Input } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, ReactiveFormsModule, FormsModule, FormControl } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ApiService } from '../../../../service/api/api.service';
@@ -23,9 +23,11 @@ export class AddPvCaisseComponent {
   modes_payments: any[] = [];
   mp: any[] = [];
   @Input()
-  les_modes_de_paiements: any[] = []
+  les_modes_de_paiements: any[] = [];
   @Input()
-  one_pv: any
+  one_pv: any;
+  @Input()
+  depense:any;
   constructor(private formBuilder: FormBuilder, public api: ApiService, public activeModal: NgbActiveModal) { }
 
   ngOnInit(): void {
@@ -42,6 +44,7 @@ export class AddPvCaisseComponent {
       sous_total_electronique: [0],
       total_en_caisse_reel: [0],
       solde_en_caisse_theorique: [0],
+      depense: [0],
       status: [0],
       ecart: [0],
       commentaire: [""],
@@ -235,7 +238,7 @@ export class AddPvCaisseComponent {
     let sous_total_electronique = 0;
     let total_en_caisse_reel = 0;
     let total = 0;
-    let depense = 0;
+    let depense = this.depense;
     // Parcourez l'objet details_espece pour calculer les sous-totaux
     for (const key in details_espece) {
       if (details_espece.hasOwnProperty(key)) {
@@ -261,6 +264,7 @@ export class AddPvCaisseComponent {
     this.reactiveForm_add_caisse_pv_caisse.get('sous_total_electronique')?.setValue(sous_total_electronique);
     //total en caisse reel
     this.reactiveForm_add_caisse_pv_caisse.get('total_en_caisse_reel')?.setValue(sous_total_billet + sous_total_piece);
+    this.reactiveForm_add_caisse_pv_caisse.get('depense')?.setValue(depense);
     this.reactiveForm_add_caisse_pv_caisse.get('total')?.setValue(sous_total_billet + sous_total_piece + sous_total_electronique);
     return {
       sous_total_billet,
