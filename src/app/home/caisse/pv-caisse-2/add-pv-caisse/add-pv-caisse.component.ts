@@ -235,6 +235,7 @@ export class AddPvCaisseComponent {
     let sous_total_electronique = 0;
     let total_en_caisse_reel = 0;
     let total = 0;
+    let depense = 0;
     // Parcourez l'objet details_espece pour calculer les sous-totaux
     for (const key in details_espece) {
       if (details_espece.hasOwnProperty(key)) {
@@ -266,7 +267,8 @@ export class AddPvCaisseComponent {
       sous_total_piece,
       sous_total_electronique,
       total_en_caisse_reel,
-      total
+      total,
+      depense
     };
   }
   calculateTotal(value: number, count: number): number {
