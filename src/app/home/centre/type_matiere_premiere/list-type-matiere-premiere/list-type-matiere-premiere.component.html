@@ -3,7 +3,7 @@
   <div class="fs-1">
     <a routerLink="/home/centre/produit"><i class="bi bi-arrow-left me-4 text-primary fs-3"></i>
 </a>
-    Catégories - {{ les_type_matiere_premieres.length }}
+    Services - {{ les_type_matiere_premieres.length }}
   </div>
   <div class="d-flex">
     <div class="form-group me-2">
@@ -13,7 +13,7 @@
 
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_type_matiere_premiere">
       <i class='bi bi-plus-square-dotted'></i>
-      Catégorie
+      Service
     </button>
   </div>
 </div>
@@ -76,7 +76,7 @@
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header" data-bs-theme="ligth">
-        <h1 class="modal-title fs-5">Ajouter Catégorie</h1>
+        <h1 class="modal-title fs-5">Ajouter Service</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
           #closseAddTypematiere_premiereModal></button>
       </div>
@@ -92,7 +92,7 @@
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header" data-bs-theme="ligth">
-        <h1 class="modal-title fs-5">Modifier Catégorie</h1>
+        <h1 class="modal-title fs-5">Modifier Service</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
           #closseUpdateTypematiere_premiereModal (click)="on_close_modal_edit()"></button>
       </div>
