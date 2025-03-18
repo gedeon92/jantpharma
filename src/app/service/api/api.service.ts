@@ -286,7 +286,7 @@ export class ApiService {
     // },
     {
       menu_header: "Caisse",
-      privileges: [1, 2],//privilege du module
+      privileges: [2],//privilege du module
       items: [
         // {
         //   text: "Tableau de bord",
