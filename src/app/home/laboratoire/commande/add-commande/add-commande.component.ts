@@ -220,7 +220,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     this.api.taf_post("commande/get_form_details", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
-        this.displayedItems = reponse.data.les_facturation_produit_fini.slice(0, 500);
+        this.displayedItems = reponse.data?.les_produit_fini.slice(0, 500);
         if (id_client) {
           setTimeout(() => {
             this.reactiveForm_add_commande.patchValue({
@@ -240,7 +240,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   }
   on_change(one_detail_control: any) {
     if (one_detail_control.value.id_detail_approvisionnement) {
-      let dernier_prix = this.form_details.les_facturation_produit_fini.find((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement);
+      let dernier_prix = this.form_details.les_produit_fini.find((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement);
       console.log("dernier_prix", dernier_prix);
       if (dernier_prix) {
         one_detail_control.patchValue({ prix_ui: dernier_prix.prix_defaut, id_approvisionnement: dernier_prix.id_approvisionnement });
@@ -267,7 +267,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     // this.selected_commande = one_commande
     // console.log("selected_commande= ", this.selected_commande)
     this.ticket_data.les_articles = this.reactiveForm_add_commande.value.les_details.map((one_detail: any) => {
-      let current_data = this.form_details.les_facturation_produit_fini.filter((detail: any) => detail.id_detail_approvisionnement == one_detail.id_detail_approvisionnement)[0];
+      let current_data = this.form_details.les_produit_fini.filter((detail: any) => detail.id_detail_approvisionnement == one_detail.id_detail_approvisionnement)[0];
       if (one_detail?.quantite && one_detail?.prix_ui) {
         this.ticket_data.total_montant += +one_detail?.quantite * +one_detail?.prix_ui;
       }
@@ -289,8 +289,8 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   }
 
   is_prix_achat_smaller(one_detail_control: any) {
-    console.warn('hilal', this.form_details.les_facturation_produit_fini.find((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement).prix_achat)
-    this.prix_achat = this.form_details.les_facturation_produit_fini.find((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement).prix_achat
+    console.warn('hilal', this.form_details.les_produit_fini.find((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement).prix_achat)
+    this.prix_achat = this.form_details.les_produit_fini.find((one: any) => one.id_detail_approvisionnement == one_detail_control.value.id_detail_approvisionnement).prix_achat
   }
   selected_client() {
     console.log("id_client", this.reactiveForm_add_commande.value.id_client)
@@ -313,7 +313,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
 
   onBarcodeScanned(code: string) {
     console.log('Code reçu :', code);
-    let one = this.form_details.les_facturation_produit_fini.find((one: any) => one.code_bar == code)
+    let one = this.form_details.les_produit_fini.find((one: any) => one.code_bar == code)
     if (one) {
       this.on_change2(this.createFormScanner(code));
     } else {
@@ -333,7 +333,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
 
   on_change2(one_detail_control: any) {
     if (one_detail_control.value.code_bar) {
-      let dernier_prix = this.form_details.les_facturation_produit_fini.find((one: any) => one.code_bar == one_detail_control.value.code_bar);
+      let dernier_prix = this.form_details.les_produit_fini.find((one: any) => one.code_bar == one_detail_control.value.code_bar);
       if (dernier_prix) {
         one_detail_control.patchValue({ prix_ui: dernier_prix.prix_defaut, id_approvisionnement: dernier_prix.id_approvisionnement, id_detail_approvisionnement: dernier_prix.id_detail_approvisionnement });
       }
@@ -361,7 +361,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   updateDisplayedItems() {
     const start = this.currentIndex * this.pageSize;
     const end = start + this.pageSize;
-    this.displayedItems = this.form_details.les_facturation_produit_fini.slice(start, end);
+    this.displayedItems = this.form_details?.les_produit_fini.slice(start, end);
   }
 
   onSearch(query: any) {
@@ -373,9 +373,9 @@ export class AddCommandeComponent implements OnInit, OnChanges {
 
   paginateSearch() {
     if (this.searchQuery == '') {
-      this.displayedItems = this.form_details.les_facturation_produit_fini.slice(0, 500);
+      this.displayedItems = this.form_details.les_produit_fini.slice(0, 500);
     } else {
-      const filteredItems = this.form_details.les_facturation_produit_fini.filter((item: any) => {
+      const filteredItems = this.form_details.les_produit_fini.filter((item: any) => {
         return item.libelle.toLowerCase().includes(this.searchQuery);
       });
 

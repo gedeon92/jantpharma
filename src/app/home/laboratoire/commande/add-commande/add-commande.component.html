@@ -15,10 +15,8 @@
         [ngClass]="{ 'is-invalid': submitted && f.id_client.errors }" class="" formControlName="id_client">
         <ng-option value="" disabled="true">Rechercher le client </ng-option>
         <ng-option value="0">Nouveau Client </ng-option>
-        <ng-option [value]="one_client.id_client" *ngFor="let one_client of form_details.les_facturation_clients">
-          {{(one_client.libelle)? (one_client.prenom||'') +" " +(one_client.nom || "") +" - " +(one_client.libelle|| "")+" - "
-          +(one_client.id_carte_assurance || "")+" - " +(one_client.taux_couverture+'%' || ""):((one_client.prenom +" "
-          +(one_client.nom || "")||'')+one_client.nom_entreprise||'')+((one_client.nom_entreprise)?'':' - Carnet')}}
+        <ng-option [value]="one_client.id_client" *ngFor="let one_client of form_details.les_clients">
+          {{one_client.nom_entreprise}}
         </ng-option>
       </ng-select>
       <div *ngIf="submitted && f.id_client.errors" class="invalid-feedback">
@@ -110,7 +108,7 @@
                     (change)="on_change(one_detail_control)">
                     <ng-option value="" disabled="true">Rechercher un produit </ng-option>
                     <ng-option [value]="item.id_detail_approvisionnement"
-                      *ngFor="let item of form_details.les_facturation_produit_fini"
+                      *ngFor="let item of form_details.les_produit_fini"
                       [disabled]="api.is_already_selected(item.id_detail_approvisionnement, f?.les_details.value, 'id_detail_approvisionnement') == item.id_detail_approvisionnement">
                       {{ (+item.total_achat - +item.total_vente)+' · ' +item.libelle + ' · '
                       +((item.prix_defaut||0)|number:'1.0-0':'FR-fr')+ ' f · exp'+ ((item.date_peremption|date:"dd MMM")||"----")+ ' · reçu le ' + ((item.date_arrivee|date:"dd MMM")||"----") }}
@@ -193,7 +191,7 @@
             <option value="" [defaultSelected]="">
               Choisir l'état de la vente
             </option>
-            <option *ngFor="let item of form_details.les_facturation_etat_commandes" [value]="item.id_etat_commande">
+            <option *ngFor="let item of form_details.les_etat_commandes" [value]="item.id_etat_commande">
               {{ item.libelle }}
             </option>
           </select>
@@ -249,4 +247,4 @@
 </div>
 
 <!-- ticket -->
- <!-- <app-ticket-caisse [list]="form_details.les_facturation_produit_fini" [commande]="this.reactiveForm_add_commande.value"></app-ticket-caisse> -->
+ <!-- <app-ticket-caisse [list]="form_details.les_produit_fini" [commande]="this.reactiveForm_add_commande.value"></app-ticket-caisse> -->
