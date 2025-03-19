@@ -107,7 +107,7 @@ export class ListCommandeComponent implements OnChanges {
         }, []);
 
         console.log("les_statistiques", this.les_statistiques)
-        this.api.les_commandes = this.api1.transformer_commande(reponse.data)
+        this.api.les_commandes = this.api1.transformer_commande(reponse.data);
         console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
         console.log("commandes= ", this.api.les_commandes);
         this.section_change(this.filter.section || 1)
