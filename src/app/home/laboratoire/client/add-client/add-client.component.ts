@@ -31,20 +31,14 @@ export class AddClientComponent {
   ngOnInit(): void {
     this.get_details_add_client_form()
     this.init_form()
-    this.updateValidators();
   }
   init_form() {
     this.reactiveForm_add_client = this.formBuilder.group({
-      prenom: [""],
+      // prenom: [""],
       nom_entreprise: ["", Validators.required],
       email: [""],
       adresse: [""],
-      nom: [""],
-      date_naissance: [""],
-      id_carte_assurance: [""],
       telephone: [""],
-      id_assurance: [""],
-      taux_couverture: [""],
     });
   }
 
@@ -112,39 +106,5 @@ export class AddClientComponent {
     this.listVilleByzone = this.form_details.les_facturation_villes.filter((ville: any) => ville.id_zone === zoneId);
   }
 
-  //
-  updateValidators() {
-    const taux_couverture = this.reactiveForm_add_client.get('taux_couverture');
-    const id_carte_assurance = this.reactiveForm_add_client.get('id_carte_assurance');
-    const id_assurance = this.reactiveForm_add_client.get('id_assurance');
-    const nom = this.reactiveForm_add_client.get('nom');
-    const prenom = this.reactiveForm_add_client.get('prenom');
-    const nom_entreprise = this.reactiveForm_add_client.get('nom_entreprise');
-    if (this.tabs_choice === 2) {
-      taux_couverture?.setValidators([Validators.required]);
-      id_carte_assurance?.setValidators([Validators.required]);
-      id_assurance?.setValidators([Validators.required]);
-      nom_entreprise?.clearValidators();
-      nom?.setValidators([Validators.required]);
-      prenom?.setValidators([Validators.required]);
-    } else if (this.tabs_choice === 1) {
-      nom?.setValidators([Validators.required]);
-      prenom?.setValidators([Validators.required]);
-      nom_entreprise?.clearValidators();
-    } else {
-      taux_couverture?.clearValidators();
-      id_carte_assurance?.clearValidators();
-      id_assurance?.clearValidators();
-      nom?.clearValidators();
-      prenom?.clearValidators();
-      nom_entreprise?.setValidators([Validators.required]);
-    }
-    // Nécessaire pour appliquer les changements
-    taux_couverture?.updateValueAndValidity();
-    id_carte_assurance?.updateValueAndValidity();
-    id_assurance?.updateValueAndValidity();
-    nom?.updateValueAndValidity();
-    prenom?.updateValueAndValidity();
-    nom_entreprise?.updateValueAndValidity();
-  }
+
 }

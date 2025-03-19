@@ -6,10 +6,10 @@
       <input placeholder="rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
         (input)="filter_change()" />
     </div>
-    <button class="btn btn-outline-primary me-2" routerLink="/home/facturation/assurance">
+    <!-- <button class="btn btn-outline-primary me-2" routerLink="/home/facturation/assurance">
       <i class="bi bi-eye-fill"></i>
       Assurance
-    </button>
+    </button> -->
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_client">
       <i class='bi bi-plus-square-dotted'></i>
       Ajouter Client
@@ -21,9 +21,10 @@
   <table class="table table-striped text-nowrap table-bordered">
     <thead>
       <tr>
-        <th class="fw-bold text-center" scope="col">Indetifiant</th>
-        <th class="fw-bold text-center" scope="col">Nom complet</th>
+        <th class="fw-bold text-center" scope="col">Identifiant</th>
+        <th class="fw-bold text-center" scope="col">Nom </th>
         <th class="fw-bold text-center" scope="col">Telephone</th>
+        <th class="fw-bold text-center" scope="col">Adresse</th>
         <!-- <th class="fw-bold text-center" scope="col">Type</th> -->
       </tr>
     </thead>
