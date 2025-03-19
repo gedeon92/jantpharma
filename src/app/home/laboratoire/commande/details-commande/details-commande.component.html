@@ -7,7 +7,7 @@
 </div>
 <div class="modal-body">
     <div class="w-50 m-auto border-1 border-secondary rounded-2 shadow-sm p-4">
-        <h3 class="m-0 fs-4 text-uppercase text-center">{{ selected_commande.id_client?(selected_commande.prenom_client +"  " +(selected_commande.nom_client || "")):"Anonyme" }} </h3>
+        <h3 class="m-0 fs-4 text-uppercase text-center">{{ selected_commande.id_client?(selected_commande.nom_entreprise):"Anonyme" }} </h3>
     </div>
 
     <div class="table-responsive table-pagination mt-3">
