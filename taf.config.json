@@ -1,26 +1,27 @@
 {
   "projectName": "projet1.angular",
   "decription": "Fichier de configuration de Taf",
-  "taf_base_url": "https://pharma.jant.tech/taf/taf_admin/",
+  "taf_base_url": "https://pharma.jant.tech/laboratoire/",
   "les_modules": [
     {
-      "module": "home",
-      "les_tables":[
+      "module": "home/laboratoire",
+      "les_tables": [
         {
-          "table": "caisse_depense",
+          "table": "detail_livraison",
           "description": [
-            "id_caisse_depense",
-            "montant",
-            "motif",
-            "id_caisse_pv_caisse_2",
-            "date",
-            "created_at",
-            "updated_at"
+            "id_detail_livraison",
+            "id_livraison",
+            "id_detail_approvisionnement",
+            "quantite",
+            "prix_ui",
+            "remise",
+            "type_de_paiement",
+            "reference"
           ],
           "table_descriptions": {
-            "table_name": "caisse_depense",
+            "table_name": "detail_livraison",
             "cle_primaire": {
-              "Field": "id_caisse_depense",
+              "Field": "id_detail_livraison",
               "Type": "int(11)",
               "Null": "NO",
               "Key": "PRI",
@@ -29,15 +30,12 @@
               "explications": "clé primaire"
             },
             "les_based_table_name": [
-              "caisse_depense",
-              "caisse_pv_caisse_2"
+              "detail_livraison"
             ],
-            "les_referenced_table": [
-              "caisse_pv_caisse_2"
-            ],
+            "les_referenced_table": [],
             "les_colonnes": [
               {
-                "Field": "id_caisse_depense",
+                "Field": "id_detail_livraison",
                 "Type": "int(11)",
                 "Null": "NO",
                 "Key": "PRI",
@@ -46,7 +44,27 @@
                 "explications": "clé primaire"
               },
               {
-                "Field": "montant",
+                "Field": "id_livraison",
+                "Type": "int(11)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": "",
+                "explications": "",
+                "table": false
+              },
+              {
+                "Field": "id_detail_approvisionnement",
+                "Type": "int(255)",
+                "Null": "YES",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": "",
+                "explications": "",
+                "table": false
+              },
+              {
+                "Field": "quantite",
                 "Type": "int(11)",
                 "Null": "YES",
                 "Key": "",
@@ -55,7 +73,25 @@
                 "explications": ""
               },
               {
-                "Field": "motif",
+                "Field": "prix_ui",
+                "Type": "varchar(11)",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": "",
+                "explications": ""
+              },
+              {
+                "Field": "remise",
+                "Type": "varchar(11)",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": "",
+                "explications": ""
+              },
+              {
+                "Field": "type_de_paiement",
                 "Type": "varchar(255)",
                 "Null": "YES",
                 "Key": "",
@@ -64,24 +100,194 @@
                 "explications": ""
               },
               {
-                "Field": "id_caisse_pv_caisse_2",
+                "Field": "reference",
+                "Type": "varchar(255)",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": "",
+                "explications": ""
+              },
+              {
+                "Type": "datetime",
+                "Null": "YES",
+                "Key": "",
+                "Default": "current_timestamp()",
+                "Extra": "",
+                "explications": ""
+              },
+              {
+                "Type": "datetime",
+                "Null": "YES",
+                "Key": "",
+                "Default": "current_timestamp()",
+                "Extra": "",
+                "explications": ""
+              }
+            ]
+          },
+          "les_types": [
+            "add",
+            "edit",
+            "list",
+            "details"
+          ]
+        },
+        {
+          "table": "detail_reception",
+          "description": [
+            "id_detail_reception",
+            "id_matiere_premiere",
+            "id_reception",
+            "quantite",
+            "prix_unitaire",
+            "prix_unitaire_devise",
+            "date_peremption"
+          ],
+          "table_descriptions": {
+            "table_name": "detail_reception",
+            "cle_primaire": {
+              "Field": "id_detail_reception",
+              "Type": "int(11)",
+              "Null": "NO",
+              "Key": "PRI",
+              "Default": null,
+              "Extra": "auto_increment",
+              "explications": "clé primaire"
+            },
+            "les_based_table_name": [
+              "detail_reception"
+            ],
+            "les_referenced_table": [],
+            "les_colonnes": [
+              {
+                "Field": "id_detail_reception",
+                "Type": "int(11)",
+                "Null": "NO",
+                "Key": "PRI",
+                "Default": null,
+                "Extra": "auto_increment",
+                "explications": "clé primaire"
+              },
+              {
+                "Field": "id_matiere_premiere",
+                "Type": "int(255)",
+                "Null": "YES",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": "",
+                "explications": "",
+                "table": false
+              },
+              {
+                "Field": "id_reception",
+                "Type": "int(11)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": "",
+                "explications": "",
+                "table": false
+              },
+              {
+                "Field": "quantite",
+                "Type": "int(11)",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": "",
+                "explications": ""
+              },
+              {
+                "Field": "prix_unitaire",
+                "Type": "varchar(11)",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": "",
+                "explications": ""
+              },
+              {
+                "Field": "prix_unitaire_devise",
+                "Type": "float",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": "",
+                "explications": ""
+              },
+              {
+                "Field": "date_peremption",
+                "Type": "datetime",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": "",
+                "explications": ""
+              }
+            ]
+          },
+          "les_types": [
+            "add",
+            "edit",
+            "list",
+            "details"
+          ]
+        },
+        {
+          "table": "reception",
+          "description": [
+            "id_reception",
+            "id_approvisionnement",
+            "date"
+          ],
+          "table_descriptions": {
+            "table_name": "reception",
+            "cle_primaire": {
+              "Field": "id_reception",
+              "Type": "int(11)",
+              "Null": "NO",
+              "Key": "PRI",
+              "Default": null,
+              "Extra": "auto_increment",
+              "explications": "clé primaire"
+            },
+            "les_based_table_name": [
+              "reception",
+              "approvisionnement"
+            ],
+            "les_referenced_table": [
+              "approvisionnement"
+            ],
+            "les_colonnes": [
+              {
+                "Field": "id_reception",
+                "Type": "int(11)",
+                "Null": "NO",
+                "Key": "PRI",
+                "Default": null,
+                "Extra": "auto_increment",
+                "explications": "clé primaire"
+              },
+              {
+                "Field": "id_approvisionnement",
                 "Type": "int(11)",
                 "Null": "YES",
                 "Key": "MUL",
                 "Default": null,
                 "Extra": "",
-                "explications": "clé étrangère liée à la colonne id_caisse_pv_caisse_2 de la table caisse_pv_caisse_2",
+                "explications": "clé étrangère liée à la colonne id_approvisionnement de la table approvisionnement",
                 "table": {
-                  "TABLE_NAME": "caisse_depense",
-                  "COLUMN_NAME": "id_caisse_pv_caisse_2",
-                  "REFERENCED_TABLE_NAME": "caisse_pv_caisse_2",
-                  "REFERENCED_COLUMN_NAME": "id_caisse_pv_caisse_2"
+                  "TABLE_NAME": "reception",
+                  "COLUMN_NAME": "id_approvisionnement",
+                  "REFERENCED_TABLE_NAME": "approvisionnement",
+                  "REFERENCED_COLUMN_NAME": "id_approvisionnement"
                 },
                 "table_existant": false,
                 "referenced_table": {
-                  "table_name": "caisse_pv_caisse_2",
+                  "table_name": "approvisionnement",
                   "cle_primaire": {
-                    "Field": "id_caisse_pv_caisse_2",
+                    "Field": "id_approvisionnement",
                     "Type": "int(11)",
                     "Null": "NO",
                     "Key": "PRI",
@@ -90,18 +296,13 @@
                     "explications": "clé primaire"
                   },
                   "les_based_table_name": [
-                    "caisse_depense",
-                    "caisse_pv_caisse_2",
-                    "entreprise",
-                    "utilisateur"
+                    "reception",
+                    "approvisionnement"
                   ],
-                  "les_referenced_table": [
-                    "entreprise",
-                    "utilisateur"
-                  ],
+                  "les_referenced_table": [],
                   "les_colonnes": [
                     {
-                      "Field": "id_caisse_pv_caisse_2",
+                      "Field": "id_approvisionnement",
                       "Type": "int(11)",
                       "Null": "NO",
                       "Key": "PRI",
@@ -110,565 +311,282 @@
                       "explications": "clé primaire"
                     },
                     {
-                      "Field": "jour",
-                      "Type": "date",
-                      "Null": "YES",
-                      "Key": "",
-                      "Default": null,
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "fond_de_caisse",
-                      "Type": "int(11)",
-                      "Null": "YES",
-                      "Key": "",
-                      "Default": "0",
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "id_entreprise",
+                      "Field": "id_type_approvisionnement",
                       "Type": "int(11)",
                       "Null": "YES",
                       "Key": "MUL",
                       "Default": null,
                       "Extra": "",
-                      "explications": "clé étrangère liée à la colonne id_entreprise de la table entreprise",
-                      "table": {
-                        "TABLE_NAME": "caisse_pv_caisse_2",
-                        "COLUMN_NAME": "id_entreprise",
-                        "REFERENCED_TABLE_NAME": "entreprise",
-                        "REFERENCED_COLUMN_NAME": "id_entreprise"
-                      },
-                      "table_existant": false,
-                      "referenced_table": {
-                        "table_name": "entreprise",
-                        "cle_primaire": {
-                          "Field": "id_entreprise",
-                          "Type": "int(11)",
-                          "Null": "NO",
-                          "Key": "PRI",
-                          "Default": null,
-                          "Extra": "auto_increment",
-                          "explications": "clé primaire"
-                        },
-                        "les_based_table_name": [
-                          "caisse_depense",
-                          "caisse_pv_caisse_2",
-                          "entreprise",
-                          "type_entreprise"
-                        ],
-                        "les_referenced_table": [
-                          "type_entreprise"
-                        ],
-                        "les_colonnes": [
-                          {
-                            "Field": "id_entreprise",
-                            "Type": "int(11)",
-                            "Null": "NO",
-                            "Key": "PRI",
-                            "Default": null,
-                            "Extra": "auto_increment",
-                            "explications": "clé primaire"
-                          },
-                          {
-                            "Field": "created_by",
-                            "Type": "int(11)",
-                            "Null": "YES",
-                            "Key": "MUL",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": "clé étrangère liée à la colonne  de la table ",
-                            "table": false,
-                            "table_existant": false
-                          },
-                          {
-                            "Field": "id_type_entreprise",
-                            "Type": "int(11)",
-                            "Null": "NO",
-                            "Key": "MUL",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": "clé étrangère liée à la colonne id_type_entreprise de la table type_entreprise",
-                            "table": {
-                              "TABLE_NAME": "entreprise",
-                              "COLUMN_NAME": "id_type_entreprise",
-                              "REFERENCED_TABLE_NAME": "type_entreprise",
-                              "REFERENCED_COLUMN_NAME": "id_type_entreprise"
-                            },
-                            "table_existant": false,
-                            "referenced_table": {
-                              "table_name": "type_entreprise",
-                              "cle_primaire": {
-                                "Field": "id_type_entreprise",
-                                "Type": "int(11)",
-                                "Null": "NO",
-                                "Key": "PRI",
-                                "Default": null,
-                                "Extra": "auto_increment",
-                                "explications": "clé primaire"
-                              },
-                              "les_based_table_name": [
-                                "caisse_depense",
-                                "caisse_pv_caisse_2",
-                                "entreprise",
-                                "type_entreprise"
-                              ],
-                              "les_referenced_table": [],
-                              "les_colonnes": [
-                                {
-                                  "Field": "id_type_entreprise",
-                                  "Type": "int(11)",
-                                  "Null": "NO",
-                                  "Key": "PRI",
-                                  "Default": null,
-                                  "Extra": "auto_increment",
-                                  "explications": "clé primaire"
-                                },
-                                {
-                                  "Field": "libelle",
-                                  "Type": "varchar(255)",
-                                  "Null": "YES",
-                                  "Key": "",
-                                  "Default": null,
-                                  "Extra": "",
-                                  "explications": ""
-                                },
-                                {
-                                  "Field": "created_at",
-                                  "Type": "datetime",
-                                  "Null": "NO",
-                                  "Key": "",
-                                  "Default": "current_timestamp()",
-                                  "Extra": "",
-                                  "explications": ""
-                                },
-                                {
-                                  "Field": "updated_at",
-                                  "Type": "datetime",
-                                  "Null": "NO",
-                                  "Key": "",
-                                  "Default": "current_timestamp()",
-                                  "Extra": "",
-                                  "explications": ""
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "Field": "nom",
-                            "Type": "varchar(255)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "longitude",
-                            "Type": "varchar(255)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "latitude",
-                            "Type": "varchar(255)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "created_at",
-                            "Type": "datetime",
-                            "Null": "NO",
-                            "Key": "",
-                            "Default": "current_timestamp()",
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "updated_at",
-                            "Type": "datetime",
-                            "Null": "NO",
-                            "Key": "",
-                            "Default": "current_timestamp()",
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "logo_entreprise",
-                            "Type": "varchar(255)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "ninea",
-                            "Type": "varchar(255)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "adresse",
-                            "Type": "varchar(255)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "contact",
-                            "Type": "varchar(255)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "contact_whatsapp",
-                            "Type": "varchar(50)",
-                            "Null": "NO",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "email",
-                            "Type": "varchar(255)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "registre_commerce",
-                            "Type": "varchar(255)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "slogan",
-                            "Type": "varchar(255)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "nb",
-                            "Type": "varchar(255)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "nom_entreprise_donneur_ordre",
-                            "Type": "text",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "logo_entreprise_donneur_ordre",
-                            "Type": "text",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          }
-                        ]
-                      }
+                      "explications": "",
+                      "table": false
                     },
                     {
                       "Field": "id_utilisateur",
+                      "Type": "int(255)",
+                      "Null": "YES",
+                      "Key": "MUL",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": "",
+                      "table": false
+                    },
+                    {
+                      "Field": "id_fournisseur",
+                      "Type": "int(11)",
+                      "Null": "NO",
+                      "Key": "MUL",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": "",
+                      "table": false
+                    },
+                    {
+                      "Field": "id_entreprise",
+                      "Type": "int(255)",
+                      "Null": "YES",
+                      "Key": "MUL",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": "",
+                      "table": false
+                    },
+                    {
+                      "Field": "id_etat_approvisionnement",
+                      "Type": "int(255)",
+                      "Null": "YES",
+                      "Key": "MUL",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": "",
+                      "table": false
+                    },
+                    {
+                      "Field": "id_devise",
                       "Type": "int(11)",
                       "Null": "YES",
                       "Key": "MUL",
                       "Default": null,
                       "Extra": "",
-                      "explications": "clé étrangère liée à la colonne id_utilisateur de la table utilisateur",
-                      "table": {
-                        "TABLE_NAME": "caisse_pv_caisse_2",
-                        "COLUMN_NAME": "id_utilisateur",
-                        "REFERENCED_TABLE_NAME": "utilisateur",
-                        "REFERENCED_COLUMN_NAME": "id_utilisateur"
-                      },
-                      "table_existant": false,
-                      "referenced_table": {
-                        "table_name": "utilisateur",
-                        "cle_primaire": {
-                          "Field": "id_utilisateur",
-                          "Type": "int(11)",
-                          "Null": "NO",
-                          "Key": "PRI",
-                          "Default": null,
-                          "Extra": "auto_increment",
-                          "explications": "clé primaire"
-                        },
-                        "les_based_table_name": [
-                          "caisse_depense",
-                          "caisse_pv_caisse_2",
-                          "entreprise",
-                          "utilisateur"
-                        ],
-                        "les_referenced_table": [],
-                        "les_colonnes": [
-                          {
-                            "Field": "id_utilisateur",
-                            "Type": "int(11)",
-                            "Null": "NO",
-                            "Key": "PRI",
-                            "Default": null,
-                            "Extra": "auto_increment",
-                            "explications": "clé primaire"
-                          },
-                          {
-                            "Field": "id_auteur",
-                            "Type": "int(255)",
-                            "Null": "YES",
-                            "Key": "MUL",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": "clé étrangère liée à la colonne  de la table ",
-                            "table": false,
-                            "table_existant": false
-                          },
-                          {
-                            "Field": "prenom",
-                            "Type": "varchar(100)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "nom",
-                            "Type": "varchar(100)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "civilite",
-                            "Type": "varchar(50)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "telephone",
-                            "Type": "varchar(100)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "adresse",
-                            "Type": "varchar(100)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "email",
-                            "Type": "varchar(100)",
-                            "Null": "YES",
-                            "Key": "UNI",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "password",
-                            "Type": "text",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "created_at",
-                            "Type": "datetime",
-                            "Null": "NO",
-                            "Key": "",
-                            "Default": "current_timestamp()",
-                            "Extra": "",
-                            "explications": ""
-                          },
-                          {
-                            "Field": "createdAt",
-                            "Type": "varchar(255)",
-                            "Null": "YES",
-                            "Key": "",
-                            "Default": null,
-                            "Extra": "",
-                            "explications": ""
-                          }
-                        ]
-                      }
+                      "explications": "",
+                      "table": false
                     },
                     {
-                      "Field": "created_at",
+                      "Field": "bon_de_livraison",
+                      "Type": "varchar(255)",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    },
+                    {
+                      "Field": "date_arrivee",
                       "Type": "datetime",
                       "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    },
+                    {
+                      "Field": "montant_total",
+                      "Type": "varchar(255)",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    },
+                    {
+                      "Type": "datetime",
+                      "Null": "NO",
                       "Key": "",
                       "Default": "current_timestamp()",
                       "Extra": "",
                       "explications": ""
                     },
                     {
-                      "Field": "cloturer",
-                      "Type": "int(11)",
-                      "Null": "YES",
-                      "Key": "",
-                      "Default": "0",
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "id_verificateur",
-                      "Type": "int(11)",
-                      "Null": "YES",
-                      "Key": "",
-                      "Default": null,
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "id_controleur",
-                      "Type": "int(11)",
-                      "Null": "YES",
-                      "Key": "",
-                      "Default": null,
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "id_etat_pv_caisse",
-                      "Type": "int(11)",
+                      "Type": "datetime",
                       "Null": "NO",
                       "Key": "",
-                      "Default": "1",
+                      "Default": "current_timestamp()",
+                      "Extra": "",
+                      "explications": ""
+                    }
+                  ]
+                }
+              },
+              {
+                "Field": "date",
+                "Type": "date",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": "",
+                "explications": ""
+              },
+              {
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": "current_timestamp()",
+                "Extra": "",
+                "explications": ""
+              },
+              {
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": "current_timestamp()",
+                "Extra": "",
+                "explications": ""
+              }
+            ]
+          },
+          "les_types": [
+            "add",
+            "edit",
+            "list",
+            "details"
+          ]
+        },
+        {
+          "table": "livraison",
+          "description": [
+            "id_livraison",
+            "id_commande",
+            "date"
+          ],
+          "table_descriptions": {
+            "table_name": "livraison",
+            "cle_primaire": {
+              "Field": "id_livraison",
+              "Type": "int(11)",
+              "Null": "NO",
+              "Key": "PRI",
+              "Default": null,
+              "Extra": "auto_increment",
+              "explications": "clé primaire"
+            },
+            "les_based_table_name": [
+              "livraison",
+              "commande"
+            ],
+            "les_referenced_table": [
+              "commande"
+            ],
+            "les_colonnes": [
+              {
+                "Field": "id_livraison",
+                "Type": "int(11)",
+                "Null": "NO",
+                "Key": "PRI",
+                "Default": null,
+                "Extra": "auto_increment",
+                "explications": "clé primaire"
+              },
+              {
+                "Field": "id_commande",
+                "Type": "int(11)",
+                "Null": "YES",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": "",
+                "explications": "clé étrangère liée à la colonne id_commande de la table commande",
+                "table": {
+                  "TABLE_NAME": "livraison",
+                  "COLUMN_NAME": "id_commande",
+                  "REFERENCED_TABLE_NAME": "commande",
+                  "REFERENCED_COLUMN_NAME": "id_commande"
+                },
+                "table_existant": false,
+                "referenced_table": {
+                  "table_name": "commande",
+                  "cle_primaire": {
+                    "Field": "id_commande",
+                    "Type": "int(255)",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment",
+                    "explications": "clé primaire"
+                  },
+                  "les_based_table_name": [
+                    "livraison",
+                    "commande"
+                  ],
+                  "les_referenced_table": [],
+                  "les_colonnes": [
+                    {
+                      "Field": "id_commande",
+                      "Type": "int(255)",
+                      "Null": "NO",
+                      "Key": "PRI",
+                      "Default": null,
+                      "Extra": "auto_increment",
+                      "explications": "clé primaire"
+                    },
+                    {
+                      "Field": "id_client",
+                      "Type": "int(255)",
+                      "Null": "YES",
+                      "Key": "MUL",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": "",
+                      "table": false
+                    },
+                    {
+                      "Field": "id_utilisateur",
+                      "Type": "int(255)",
+                      "Null": "YES",
+                      "Key": "MUL",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": "",
+                      "table": false
+                    },
+                    {
+                      "Field": "id_etat_commande",
+                      "Type": "int(255)",
+                      "Null": "YES",
+                      "Key": "MUL",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": "",
+                      "table": false
+                    },
+                    {
+                      "Field": "id_entreprise",
+                      "Type": "int(255)",
+                      "Null": "YES",
+                      "Key": "MUL",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": "",
+                      "table": false
+                    },
+                    {
+                      "Field": "id_mode_de_paiement",
+                      "Type": "int(11)",
+                      "Null": "YES",
+                      "Key": "MUL",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": "",
+                      "table": false
+                    },
+                    {
+                      "Field": "bon_commande",
+                      "Type": "text",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
                       "Extra": "",
                       "explications": ""
                     },
                     {
                       "Field": "date_heure",
-                      "Type": "date",
-                      "Null": "NO",
-                      "Key": "",
-                      "Default": null,
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "details_espece",
-                      "Type": "mediumtext",
-                      "Null": "NO",
-                      "Key": "",
-                      "Default": null,
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "sous_total_billet",
-                      "Type": "int(11)",
-                      "Null": "NO",
-                      "Key": "",
-                      "Default": null,
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "sous_total_piece",
-                      "Type": "int(11)",
-                      "Null": "NO",
-                      "Key": "",
-                      "Default": null,
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "sous_total_electronique",
-                      "Type": "int(11)",
-                      "Null": "NO",
-                      "Key": "",
-                      "Default": null,
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "total_en_caisse_reel",
-                      "Type": "int(11)",
-                      "Null": "NO",
-                      "Key": "",
-                      "Default": null,
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "solde_en_caisse_theorique",
-                      "Type": "int(11)",
-                      "Null": "NO",
-                      "Key": "",
-                      "Default": null,
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "status",
-                      "Type": "int(11)",
-                      "Null": "NO",
-                      "Key": "",
-                      "Default": "0",
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "ecart",
-                      "Type": "int(11)",
-                      "Null": "NO",
-                      "Key": "",
-                      "Default": null,
-                      "Extra": "",
-                      "explications": ""
-                    },
-                    {
-                      "Field": "commentaire",
                       "Type": "varchar(255)",
                       "Null": "YES",
                       "Key": "",
@@ -677,25 +595,23 @@
                       "explications": ""
                     },
                     {
-                      "Field": "total",
-                      "Type": "int(11)",
-                      "Null": "NO",
+                      "Field": "accompte",
+                      "Type": "float",
+                      "Null": "YES",
                       "Key": "",
                       "Default": null,
                       "Extra": "",
                       "explications": ""
                     },
                     {
-                      "Field": "valider",
-                      "Type": "int(11)",
-                      "Null": "YES",
+                      "Type": "datetime",
+                      "Null": "NO",
                       "Key": "",
-                      "Default": "0",
+                      "Default": "current_timestamp()",
                       "Extra": "",
                       "explications": ""
                     },
                     {
-                      "Field": "update_at",
                       "Type": "datetime",
                       "Null": "YES",
                       "Key": "",
@@ -704,7 +620,7 @@
                       "explications": ""
                     },
                     {
-                      "Field": "date_verification",
+                      "Field": "tva",
                       "Type": "varchar(255)",
                       "Null": "YES",
                       "Key": "",
@@ -713,7 +629,16 @@
                       "explications": ""
                     },
                     {
-                      "Field": "date_validation",
+                      "Field": "reduction",
+                      "Type": "int(11)",
+                      "Null": "YES",
+                      "Key": "",
+                      "Default": null,
+                      "Extra": "",
+                      "explications": ""
+                    },
+                    {
+                      "Field": "id_compte",
                       "Type": "varchar(255)",
                       "Null": "YES",
                       "Key": "",
@@ -734,7 +659,6 @@
                 "explications": ""
               },
               {
-                "Field": "created_at",
                 "Type": "datetime",
                 "Null": "NO",
                 "Key": "",
@@ -743,7 +667,6 @@
                 "explications": ""
               },
               {
-                "Field": "updated_at",
                 "Type": "datetime",
                 "Null": "NO",
                 "Key": "",
@@ -764,7 +687,18 @@
     },
     {
       "module": "public",
-      "les_tables": []
+      "les_tables": [
+        {
+          "table": "login",
+          "description": [
+            "login",
+            "pwd"
+          ],
+          "les_types": [
+            "login"
+          ]
+        }
+      ]
     }
   ]
 }
