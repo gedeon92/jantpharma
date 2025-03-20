@@ -49,6 +49,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   currentIndex: number = 0;
   pageSize: number = 100;
   isSearching: boolean = false;
+  taux_de_reduction=5;
 
   constructor(private formBuilder: FormBuilder, public api: LaboratoireService, public api1: ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal, private sio: SioService) { }
 
