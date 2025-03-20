@@ -929,7 +929,7 @@ export class ApiService {
           return res
         }, [])
         one.montant_a_payer = data_grouped_by_details_commande.reduce((prev: number, actu: any) => {
-          return prev + +(actu.prix_ui * actu.quantite)
+          return prev + +((actu.tva)?((actu.prix_ui * actu.quantite)+(actu.prix_ui * actu.quantite*0.18)):(actu.prix_ui * actu.quantite))
         }, 0)
         one.total_accompte = one.les_details[0].les_details.reduce((prev: number, actu: any) => {
           console.warn("gg",actu)
