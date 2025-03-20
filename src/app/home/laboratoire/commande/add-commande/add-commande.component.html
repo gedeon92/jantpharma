@@ -51,7 +51,7 @@
         <div class="form-check me-2">
           <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" formControlName="reduction">
         </div>
-        <input type="text" class="form-control text-center" [(ngModel)]="taux_de_reduction" [ngModelOptions]="{standalone: true}" style="width: 50px;">
+        <input type="text" class="form-control text-center" [(ngModel)]="taux_de_reduction" [ngModelOptions]="{standalone: true}" style="width: 50px;" [disabled]="reactiveForm_add_commande.value.reduction==true">
       </div>
 
     </div>
