@@ -123,7 +123,7 @@ export class EditCommandeComponent implements OnInit {
       quantite: [detail?.quantite || '1'],
       prix_ui: [detail?.prix_ui || ''],
       created_at: [detail?.created_at || this.api1.format_current_date().jma3_hour],
-      tva:[detail.tva]
+      tva:[detail?.tva]
     });
   }
 
