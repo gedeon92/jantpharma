@@ -1,7 +1,7 @@
 <div class="modal-header" data-bs-theme="ligth">
     <h1 class="modal-title fs-5">Détails : <i class="bi bi-calendar3"></i>
         {{selected_commande.date_heure|date:"dd-MM-YYYY" }} {{" - "+ (selected_commande.montant_a_payer|number:'1.0-0':'FR-fr') +' f cfa'}}
-        <span *ngIf="selected_commande.reduction"> - Réduction (10%)</span>
+        <span *ngIf="selected_commande.reduction"> - Réduction ({{(selected_commande.taux_de_reduction||0)+" %"}})</span>
       </h1>
     <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close({one_com : selected_commande})"></button>
 </div>
