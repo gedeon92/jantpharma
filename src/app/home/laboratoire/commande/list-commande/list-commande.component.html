@@ -137,7 +137,6 @@
               <i class="bi bi-circle-fill" [ngClass]="one_commande.etat_paiement_couleur"></i>
               {{
               (one_commande.reste_a_payer|number:'1.0-0':'FR-fr') + " / " + (one_commande.montant_a_payer|number:'1.0-0':'FR-fr')}}
-              <!-- (one_commande.tva ? (one_commande.montant_ttc|number:'1.0-0':'FR-fr') : (one_commande.montant_a_payer|number:'1.0-0':'FR-fr')) }} -->
             </span>
           </td>
           <td class="">
