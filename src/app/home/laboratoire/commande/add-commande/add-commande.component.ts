@@ -76,7 +76,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
 
   init_form() {
     this.reactiveForm_add_commande = this.formBuilder.group({
-      id_client: [""],
+      id_client: ["",Validators.required],
       id_mode_de_paiement: ["1"],
       id_etat_commande: [4, Validators.required],
       tva: [""],
@@ -111,17 +111,17 @@ export class AddCommandeComponent implements OnInit, OnChanges {
           return res
         }, 0)
       }
-      if (this.f.id_client.value) {
-        let client = this.form_details.les_clients.filter((one: any) => one.id_client == this.f.id_client.value)[0];
-        if (client.id_assurance) {
-          this.stats.montant_total -= Math.floor(this.stats.montant_total * (client.taux_couverture / 100) || 0);
-          this.stats.accompte = this.stats.montant_total
-        } else {
-          this.stats.accompte = 0;
-        }
-      } else {
+      // if (this.f.id_client.value) {
+      //   let client = this.form_details.les_clients.filter((one: any) => one.id_client == this.f.id_client.value)[0];
+      //   if (client.id_assurance) {
+      //     this.stats.montant_total -= Math.floor(this.stats.montant_total * (client.taux_couverture / 100) || 0);
+      //     this.stats.accompte = this.stats.montant_total
+      //   } else {
+      //     this.stats.accompte = 0;
+      //   }
+      // } else {
         this.stats.accompte = this.stats.montant_total
-      }
+      // }
       // remplire l'accompte par defaut
       // this.stats.accompte = this.stats.montant_total
     })
