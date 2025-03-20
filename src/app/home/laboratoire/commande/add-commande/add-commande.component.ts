@@ -96,7 +96,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
         return res + prix;
       }, 0);
       if (data.reduction) {
-        this.stats.montant_total -= (+this.stats.montant_total * 0.10)
+        this.stats.montant_total -= (+this.stats.montant_total * (this.taux_de_reduction/100))
       }
       this.stats.accompte = this.stats.montant_total
     })

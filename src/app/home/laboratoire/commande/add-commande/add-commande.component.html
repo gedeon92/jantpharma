@@ -43,15 +43,15 @@
         <input type="checkbox" class="form-control form-check-input" role="switch" id="reduction" formControlName="reduction">
         <span for="reduction">{{ reactiveForm_add_commande.controls['reduction'].value ? 'Actif' : 'Inactif' }}</span>
       </div> -->
-      <label class="form-check-label mt-2" for="flexCheckDefault">
+      <label class="form-check-label mt-2 text-center" for="flexCheckDefault">
         Réduction (en %)
       </label>
-      <div class="d-flex justify-content-between ">
+      <div class="d-flex justify-content-center">
 
         <div class="form-check me-2">
-          <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+          <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" formControlName="reduction">
         </div>
-        <input type="text" class="form-control" [(ngModel)]="taux_de_reduction" [ngModelOptions]="{standalone: true}">
+        <input type="text" class="form-control text-center" [(ngModel)]="taux_de_reduction" [ngModelOptions]="{standalone: true}" style="width: 50px;">
       </div>
 
     </div>
