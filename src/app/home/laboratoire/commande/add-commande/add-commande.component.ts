@@ -112,7 +112,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
         }, 0)
       }
       if (this.f.id_client.value) {
-        let client = this.form_details.les_facturation_clients.filter((one: any) => one.id_client == this.f.id_client.value)[0];
+        let client = this.form_details.les_clients.filter((one: any) => one.id_client == this.f.id_client.value)[0];
         if (client.id_assurance) {
           this.stats.montant_total -= Math.floor(this.stats.montant_total * (client.taux_couverture / 100) || 0);
           this.stats.accompte = this.stats.montant_total
@@ -251,7 +251,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   after_add(event: any) {
     if (event.status) {
       event.client.id_client = event.client.id_facturation_client;
-      this.form_details.les_facturation_clients.push(event.client)
+      this.form_details.les_clients.push(event.client)
       this.reactiveForm_add_commande.patchValue({
         id_client: event.client.id_client
       })
@@ -294,7 +294,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   }
   selected_client() {
     console.log("id_client", this.reactiveForm_add_commande.value.id_client)
-    this.un_client = this.form_details.les_facturation_clients.find((un: any) => un.id_client == this.reactiveForm_add_commande.value.id_client)
+    this.un_client = this.form_details.les_clients.find((un: any) => un.id_client == this.reactiveForm_add_commande.value.id_client)
     console.log("one", this.un_client)
   }
 
@@ -361,7 +361,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   updateDisplayedItems() {
     const start = this.currentIndex * this.pageSize;
     const end = start + this.pageSize;
-    this.displayedItems = this.form_details?.les_produit_fini.slice(start, end);
+    this.displayedItems = this.form_details?.les_produit_fini?.slice(start, end);
   }
 
   onSearch(query: any) {
