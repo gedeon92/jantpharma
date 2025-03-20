@@ -87,40 +87,15 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     });
     this.reactiveForm_add_commande.valueChanges.subscribe((data: any) => {
       console.log("data = ", data)
-      // data.les
-      // if (data.tva) {
-      //   let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
-      //     res += actu.prix_ui * actu.quantite
-      //     return res
-      //   }, 0)
-      //   this.stats.montant_total = +montant_hors_taxe + (+montant_hors_taxe * 0.18)
-      // } else {
-      //   this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
-      //     res += actu.prix_ui * actu.quantite
-      //     return res
-      //   }, 0)
-      // }
       this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
         let prix = actu.prix_ui * actu.quantite;
-
-        // Si la TVA est activée sur cette ligne, on applique 18% en plus
         if (actu.tva === 1 || actu.tva === true) {
           prix += prix * 0.18;
         }
-
         return res + prix;
       }, 0);
       if (data.reduction) {
-        // let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
-        //   res += actu.prix_ui * actu.quantite
-        //   return res
-        // }, 0)
         this.stats.montant_total -= (+this.stats.montant_total * 0.10)
-      } else {
-        // this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
-        //   res += actu.prix_ui * actu.quantite
-        //   return res
-        // }, 0)
       }
       this.stats.accompte = this.stats.montant_total
     })
