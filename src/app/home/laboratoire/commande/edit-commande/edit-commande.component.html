@@ -34,11 +34,15 @@
     </div>
   </div>
   <div *ngIf="api1.can('vente.acompte')" class="form-group col-sm-2">
-    <label class="">Réduction (10%)  </label>
-    <br>
-    <div class="form-check form-switch p-0 py-2">
-      <input type="checkbox" class="form-control form-check-input" role="switch" id="reduction" formControlName="reduction">
-      <span for="reduction">{{ reactiveForm_edit_commande.controls['reduction'].value ? 'Actif' : 'Inactif' }}</span>
+    <label class="form-check-label mt-2 text-center" for="flexCheckDefault">
+      Réduction (en %)
+    </label>
+    <div class="d-flex justify-content-center">
+
+      <div class="form-check me-2">
+        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" formControlName="reduction">
+      </div>
+      <input type="text" class="form-control text-center" [(ngModel)]="taux_de_reduction" [ngModelOptions]="{standalone: true}" style="width: 50px;" [disabled]="reactiveForm_edit_commande.value.reduction==true">
     </div>
   </div>
   <!-- TVA field (Switch) -->
@@ -81,6 +85,7 @@
           <th class="fw-bold" style="width: 520px;">Produit</th>
           <th class="fw-bold text-center" style="width: 120px;">PU</th> <!-- Increased width -->
           <th class="fw-bold text-center" style="width: 120px;">Qté</th> <!-- Increased width -->
+          <th class="fw-bold text-center" style="width: 120px;">TVA</th> <!-- Increased width -->
           <th class="fw-bold text-center" style="width: 150px;">Montant</th> <!-- Increased width -->
         </tr>
       </thead>
@@ -143,11 +148,25 @@
                 </div>
               </td>
               <!-- Montant Field -->
-              <td>
+              <!-- <td>
                 <input class="form-control text-center" type="text" [value]="
                       one_detail_control.value.prix_ui * one_detail_control.value.quantite" placeholder="1000"
                   style="width: 100%;" disabled="" />
-              </td>
+              </td> -->
+                   <!-- TVA Field -->
+                   <td>
+                    <div class="form-check form-switch p-0 py-2">
+                      <input type="checkbox" class="form-control form-check-input" role="switch" formControlName="tva" style="width: 100%;">
+                    </div>
+                  </td>
+                  <!-- Montant Field -->
+                  <td>
+                      <input class="form-control text-center" type="text" [value]="(one_detail_control.value.prix_ui * one_detail_control.value.quantite) +
+                      ((one_detail_control.value.tva === 1 || one_detail_control.value.tva === true) ? (one_detail_control.value.prix_ui * one_detail_control.value.quantite * 0.18): 0)"
+                      placeholder="1000"
+                      style="width: 100%;"
+                      disabled />
+                  </td>
             </tr>
           </ng-container>
         </ng-container>

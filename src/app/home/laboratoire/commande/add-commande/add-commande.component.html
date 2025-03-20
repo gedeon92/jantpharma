@@ -37,12 +37,6 @@
     </div>
 
     <div *ngIf="api1.can('vente.acompte')" class="form-group col-sm-2">
-      <!-- <label class="">Réduction </label>
-      <br>
-      <div class="form-check form-switch p-0 py-2">
-        <input type="checkbox" class="form-control form-check-input" role="switch" id="reduction" formControlName="reduction">
-        <span for="reduction">{{ reactiveForm_add_commande.controls['reduction'].value ? 'Actif' : 'Inactif' }}</span>
-      </div> -->
       <label class="form-check-label mt-2 text-center" for="flexCheckDefault">
         Réduction (en %)
       </label>
@@ -53,7 +47,6 @@
         </div>
         <input type="text" class="form-control text-center" [(ngModel)]="taux_de_reduction" [ngModelOptions]="{standalone: true}" style="width: 50px;" [disabled]="reactiveForm_add_commande.value.reduction==true">
       </div>
-
     </div>
     <!-- TVA field (Switch) -->
     <!-- <div *ngIf="api.can('vente.acompte')" class="form-group col-sm-2">

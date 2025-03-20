@@ -161,6 +161,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       commande.id_mode_de_paiement = ""
       commande.id_compte = this.un_client?.id_compte
     }
+    commande.taux_de_reduction=this.taux_de_reduction;
     console.log("commande = ", commande);
     this.add_commande(commande);
   }

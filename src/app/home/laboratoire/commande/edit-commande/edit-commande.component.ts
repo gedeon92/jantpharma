@@ -16,7 +16,7 @@ import { AddClientComponent } from '../../client/add-client/add-client.component
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, NgSelectModule, CommonModule,AddClientComponent,FormsModule],
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, AddClientComponent, FormsModule],
   selector: 'app-edit-commande',
   templateUrl: './edit-commande.component.html',
   styleUrls: ['./edit-commande.component.scss'],
@@ -31,6 +31,7 @@ export class EditCommandeComponent implements OnInit {
   form_details: any = {};
   loading_get_details_add_commande_form = false;
   loading_get_les_entrepots = false;
+  taux_de_reduction = 5;
   les_types_de_paiement: any[] = [
     {
       id: 'Especes',
@@ -65,7 +66,7 @@ export class EditCommandeComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     public api: LaboratoireService,
-    public api1:ApiService,
+    public api1: ApiService,
     public activeModal: NgbActiveModal
   ) { }
   ngOnInit(): void {
@@ -94,37 +95,23 @@ export class EditCommandeComponent implements OnInit {
         })
       ),
     });
-    this.stats.accompte = this.commande_to_edit.accompte
+    // this.stats.accompte = this.commande_to_edit.accompte
     this.reactiveForm_edit_commande.valueChanges.subscribe((data: any) => {
-      console.log("data = ", data)
-      if (data.tva) {
-        let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
-          res += actu.prix_ui * actu.quantite
-          return res
-        }, 0)
-        this.stats.montant_total = +montant_hors_taxe + (+montant_hors_taxe * 0.18)
-      } else {
-        this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
-          res += actu.prix_ui * actu.quantite
-          return res
-        }, 0)
-      }
+      // console.log("data = ", data)
+      this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
+        let prix = actu.prix_ui * actu.quantite;
+        if (actu.tva === 1 || actu.tva === true) {
+          prix += prix * 0.18;
+        }
+        return res + prix;
+      }, 0);
       if (data.reduction) {
-        let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
-          res += actu.prix_ui * actu.quantite
-          return res
-        }, 0)
-        this.stats.montant_total = +montant_hors_taxe - (+montant_hors_taxe * 0.10)
-      } else {
-        this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
-          res += actu.prix_ui * actu.quantite
-          return res
-        }, 0)
+        this.stats.montant_total -= (+this.stats.montant_total * (this.taux_de_reduction / 100))
       }
-        this.stats.accompte = this.stats.montant_total
-      // remplire l'accompte par defaut
-      // this.stats.accompte = this.stats.montant_total
+      this.stats.accompte = this.stats.montant_total
     })
+    this.stats.accompte = this.stats.montant_total
+
   }
 
   // Fonction pour créer un nouveau formulaire de matière premiere
@@ -135,6 +122,7 @@ export class EditCommandeComponent implements OnInit {
       quantite: [detail?.quantite || '1'],
       prix_ui: [detail?.prix_ui || ''],
       created_at: [detail?.created_at || this.api1.format_current_date().jma3_hour],
+      tva:[0]
     });
   }
 
