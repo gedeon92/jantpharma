@@ -17,10 +17,11 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { BonDeLivraisonComponent } from '../bon-de-livraison/bon-de-livraison.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
+import { ListLivraisonComponent } from '../../livraison/list-livraison/list-livraison.component';
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, NgSelectModule, CommonModule,FormsModule,BonDeLivraisonComponent,NgxPaginationModule],
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule,FormsModule,BonDeLivraisonComponent,NgxPaginationModule,ListLivraisonComponent],
   selector: 'app-list-commande',
   templateUrl: './list-commande.component.html',
   styleUrls: ['./list-commande.component.scss']

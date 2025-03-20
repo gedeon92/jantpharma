@@ -1,9 +1,9 @@
 
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
-import { ApiService } from '../../../service/api/api.service';
 import { CommonModule } from '@angular/common';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   selector: 'app-add-livraison',
   standalone: true, // Composant autonome
@@ -13,72 +13,72 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 })
 export class AddLivraisonComponent {
   reactiveForm_add_livraison !: FormGroup;
-  submitted:boolean=false
-  loading_add_livraison :boolean=false
+  submitted: boolean = false
+  loading_add_livraison: boolean = false
   form_details: any = {}
   loading_get_details_add_livraison_form = false
-  constructor(private formBuilder: FormBuilder,public api:ApiService, public activeModal: NgbActiveModal) { }
+  constructor(private formBuilder: FormBuilder, public api: LaboratoireService, public activeModal: NgbActiveModal) { }
 
   ngOnInit(): void {
-      this.get_details_add_livraison_form()
-      this.init_form()
+    this.get_details_add_livraison_form()
+    this.init_form()
   }
   init_form() {
-      this.reactiveForm_add_livraison  = this.formBuilder.group({
-          id_commande: [""],
-date: ["", Validators.required],
-updated_at: ["", Validators.required]
-      });
+    this.reactiveForm_add_livraison = this.formBuilder.group({
+      id_commande: [""],
+      date: ["", Validators.required],
+      updated_at: ["", Validators.required]
+    });
   }
 
   // acces facile au champs de votre formulaire
-  get f(): any { return this.reactiveForm_add_livraison .controls; }
+  get f(): any { return this.reactiveForm_add_livraison.controls; }
   // validation du formulaire
-  onSubmit_add_livraison () {
-      this.submitted = true;
-      console.log(this.reactiveForm_add_livraison .value)
-      // stop here if form is invalid
-      if (this.reactiveForm_add_livraison .invalid) {
-          return;
-      }
-      var livraison =this.reactiveForm_add_livraison .value
-      this.add_livraison (livraison )
+  onSubmit_add_livraison() {
+    this.submitted = true;
+    console.log(this.reactiveForm_add_livraison.value)
+    // stop here if form is invalid
+    if (this.reactiveForm_add_livraison.invalid) {
+      return;
+    }
+    var livraison = this.reactiveForm_add_livraison.value
+    this.add_livraison(livraison)
   }
   // vider le formulaire
-  onReset_add_livraison () {
-      this.submitted = false;
-      this.reactiveForm_add_livraison .reset();
+  onReset_add_livraison() {
+    this.submitted = false;
+    this.reactiveForm_add_livraison.reset();
   }
   add_livraison(livraison: any) {
-      this.loading_add_livraison = true;
-      this.api.taf_post("livraison/add", livraison, (reponse: any) => {
+    this.loading_add_livraison = true;
+    this.api.taf_post("livraison/add", livraison, (reponse: any) => {
       this.loading_add_livraison = false;
       if (reponse.status) {
-          console.log("Opération effectuée avec succés sur la table livraison. Réponse= ", reponse);
-          this.onReset_add_livraison()
-          this.api.Swal_success("Opération éffectuée avec succés")
-          this.activeModal.close(reponse)
+        console.log("Opération effectuée avec succés sur la table livraison. Réponse= ", reponse);
+        this.onReset_add_livraison()
+        this.api.Swal_success("Opération éffectuée avec succés")
+        this.activeModal.close(reponse)
       } else {
-          console.log("L'opération sur la table livraison a échoué. Réponse= ", reponse);
-          this.api.Swal_error("L'opération a echoué")
+        console.log("L'opération sur la table livraison a échoué. Réponse= ", reponse);
+        this.api.Swal_error("L'opération a echoué")
       }
     }, (error: any) => {
-        this.loading_add_livraison = false;
+      this.loading_add_livraison = false;
     })
   }
-  
+
   get_details_add_livraison_form() {
-      this.loading_get_details_add_livraison_form = true;
-      this.api.taf_post("livraison/get_form_details", {}, (reponse: any) => {
-        if (reponse.status) {
-          this.form_details = reponse.data
-          console.log("Opération effectuée avec succés sur la table livraison. Réponse= ", reponse);
-        } else {
-          console.log("L'opération sur la table livraison a échoué. Réponse= ", reponse);
-          this.api.Swal_error("L'opération a echoué")
-        }
-        this.loading_get_details_add_livraison_form = false;
-      }, (error: any) => {
+    this.loading_get_details_add_livraison_form = true;
+    this.api.taf_post("livraison/get_form_details", {}, (reponse: any) => {
+      if (reponse.status) {
+        this.form_details = reponse.data
+        console.log("Opération effectuée avec succés sur la table livraison. Réponse= ", reponse);
+      } else {
+        console.log("L'opération sur la table livraison a échoué. Réponse= ", reponse);
+        this.api.Swal_error("L'opération a echoué")
+      }
+      this.loading_get_details_add_livraison_form = false;
+    }, (error: any) => {
       this.loading_get_details_add_livraison_form = false;
     })
   }

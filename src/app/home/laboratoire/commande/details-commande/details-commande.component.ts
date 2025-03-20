@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
+import { AddLivraisonComponent } from '../../livraison/add-livraison/add-livraison.component';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, NgSelectModule, CommonModule],
@@ -89,6 +90,25 @@ export class DetailsCommandeComponent implements OnInit {
       size: "xl"//'sm' | 'lg' | 'xl' | string
     }
     const modalRef = this.modalService.open(EditAccompteComponent, { ...options, backdrop: 'static', })
+    modalRef.componentInstance.accompte_to_edit = selected_commande;
+    modalRef.componentInstance.id_client = this.selected_commande.id_client
+    modalRef.result.then((result: any) => {
+      console.log('Modal closed with:', result);
+      // this.section_change(this.filter.section || 1)
+      if (result?.status) {
+        this.get_one_commande(this.selected_commande.id_commande)
+      } else {
+
+      }
+    })
+  }
+  openModal_add_livraison(selected_commande: any) {
+    let options: any = {
+      centered: true,
+      scrollable: true,
+      size: "xl"//'sm' | 'lg' | 'xl' | string
+    }
+    const modalRef = this.modalService.open(AddLivraisonComponent, { ...options, backdrop: 'static', })
     modalRef.componentInstance.accompte_to_edit = selected_commande;
     modalRef.componentInstance.id_client = this.selected_commande.id_client
     modalRef.result.then((result: any) => {
