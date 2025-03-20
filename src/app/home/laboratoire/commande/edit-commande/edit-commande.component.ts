@@ -95,28 +95,6 @@ export class EditCommandeComponent implements OnInit {
       ),
     });
     this.stats.accompte = this.commande_to_edit.accompte
-    // this.reactiveForm_edit_commande.valueChanges.subscribe((data: any) => {
-    //   console.log("data = ", data)
-    //   if (data.tva) {
-    //     let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
-    //       res += actu.prix_ui * actu.quantite
-    //       return res
-    //     }, 0)
-    //     this.stats.montant_total = +montant_hors_taxe + (+montant_hors_taxe * 0.18)
-    //   } else {
-    //     this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
-    //       res += actu.prix_ui * actu.quantite
-    //       return res
-    //     }, 0)
-    //   }
-    //   if (this.f.id_client.value) {
-    //     let taux_couverture=this.form_details.les_clients.filter((one:any)=>one.id_client==this.f.id_client.value)[0]?.taux_couverture
-    //     this.stats.montant_total-=Math.floor(this.stats.montant_total*(taux_couverture/100))
-    //   }
-    //   // remplire l'accompte par defaut
-    //   this.stats.accompte = this.stats.montant_total
-    // })
-
     this.reactiveForm_edit_commande.valueChanges.subscribe((data: any) => {
       console.log("data = ", data)
       if (data.tva) {
@@ -143,17 +121,7 @@ export class EditCommandeComponent implements OnInit {
           return res
         }, 0)
       }
-      if (this.f.id_client.value) {
-        let client = this.form_details.les_clients.filter((one: any) => one.id_client == this.f.id_client.value)[0];
-        if (client.id_assurance) {
-          this.stats.montant_total -= Math.floor(this.stats.montant_total * (client.taux_couverture / 100) || 0);
-          this.stats.accompte = this.stats.montant_total
-        } else {
-          this.stats.accompte = 0;
-        }
-      } else {
         this.stats.accompte = this.stats.montant_total
-      }
       // remplire l'accompte par defaut
       // this.stats.accompte = this.stats.montant_total
     })
