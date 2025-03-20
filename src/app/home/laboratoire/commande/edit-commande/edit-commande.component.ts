@@ -78,8 +78,8 @@ export class EditCommandeComponent implements OnInit {
   update_form() {
     this.taux_de_reduction=this.commande_to_edit.taux_de_reduction;
     this.reactiveForm_edit_commande = this.formBuilder.group({
-      id_client: [this.commande_to_edit.id_client || ""],
-      tva: [this.commande_to_edit.tva || ""],
+      id_client: [this.commande_to_edit.id_client || "",Validators.required],
+      // tva: [this.commande_to_edit.tva || ""],
       reduction: [this.commande_to_edit.reduction || ""],
       id_mode_de_paiement: [this.commande_to_edit.id_mode_de_paiement || "1"],
       id_etat_commande: [
@@ -182,6 +182,7 @@ export class EditCommandeComponent implements OnInit {
       commande.id_compte = this.un_client?.id_compte
     }
     console.log("commande = ", commande);
+    commande.taux_de_reduction=this.taux_de_reduction;
     this.edit_commande({
       condition: { id_commande: this.commande_to_edit.id_commande },
       data: commande,

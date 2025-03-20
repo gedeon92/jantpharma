@@ -937,7 +937,7 @@ export class ApiService {
         }, 0)
 
         if (one.reduction) {
-          one.montant_a_payer = +one.montant_a_payer - (+one.montant_a_payer * 0.10);
+          one.montant_a_payer = +one.montant_a_payer - (+one.montant_a_payer * (one.taux_de_reduction/100));
         }
         one.reste_a_payer = +one.montant_a_payer - +one.total_accompte
         if (one.tva) {
