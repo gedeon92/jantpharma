@@ -1,0 +1,88 @@
+<div class="modal-header" data-bs-theme="ligth">
+      <h1 class="modal-title fs-5">Ajouter detail_reception</h1>
+      <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+    </div>
+    <div class="modal-body">
+      <form [formGroup]="reactiveForm_add_detail_reception" 
+            (ngSubmit)="onSubmit_add_detail_reception()" 
+            #form_add_detail_reception="ngForm" 
+            class="row">
+        <!-- Erreur : La clé étrangère id_matiere_premiere de la table detail_reception n'est pas référencée -->
+<!-- Erreur : La clé étrangère id_reception de la table detail_reception n'est pas référencée -->
+
+            <!-- Champ Quantite -->
+            <div class="form-group col-sm-6">
+              <label>Quantite</label>
+              <input class="form-control" 
+                     type="text" 
+                     formControlName="quantite" 
+                     placeholder="Quantite"  
+                     [ngClass]="{ 'is-invalid': submitted && f.quantite.errors }"/>
+              @if (submitted && f.quantite.errors) {
+                <div class="invalid-feedback">
+                  @if (f.quantite.errors.required) {
+                    <div>Ce champ est obligatoire</div>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Champ Prix Unitaire -->
+            <div class="form-group col-sm-6">
+              <label>Prix Unitaire</label>
+              <input class="form-control" 
+                     type="text" 
+                     formControlName="prix_unitaire" 
+                     placeholder="Prix Unitaire"  
+                     [ngClass]="{ 'is-invalid': submitted && f.prix_unitaire.errors }"/>
+              @if (submitted && f.prix_unitaire.errors) {
+                <div class="invalid-feedback">
+                  @if (f.prix_unitaire.errors.required) {
+                    <div>Ce champ est obligatoire</div>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Champ Prix Unitaire Devise -->
+            <div class="form-group col-sm-6">
+              <label>Prix Unitaire Devise</label>
+              <input class="form-control" 
+                     type="text" 
+                     formControlName="prix_unitaire_devise" 
+                     placeholder="Prix Unitaire Devise"  
+                     [ngClass]="{ 'is-invalid': submitted && f.prix_unitaire_devise.errors }"/>
+              @if (submitted && f.prix_unitaire_devise.errors) {
+                <div class="invalid-feedback">
+                  @if (f.prix_unitaire_devise.errors.required) {
+                    <div>Ce champ est obligatoire</div>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Champ Date Peremption -->
+            <div class="form-group col-sm-6">
+              <label>Date Peremption</label>
+              <input class="form-control" 
+                     type="text" 
+                     formControlName="date_peremption" 
+                     placeholder="Date Peremption"  
+                     [ngClass]="{ 'is-invalid': submitted && f.date_peremption.errors }"/>
+              @if (submitted && f.date_peremption.errors) {
+                <div class="invalid-feedback">
+                  @if (f.date_peremption.errors.required) {
+                    <div>Ce champ est obligatoire</div>
+                  }
+                </div>
+              }
+            </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary m-2" [disabled]="loading_add_detail_reception || loading_get_details_add_detail_reception_form"
+      (click)="form_add_detail_reception.ngSubmit.emit()">
+      {{ loading_add_detail_reception ? "En cours ..." : "Valider" }}
+      </button>
+      <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+    </div>

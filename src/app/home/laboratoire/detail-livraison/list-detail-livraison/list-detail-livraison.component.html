@@ -1,0 +1,45 @@
+<!-- entete -->
+  <div class="d-flex align-items-center justify-content-between">
+    <div class="fs-1">DetailLivraison  - {{les_detail_livraisons.length}}</div>
+    <div class="d-flex">
+      <button class="btn btn-primary" (click)="openModal_add_detail_livraison()">Ajouter DetailLivraison</button>
+    </div>
+  </div>
+  <!-- Liste des éléments -->
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col">id_detail_livraison</th>
+<th scope="col">id_livraison</th>
+<th scope="col">id_detail_approvisionnement</th>
+<th scope="col">quantite</th>
+<th scope="col">prix_ui</th>
+<th scope="col">remise</th>
+<th scope="col">type_de_paiement</th>
+<th scope="col">reference</th>
+<th scope="col">created_at</th>
+<th scope="col">updated_at</th><th scope="col">actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (one_detail_livraison of les_detail_livraisons; track one_detail_livraison) {
+          <tr>
+            <td>{{one_detail_livraison.id_detail_livraison}}</td>
+<td>{{one_detail_livraison.id_livraison}}</td>
+<td>{{one_detail_livraison.id_detail_approvisionnement}}</td>
+<td>{{one_detail_livraison.quantite}}</td>
+<td>{{one_detail_livraison.prix_ui}}</td>
+<td>{{one_detail_livraison.remise}}</td>
+<td>{{one_detail_livraison.type_de_paiement}}</td>
+<td>{{one_detail_livraison.reference}}</td>
+<td>{{one_detail_livraison.created_at}}</td>
+<td>{{one_detail_livraison.updated_at}}</td><td>
+    <i style="cursor: pointer;" class="bi bi-pencil-square me-2" (click)="openModal_edit_detail_livraison(one_detail_livraison)"></i>
+    <i style="cursor: pointer;" class="bi bi-trash" (click)="delete_detail_livraison(one_detail_livraison)"></i>
+</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
