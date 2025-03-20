@@ -84,6 +84,7 @@
             <th class="fw-bold" style="width: 520px;">Produit <span class="text-danger">*</span></th>
             <th class="fw-bold text-center" style="width: 120px;">PU</th> <!-- Increased width -->
             <th class="fw-bold text-center" style="width: 120px;">Qté</th> <!-- Increased width -->
+            <th class="fw-bold text-center" style="width: 120px;">TVA</th> <!-- Increased width -->
             <th class="fw-bold text-center" style="width: 150px;">Montant</th> <!-- Increased width -->
           </tr>
         </thead>
@@ -169,11 +170,19 @@
                       chiffres supérieurs à 0</div>
                   </div>
                 </td>
+                <!-- TVA Field -->
+                <td>
+                  <div class="form-check form-switch p-0 py-2">
+                    <input type="checkbox" class="form-control form-check-input" role="switch" formControlName="tva" style="width: 100%;">
+                  </div>
+                </td>
                 <!-- Montant Field -->
                 <td>
-                  <input class="form-control text-center" type="text" [value]="
-                        one_detail_control.value.prix_ui * one_detail_control.value.quantite" placeholder="1000"
-                    style="width: 100%;" disabled="" />
+                    <input class="form-control text-center" type="text" [value]="(one_detail_control.value.prix_ui * one_detail_control.value.quantite) +
+                    ((one_detail_control.value.tva === 1 || one_detail_control.value.tva === true) ? (one_detail_control.value.prix_ui * one_detail_control.value.quantite * 0.18): 0)"
+                    placeholder="1000"
+                    style="width: 100%;"
+                    disabled />
                 </td>
               </tr>
             </ng-container>

@@ -12,7 +12,7 @@ import { AddClientComponent } from '../../client/add-client/add-client.component
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, NgSelectModule, CommonModule,FormsModule,AddClientComponent],
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule, AddClientComponent],
   selector: 'app-add-commande',
   templateUrl: './add-commande.component.html',
   styleUrls: ['./add-commande.component.scss']
@@ -50,7 +50,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
   pageSize: number = 100;
   isSearching: boolean = false;
 
-  constructor(private formBuilder: FormBuilder, public api: LaboratoireService,public api1:ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal, private sio: SioService) { }
+  constructor(private formBuilder: FormBuilder, public api: LaboratoireService, public api1: ApiService, private printService: NgxPrintService, public activeModal: NgbActiveModal, private sio: SioService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log("changes= ", changes)
@@ -76,10 +76,10 @@ export class AddCommandeComponent implements OnInit, OnChanges {
 
   init_form() {
     this.reactiveForm_add_commande = this.formBuilder.group({
-      id_client: ["",Validators.required],
+      id_client: ["", Validators.required],
       id_mode_de_paiement: ["1"],
       id_etat_commande: [4, Validators.required],
-      tva: [""],
+      // tva: [""],
       reduction: [""],
       date_heure: [moment(this.select_date).format("YYYY-MM-DD"), Validators.required],
       les_details: this.formBuilder.array([]),
@@ -87,18 +87,29 @@ export class AddCommandeComponent implements OnInit, OnChanges {
     });
     this.reactiveForm_add_commande.valueChanges.subscribe((data: any) => {
       console.log("data = ", data)
-      if (data.tva) {
-        let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
-          res += actu.prix_ui * actu.quantite
-          return res
-        }, 0)
-        this.stats.montant_total = +montant_hors_taxe + (+montant_hors_taxe * 0.18)
-      } else {
-        this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
-          res += actu.prix_ui * actu.quantite
-          return res
-        }, 0)
-      }
+      // data.les
+      // if (data.tva) {
+      //   let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
+      //     res += actu.prix_ui * actu.quantite
+      //     return res
+      //   }, 0)
+      //   this.stats.montant_total = +montant_hors_taxe + (+montant_hors_taxe * 0.18)
+      // } else {
+      //   this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
+      //     res += actu.prix_ui * actu.quantite
+      //     return res
+      //   }, 0)
+      // }
+      // this.stats.montant_total += data.les_details.reduce((res: number, actu: any) => {
+      //   let prix = actu.prix_ui * actu.quantite;
+
+      //   // Si la TVA est activée sur cette ligne, on applique 18% en plus
+      //   if (actu.tva === 1 || actu.tva === true) {
+      //     prix += prix * 0.18;
+      //   }
+
+      //   return res + prix;
+      // }, 0);
       if (data.reduction) {
         let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
           res += actu.prix_ui * actu.quantite
@@ -111,19 +122,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
           return res
         }, 0)
       }
-      // if (this.f.id_client.value) {
-      //   let client = this.form_details.les_clients.filter((one: any) => one.id_client == this.f.id_client.value)[0];
-      //   if (client.id_assurance) {
-      //     this.stats.montant_total -= Math.floor(this.stats.montant_total * (client.taux_couverture / 100) || 0);
-      //     this.stats.accompte = this.stats.montant_total
-      //   } else {
-      //     this.stats.accompte = 0;
-      //   }
-      // } else {
-        this.stats.accompte = this.stats.montant_total
-      // }
-      // remplire l'accompte par defaut
-      // this.stats.accompte = this.stats.montant_total
+      this.stats.accompte = this.stats.montant_total
     })
   }
 
@@ -133,6 +132,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       quantite: [1, Validators.required],
       prix_ui: ["", Validators.pattern(/^\d+$/)],
       id_approvisionnement: [""],
+      tva: [0]
     });
   }
 
