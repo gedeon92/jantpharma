@@ -86,7 +86,7 @@ export class AddCommandeComponent implements OnInit, OnChanges {
       // les_details: this.formBuilder.array([this.createForm()]),
     });
     this.reactiveForm_add_commande.valueChanges.subscribe((data: any) => {
-      console.log("data = ", data)
+      // console.log("data = ", data)
       this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
         let prix = actu.prix_ui * actu.quantite;
         if (actu.tva === 1 || actu.tva === true) {
