@@ -41,7 +41,7 @@
                           </div>
                         </td>
                         <td>
-                            {{(one_q.quantite*one_q.prix_ui)+(one_q.quantite*one_q.prix_ui*0.18)|number:'1.0-0':'FR-fr'}}
+                            {{ (one_q.tva)?(one_q.quantite*one_q.prix_ui)+(one_q.quantite*one_q.prix_ui*0.18):(one_q.quantite*one_q.prix_ui) |number:'1.0-0':'FR-fr'}}
                         </td>
                     </tr>
                 </ng-container>

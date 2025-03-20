@@ -85,7 +85,7 @@
           <td class="border-2 center-it">{{une_com.prix_ui|number:'1.0-0':'FR-fr'}} </td>
           <td class="border-2 center-it"> {{une_com.quantite|number:'1.0-0':'FR-fr'}} </td>
           <td class="border-2 center-it"> {{(une_com.tva)?"18%":"0%"}} </td>
-          <td class="border-2 center-it">{{(une_com.prix_ui*une_com.quantite)+(une_com.prix_ui*une_com.quantite*0.18)|number:'1.0-0':'FR-fr'}}</td>
+          <td class="border-2 center-it">{{ (une_com.tva)?(une_com.quantite*une_com.prix_ui)+(une_com.quantite*une_com.prix_ui*0.18):(une_com.quantite*une_com.prix_ui)|number:'1.0-0':'FR-fr'}}</td>
         </tr>
         }
       </tbody>
