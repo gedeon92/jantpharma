@@ -76,6 +76,7 @@ export class EditCommandeComponent implements OnInit {
   }
   // mise à jour du formulaire
   update_form() {
+    this.taux_de_reduction=this.commande_to_edit.taux_de_reduction;
     this.reactiveForm_edit_commande = this.formBuilder.group({
       id_client: [this.commande_to_edit.id_client || ""],
       tva: [this.commande_to_edit.tva || ""],
@@ -122,7 +123,7 @@ export class EditCommandeComponent implements OnInit {
       quantite: [detail?.quantite || '1'],
       prix_ui: [detail?.prix_ui || ''],
       created_at: [detail?.created_at || this.api1.format_current_date().jma3_hour],
-      tva:[0]
+      tva:[detail.tva]
     });
   }
 
