@@ -9,7 +9,7 @@
     <!-- champs id_client avec un control de validite : clé étrangère liée à la colonne id_client de la table client -->
     <div class="form-group col-sm-7">
       <div class="d-flex ">
-        <label> Client  <span class="text-danger">*</span></label>
+        <label> Client <span class="text-danger">*</span></label>
       </div>
       <ng-select (ngModelChange)="selected_client()" class="ngs"
         [ngClass]="{ 'is-invalid': submitted && f.id_client.errors }" class="" formControlName="id_client">
