@@ -1,10 +1,13 @@
 <!-- entete -->
 <div class="d-flex align-items-center justify-content-between">
-  <div class="fs-1">Livraison - {{les_livraisons.length}}</div>
+  <!-- <div class="fs-1">Livraison - {{les_livraisons.length}}</div> -->
+  <h1 class="modal-title fs-5">Livraisons </h1>
   <div class="d-flex">
-    <button class="btn btn-primary" (click)="openModal_add_livraison()"><i class='bi bi-plus-square-dotted'></i> Livraison</button>
+    <button class="btn btn-primary" ><i class='bi bi-plus-square-dotted'></i> Livraison</button>
   </div>
 </div>
+
+<app-add-livraison>
 <!-- Liste des éléments -->
 <div class="table-responsive">
   <table class="table table-striped">
