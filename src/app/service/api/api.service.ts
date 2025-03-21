@@ -361,7 +361,7 @@ export class ApiService {
     },
     {
       menu_header: "Paramétrages",
-      privileges: [1, 2],//privilege du module
+      privileges: [1, 2,3],//privilege du module
       items: [
         {
           text: "Rappel",
