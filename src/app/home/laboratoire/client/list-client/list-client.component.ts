@@ -162,6 +162,6 @@ export class ListClientComponent {
     })
   }
   clique_client(one_client: any) {
-      this.router.navigate(["/home/facturation/client", one_client.id_client])
+      this.router.navigate(["/home/laboratoire/client", one_client.id_client]);
   }
 }
