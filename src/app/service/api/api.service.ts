@@ -929,22 +929,18 @@ export class ApiService {
           return res
         }, [])
         one.montant_a_payer = data_grouped_by_details_commande.reduce((prev: number, actu: any) => {
-          return prev + +((actu.tva)?((actu.prix_ui * actu.quantite)+(actu.prix_ui * actu.quantite*0.18)):(actu.prix_ui * actu.quantite))
+          return prev + +((actu.tva) ? ((actu.prix_ui * actu.quantite) + (actu.prix_ui * actu.quantite * 0.18)) : (actu.prix_ui * actu.quantite))
         }, 0)
         one.total_accompte = one.les_details[0].les_details.reduce((prev: number, actu: any) => {
-          console.warn("gg",one)
+          console.warn("gg", one)
           return prev + +actu.v_accompte
         }, 0)
 
         if (one.reduction) {
-          one.montant_a_payer = +one.montant_a_payer - (+one.montant_a_payer * (one.taux_de_reduction/100));
+          one.montant_a_payer = +one.montant_a_payer - (+one.montant_a_payer * (one.taux_de_reduction / 100));
         }
         one.reste_a_payer = +one.montant_a_payer - +one.total_accompte
-        if (one.tva) {
-          one.montant_tva = +one.montant_a_payer * 0.18
-          one.montant_ttc = +one.montant_a_payer + +one.montant_tva
-          one.reste_a_payer = +one.montant_ttc - +one.total_accompte
-        }
+
         // console.log("testest", one)
         // etat des commandes
         if (one.id_etat_commande == 1) {
