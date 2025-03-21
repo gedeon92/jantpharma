@@ -71,10 +71,10 @@
         <tr>
           <th class="fw-bold border-2" scope="col">N<sup>o</sup> </th>
           <th class="fw-bold border-2" scope="col">Désignation</th>
-          <th class="fw-bold border-2" scope="col">PU</th>
+          <th class="fw-bold border-2" scope="col">PU HT</th>
           <th class="fw-bold border-2" scope="col">Qté</th>
           <th class="fw-bold border-2" scope="col">TVA</th>
-          <th class="fw-bold border-2" scope="col">Montant HT</th>
+          <th class="fw-bold border-2" scope="col">Total TTC</th>
         </tr>
       </thead>
       <tbody>
@@ -84,7 +84,7 @@
           <td class="border-2">{{(une_com.libelle||une_com.abreviation)}}</td>
           <td class="border-2 center-it">{{une_com.prix_ui|number:'1.0-0':'FR-fr'}} </td>
           <td class="border-2 center-it"> {{une_com.quantite|number:'1.0-0':'FR-fr'}} </td>
-          <td class="border-2 center-it"> {{(une_com.tva)?"18%":"0%"}} </td>
+          <td class="border-2 center-it"> {{(une_com.tva)?(une_com.quantite*une_com.prix_ui*0.18):"0"}} </td>
           <td class="border-2 center-it">{{ (une_com.tva)?(une_com.quantite*une_com.prix_ui)+(une_com.quantite*une_com.prix_ui*0.18):(une_com.quantite*une_com.prix_ui)|number:'1.0-0':'FR-fr'}}</td>
         </tr>
         }
@@ -124,7 +124,7 @@
 
   </div>
 
-  <p class="bottom-facture">Arrêté à la présente somme de : <span
+  <p class="bottom-facture" style="font-size: 15px;">Arrêté à la présente somme de : <span
       class="fw-bold">{{number_to_words(selected_commande.montant_ttc||selected_commande.montant_a_payer)}} F CFA</span></p>
   <div class="text-left">
     <span style="font-size: 12px">{{api.current_entreprise.nb ||''}}</span> <br>
