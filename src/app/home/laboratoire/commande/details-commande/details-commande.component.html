@@ -19,7 +19,7 @@
                     <th scope="col">PU</th>
                     <th scope="col">Qté</th>
                     <th scope="col">TVA</th>
-                    <th scope="col">Montant Total</th>
+                    <th scope="col">Total TTC</th>
                 </tr>
             </thead>
             <tbody>
@@ -36,9 +36,10 @@
                             {{one_q.quantite}}
                         </td>
                         <td>
-                          <div class="form-check form-switch p-0 text-center">
+                          <!-- <div class="form-check form-switch p-0 text-center">
                             <input type="checkbox" class="form-control form-check-input" role="switch" id="reduction" [checked]="one_q.tva == 1" disabled>
-                          </div>
+                          </div> -->
+                          {{(one_q.tva)?(one_q.quantite*one_q.prix_ui*0.18):0}}
                         </td>
                         <td>
                             {{ (one_q.tva)?(one_q.quantite*one_q.prix_ui)+(one_q.quantite*one_q.prix_ui*0.18):(one_q.quantite*one_q.prix_ui) |number:'1.0-0':'FR-fr'}}
