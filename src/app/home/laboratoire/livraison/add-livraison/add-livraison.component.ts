@@ -1,13 +1,14 @@
 
-import { Component, EventEmitter, Output } from '@angular/core';
-import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormGroup, FormBuilder, Validators, ReactiveFormsModule, FormArray } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
+import { NgSelectModule } from '@ng-select/ng-select';
 @Component({
   selector: 'app-add-livraison',
   standalone: true, // Composant autonome
-  imports: [CommonModule, ReactiveFormsModule], // Dépendances importées
+  imports: [CommonModule, ReactiveFormsModule, NgSelectModule], // Dépendances importées
   templateUrl: './add-livraison.component.html',
   styleUrls: ['./add-livraison.component.scss']
 })
@@ -17,6 +18,7 @@ export class AddLivraisonComponent {
   loading_add_livraison: boolean = false
   form_details: any = {}
   loading_get_details_add_livraison_form = false
+  @Input() selected_commande: any;
   constructor(private formBuilder: FormBuilder, public api: LaboratoireService, public activeModal: NgbActiveModal) { }
 
   ngOnInit(): void {
@@ -27,6 +29,7 @@ export class AddLivraisonComponent {
     this.reactiveForm_add_livraison = this.formBuilder.group({
       id_commande: [""],
       date: ["", Validators.required],
+      les_details: this.formBuilder.array([]),
     });
   }
 
@@ -80,5 +83,21 @@ export class AddLivraisonComponent {
     }, (error: any) => {
       this.loading_get_details_add_livraison_form = false;
     })
+  }
+
+
+  createForm(): FormGroup {
+    return this.formBuilder.group({
+      id_detail_approvisionnement: ["", Validators.required],
+      quantite: [1, Validators.required],
+    });
+  }
+
+  onRemoveForm(index: number) {
+    if (this.f.les_details.length > 1) {
+      (this.f.les_details as FormArray).removeAt(index);
+    } else {
+      this.api.Swal_error('Il faut avoir au moins un produit pour effectuer une commande.')
+    }
   }
 }

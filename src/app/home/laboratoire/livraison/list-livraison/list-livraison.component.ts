@@ -23,6 +23,9 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
   }
   ngOnChanges(changes: any): void {
     console.warn('changes',changes)
+    if (changes.selected_commande.currentValue) {
+      this.selected_commande=changes.selected_commande.currentValue;
+    }
   }
   ngOnInit(): void {
     this.get_livraison();
@@ -81,6 +84,7 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
       size: "lg"//'sm' | 'lg' | 'xl' | string
     }
     const modalRef = this.modalService.open(AddLivraisonComponent, { ...options, backdrop: 'static' })
+    modalRef.componentInstance.selected_commande=this.selected_commande;
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {
