@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { AddLivraisonComponent } from '../add-livraison/add-livraison.component';
 import { EditLivraisonComponent } from '../edit-livraison/edit-livraison.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -10,18 +10,25 @@ import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.
   templateUrl: './list-livraison.component.html',
   styleUrls: ['./list-livraison.component.scss']
 })
-export class ListLivraisonComponent {
+export class ListLivraisonComponent implements OnChanges, OnInit {
   loading_get_livraison = false
   les_livraisons: any[] = []
   selected_livraison: any = undefined
   livraison_to_edit: any = undefined
   loading_delete_livraison = false
+  is_add_livraison_to_show=false;
+  @Input() selected_commande:any;
   constructor(public api: LaboratoireService, private modalService: NgbModal) {
 
   }
-  ngOnInit(): void {
-    this.get_livraison()
+  ngOnChanges(changes: any): void {
+    console.warn('changes',changes)
   }
+  ngOnInit(): void {
+    this.get_livraison();
+  }
+
+
   get_livraison() {
     this.loading_get_livraison = true;
     this.api.taf_post("livraison/get", {}, (reponse: any) => {
@@ -99,5 +106,9 @@ export class ListLivraisonComponent {
 
       }
     })
+  }
+
+  showAddLivraison(){
+    this.is_add_livraison_to_show=true;
   }
 }

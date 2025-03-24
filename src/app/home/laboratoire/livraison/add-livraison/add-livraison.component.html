@@ -1,8 +1,8 @@
-<!-- <div class="modal-header" data-bs-theme="ligth">
+<div class="modal-header" data-bs-theme="ligth">
   <h1 class="modal-title fs-5">Ajouter livraison</h1>
   <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
 </div>
-<div class="modal-body"> -->
+<div class="modal-body">
   <form [formGroup]="reactiveForm_add_livraison" (ngSubmit)="onSubmit_add_livraison()" #form_add_livraison="ngForm"
     class="row">
 
@@ -41,8 +41,8 @@
       }
     </div>
   </form>
-<!-- </div> -->
-<div class="modal-footer">
+</div>
+<div class="modal-footer ">
   <button type="button" class="btn btn-primary m-2"
     [disabled]="loading_add_livraison || loading_get_details_add_livraison_form"
     (click)="form_add_livraison.ngSubmit.emit()">

@@ -8,6 +8,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 import { AddLivraisonComponent } from '../../livraison/add-livraison/add-livraison.component';
 import { ListLivraisonComponent } from "../../livraison/list-livraison/list-livraison.component";
+import { BehaviorSubject } from 'rxjs';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, NgSelectModule, CommonModule, ListLivraisonComponent],
