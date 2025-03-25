@@ -142,14 +142,15 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
      async print_bon_de_livraison(sans_cadre: boolean, one_commande: any, sans_prix: boolean) {
       this.sans_cadre = sans_cadre || false
       this.sans_prix = sans_prix || false
-      this.selected_commande = one_commande
-      console.log("selected_commande= ", this.selected_commande)
+      // this.selected_commande = Object.assign({},one_commande)
+      this.selected_livraison= Object.assign({},one_commande);
+      console.log("selected_commande= ", this.selected_livraison)
       setTimeout(() => {
         const customPrintOptions: PrintOptions = new PrintOptions({
-          printSectionId: 'print-bon_de_livraison',
+          printSectionId: 'bon_de_livraison',
           useExistingCss: true,
           openNewTab: false,
-          printTitle: "Bon_de_livraison_" + one_commande.id_commande.toString().padStart(4, '0')
+          printTitle: "Bon_de_livraison_" + one_commande.selected_commande.id_commande.toString().padStart(4, '0')
         });
         this.printService.print(customPrintOptions);
       }, 700);

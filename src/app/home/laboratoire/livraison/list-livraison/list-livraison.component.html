@@ -33,7 +33,7 @@
               <i style="cursor: pointer;" class="bi bi-trash" (click)="delete_livraison(one_livraison)"></i>
             </td> -->
             <td class="text-center" *ngIf="premier" [rowSpan]="one_livraison.les_details.length">
-              <button class="btn btn-primary btn-sm me-2" (click)="print_bon_de_livraison(false,{selected_commande,one_livraison_detail},false)"><i
+              <button class="btn btn-primary btn-sm me-2" (click)="print_bon_de_livraison(false,{selected_commande,one_livraison},false)"><i
                 class="bi bi-printer-fill fs-6 m-0 p-0"></i></button>
               </td>
             </tr>
@@ -46,5 +46,5 @@
   <h4 class="text-center">Pas de livraison pour cette commande</h4>
 }
 
-<app-bon-de-livraison [selected_commande]="selected_commande" [sans_cadre]="sans_cadre"
+<app-bon-de-livraison [selected_commande]="selected_livraison" [sans_cadre]="sans_cadre"
   [sans_prix]="sans_prix"></app-bon-de-livraison>

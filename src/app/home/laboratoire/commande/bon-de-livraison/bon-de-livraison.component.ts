@@ -33,10 +33,10 @@ export class BonDeLivraisonComponent implements OnChanges {
     if (changes["selected_commande"] && changes["selected_commande"]["currentValue"]) {
       this.selected_commande = changes["selected_commande"]["currentValue"]
       console.log("this.selected_commande on bon-de-livraison = ", this.selected_commande)
-      this.stats.total = this.selected_commande.les_details.reduce((res: number, actu: any) => {
-        res += actu.prix_ui * actu.quantite
-        return res
-      }, 0)
+      // this.stats.total = this.selected_commande.selected_commande.les_details.reduce((res: number, actu: any) => {
+      //   res += actu.prix_ui * actu.quantite
+      //   return res
+      // }, 0)
     }
     // if (changes["bordeareau_infos"]) {
     //   this.stats.total = this.bordeareau_infos?.reduce((res: number, actu: any) => {
