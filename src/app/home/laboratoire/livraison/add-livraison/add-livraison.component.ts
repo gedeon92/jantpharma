@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 import { NgSelectModule } from '@ng-select/ng-select';
+import moment from 'moment';
 @Component({
   selector: 'app-add-livraison',
   standalone: true, // Composant autonome
@@ -28,8 +29,7 @@ export class AddLivraisonComponent {
   init_form() {
     this.reactiveForm_add_livraison = this.formBuilder.group({
       id_commande: [""],
-      date: ["", Validators.required],
-      // les_details: this.formBuilder.array([]),
+      date: [moment().format('YYYY-MM-DD'), Validators.required],
       les_details: this.formBuilder.array(
         this.selected_commande.les_details.map((one: any) => {
           return this.createForm(one);

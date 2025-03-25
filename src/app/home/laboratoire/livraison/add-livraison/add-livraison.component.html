@@ -41,12 +41,12 @@
                   <ng-option value="" disabled="true">Rechercher un produit</ng-option>
                   <ng-option
                     *ngFor="let item of form_details.les_produit_fini"
-                    [value]="item.id_detail_approvisionnement">
+                    [value]="item.id_detail_approvisionnement" disabled="">
                     {{ item.libelle }}
                   </ng-option>
                 </ng-select>
                 <div class="text-center mt-1">
-                  <i *ngIf="!un" class="bi bi-trash text-danger" style="cursor: pointer"
+                  <i  class="bi bi-trash text-danger" style="cursor: pointer"
                     (click)="onRemoveForm(i)"></i>
                 </div>
                 </td>
