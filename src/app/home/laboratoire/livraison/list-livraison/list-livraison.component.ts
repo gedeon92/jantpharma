@@ -81,7 +81,7 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
     let options: any = {
       centered: true,
       scrollable: true,
-      size: "lg"//'sm' | 'lg' | 'xl' | string
+      size: "xl"//'sm' | 'lg' | 'xl' | string
     }
     const modalRef = this.modalService.open(AddLivraisonComponent, { ...options, backdrop: 'static' })
     modalRef.componentInstance.selected_commande=this.selected_commande;
