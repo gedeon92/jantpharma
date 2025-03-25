@@ -1,8 +1,9 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { AddLivraisonComponent } from '../add-livraison/add-livraison.component';
 import { EditLivraisonComponent } from '../edit-livraison/edit-livraison.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
+import { DetailsCommandeComponent } from '../../commande/details-commande/details-commande.component';
 @Component({
   selector: 'app-list-livraison',
   standalone: true, // Composant autonome
@@ -18,7 +19,7 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
   loading_delete_livraison = false
   is_add_livraison_to_show=false;
   @Input() selected_commande:any;
-  constructor(public api: LaboratoireService, private modalService: NgbModal) {
+  constructor(public api: LaboratoireService,public activeModal: NgbActiveModal, private modalService: NgbModal) {
 
   }
   ngOnChanges(changes: any): void {
@@ -85,13 +86,25 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
     }
     const modalRef = this.modalService.open(AddLivraisonComponent, { ...options, backdrop: 'static' })
     modalRef.componentInstance.selected_commande=this.selected_commande;
+    this.activeModal.close()
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
       if (result?.status) {
         this.get_livraison()
       } else {
-
       }
+      this.selected_commande=result.data
+      const modalRef = this.modalService.open(DetailsCommandeComponent, { ...options, backdrop: 'static' })
+      modalRef.componentInstance.selected_commande=this.selected_commande;
+      // this.activeModal.close()
+      modalRef.result.then((result: any) => {
+        console.log('Modal closed with:', result);
+        if (result?.status) {
+          this.get_livraison()
+        } else {
+
+        }
+      })
     })
   }
   openModal_edit_livraison(one_livraison: any) {

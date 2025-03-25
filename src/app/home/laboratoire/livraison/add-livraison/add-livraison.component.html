@@ -1,6 +1,6 @@
 <div class="modal-header" data-bs-theme="ligth">
   <h1 class="modal-title fs-5">Ajouter livraison</h1>
-  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close({status:false,data:selected_commande})"></button>
 </div>
 <div class="modal-body">
   <form [formGroup]="reactiveForm_add_livraison" (ngSubmit)="onSubmit_add_livraison()" #form_add_livraison="ngForm"
@@ -76,5 +76,5 @@
     (click)="form_add_livraison.ngSubmit.emit()">
     {{ loading_add_livraison ? "En cours ..." : "Valider" }}
   </button>
-  <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+  <button type="button" class="btn btn-outline-danger" (click)="activeModal.close({status:false,data:selected_commande})">Fermer</button>
 </div>
