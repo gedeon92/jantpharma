@@ -1,4 +1,4 @@
-<div class="px-4 mt-4 all-to-print" id="print-bordereau">
+<div class="px-4 mt-4 all-to-print" id="print-facture">
   <!-- entete -->
   @if (selected_commande) {
 
@@ -95,7 +95,7 @@
     <table class="w-75">
       <thead>
         <tr>
-          <th class=" border-2" scope="col">Montant HT</th>
+          <th class=" border-2" scope="col">Montant HTddd</th>
           <th *ngIf="selected_commande.tva" class=" border-2" scope="col">Montant TVA</th>
           <th *ngIf="selected_commande.tva" class=" border-2" scope="col">Montant TTC</th>
           <th class=" border-2" scope="col">Total Règlé</th>

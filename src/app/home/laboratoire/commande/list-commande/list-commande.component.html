@@ -145,7 +145,7 @@
             </div>
           </td>
           <td class="text-center">
-            <button class="btn btn-primary btn-sm me-2" (click)="print_bordereau(false,one_commande,false)"><i
+            <button class="btn btn-primary btn-sm me-2" (click)="print_facture(false,one_commande,false)"><i
                 class="bi bi-printer-fill fs-6 m-0 p-0"></i></button>
           </td>
           <td class="d-flex align-items-center justify-content-center">
@@ -171,5 +171,7 @@
 
 <pagination-controls (pageChange)="p = $event" previousLabel="Précédent" nextLabel="Suivant"></pagination-controls>
 <br><br>
-<app-bon-de-livraison [selected_commande]="selected_commande" [sans_cadre]="sans_cadre"
-  [sans_prix]="sans_prix"></app-bon-de-livraison>
+<!-- <app-bon-de-livraison [selected_commande]="selected_commande" [sans_cadre]="sans_cadre"
+  [sans_prix]="sans_prix"></app-bon-de-livraison> -->
+<app-facture [selected_commande]="selected_commande" [sans_cadre]="sans_cadre"
+  [sans_prix]="sans_prix"></app-facture>
