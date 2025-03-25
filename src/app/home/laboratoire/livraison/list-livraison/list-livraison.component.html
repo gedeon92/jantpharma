@@ -22,9 +22,9 @@
     <tbody>
       <ng-container *ngFor="let one_livraison of les_livraisons ">
 
-        @for (one_livraison_detail of one_livraison.les_details; track one_livraison_detail) {
+        @for (one_livraison_detail of one_livraison.les_details; track one_livraison_detail;let premier=$first) {
           <tr>
-            <td>{{one_livraison.date}}</td>
+            <td *ngIf="premier" [rowSpan]="one_livraison.les_details.length">{{one_livraison.date}}</td>
             <td>{{one_livraison_detail.libelle}}</td>
             <td class="text-center">{{one_livraison_detail.quantite}}</td>
             <!-- <td>
@@ -32,7 +32,7 @@
               (click)="openModal_edit_livraison(one_livraison)"></i>
               <i style="cursor: pointer;" class="bi bi-trash" (click)="delete_livraison(one_livraison)"></i>
             </td> -->
-            <td class="text-center">
+            <td class="text-center" *ngIf="premier" [rowSpan]="one_livraison.les_details.length">
               <button class="btn btn-primary btn-sm me-2"><i
                 class="bi bi-printer-fill fs-6 m-0 p-0"></i></button>
               </td>
