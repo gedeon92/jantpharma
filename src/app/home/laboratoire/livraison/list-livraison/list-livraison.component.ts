@@ -7,7 +7,7 @@ import { DetailsCommandeComponent } from '../../commande/details-commande/detail
 @Component({
   selector: 'app-list-livraison',
   standalone: true, // Composant autonome
-  imports: [AddLivraisonComponent, EditLivraisonComponent], // Dépendances importées
+  imports: [AddLivraisonComponent,], // Dépendances importées
   templateUrl: './list-livraison.component.html',
   styleUrls: ['./list-livraison.component.scss']
 })
