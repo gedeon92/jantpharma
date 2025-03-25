@@ -4,10 +4,11 @@ import { EditLivraisonComponent } from '../edit-livraison/edit-livraison.compone
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 import { DetailsCommandeComponent } from '../../commande/details-commande/details-commande.component';
+import { NgFor } from '@angular/common';
 @Component({
   selector: 'app-list-livraison',
   standalone: true, // Composant autonome
-  imports: [], // Dépendances importées
+  imports: [NgFor], // Dépendances importées
   templateUrl: './list-livraison.component.html',
   styleUrls: ['./list-livraison.component.scss']
 })
