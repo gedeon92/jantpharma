@@ -28,7 +28,7 @@ export class AddLivraisonComponent {
   }
   init_form() {
     this.reactiveForm_add_livraison = this.formBuilder.group({
-      id_commande: [""],
+      id_commande: [this.selected_commande.id_commande,Validators.required],
       date: [moment().format('YYYY-MM-DD'), Validators.required],
       les_details: this.formBuilder.array(
         this.selected_commande.les_details.map((one: any) => {

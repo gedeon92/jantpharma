@@ -93,7 +93,6 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
         this.get_livraison()
       } else {
       }
-      this.selected_commande=result.data
       const modalRef = this.modalService.open(DetailsCommandeComponent, { ...options, backdrop: 'static' })
       modalRef.componentInstance.selected_commande=this.selected_commande;
       // this.activeModal.close()
