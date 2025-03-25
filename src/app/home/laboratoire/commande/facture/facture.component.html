@@ -95,9 +95,7 @@
     <table class="w-75">
       <thead>
         <tr>
-          <th class=" border-2" scope="col">Montant HTddd</th>
-          <th *ngIf="selected_commande.tva" class=" border-2" scope="col">Montant TVA</th>
-          <th *ngIf="selected_commande.tva" class=" border-2" scope="col">Montant TTC</th>
+          <th class=" border-2" scope="col">Montant HT</th>
           <th class=" border-2" scope="col">Total Règlé</th>
           <th class=" border-2" scope="col">Net A Payer</th>
         </tr>
@@ -107,14 +105,6 @@
           <td class="border-2 center-it">
             {{selected_commande.montant_a_payer|number:'1.0-0':'fr-FR'}}
           </td>
-          <ng-container *ngIf="selected_commande.tva">
-            <td class="border-2 center-it">
-              {{selected_commande.montant_tva|number:'1.0-0':'fr-FR'}}
-            </td>
-            <td class="border-2 center-it">
-              {{selected_commande.montant_ttc|number:'1.0-0':'fr-FR'}}
-            </td>
-          </ng-container>
           <td class="border-2 center-it">
             {{(selected_commande.total_accompte)|number:'1.0-0':'fr-FR'}}</td>
           <td class="border-2 center-it">{{(selected_commande.reste_a_payer)|number:'1.0-0':'fr-FR'}}</td>
