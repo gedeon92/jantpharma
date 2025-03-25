@@ -35,7 +35,7 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
 
   get_livraison() {
     this.loading_get_livraison = true;
-    this.api.taf_post("livraison/get", {}, (reponse: any) => {
+    this.api.taf_post("livraison/get", {id_commande:this.selected_commande.id_commande}, (reponse: any) => {
       if (reponse.status) {
         this.les_livraisons = reponse.data
         console.log("Opération effectuée avec succés sur la table livraison. Réponse= ", reponse);
