@@ -7,7 +7,7 @@ import { DetailsCommandeComponent } from '../../commande/details-commande/detail
 @Component({
   selector: 'app-list-livraison',
   standalone: true, // Composant autonome
-  imports: [AddLivraisonComponent,], // Dépendances importées
+  imports: [], // Dépendances importées
   templateUrl: './list-livraison.component.html',
   styleUrls: ['./list-livraison.component.scss']
 })
@@ -17,7 +17,6 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
   selected_livraison: any = undefined
   livraison_to_edit: any = undefined
   loading_delete_livraison = false
-  is_add_livraison_to_show=false;
   @Input() selected_commande:any;
   constructor(public api: LaboratoireService,public activeModal: NgbActiveModal, private modalService: NgbModal) {
 
@@ -37,7 +36,17 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
     this.loading_get_livraison = true;
     this.api.taf_post("livraison/get", {id_commande:this.selected_commande.id_commande}, (reponse: any) => {
       if (reponse.status) {
-        this.les_livraisons = reponse.data
+        this.les_livraisons = reponse.data.reduce((cumul:any,actu:any)=>{
+          let copy=Object.assign({},actu);
+          let is_index=cumul.findIndex((one:any)=>one.id_livraison==actu.id_livraison);
+          if (is_index!==-1) {
+            cumul[is_index].les_details.push(copy)
+          }else{
+            copy.les_details=[actu];
+            cumul.push(copy)
+          }
+          return cumul
+        },[]);
         console.log("Opération effectuée avec succés sur la table livraison. Réponse= ", reponse);
       } else {
         console.log("L'opération sur la table livraison a échoué. Réponse= ", reponse);
@@ -124,7 +133,4 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
     })
   }
 
-  showAddLivraison(){
-    this.is_add_livraison_to_show=true;
-  }
 }
