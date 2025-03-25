@@ -8,7 +8,7 @@
     <!-- Champ Date -->
     <div class="form-group col-sm-12">
       <label>Date</label>
-      <input class="form-control" type="text" formControlName="date" placeholder="Date"
+      <input class="form-control" type="date" formControlName="date" placeholder="Date"
         [ngClass]="{ 'is-invalid': submitted && f.date.errors }" />
       @if (submitted && f.date.errors) {
       <div class="invalid-feedback">
@@ -42,7 +42,7 @@
                   <ng-option
                     *ngFor="let item of form_details.les_produit_fini"
                     [value]="item.id_detail_approvisionnement">
-                    {{ (+item.total_achat - +item.total_vente)+' · '+item.libelle+' · '+((item.prix_defaut || 0) | number:'1.0-0':'FR-fr')+' f · exp'+((item.date_peremption | date:'dd MMM') || '----')+' · reçu le '+((item.date_arrivee | date:'dd MMM') || '----') }}
+                    {{ item.libelle }}
                   </ng-option>
                 </ng-select>
                 <div class="text-center mt-1">

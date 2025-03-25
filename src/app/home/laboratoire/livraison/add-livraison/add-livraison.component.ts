@@ -29,7 +29,12 @@ export class AddLivraisonComponent {
     this.reactiveForm_add_livraison = this.formBuilder.group({
       id_commande: [""],
       date: ["", Validators.required],
-      les_details: this.formBuilder.array([]),
+      // les_details: this.formBuilder.array([]),
+      les_details: this.formBuilder.array(
+        this.selected_commande.les_details.map((one: any) => {
+          return this.createForm(one);
+        })
+      ),
     });
   }
 
@@ -71,7 +76,7 @@ export class AddLivraisonComponent {
 
   get_details_add_livraison_form() {
     this.loading_get_details_add_livraison_form = true;
-    this.api.taf_post("livraison/get_form_details", {}, (reponse: any) => {
+    this.api.taf_post("livraison/get_form_details", {id_entreprise:this.api.current_entreprise.id_entreprise}, (reponse: any) => {
       if (reponse.status) {
         this.form_details = reponse.data
         console.log("Opération effectuée avec succés sur la table livraison. Réponse= ", reponse);
@@ -86,10 +91,10 @@ export class AddLivraisonComponent {
   }
 
 
-  createForm(): FormGroup {
+  createForm(one:any): FormGroup {
     return this.formBuilder.group({
-      id_detail_approvisionnement: ["", Validators.required],
-      quantite: [1, Validators.required],
+      id_detail_approvisionnement: [one?.id_detail_approvisionnement, Validators.required],
+      quantite: [one?.quantite, Validators.required],
     });
   }
 
