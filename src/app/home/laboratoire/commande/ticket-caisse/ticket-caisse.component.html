@@ -3,12 +3,12 @@
   <!-- @if (selected_vente) { -->
   <div class="receipt">
     <div class="brand">
-      <img [src]="api.files_base_url + api.current_entreprise.logo_entreprise" alt="" />
+      <img [src]="api2.files_base_url + api2.current_entreprise.logo_entreprise" alt="" />
     </div>
     <!-- <h1>Volaile d'or</h1> -->
     <div class="details">
-      <p><strong> {{ this.api.current_entreprise.nom}}</strong></p>
-      <p>{{ this.api.format_current_date().jma3| date : "dd-MM-yyyy" }}</p>
+      <p><strong> {{ this.api2.current_entreprise.nom}}</strong></p>
+      <p>{{ this.api2.format_current_date().jma3| date : "dd-MM-yyyy" }}</p>
     </div>
 
     @for (une_vente of ticket_data.les_articles; track $index) {

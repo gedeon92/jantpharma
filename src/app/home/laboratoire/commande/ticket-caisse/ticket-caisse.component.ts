@@ -19,7 +19,7 @@ export class TicketCaisseComponent implements OnInit, OnChanges {
   @Input() ticket_data: any;
   // @Input() list: any;
   // @Input() commande: any;
-  constructor(public api: LaboratoireService) {
+  constructor(public api: LaboratoireService,public api2:ApiService) {
 
   }
   ngOnInit(): void {
