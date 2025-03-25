@@ -8,10 +8,10 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 import { AddLivraisonComponent } from '../../livraison/add-livraison/add-livraison.component';
 import { ListLivraisonComponent } from "../../livraison/list-livraison/list-livraison.component";
-import { BehaviorSubject } from 'rxjs';
+import { BonDeLivraisonComponent } from '../bon-de-livraison/bon-de-livraison.component';
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, ListLivraisonComponent],
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, ListLivraisonComponent,BonDeLivraisonComponent],
   selector: 'app-details-commande',
   templateUrl: './details-commande.component.html',
   styleUrl: './details-commande.component.scss'
@@ -22,6 +22,7 @@ export class DetailsCommandeComponent implements OnInit {
   commande_to_edit: any = undefined
   commande_to_view: any = undefined
   loading_get_commande = false
+
   stats: any = {
     total: 0
   }
@@ -123,4 +124,7 @@ export class DetailsCommandeComponent implements OnInit {
       }
     })
   }
+
+
+
 }

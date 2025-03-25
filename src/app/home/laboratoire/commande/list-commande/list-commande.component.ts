@@ -14,14 +14,13 @@ import { SioService } from '../../../../service/sio/sio.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { BonDeLivraisonComponent } from '../bon-de-livraison/bon-de-livraison.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 import { FactureComponent } from "../facture/facture.component";
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule, FactureComponent, NgxPaginationModule, FactureComponent],
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule, FactureComponent, NgxPaginationModule],
   selector: 'app-list-commande',
   templateUrl: './list-commande.component.html',
   styleUrls: ['./list-commande.component.scss']

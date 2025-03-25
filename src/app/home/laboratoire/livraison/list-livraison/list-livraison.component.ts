@@ -5,10 +5,12 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 import { DetailsCommandeComponent } from '../../commande/details-commande/details-commande.component';
 import { NgFor, NgIf } from '@angular/common';
+import { BonDeLivraisonComponent } from '../../commande/bon-de-livraison/bon-de-livraison.component';
+import { NgxPrintService, PrintOptions } from 'ngx-print';
 @Component({
   selector: 'app-list-livraison',
   standalone: true, // Composant autonome
-  imports: [NgFor,NgIf], // Dépendances importées
+  imports: [NgFor,NgIf,BonDeLivraisonComponent], // Dépendances importées
   templateUrl: './list-livraison.component.html',
   styleUrls: ['./list-livraison.component.scss']
 })
@@ -19,7 +21,9 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
   livraison_to_edit: any = undefined
   loading_delete_livraison = false
   @Input() selected_commande:any;
-  constructor(public api: LaboratoireService,public activeModal: NgbActiveModal, private modalService: NgbModal) {
+  sans_cadre: boolean = false
+  sans_prix: boolean = false
+  constructor(public api: LaboratoireService,public activeModal: NgbActiveModal,private printService: NgxPrintService, private modalService: NgbModal) {
 
   }
   ngOnChanges(changes: any): void {
@@ -134,4 +138,20 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
     })
   }
 
+     // print
+     async print_bon_de_livraison(sans_cadre: boolean, one_commande: any, sans_prix: boolean) {
+      this.sans_cadre = sans_cadre || false
+      this.sans_prix = sans_prix || false
+      this.selected_commande = one_commande
+      console.log("selected_commande= ", this.selected_commande)
+      setTimeout(() => {
+        const customPrintOptions: PrintOptions = new PrintOptions({
+          printSectionId: 'print-bon_de_livraison',
+          useExistingCss: true,
+          openNewTab: false,
+          printTitle: "Bon_de_livraison_" + one_commande.id_commande.toString().padStart(4, '0')
+        });
+        this.printService.print(customPrintOptions);
+      }, 700);
+    }
 }
