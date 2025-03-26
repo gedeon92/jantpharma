@@ -7,9 +7,10 @@ import { NgxPaginationModule } from 'ngx-pagination';
 import { EditFournisseurComponent } from '../edit-fournisseur/edit-fournisseur.component';
 import { AddFournisseurComponent } from '../add-fournisseur/add-fournisseur.component';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
+import { RouterLink } from '@angular/router';
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule,NgxPaginationModule,EditFournisseurComponent,AddFournisseurComponent],
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule,NgxPaginationModule,EditFournisseurComponent,AddFournisseurComponent,RouterLink],
   selector: 'app-list-fournisseur',
   templateUrl: './list-fournisseur.component.html',
   styleUrls: ['./list-fournisseur.component.scss']

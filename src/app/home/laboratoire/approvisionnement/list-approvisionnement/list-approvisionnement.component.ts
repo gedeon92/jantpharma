@@ -8,9 +8,10 @@ import { EditApprovisionnementComponent } from '../edit-approvisionnement/edit-a
 import { DetailsApprovisionnementComponent } from '../details-approvisionnement/details-approvisionnement.component';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 @Component({
   standalone: true,
-  imports: [FormsModule,NgSelectModule,CommonModule],
+  imports: [FormsModule,NgSelectModule,CommonModule,RouterLink],
   selector: 'app-list-approvisionnement',
   templateUrl: './list-approvisionnement.component.html',
   styleUrls: ['./list-approvisionnement.component.css']
