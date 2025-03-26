@@ -10,9 +10,10 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
+import { RouterLink } from '@angular/router';
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule],
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule,RouterLink],
   selector: 'app-list-matiere-premiere',
   templateUrl: './list-matiere-premiere.component.html',
   styleUrls: ['./list-matiere-premiere.component.scss']

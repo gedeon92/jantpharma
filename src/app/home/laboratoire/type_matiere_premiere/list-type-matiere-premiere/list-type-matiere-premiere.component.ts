@@ -7,10 +7,11 @@ import { NgxPaginationModule } from 'ngx-pagination';
 import { EditTypeMatierePremiereComponent } from '../edit-type-matiere-premiere/edit-type-matiere-premiere.component';
 import { AddTypeMatierePremiereComponent } from '../add-type-matiere-premiere/add-type-matiere-premiere.component';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule, NgxPaginationModule,EditTypeMatierePremiereComponent,AddTypeMatierePremiereComponent],
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule, NgxPaginationModule,EditTypeMatierePremiereComponent,AddTypeMatierePremiereComponent,RouterLink],
   selector: 'app-list-type-matiere-premiere',
   templateUrl: './list-type-matiere-premiere.component.html',
   styleUrl: './list-type-matiere-premiere.component.scss'
