@@ -373,7 +373,7 @@ export class AddApprovisionnementComponent {
   init_form() {
     this.reactiveForm_add_approvisionnement = this.formBuilder.group({
       // id_type_approvisionnement: ["", Validators.required],
-      bon_de_livraison: ["", Validators.required],
+      bon_de_livraison: [this.generate_bon_livraison(), Validators.required],
       date_arrivee: [moment().format("YYYY-MM-DD"), Validators.required],
       id_fournisseur: ["", Validators.required],
       id_etat_approvisionnement: ["1", Validators.required],
@@ -655,4 +655,8 @@ export class AddApprovisionnementComponent {
       this.loading_get_approvisionnement = false;
     })
   }
+
+    generate_bon_livraison(){
+      return moment().format("DD-MM-hh-mm")
+    }
 }
