@@ -7,9 +7,10 @@ import { AddEntrepotComponent } from '../add-entrepot/add-entrepot.component';
 import { EditEntrepotComponent } from '../edit-entrepot/edit-entrepot.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
+import { RouterLink } from '@angular/router';
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule,AddEntrepotComponent,EditEntrepotComponent,NgxPaginationModule],
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule,AddEntrepotComponent,EditEntrepotComponent,NgxPaginationModule,RouterLink],
   selector: 'app-list-entrepot',
   templateUrl: './list-entrepot.component.html',
   styleUrls: ['./list-entrepot.component.scss']
