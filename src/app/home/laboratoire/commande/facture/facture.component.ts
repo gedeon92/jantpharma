@@ -37,9 +37,11 @@ export class FactureComponent {
       this.selected_commande = changes["selected_commande"]["currentValue"]
       console.log("this.selected_commande on bon-de-livraison = ", this.selected_commande)
       this.stats.montant_htva = this.selected_commande.les_details.reduce((res: number, actu: any) => {
-        res += actu.prix_ui * actu.quantite
+        res +=  actu.prix_ui * actu.quantite
         return res
       }, 0)
+
+      this.stats.montant_htva = (this.selected_commande.reduction)? this.stats.montant_htva - (this.stats.montant_htva * (this.selected_commande.taux_de_reduction/100) ) : this.stats.montant_htva
 
       this.stats.montant_tva = this.selected_commande.les_details.reduce((res: number, actu: any) => {
         res += (actu.tva)? (actu.prix_ui * actu.quantite* 0.18) : 0
