@@ -463,7 +463,7 @@ export class AddApprovisionnementComponent {
         console.log("Opération effectuée avec succés sur la table approvisionnement. Réponse= ", reponse);
         this.onReset_add_approvisionnement()
         this.api.Swal_success("Opération éffectuée avec succés")
-        this.form_details.les_facturation_matiere_premieres = reponse.data.les_facturation_matiere_premieres
+        this.form_details.les_matiere_premieres = reponse.data.les_matiere_premieres
         this.activeModal.close({ status: true })
       } else {
         console.log("L'opération sur la table approvisionnement a échoué. Réponse= ", reponse);
@@ -528,7 +528,7 @@ export class AddApprovisionnementComponent {
   }
   update_form_from_xls_file(file_name: string) {
     // Fournisseur
-    let laborex = this.form_details.les_facturation_fournisseurs.find((f: any) => f.nom.toLowerCase().includes("laborex"))
+    let laborex = this.form_details.les_fournisseurs.find((f: any) => f.nom.toLowerCase().includes("laborex"))
     console.log("laborex = ", laborex)
     if (file_name.includes("invoices") && laborex) {
       this.reactiveForm_add_approvisionnement.patchValue({
@@ -542,7 +542,7 @@ export class AddApprovisionnementComponent {
     })
     // remplir les detais commande
     this.f.les_details = (this.formBuilder.array(this.excelData.map((one_detail_commande: any) => {
-      let mp = this.form_details.les_facturation_matiere_premieres.find((o: any) => o.libelle === one_detail_commande['Description'])
+      let mp = this.form_details.les_matiere_premieres.find((o: any) => o.libelle === one_detail_commande['Description'])
       if (mp) {// le produit existe deja
         return this.createForm({
           id_matiere_premiere: mp?.id_matiere_premiere || "0",
