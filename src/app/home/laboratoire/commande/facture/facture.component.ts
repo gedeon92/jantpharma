@@ -21,7 +21,10 @@ export class FactureComponent {
   @Input()
   sans_prix = true
   stats: any = {
-    total: 0
+    total: 0,
+    montant_htva:0,
+    montant_tva:0,
+    montant_ttc:0
   }
   constructor(private renderer: Renderer2, public api: LaboratoireService, public api1:ApiService) { }
   ngOnChanges(changes: SimpleChanges): void {
@@ -33,10 +36,18 @@ export class FactureComponent {
     if (changes["selected_commande"] && changes["selected_commande"]["currentValue"]) {
       this.selected_commande = changes["selected_commande"]["currentValue"]
       console.log("this.selected_commande on bon-de-livraison = ", this.selected_commande)
-      this.stats.total = this.selected_commande.les_details.reduce((res: number, actu: any) => {
+      this.stats.montant_htva = this.selected_commande.les_details.reduce((res: number, actu: any) => {
         res += actu.prix_ui * actu.quantite
         return res
       }, 0)
+
+      this.stats.montant_tva = this.selected_commande.les_details.reduce((res: number, actu: any) => {
+        res += (actu.tva)? (actu.prix_ui * actu.quantite* 0.18) : 0
+        return res
+      }, 0)
+
+
+      this.stats.montant_ttc = this.stats.montant_htva+this.stats.montant_tva;
     }
     // if (changes["bordeareau_infos"]) {
     //   this.stats.total = this.bordeareau_infos?.reduce((res: number, actu: any) => {
