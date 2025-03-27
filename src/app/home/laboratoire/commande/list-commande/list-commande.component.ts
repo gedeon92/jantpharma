@@ -259,7 +259,7 @@ export class ListCommandeComponent implements OnChanges {
         printTitle: "Facture_" + one_commande.id_commande.toString().padStart(4, '0')
       });
       this.printService.print(customPrintOptions);
-    }, 700);
+    }, 300);
   }
   openModal_detail_commande(selected_commande: any) {
     let options: any = {

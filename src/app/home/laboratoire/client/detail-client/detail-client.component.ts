@@ -95,7 +95,7 @@ export class DetailClientComponent implements OnInit {
         printTitle: "Facture_" + one_commande.id_commande.toString().padStart(4, '0')
       });
       this.printService.print(customPrintOptions);
-    }, 700);
+    }, 300);
   }
   filter_change() {
     this.p = 1
