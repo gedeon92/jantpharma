@@ -10,11 +10,12 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
+import { FactureComponent } from '../../commande/facture/facture.component';
 // import { ListTransactionCompteComponent } from '../../transaction-compte/list-transaction-compte/list-transaction-compte.component';
 
 @Component({
   standalone: true,
-    imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule,NgxPaginationModule],
+    imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule,NgxPaginationModule,FactureComponent],
   selector: 'app-detail-client',
   templateUrl: './detail-client.component.html',
   styleUrl: './detail-client.component.scss'
@@ -81,18 +82,17 @@ export class DetailClientComponent implements OnInit {
   }
 
   // print
-  async print_bordereau(sans_cadre: boolean, one_commande: any, sans_prix: boolean) {
+  async print_facture(sans_cadre: boolean, one_commande: any, sans_prix: boolean) {
     this.sans_cadre = sans_cadre || false
     this.sans_prix = sans_prix || false
     this.selected_commande = one_commande
     console.log("selected_commande= ", this.selected_commande)
     setTimeout(() => {
-
       const customPrintOptions: PrintOptions = new PrintOptions({
-        printSectionId: 'print-bordereau',
+        printSectionId: 'print-facture',
         useExistingCss: true,
         openNewTab: false,
-        printTitle: "Facture"
+        printTitle: "Facture_" + one_commande.id_commande.toString().padStart(4, '0')
       });
       this.printService.print(customPrintOptions);
     }, 700);
