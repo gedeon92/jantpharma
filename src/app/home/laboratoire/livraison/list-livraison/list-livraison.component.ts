@@ -153,6 +153,6 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
           printTitle: "Bon_de_livraison_" + one_commande.selected_commande.id_commande.toString().padStart(4, '0')
         });
         this.printService.print(customPrintOptions);
-      }, 700);
+      }, 300);
     }
 }
