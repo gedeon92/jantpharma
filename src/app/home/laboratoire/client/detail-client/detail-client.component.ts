@@ -11,6 +11,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 import { FactureComponent } from '../../commande/facture/facture.component';
+import { EditCommandeComponent } from '../../commande/edit-commande/edit-commande.component';
 // import { ListTransactionCompteComponent } from '../../transaction-compte/list-transaction-compte/list-transaction-compte.component';
 
 @Component({
@@ -195,4 +196,30 @@ export class DetailClientComponent implements OnInit {
   //     }
   //   })
   // }
+
+    openModal_edit_commande(commande_to_edit: any) {
+      let options: any = {
+        centered: true,
+        scrollable: true,
+        size: "xl"//'sm' | 'lg' | 'xl' | string
+      }
+      const modalRef = this.modalService.open(EditCommandeComponent, { ...options, backdrop: 'static', })
+      modalRef.componentInstance.commande_to_edit = commande_to_edit
+      modalRef.result.then((result: any) => {
+        console.log('Modal closed with:', result);
+        if (result?.status) {
+          let new_data = this.api1.transformer_commande(result.data)[0]
+          // console.log("Opération effectuée avec succés sur la table commande. Réponse= ", reponse);
+          console.log("new_data on listCommande= ", new_data);
+          this.get_client();
+          // mettre à jour les données actuelles
+          // let index = this.api.les_commandes.findIndex((one: any) => one.id_commande == new_data.id_commande)
+          // this.api.les_commandes[index] = new_data
+          // this.get_commande();
+          // this.section_change(this.filter.section || 1)
+        } else {
+          // this.section_change(this.filter.section || 1)
+        }
+      })
+    }
 }
