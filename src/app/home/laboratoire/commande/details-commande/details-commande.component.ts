@@ -8,10 +8,9 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 import { AddLivraisonComponent } from '../../livraison/add-livraison/add-livraison.component';
 import { ListLivraisonComponent } from "../../livraison/list-livraison/list-livraison.component";
-import { BonDeLivraisonComponent } from '../bon-de-livraison/bon-de-livraison.component';
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, ListLivraisonComponent,BonDeLivraisonComponent],
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, ListLivraisonComponent],
   selector: 'app-details-commande',
   templateUrl: './details-commande.component.html',
   styleUrl: './details-commande.component.scss'
