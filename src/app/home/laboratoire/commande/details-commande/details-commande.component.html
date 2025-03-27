@@ -17,7 +17,7 @@
                 <tr>
                     <th scope="col">Désignation </th>
                     <th scope="col">PU</th>
-                    <th scope="col">Qté</th>
+                    <th scope="col">Reste/Qté</th>
                     <th scope="col">TVA</th>
                     <th scope="col">Total TTC</th>
                 </tr>
@@ -33,7 +33,9 @@
                             {{one_q.prix_ui|number:'1.0-0':'FR-fr'}}
                         </td>
                         <td>
-                            {{one_q.quantite}}
+                          <span class="text-success fw-bold">{{((one_q.quantite-one_q.quantite_livree)||0)}}</span>
+                          /
+                          <span>{{one_q.quantite}}</span>
                         </td>
                         <td>
                           <!-- <div class="form-check form-switch p-0 text-center">
