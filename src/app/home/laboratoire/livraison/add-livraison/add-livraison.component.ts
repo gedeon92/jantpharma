@@ -94,7 +94,7 @@ export class AddLivraisonComponent {
   createForm(one:any): FormGroup {
     return this.formBuilder.group({
       id_detail_approvisionnement: [one?.id_detail_approvisionnement, Validators.required],
-      quantite: [one?.quantite, Validators.required],
+      quantite: [(one?.quantite-(one?.quantite_livree||0)), Validators.required],
     });
   }
 
