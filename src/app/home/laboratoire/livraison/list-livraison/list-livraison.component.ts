@@ -114,6 +114,7 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
         console.log('Modal closed with:', result);
         if (result?.status) {
           this.get_livraison()
+          this.selected_commande=result.selected_commande;
         } else {
 
         }

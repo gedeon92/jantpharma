@@ -49,6 +49,7 @@ export class AddLivraisonComponent {
       return;
     }
     var livraison = this.reactiveForm_add_livraison.value
+    console.log(this.selected_commande);
     this.add_livraison(livraison)
   }
   // vider le formulaire
@@ -61,10 +62,20 @@ export class AddLivraisonComponent {
     this.api.taf_post("livraison/add", livraison, (reponse: any) => {
       this.loading_add_livraison = false;
       if (reponse.status) {
+        this.selected_commande.les_details = this.selected_commande.les_details.map((one: any) => {
+          const livraisonDetail = livraison.les_details.find(
+            (liv: any) => liv.id_detail_approvisionnement === one.id_detail_approvisionnement
+          );
+          return {
+            ...one,
+            quantite_livree: livraisonDetail ? (+one.quantite_livree || 0) + +livraisonDetail.quantite : +one.quantite_livree || 0,
+          };
+        });
+        reponse.selected_commande=this.selected_commande;
         console.log("Opération effectuée avec succés sur la table livraison. Réponse= ", reponse);
-        this.onReset_add_livraison()
         this.api.Swal_success("Opération éffectuée avec succés")
         this.activeModal.close(reponse)
+        this.onReset_add_livraison()
       } else {
         console.log("L'opération sur la table livraison a échoué. Réponse= ", reponse);
         this.api.Swal_error("L'opération a echoué")
