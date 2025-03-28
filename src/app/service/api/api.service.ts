@@ -905,6 +905,8 @@ export class ApiService {
           let actu_existe_index = res.findIndex((one2: any) => one2.id_detail_commande == actu.id_detail_commande)// -1 s'il n'existe pas
           one.montant_total += (+actu.quantite * +actu.prix_ui) || 0;
           if (actu_existe_index !== -1) {
+            // newEntry.quantite_livree+
+            res[actu_existe_index].quantite_livree+=newEntry.quantite_livree;
             res[actu_existe_index].les_details.push({
               id_accompte: one.id_accompte,
               v_accompte: actu.v_accompte,
