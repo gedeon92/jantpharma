@@ -3,7 +3,7 @@
   <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close({status:false,data:selected_commande})"></button>
 </div>
 @if (reactiveForm_add_livraison.value.les_details.length==0) {
-  <h4 class="text-center">Cette comande a été entièrement livrer</h4>
+  <h4 class="text-center">Cette comande a été entièrement livrée</h4>
 }@else {
 <div class="modal-body">
   <form [formGroup]="reactiveForm_add_livraison" (ngSubmit)="onSubmit_add_livraison()" #form_add_livraison="ngForm"
