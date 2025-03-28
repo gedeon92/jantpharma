@@ -31,9 +31,9 @@ export class AddLivraisonComponent {
       id_commande: [this.selected_commande.id_commande,Validators.required],
       date: [moment().format('YYYY-MM-DD'), Validators.required],
       les_details: this.formBuilder.array(
-        this.selected_commande.les_details.map((one: any) => {
-          return this.createForm(one);
-        })
+        this.selected_commande.les_details
+          .filter((one: any) => (+one.quantite - +one.quantite_livree) > 0)
+          .map((one: any) => this.createForm(one))
       ),
     });
   }

@@ -2,6 +2,9 @@
   <h1 class="modal-title fs-5">Ajouter livraison</h1>
   <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close({status:false,data:selected_commande})"></button>
 </div>
+@if (reactiveForm_add_livraison.value.les_details.length==0) {
+  <h4 class="text-center">Cette comande a été entièrement livrer</h4>
+}@else {
 <div class="modal-body">
   <form [formGroup]="reactiveForm_add_livraison" (ngSubmit)="onSubmit_add_livraison()" #form_add_livraison="ngForm"
     class="row">
@@ -70,11 +73,14 @@
     </div>
   </form>
 </div>
+
 <div class="modal-footer ">
   <button type="button" class="btn btn-primary m-2"
-    [disabled]="loading_add_livraison || loading_get_details_add_livraison_form"
-    (click)="form_add_livraison.ngSubmit.emit()">
-    {{ loading_add_livraison ? "En cours ..." : "Valider" }}
-  </button>
-  <button type="button" class="btn btn-outline-danger" (click)="activeModal.close({status:false,data:selected_commande})">Fermer</button>
+  [disabled]="loading_add_livraison || loading_get_details_add_livraison_form"
+  (click)="form_add_livraison.ngSubmit.emit()">
+  {{ loading_add_livraison ? "En cours ..." : "Valider" }}
+</button>
+<button type="button" class="btn btn-outline-danger" (click)="activeModal.close({status:false,data:selected_commande})">Fermer</button>
 </div>
+
+}
