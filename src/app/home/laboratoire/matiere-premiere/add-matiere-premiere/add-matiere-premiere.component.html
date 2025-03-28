@@ -79,7 +79,7 @@
     </div>
     <!-- champs prix_achat avec une gestion de la validité -->
     <div class="form-group col-sm-6">
-      <label>Prix d'achat <b class="text-success">en FCFA</b> <span class="text-danger">*</span></label>
+      <label>Prix d'achat <b class="text-success">en FCFA</b></label>
       <input class="form-control" type="text" formControlName="prix_achat" placeholder="1000"
         [ngClass]="{ 'is-invalid': submitted && f.prix_achat.errors }" inputmode="numeric" pattern="^\d+([,\.]\d{1,2})?$"
         digitOnly />

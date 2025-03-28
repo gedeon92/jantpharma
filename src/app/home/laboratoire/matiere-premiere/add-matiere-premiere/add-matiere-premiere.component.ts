@@ -42,7 +42,7 @@ export class AddMatierePremiereComponent {
       unite_de_mesure: ["Unité"],
       prix_defaut: ["", Validators.required],
       id_entrepot: [""],
-      prix_achat: ["", Validators.required],
+      prix_achat: [""],
       code_cip: [""],
       marque: [""],
     });
