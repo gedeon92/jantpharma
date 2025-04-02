@@ -144,6 +144,7 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
       this.sans_cadre = sans_cadre || false
       this.sans_prix = sans_prix || false
       // this.selected_commande = Object.assign({},one_commande)
+      one_commande.type='bon_de_livraison';
       this.selected_livraison= Object.assign({},one_commande);
       console.log("selected_commande= ", this.selected_livraison)
       setTimeout(() => {
