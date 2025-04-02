@@ -77,13 +77,24 @@
         </tr>
       </thead>
       <tbody>
-        @for (une_liv of selected_commande?.one_livraison?.les_details; track $index) {
-        <tr class="border-2">
-          <td class="border-2 center-it">{{$index+1}}</td>
-          <td class="border-2">{{(une_liv?.libelle)}}</td>
-          <td class="border-2 center-it"> {{une_liv?.quantite|number:'1.0-0':'FR-fr'}} </td>
-          <td class="border-2 center-it"> {{''}} </td>
-        </tr>
+        @if (selected_commande?.selected_commande?.type=='avoir') {
+          @for (one_commande of selected_commande?.selected_commande?.les_details; track $index) {
+          <tr class="border-2">
+            <td class="border-2 center-it">{{$index+1}}</td>
+            <td class="border-2">{{(one_commande?.libelle)}}</td>
+            <td class="border-2 center-it"> {{(one_commande?.quantite-one_commande?.quantite_livree)|number:'1.0-0':'FR-fr'}} </td>
+            <td class="border-2 center-it"> {{''}} </td>
+          </tr>
+          }
+        }@else {
+          @for (une_liv of selected_commande?.one_livraison?.les_details; track $index) {
+          <tr class="border-2">
+            <td class="border-2 center-it">{{$index+1}}</td>
+            <td class="border-2">{{(une_liv?.libelle)}}</td>
+            <td class="border-2 center-it"> {{une_liv?.quantite|number:'1.0-0':'FR-fr'}} </td>
+            <td class="border-2 center-it"> {{''}} </td>
+          </tr>
+          }
         }
       </tbody>
     </table>
