@@ -30,7 +30,7 @@
         formControlName="id_type_matiere_premiere">
         <ng-option value="">Sélectionnez une catégorie</ng-option>
         <ng-option [value]="one_type_matiere_premiere.id_type_matiere_premiere"
-          *ngFor="let one_type_matiere_premiere of form_details.les_facturation_type_matiere_premieres">{{
+          *ngFor="let one_type_matiere_premiere of form_details.les_type_matiere_premieres">{{
           one_type_matiere_premiere.libelle}}</ng-option>
       </ng-select>
       <div *ngIf="submitted && f.id_type_matiere_premiere.errors" class="invalid-feedback">
@@ -43,7 +43,7 @@
         formControlName="id_entrepot">
         <ng-option value="">Sélectionnez un entrepot</ng-option>
         <ng-option [value]="one_entrepot.id_entrepot"
-          *ngFor="let one_entrepot of form_details.les_facturation_entrepots">{{
+          *ngFor="let one_entrepot of form_details.les_entrepots">{{
           one_entrepot.nom+" "+one_entrepot.type_entrepot}}</ng-option>
       </ng-select>
       <div *ngIf="submitted && f.id_entrepot.errors" class="invalid-feedback">
