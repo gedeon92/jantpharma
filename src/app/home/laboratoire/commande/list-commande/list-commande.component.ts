@@ -17,10 +17,11 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { LaboratoireService } from '../../../../service/laboratoire/laboratoire.service';
 import { FactureComponent } from "../facture/facture.component";
+import { BonDeLivraisonComponent } from "../bon-de-livraison/bon-de-livraison.component";
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule, FactureComponent, NgxPaginationModule],
+  imports: [ReactiveFormsModule, NgSelectModule, CommonModule, FormsModule, FactureComponent, NgxPaginationModule, BonDeLivraisonComponent],
   selector: 'app-list-commande',
   templateUrl: './list-commande.component.html',
   styleUrls: ['./list-commande.component.scss']
@@ -350,4 +351,22 @@ export class ListCommandeComponent implements OnChanges {
   get_article_titles(one_commande: any) {
     return one_commande.les_details.map((one_detail: any) => one_detail.libelle + '(' + one_detail.quantite + ')').join(' , ')
   }
+
+    // print
+    async print_bon_de_livraison(sans_cadre: boolean, one_commande: any, sans_prix: boolean) {
+      this.sans_cadre = sans_cadre || false
+      this.sans_prix = sans_prix || false
+      this.selected_commande = Object.assign({},one_commande)
+      // this.selected_livraison= Object.assign({},one_commande);
+      // console.log("selected_commande= ", this.selected_livraison)
+      setTimeout(() => {
+        const customPrintOptions: PrintOptions = new PrintOptions({
+          printSectionId: 'bon_de_livraison',
+          useExistingCss: true,
+          openNewTab: false,
+          printTitle: "Bon_de_livraison_" + one_commande.id_commande.toString().padStart(4, '0')
+        });
+        this.printService.print(customPrintOptions);
+      }, 300);
+    }
 }

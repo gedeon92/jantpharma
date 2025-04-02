@@ -151,7 +151,7 @@
                 <span class="text-secondary" style="font-size: 10px;">Facture</span>
               </div>
               <div class="d-flex flex-column align-items-center">
-                <button class="btn btn-outline-primary btn-sm w-100" (click)="print_facture(false,one_commande,false)"><i class="bi bi-printer-fill fs-6 m-0 p-0"></i></button>
+                <button class="btn btn-outline-primary btn-sm w-100" (click)="print_bon_de_livraison(false,one_commande,false)"><i class="bi bi-printer-fill fs-6 m-0 p-0"></i></button>
                 <span class="text-secondary" style="font-size: 10px;">Avoir</span>
               </div>
               <!-- <button class="btn btn-outline-primary btn-sm me-2" (click)="print_facture(false,one_commande,false)"><i
@@ -185,3 +185,7 @@
   [sans_prix]="sans_prix"></app-bon-de-livraison> -->
 <app-facture [selected_commande]="selected_commande" [sans_cadre]="sans_cadre"
   [sans_prix]="sans_prix"></app-facture>
+
+
+<app-bon-de-livraison [selected_commande]="selected_commande" [sans_cadre]="sans_cadre"
+[sans_prix]="sans_prix"></app-bon-de-livraison>
