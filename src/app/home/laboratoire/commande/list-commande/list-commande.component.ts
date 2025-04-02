@@ -356,6 +356,7 @@ export class ListCommandeComponent implements OnChanges {
     async print_bon_de_livraison(sans_cadre: boolean, one_commande: any, sans_prix: boolean) {
       this.sans_cadre = sans_cadre || false
       this.sans_prix = sans_prix || false
+      one_commande.type='avoir'
       this.selected_commande = Object.assign({},one_commande)
       // this.selected_livraison= Object.assign({},one_commande);
       // console.log("selected_commande= ", this.selected_livraison)

@@ -26,8 +26,12 @@
     <div class="entete-right">
       <div class="facture-date">
         <div class="d-flex justify-content-between align-content-center align-items-center">
-          <h4 class="text-uppercase">Bon de Livraison</h4>
-        </div> 
+          @if (selected_commande?.selected_commande?.type=='avoir') {
+            <h4 class="text-uppercase">Avoir</h4>
+          }@else {
+            <h4 class="text-uppercase">Bon de Livraison</h4>
+          }
+        </div>
         <div class="d-flex justify-content-end">
           <table class="">
             <thead>
@@ -38,7 +42,11 @@
             </thead>
             <tbody>
               <tr class="border-2">
-                <td class="border-2 center-it">BL{{generate_facture_id(selected_commande?.selected_commande?.id_commande||1)}}</td>
+                @if (selected_commande?.selected_commande?.type=='avoir') {
+                  <td class="border-2 center-it">A{{generate_facture_id(selected_commande?.selected_commande?.id_commande||1)}}</td>
+                }@else {
+                  <td class="border-2 center-it">BL{{generate_facture_id(selected_commande?.selected_commande?.id_commande||1)}}</td>
+                }
                 <td class="border-2 center-it">{{selected_commande?.selected_commande?.date_heure |date:'dd-MM-yyyy'}}</td>
               </tr>
             </tbody>
