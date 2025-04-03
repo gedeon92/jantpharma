@@ -10,7 +10,7 @@ import { NgxPrintService, PrintOptions } from 'ngx-print';
 @Component({
   selector: 'app-list-livraison',
   standalone: true, // Composant autonome
-  imports: [NgFor,NgIf,BonDeLivraisonComponent], // Dépendances importées
+  imports: [NgFor, NgIf, BonDeLivraisonComponent], // Dépendances importées
   templateUrl: './list-livraison.component.html',
   styleUrls: ['./list-livraison.component.scss']
 })
@@ -20,16 +20,16 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
   selected_livraison: any = undefined
   livraison_to_edit: any = undefined
   loading_delete_livraison = false
-  @Input() selected_commande:any;
+  @Input() selected_commande: any;
   sans_cadre: boolean = false
   sans_prix: boolean = false
-  constructor(public api: LaboratoireService,public activeModal: NgbActiveModal,private printService: NgxPrintService, private modalService: NgbModal) {
+  constructor(public api: LaboratoireService, public activeModal: NgbActiveModal, private printService: NgxPrintService, private modalService: NgbModal) {
 
   }
   ngOnChanges(changes: any): void {
-    console.warn('changes',changes)
+    console.warn('changes', changes)
     if (changes.selected_commande.currentValue) {
-      this.selected_commande=changes.selected_commande.currentValue;
+      this.selected_commande = changes.selected_commande.currentValue;
     }
   }
   ngOnInit(): void {
@@ -39,19 +39,19 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
 
   get_livraison() {
     this.loading_get_livraison = true;
-    this.api.taf_post("livraison/get", {id_commande:this.selected_commande.id_commande}, (reponse: any) => {
+    this.api.taf_post("livraison/get", { id_commande: this.selected_commande.id_commande }, (reponse: any) => {
       if (reponse.status) {
-        this.les_livraisons = reponse.data.reduce((cumul:any,actu:any)=>{
-          let copy=Object.assign({},actu);
-          let is_index=cumul.findIndex((one:any)=>one.id_livraison==actu.id_livraison);
-          if (is_index!==-1) {
+        this.les_livraisons = reponse.data.reduce((cumul: any, actu: any) => {
+          let copy = Object.assign({}, actu);
+          let is_index = cumul.findIndex((one: any) => one.id_livraison == actu.id_livraison);
+          if (is_index !== -1) {
             cumul[is_index].les_details.push(copy)
-          }else{
-            copy.les_details=[actu];
+          } else {
+            copy.les_details = [actu];
             cumul.push(copy)
           }
           return cumul
-        },[]);
+        }, []);
         console.log("Opération effectuée avec succés sur la table livraison. Réponse= ", reponse);
       } else {
         console.log("L'opération sur la table livraison a échoué. Réponse= ", reponse);
@@ -99,7 +99,7 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
       size: "xl"//'sm' | 'lg' | 'xl' | string
     }
     const modalRef = this.modalService.open(AddLivraisonComponent, { ...options, backdrop: 'static' })
-    modalRef.componentInstance.selected_commande=this.selected_commande;
+    modalRef.componentInstance.selected_commande = this.selected_commande;
     this.activeModal.close()
     modalRef.result.then((result: any) => {
       console.log('Modal closed with:', result);
@@ -108,13 +108,13 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
       } else {
       }
       const modalRef = this.modalService.open(DetailsCommandeComponent, { ...options, backdrop: 'static' })
-      modalRef.componentInstance.selected_commande=this.selected_commande;
+      modalRef.componentInstance.selected_commande = this.selected_commande;
       // this.activeModal.close()
       modalRef.result.then((result: any) => {
         console.log('Modal closed with:', result);
         if (result?.status) {
           this.get_livraison()
-          this.selected_commande=result.selected_commande;
+          this.selected_commande = result.selected_commande;
         } else {
 
         }
@@ -139,22 +139,22 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
     })
   }
 
-     // print
-     async print_bon_de_livraison(sans_cadre: boolean, one_commande: any, sans_prix: boolean) {
-      this.sans_cadre = sans_cadre || false
-      this.sans_prix = sans_prix || false
-      // this.selected_commande = Object.assign({},one_commande)
-      one_commande.type='bon_de_livraison';
-      this.selected_livraison= Object.assign({},one_commande);
-      console.log("selected_commande= ", this.selected_livraison)
-      setTimeout(() => {
-        const customPrintOptions: PrintOptions = new PrintOptions({
-          printSectionId: 'bon_de_livraison',
-          useExistingCss: true,
-          openNewTab: false,
-          printTitle: "Bon_de_livraison_" + one_commande.selected_commande.id_commande.toString().padStart(4, '0')
-        });
-        this.printService.print(customPrintOptions);
-      }, 300);
-    }
+  // print
+  async print_bon_de_livraison(sans_cadre: boolean, one_commande: any, sans_prix: boolean) {
+    this.sans_cadre = sans_cadre || false
+    this.sans_prix = sans_prix || false
+    // this.selected_commande = Object.assign({},one_commande)
+    one_commande.selected_commande.type = 'bon_de_livraison';
+    this.selected_livraison = Object.assign({}, one_commande);
+    console.log("selected_commande= ", this.selected_livraison)
+    setTimeout(() => {
+      const customPrintOptions: PrintOptions = new PrintOptions({
+        printSectionId: 'bon_de_livraison',
+        useExistingCss: true,
+        openNewTab: false,
+        printTitle: "Bon_de_livraison_" + one_commande.selected_commande.id_commande.toString().padStart(4, '0')
+      });
+      this.printService.print(customPrintOptions);
+    }, 300);
+  }
 }
