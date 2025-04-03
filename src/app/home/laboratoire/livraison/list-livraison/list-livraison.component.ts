@@ -93,6 +93,10 @@ export class ListLivraisonComponent implements OnChanges, OnInit {
       })
   }
   openModal_add_livraison() {
+    if (this.selected_commande.les_details.every((one_detail:any)=>one_detail.quantite==one_detail.quantite_livree)) {
+      this.api.Swal_info("Cette commande a été entièrement livrrée");
+      return;
+    }
     let options: any = {
       centered: true,
       scrollable: true,
