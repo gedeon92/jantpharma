@@ -275,7 +275,7 @@ export class DetailControleComponent implements OnInit {
     }
     setTimeout(() => {
       this.calcul_seuil_de_stock(this.list)
-    }, 3000);
+    }, 1000);
     console.log("valorisation_de_stock", this.valorisation_de_stock);
     console.log("list", this.list);
   }
