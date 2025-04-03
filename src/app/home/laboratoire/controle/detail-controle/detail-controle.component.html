@@ -66,7 +66,7 @@
       </tr>
     </thead>
     <tbody>
-      <ng-container *ngFor="let one of list | paginate: { itemsPerPage: 20, currentPage: p }">
+      <ng-container *ngFor="let one of list | paginate: { itemsPerPage: 50, currentPage: p }">
         <tr *ngFor="let one_matiere_premiere of one.les_details; let premier = first">
           <td *ngIf="columns[0].visible && premier" [attr.rowspan]="one.les_details.length">
             {{ "A°" + one_matiere_premiere.id_matiere_premiere }}
