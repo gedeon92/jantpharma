@@ -94,7 +94,7 @@ export class DetailControleComponent implements OnInit {
   get_matiere_premiere() {
     this.loading_get_matiere_premiere = true;
     this.api.taf_post(
-      'facturation_detail_controle/get_stock_inventaire',
+      'detail_controle/get_stock_inventaire',
       { id_entreprise: this.api.current_entreprise.id_entreprise, id_controle: +this.id_controle },
       (reponse: any) => {
         let brute_response = Object.assign({}, reponse);
