@@ -103,9 +103,10 @@ export class AddLivraisonComponent {
 
 
   createForm(one:any): FormGroup {
+    let quantite=one?.quantite-(one?.quantite_livree||0);
     return this.formBuilder.group({
       id_detail_approvisionnement: [one?.id_detail_approvisionnement, Validators.required],
-      quantite: [(one?.quantite-(one?.quantite_livree||0)), Validators.required],
+      quantite: [(one?.quantite-(one?.quantite_livree||0)), [Validators.required,Validators.max(quantite)]],
     });
   }
 
