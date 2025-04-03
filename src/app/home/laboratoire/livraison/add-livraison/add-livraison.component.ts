@@ -117,4 +117,9 @@ export class AddLivraisonComponent {
       this.api.Swal_error('Il faut avoir au moins un produit pour effectuer une commande.')
     }
   }
+
+  get_quantite(id:any){
+    let qte=this.selected_commande.les_details.find((one:any)=>id==one.id_detail_approvisionnement);
+    return qte.quantite-qte.quantite_livree;
+  }
 }
