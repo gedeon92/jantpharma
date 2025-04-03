@@ -179,7 +179,7 @@ export class ListCommandeComponent implements OnChanges {
     this.p = 1
     this.list = this.les_commandes.filter((one_commande: any) => {
       let text = this.filter.text == "" || JSON.stringify(one_commande).toLowerCase().includes(this.filter.text.toLowerCase())// text
-      let id_etat = this.filter.id_etat == "" || (this.filter.id_etat == '1' && + one_commande.reste_a_payer > 0) || (this.filter.id_etat == '2' && + one_commande.reste_a_payer <= 0)
+      let id_etat = this.filter.id_etat == "" || (this.filter.id_etat == '1' && one_commande.les_details.every((one_detail:any)=>one_detail.quantite>one_detail.quantite_livree)) || (this.filter.id_etat == '2' && one_commande.les_details.every((one_detail:any)=>one_detail.quantite==one_detail.quantite_livree))
       let date_debut = !this.filter.date_debut || moment(one_commande.date_heure).isSameOrAfter(this.filter.date_debut, 'day');
       let date_fin = !this.filter.date_fin || moment(one_commande.date_heure).isSameOrBefore(this.filter.date_fin, 'day');
       return text && date_debut && date_fin && id_etat
