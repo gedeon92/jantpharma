@@ -63,8 +63,7 @@
                     <div *ngIf="one_detail_control.controls.quantite.errors.required">Quantité est obligatoire</div>
                     <div *ngIf="one_detail_control.controls.quantite.errors.pattern">Ce champs ne prend que des
                       chiffres supérieurs à 0</div>
-                    <!-- <div *ngIf="one_detail_control.controls.quantite.errors.max">Cette quantite ne doit pas dépasser {{one_detail_control.controls.quantite.value}}</div> -->
-                    <div *ngIf="one_detail_control.controls.quantite.errors.max">Cette quantite ne doit pas dépasser {{get_quantite(one_detail_control.controls.id_detail_approvisionnement.value)}}</div>
+                    <div *ngIf="one_detail_control.controls.quantite.errors.max">Cette quantite ne doit pas dépasser <span class="fw-bold fs-3">{{get_quantite(one_detail_control.controls.id_detail_approvisionnement.value)}}</span> </div>
                   </div>
                 </td>
               </tr>
