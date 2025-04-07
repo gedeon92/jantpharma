@@ -139,6 +139,7 @@ export class AddPvCaisseComponent {
     especes.pieces = this.api.piecesData;
     // console.log("especes",especes)
     this.espece_theorique = especes[0]?.somme_theorique + +this.one_pv.fond_de_caisse
+    this.espece_theorique-=this.calculer_sous_total_par_type_espece().depense;
     // Filtrer les paiements électroniques (id_mode_de_paiement !== 1)
     const electroniques = data.filter((mode_paiement: any) => +mode_paiement.id_mode_de_paiement !== 1);
 
@@ -263,9 +264,9 @@ export class AddPvCaisseComponent {
     this.reactiveForm_add_caisse_pv_caisse.get('sous_total_piece')?.setValue(sous_total_piece);
     this.reactiveForm_add_caisse_pv_caisse.get('sous_total_electronique')?.setValue(sous_total_electronique);
     //total en caisse reel
-    this.reactiveForm_add_caisse_pv_caisse.get('total_en_caisse_reel')?.setValue(sous_total_billet + sous_total_piece);
+    this.reactiveForm_add_caisse_pv_caisse.get('total_en_caisse_reel')?.setValue((sous_total_billet + sous_total_piece));
     this.reactiveForm_add_caisse_pv_caisse.get('depense')?.setValue(depense);
-    this.reactiveForm_add_caisse_pv_caisse.get('total')?.setValue((sous_total_billet + sous_total_piece + sous_total_electronique) - +depense);
+    this.reactiveForm_add_caisse_pv_caisse.get('total')?.setValue((sous_total_billet + sous_total_piece + sous_total_electronique));
     return {
       sous_total_billet,
       sous_total_piece,
