@@ -34,6 +34,7 @@ export class PvCaisse2Component implements OnInit {
   les_mode_de_paiements: any[] = []
   vendeurs: any = [];
   selected_vendeur_id: any = "";
+  selected_pv:any;
   actions: MenuItem[] = [
     { label: 'Clôturer la caisse', icon: 'pi pi-lock' },
     { label: 'Voir', icon: 'pi pi-eye', command: () => this.view() },
@@ -181,12 +182,13 @@ export class PvCaisse2Component implements OnInit {
     })
   }
 
-  date_change(date: any,id_utilisateur:any) {
-    console.warn(date)
-    if (id_utilisateur) {
-      this.selected_vendeur_id=id_utilisateur
+  date_change(pv:any) {
+    console.warn(pv)
+    if (pv.id_utilisateur) {
+      this.selected_vendeur_id=pv.id_utilisateur
     }
-    this.date = date;
+    this.date = pv.jour;
+    this.selected_pv=pv;
     this.get_accompte();
   }
   get_accompte() {
@@ -196,6 +198,7 @@ export class PvCaisse2Component implements OnInit {
     };
     if (this.selected_vendeur_id) {
       params.id_utilisateur = this.selected_vendeur_id;
+      params.id_caisse_pv_caisse_2=this.selected_pv.id_caisse_pv_caisse_2
     }
     // if (this.api.current_entreprise.id_privilege != 5 && this.api.current_entreprise.id_privilege != 1) {
     //   params.id_utilisateur = this.api.current_entreprise.id_utilisateur;

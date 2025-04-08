@@ -204,11 +204,11 @@
       @for (one_caisse_pv_caisse_2 of les_caisse_pv_caisse_2s; track $index) {
       <tr>
         <td
-          (click)="date_change(one_caisse_pv_caisse_2.jour,one_caisse_pv_caisse_2.id_utilisateur)" style="cursor: pointer;">
+          (click)="date_change(one_caisse_pv_caisse_2)" style="cursor: pointer;">
           {{api.format_date(one_caisse_pv_caisse_2.jour).jma2}}
         </td>
         <td
-          (click)="date_change(one_caisse_pv_caisse_2.jour,one_caisse_pv_caisse_2.id_utilisateur)" style="cursor: pointer;">
+          (click)="date_change(one_caisse_pv_caisse_2)" style="cursor: pointer;">
           {{one_caisse_pv_caisse_2.nom_utilisateur}}</td>
         <td>{{one_caisse_pv_caisse_2.fond_de_caisse| number: '1.0-0':'fr'}}</td>
         <td>

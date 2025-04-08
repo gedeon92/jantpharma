@@ -40,6 +40,7 @@ export class AddPvCaisseComponent {
     this.reactiveForm_add_caisse_pv_caisse = this.formBuilder.group({
       id_etat_pv_caisse: [1],
       date_heure: [moment().format('YYYY-MM-DD'), Validators.required], sous_total_billet: [0],
+      date_de_cloture: [moment().format('YYYY-MM-DD'), Validators.required],
       sous_total_piece: [0],
       sous_total_electronique: [0],
       total_en_caisse_reel: [0],
