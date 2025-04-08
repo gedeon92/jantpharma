@@ -117,11 +117,12 @@
               <td>
                 <input class="form-control text-center" type="text" formControlName="quantite" placeholder=""
                   [ngClass]="{'is-invalid': submitted && one_detail_control.controls.quantite.errors}"
-                  style="width: 100%;" inputmode="numeric" pattern="[0-9]*" digitOnly />
+                  style="width: 100%;" inputmode="numeric" pattern="[0-9]*" digitOnly  (input)="on_change(one_detail_control)" />
                 <div *ngIf="submitted && one_detail_control.controls.quantite.errors" class="invalid-feedback">
                   <div *ngIf="one_detail_control.controls.quantite.errors.required">Quantité est obligatoire</div>
                   <div *ngIf="one_detail_control.controls.quantite.errors.pattern">Ce champs ne prend que des
                     chiffres supérieurs à 0</div>
+                    <div *ngIf="one_detail_control.controls.quantite.errors.max">Vérifiez la quantité disponible</div>
                 </div>
               </td>
               <!-- Montant Field -->

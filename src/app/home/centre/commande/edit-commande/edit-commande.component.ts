@@ -272,6 +272,14 @@ export class EditCommandeComponent implements OnInit {
           prix_ui: dernier_prix.prix_defaut,
         });
       }
+      if (this.reactiveForm_edit_commande.value.id_type_matiere_premiere==1) {
+        let stock_dispo_object=this.displayedServiceItems.find((one:any)=>one.id_matiere_premiere==one_detail_control.value.id_matiere_premiere)
+        let stock_dispo=(+stock_dispo_object.total_achat - +stock_dispo_object.total_vente + (+stock_dispo_object.quantite_inventaire||0))
+        console.log("stock dispo", stock_dispo);
+        const quantite_label=one_detail_control.get('quantite');
+        quantite_label?.setValidators([Validators.max(stock_dispo)]);
+        quantite_label?.updateValueAndValidity();
+      }
       console.log('one_detail_control', one_detail_control);
     }
   }
