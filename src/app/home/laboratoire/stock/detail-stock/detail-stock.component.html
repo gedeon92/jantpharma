@@ -13,6 +13,7 @@
               <th scope="col">Quantité</th>
               <th scope="col">Vente</th>
               <th scope="col">Restant</th>
+              <th scope="col">Expiration</th>
             </tr>
           </thead>
           <tbody>
@@ -30,6 +31,10 @@
                 <td>{{one_approvisionnement.total_vente||0}}</td>
                 <td>
                     {{one_approvisionnement.quantite_restante}}
+                </td>
+                <td>
+                  <span style="font-size: small;" [ngClass]="{'text-danger':+one_approvisionnement.jour_restant_peremption<10}"
+                  *ngIf="one_approvisionnement.peremption_text"> expire {{one_approvisionnement.peremption_text}}</span>
                 </td>
               </tr>
             </ng-container>
