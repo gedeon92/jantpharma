@@ -358,7 +358,7 @@ export class ListCommandeComponent implements OnChanges {
     this.sans_prix = sans_prix || false
     one_commande.type = 'avoir';
     if (one_commande.les_details.every((one_detail:any)=>one_detail.quantite==one_detail.quantite_livree)) {
-      this.api.Swal_info("Cette commande a été entièrement livrrée");
+      this.api.Swal_info("Cette commande a été entièrement livrée");
       return;
     }
     this.selected_commande = Object.assign({}, one_commande)
