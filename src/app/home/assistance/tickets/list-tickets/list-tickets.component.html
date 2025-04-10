@@ -1,0 +1,108 @@
+<!-- Entête -->
+<ng-container *ngIf="api1.can('Nous contacter'); else noAccess">
+  <div class="d-flex align-items-center justify-content-between mb-4 p-3 bg-white rounded-3 shadow-sm">
+    <h1 class="display-4 fw-bold fs-4 text-dark mb-0">Tickets - {{les_ticketss.length}}</h1>
+    <div class="d-flex align-items-center gap-2">
+      <!-- Filtre État -->
+      <div class="form-group">
+        <select 
+          class="form-select rounded-pill py-2 px-3" 
+          [(ngModel)]="filter.id_etat" 
+          (ngModelChange)="filter_change()"
+        >
+          <option value="">État</option>
+          <option *ngFor="let one_tickets of form_details.les_etats" [value]="one_tickets.id_etat">
+            {{one_tickets.titre_etat}}
+          </option>
+        </select>
+      </div>
+      <!-- Filtre Priorité -->
+      <div class="form-group">
+        <select 
+          class="form-select rounded-pill py-2 px-3" 
+          [(ngModel)]="filter.id_priorite" 
+          (ngModelChange)="filter_change()"
+        >
+          <option value="">Priorité</option>
+          <option *ngFor="let one_tickets of form_details.les_priorites" [value]="one_tickets.id_priorite">
+            {{one_tickets.titre_priorite}}
+          </option>
+        </select>
+      </div>
+      <!-- Recherche -->
+      <div class="form-group">
+        <input 
+          type="text" 
+          [(ngModel)]="filter.text" 
+          class="form-control rounded-pill py-2 px-3" 
+          placeholder="Recherche ici..." 
+          (input)="filter_change()"
+        />
+      </div>
+      <!-- Bouton Ajouter -->
+      <button 
+        class="btn btn-primary rounded-pill px-3 py-2 d-flex align-items-center gap-2" 
+        (click)="openModal_add_tickets()"
+      >
+        <i class="bi bi-plus-square-dotted"></i> Ticket
+      </button>
+    </div>
+  </div>
+
+  <!-- Liste des éléments -->
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+    <div class="col-sm-12 col-md-4" *ngFor="let one_tickets of list">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body p-3">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="card-title fs-5 fw-semibold text-dark text-truncate" title="{{one_tickets.message}}">
+              {{one_tickets.message}}
+            </h5>
+            <div class="d-flex gap-2">
+              <button 
+                class="btn btn-link text-primary p-0" 
+                (click)="openModal_detail_tickets(one_tickets)"
+              >
+                <i class="bi bi-eye fs-5"></i>
+              </button>
+              <button 
+                class="btn btn-link text-primary p-0" 
+                (click)="openModal_edit_tickets(one_tickets)"
+              >
+                <i class="bi bi-pencil-square fs-5"></i>
+              </button>
+            </div>
+          </div>
+          <div class="fw-bold text-dark text-truncate mb-2" title="{{one_tickets.sujet}}">
+            {{one_tickets.sujet}}
+          </div>
+          <div class="d-flex justify-content-between align-items-center text-muted">
+            <small class="text-truncate">
+              {{one_tickets.created_at | date:'dd MMM'}} - {{one_tickets.prenom + " " + one_tickets.nom}}
+            </small>
+            <div class="d-flex align-items-center gap-2 text-truncate">
+              <button 
+                *ngIf="api1.can('tickets.edit')" 
+                class="btn btn-link text-primary p-0" 
+                (click)="openModal_edit_etat_priorite_tickets(one_tickets)"
+              >
+                <i class="bi bi-pencil-square fs-6"></i>
+              </button>
+              <small class="text-nowrap">
+                {{one_tickets.titre_etat}}, {{one_tickets.titre_priorite}}
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<!-- Accès refusé -->
+<ng-template #noAccess>
+  <div class="text-center py-5">
+    <h1 class="text-dark">Vous n'avez pas accès à cette section</h1>
+    <h5 class="text-muted">Veuillez contacter l'administrateur</h5>
+  </div>
+</ng-template>

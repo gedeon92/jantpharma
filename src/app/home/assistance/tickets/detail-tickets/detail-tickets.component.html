@@ -1,0 +1,17 @@
+<div class="modal-header" data-bs-theme="ligth">
+    <h1 class="modal-title fs-5">{{one_tickets.sujet}}
+        <!-- <i style="cursor: pointer;" class="bi bi-pencil-square me-2"></i> -->
+    </h1>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+    <p class="">{{one_tickets.message}}</p>
+</div>
+<div class="modal-footer d-flex justify-content-between">
+    <div class="text-light text-truncate">{{one_tickets.created_at|date:"dd MMM"}} , {{one_tickets.prenom+"
+        "+one_tickets.nom}}</div>
+    <div class="text-truncate">
+        <span>{{one_tickets.titre_etat}}, {{one_tickets.titre_priorite}} </span>
+        <!-- <i style="cursor: pointer;" class="bi bi-trash" (click)="delete_tickets(one_tickets)"></i> -->
+    </div>
+</div>

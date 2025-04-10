@@ -1,0 +1,46 @@
+<div class="modal-header" data-bs-theme="ligth">
+  <h1 class="modal-title fs-5">Ajouter documentation</h1>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+  <form [formGroup]="reactiveForm_add_documentation" (ngSubmit)="onSubmit_add_documentation()"
+    #form_add_documentation="ngForm" class="row">
+
+    <!-- Champ Categorie -->
+    <div class="form-group col-sm-3">
+      <label>Categorie</label>
+      <input class="form-control" type="text" formControlName="categorie" placeholder="Categorie"
+        [ngClass]="{ 'is-invalid': submitted && f.categorie.errors }" />
+      <div class="invalid-feedback" *ngIf="submitted && f.categorie.errors">
+        <div *ngIf="f.categorie.errors.required">Ce champ est obligatoire</div>
+      </div>
+    </div>
+    <!-- Champ Titre -->
+    <div class="form-group col-sm-9">
+      <label>Titre</label>
+      <input class="form-control" type="text" formControlName="titre" placeholder="Titre"
+        [ngClass]="{ 'is-invalid': submitted && f.titre.errors }" />
+      <div class="invalid-feedback" *ngIf="submitted && f.titre.errors">
+        <div *ngIf="f.titre.errors.required">Ce champ est obligatoire</div>
+      </div>
+    </div>
+
+    <!-- Champ Contenu -->
+    <div class="form-group col-sm-12">
+      <label>Contenu</label>
+      <textarea  class="form-control" formControlName="contenu" placeholder="Contenu"
+        [ngClass]="{ 'is-invalid': submitted && f.contenu.errors }"></textarea>
+      <div class="invalid-feedback" *ngIf="submitted && f.contenu.errors">
+        <div *ngIf="f.contenu.errors.required">Ce champ est obligatoire</div>
+      </div>
+    </div>
+  </form>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-primary m-2"
+    [disabled]="loading_add_documentation || loading_get_details_add_documentation_form"
+    (click)="form_add_documentation.ngSubmit.emit()">
+    {{ loading_add_documentation ? "En cours ..." : "Valider" }}
+  </button>
+  <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+</div>

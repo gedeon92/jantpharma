@@ -1,0 +1,41 @@
+<div class="modal-header" data-bs-theme="ligth">
+    <h1 class="modal-title fs-5">Modifier tickets</h1>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="reactiveForm_edit_tickets" (ngSubmit)="onSubmit_edit_tickets()" #form_edit_tickets="ngForm"
+      class="row">
+      <!-- id_etat field avec un control de validite -->
+      <div class="form-group col-sm-6">
+        <label>Etat</label>
+        <select class="form-select" formControlName="id_etat" [ngClass]="{ 'is-invalid': submitted && f.id_etat.errors }">
+          <option *ngFor="let one_tickets of form_details.les_etats" [value]="one_tickets.id_etat">
+            {{one_tickets.titre_etat}}
+          </option>
+        </select>
+        <div *ngIf="submitted && f.id_etat.errors" class="invalid-feedback">
+          <div *ngIf="f.id_etat.errors.required">  Ce champ est obligatoire </div>
+        </div>
+      </div>
+      <!-- id_priorite field avec un control de validite -->
+      <div class="form-group col-sm-6">
+        <label>Priorite</label>
+        <select class="form-select" formControlName="id_priorite"
+          [ngClass]="{ 'is-invalid': submitted && f.id_priorite.errors }">
+          <option *ngFor="let one_tickets of form_details.les_priorites" [value]="one_tickets.id_priorite">
+            {{one_tickets.titre_priorite}}
+          </option>
+        </select>
+        <div *ngIf="submitted && f.id_priorite.errors" class="invalid-feedback">
+          <div *ngIf="f.id_priorite.errors.required"> Ce champ est obligatoire </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-primary m-2" [disabled]="loading_edit_tickets ||
+        loading_get_details_edit_tickets_form" (click)="form_edit_tickets.ngSubmit.emit()">
+      {{ loading_edit_tickets ? "En cours ..." : "Valider" }}
+    </button>
+    <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+  </div>

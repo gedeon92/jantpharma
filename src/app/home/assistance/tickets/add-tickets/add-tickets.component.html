@@ -1,0 +1,49 @@
+<div class="modal-header" data-bs-theme="ligth">
+  <h1 class="modal-title fs-5">Ajouter tickets</h1>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+</div>
+<div class="modal-body">
+  <form [formGroup]="reactiveForm_add_tickets" (ngSubmit)="onSubmit_add_tickets()" #form_add_tickets="ngForm"
+    class="row">
+
+    <!-- Champ Sujet -->
+    <div class="form-group col-sm-12">
+      <label>Sujet</label>
+      <input class="form-control" type="text" formControlName="sujet" placeholder="Gestion commerciale"
+        [ngClass]="{ 'is-invalid': submitted && f.sujet.errors }" />
+      <div class="invalid-feedback" *ngIf="submitted && f.sujet.errors">
+        <div *ngIf="f.sujet.errors.required">Ce champ est obligatoire</div>
+      </div>
+    </div>
+
+    <!-- Champ Message -->
+    <div class="form-group col-sm-12 pt-3">
+      <label>Message</label>
+      <textarea class="form-control" formControlName="message" placeholder="Je n'arrive pas à ajouter une commande ...."
+        [ngClass]="{ 'is-invalid': submitted && f.message.errors }" ></textarea>
+      <div class="invalid-feedback" *ngIf="submitted && f.message.errors">
+        <div *ngIf="f.message.errors.required">Ce champ est obligatoire</div>
+      </div>
+    </div>
+    <!-- id_priorite field avec un control de validite -->
+    <div class="form-group col-sm-6">
+      <label>Priorité</label>
+      <select class="form-select" formControlName="id_priorite"
+        [ngClass]="{ 'is-invalid': submitted && f.id_priorite.errors }">
+        <option *ngFor="let one_tickets of form_details.les_priorites" [value]="one_tickets.id_priorite">
+          {{one_tickets.titre_priorite}}
+        </option>
+      </select>
+      <div *ngIf="submitted && f.id_priorite.errors" class="invalid-feedback">
+        <div *ngIf="f.id_priorite.errors.required"> id_priorite est obligatoire </div>
+      </div>
+    </div>
+  </form>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-primary m-2"
+    [disabled]="loading_add_tickets || loading_get_details_add_tickets_form" (click)="form_add_tickets.ngSubmit.emit()">
+    {{ loading_add_tickets ? "En cours ..." : "Valider" }}
+  </button>
+  <button type="button" class="btn btn-outline-danger" (click)="activeModal.close()">Fermer</button>
+</div>
