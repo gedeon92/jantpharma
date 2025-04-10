@@ -332,33 +332,33 @@ export class ApiService {
         },
       ]
     },
-    {
-      menu_header: "Pointage",
-      privileges: [1, 2],//privilege du module
-      items: [
-        {
-          text: "Tableau de bord",
-          path: "/home/pointage/dashboard",
-          icone: "bi bi-speedometer2",
-          privileges: [1, 5, 8, 9],
-          items: []
-        },
-        {
-          text: "Pointage",
-          path: "/home/pointage",
-          icone: "bi bi-hand-thumbs-up",
-          privileges: [1, 5, 8, 9],
-          items: []
-        },
-        // {
-        //   text: "Equipe",
-        //   path: "/home/pointage/equipe",
-        //   icone: "bi bi-person",
-        //   privileges: [],
-        //   items: []
-        // },
-      ]
-    },
+    // {
+    //   menu_header: "Pointage",
+    //   privileges: [1, 2],//privilege du module
+    //   items: [
+    //     {
+    //       text: "Tableau de bord",
+    //       path: "/home/pointage/dashboard",
+    //       icone: "bi bi-speedometer2",
+    //       privileges: [1, 5, 8, 9],
+    //       items: []
+    //     },
+    //     {
+    //       text: "Pointage",
+    //       path: "/home/pointage",
+    //       icone: "bi bi-hand-thumbs-up",
+    //       privileges: [1, 5, 8, 9],
+    //       items: []
+    //     },
+    //     // {
+    //     //   text: "Equipe",
+    //     //   path: "/home/pointage/equipe",
+    //     //   icone: "bi bi-person",
+    //     //   privileges: [],
+    //     //   items: []
+    //     // },
+    //   ]
+    // },
     {
       menu_header: "Paramétrages",
       privileges: [1, 2,3],//privilege du module
