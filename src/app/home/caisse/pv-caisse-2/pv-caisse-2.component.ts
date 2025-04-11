@@ -313,4 +313,48 @@ export class PvCaisse2Component implements OnInit {
 
   }
 
+  get_accompte_by_pv(pv:any) {
+    let params: any = {
+      id_entreprise: this.api.current_entreprise.id_entreprise,
+      // date_heure: this.date,
+    };
+    if (pv.id_utilisateur) {
+      this.selected_pv=pv;
+      this.selected_vendeur_id=pv.id_utilisateur;
+      params.id_utilisateur = this.selected_vendeur_id;
+      params.id_caisse_pv_caisse_2=this.selected_pv?.id_caisse_pv_caisse_2;
+      params.date_de_cloture=pv.date_de_cloture;
+      params.jour=pv.jour;
+    }
+    console.warn(pv)
+    // if (this.api.current_entreprise.id_privilege != 5 && this.api.current_entreprise.id_privilege != 1) {
+    //   params.id_utilisateur = this.api.current_entreprise.id_utilisateur;
+    // }
+
+    this.loading_get_accompte = true;
+
+    this.api.taf_post("caisse_pv_caisse_2/get_pv_accompte", params, (reponse: any) => {
+      if (reponse.status) {
+        this.les_accomptes = reponse.data.les_acomptes;
+        // this.les_mode_de_paiements = reponse.data.les_mode_de_paiements;
+
+        // this.vendeurs = reponse.data.les_utilisateurs;
+
+        this.les_depenses = ((this.api.current_entreprise.id_privilege == 9) ? reponse.data.les_depenses.filter((one: any) => one.id_utilisateur == this.api.current_entreprise.id_utilisateur) : reponse.data.les_depenses);
+        // this.filter_by_vendeur();
+        this.filtrerEtAdapterParVendeur()
+        console.log("les_accomptes", this.les_accomptes)
+        console.log("Opération effectuée avec succès sur la table accompte. Réponse= ", reponse);
+      } else {
+        console.log("L'opération sur la table accompte a échoué. Réponse= ", reponse);
+        this.api.Swal_error("L'opération a échoué");
+      }
+
+      this.loading_get_accompte = false;
+    }, (error: any) => {
+      console.error("Erreur réseau ou API :", error);
+      this.loading_get_accompte = false;
+    });
+  }
+
 }
