@@ -324,6 +324,7 @@ export class PvCaisse2Component implements OnInit {
       params.id_utilisateur = this.selected_vendeur_id;
       params.id_caisse_pv_caisse_2=this.selected_pv?.id_caisse_pv_caisse_2;
       params.date_de_cloture=pv.date_de_cloture;
+      params.date_heure=pv.date_heure;
       params.jour=pv.jour;
     }
     console.warn(pv)
