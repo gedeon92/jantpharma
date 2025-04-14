@@ -327,6 +327,7 @@ export class PvCaisse2Component implements OnInit {
       params.date_heure=pv.date_heure;
       params.jour=pv.jour;
     }
+    this.date=pv.jour;
     console.warn(pv)
     // if (this.api.current_entreprise.id_privilege != 5 && this.api.current_entreprise.id_privilege != 1) {
     //   params.id_utilisateur = this.api.current_entreprise.id_utilisateur;
