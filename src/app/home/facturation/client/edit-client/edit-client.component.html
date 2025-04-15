@@ -2,11 +2,11 @@
 @if (client_to_edit.nom_entreprise) {
    <!-- nom field avec un control de validite -->
    <div class="form-group col-sm-6">
-    <label>Nom de l'entreprise <span class="text-danger">*</span></label>
+    <label>Nom <span class="text-danger">*</span></label>
     <input class="form-control" type="text" formControlName="nom_entreprise" placeholder="Exemple: Ndiaye"
       [ngClass]="{ 'is-invalid': submitted && f.nom_entreprise.errors }" />
     <div *ngIf="submitted && f.nom_entreprise.errors" class="invalid-feedback">
-      <div *ngIf="f.nom_entreprise.errors.required">Le nom de l'entreprise est obligatoire</div>
+      <div *ngIf="f.nom_entreprise.errors.required">Le nom est obligatoire</div>
     </div>
   </div>
   <!-- email field avec un control de validite -->
@@ -64,7 +64,7 @@
   <div class="form-group col-sm-6 mt-2">
     <label>Date de naissance</label>
     <input class="form-control" type="date" formControlName="date_naissance" placeholder="ex : "
-      [ngClass]="{ 'is-invalid': submitted && f.date_naissance.errors }" />
+      [ngClass]="{ 'is-invalid': submitted && f.date_naissance.errors }" [max]="api.format_current_date().jma3"  />
     <div *ngIf="submitted && f.date_naissance.errors" class="invalid-feedback">
       <div *ngIf="f.date_naissance.errors.required">Date de naissance est obligatoire</div>
     </div>

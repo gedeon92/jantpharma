@@ -2,7 +2,7 @@
   #form_edit_fournisseur="ngForm" class="row">
   <!-- nom field avec un control de validite -->
   <div class="form-group col-sm-12">
-    <label>Nom <span class="text-danger">*</span></label>
+    <label>Nom du fournisseur<span class="text-danger">*</span></label>
     <input class="form-control" type="text" formControlName="nom" placeholder="nom"
       [ngClass]="{ 'is-invalid': submitted && f.nom.errors }" />
     <div *ngIf="submitted && f.nom.errors" class="invalid-feedback">

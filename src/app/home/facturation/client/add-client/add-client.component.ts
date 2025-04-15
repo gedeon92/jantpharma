@@ -117,6 +117,7 @@ export class AddClientComponent {
     const nom_entreprise = this.reactiveForm_add_client.get('nom_entreprise');
     if (this.tabs_choice === 2) {
       taux_couverture?.setValidators([Validators.required]);
+      taux_couverture?.setValidators([Validators.pattern(/^[0-9]+$/)]);
       id_carte_assurance?.setValidators([Validators.required]);
       id_assurance?.setValidators([Validators.required]);
       nom_entreprise?.clearValidators();
