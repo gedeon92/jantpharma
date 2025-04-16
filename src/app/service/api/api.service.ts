@@ -406,6 +406,40 @@ export class ApiService {
         //   items: []
         // },
       ]
+    },
+    {
+      menu_header: "Assistance",
+      privileges: [1, 2,3],//privilege du module
+      items: [
+        {
+          text: "Conversation",
+          path: "/home/assistance/conversation",
+          icone: "bi bi-chat",
+          privileges: [],
+          items: []
+        },
+        {
+          text: "Documentation",
+          path: "/home/assistance/documentation",
+          icone: "bi bi-card-checklist",
+          privileges: [],
+          items: []
+        },
+        {
+          text: "FAQ",
+          path: "/home/assistance/faq",
+          icone: "bi bi-question-square",
+          privileges: [],
+          items: []
+        },
+        {
+          text: "Nous contacter",
+          path: "/home/assistance/tickets",
+          icone: "bi bi-telephone-forward",
+          privileges: [],
+          items: []
+        },
+      ]
     }
   ];
 

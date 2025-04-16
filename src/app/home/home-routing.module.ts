@@ -78,6 +78,15 @@ const routes: Routes = [
       }
     ],
   },
+  {
+    path: "assistance",
+    children: [
+      {
+        path: "",
+        loadChildren: () => import("./assistance/assistance.module").then((m) => m.AssistanceModule)
+      }
+    ],
+  },
 ];
 
 @NgModule({
