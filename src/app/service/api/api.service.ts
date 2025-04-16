@@ -476,6 +476,11 @@ export class ApiService {
     "utilisateur.edit": [1],
     "utilisateur.list": [1],
 
+    // Module Assistance
+    "Conversation":[1, 2, 3, 4, 5, 6, 7, 8,9],
+    "FAQ":[1, 2, 3, 4, 5, 6, 7, 8,9],
+    "Nous contacter":[1, 2, 3, 4, 5, 6, 7, 8,9],
+
     // les routes
     "/home/profil": [1, 2, 3, 4, 5, 6, 7, 8],
     "/home/pointage": [1, 2, 3, 4, 5, 6, 7, 8],

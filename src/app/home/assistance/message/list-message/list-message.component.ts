@@ -42,7 +42,7 @@ export class ListMessageComponent implements OnInit, AfterViewInit {
 
   get_ai() {
     this.form.loading = true;
-    this.api.taf_post("ai/get", { id_utilisateur: this.api1.infos.current_entreprise.id_utilisateur }, (reponse: any) => {
+    this.api.taf_post("ai/get", { id_utilisateur: this.api1.token.user_connected.id_utilisateur }, (reponse: any) => {
       if (reponse.status) {
         this.thread = reponse.thread
         this.les_messages = reponse.data.reduce((res: any[], one: any) => {
@@ -125,7 +125,7 @@ export class ListMessageComponent implements OnInit, AfterViewInit {
           'role': 'system',
           'content': `Tu es un assistant IA interne pour l'entreprise JANT TECH SARL. `
         }
-        
+
       ],
       question_reponse: {
         question: `${this.form.text}`,
