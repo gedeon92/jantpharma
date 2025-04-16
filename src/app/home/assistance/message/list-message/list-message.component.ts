@@ -75,7 +75,7 @@ export class ListMessageComponent implements OnInit, AfterViewInit {
       ],
       question_reponse: {
         question: this.form.text,
-        id_utilisateur: this.api1.infos.token.token_key.token_decoded.taf_data.id_utilisateur
+        id_utilisateur: this.api1.token.user_connected.id_utilisateur
       }
     }
     // questions précédentes de l'utilisateur pour qu'il garde le contexte
@@ -129,7 +129,7 @@ export class ListMessageComponent implements OnInit, AfterViewInit {
       ],
       question_reponse: {
         question: `${this.form.text}`,
-        id_utilisateur: this.api1.infos.token.token_key.token_decoded.taf_data.id_utilisateur
+        id_utilisateur: this.api1.token.user_connected.id_utilisateur
       },
       thread: this.thread
     }

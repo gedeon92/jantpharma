@@ -44,7 +44,7 @@ export class AddTicketsComponent {
       return;
     }
     var tickets = this.reactiveForm_add_tickets.value
-    tickets.user_id = this.api1.infos.token.token_key.token_decoded.taf_data.id_utilisateur
+    tickets.user_id = this.api1.token.user_connected.id_utilisateur
     this.add_tickets(tickets)
   }
   // vider le formulaire
