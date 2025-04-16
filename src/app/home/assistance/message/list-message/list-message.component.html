@@ -21,7 +21,7 @@
       <!-- Colonne de droite : Chat -->
       <div class="col-6 col-sm-8 d-flex flex-column p-0" [ngClass]="{'col-12': wrapper}">
         <!-- Zone de messages -->
-        <div class="flex-grow-1 overflow-auto p-3 position-relative" style="max-height: calc(100vh - 220px); background-color: #EFEBE9;">
+        <div class="flex-grow-1 overflow-auto p-3 position-relative" style="max-height: calc(100vh - 220px); background-color: #b8cebc;">
           <!-- Messages dans des cartes avec icônes -->
           <div class="d-flex flex-column gap-2">
             <div *ngFor="let one_message of les_messages; let i = index">
@@ -35,7 +35,7 @@
               >
                 <div class="card-body p-2 d-flex align-items-start gap-2">
                   <div class="rounded-circle text-white d-flex align-items-center justify-content-center flex-shrink-0"
-                       [style.backgroundColor]="one_message.auteur === 'moi' ? '#5D4037' : '#BCAAA4'"
+                       [style.backgroundColor]="one_message.auteur === 'moi' ? 'gray' : '#BCAAA4'"
                        style="width: 25px; height: 25px; font-size: 14px;">
                     <i class="bi" [ngClass]="{
                       'bi-person': one_message.auteur === 'moi',
