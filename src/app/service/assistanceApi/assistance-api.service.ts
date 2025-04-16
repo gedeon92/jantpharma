@@ -12,7 +12,7 @@ import { IdbService } from '../idb/idb.service';
 })
 export class AssistanceApiService {
   local_storage_prefixe = "bi.jant.tech";
-  taf_base_url = "https://bi.jant.tech/assistance/";
+  taf_base_url = "https://pharma.jant.tech/taf/assistance/";
   user: any = {}
   network: any = {
     token: undefined,
