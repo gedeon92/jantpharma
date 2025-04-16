@@ -968,7 +968,7 @@ export class ApiService {
           return prev + +((actu.tva) ? ((actu.prix_ui * actu.quantite) + (actu.prix_ui * actu.quantite * 0.18)) : (actu.prix_ui * actu.quantite))
         }, 0)
         one.total_accompte = one.les_details[0].les_details.reduce((prev: number, actu: any) => {
-          console.warn("gg", one)
+          // console.warn("gg", one)
           return prev + +actu.v_accompte
         }, 0)
 
