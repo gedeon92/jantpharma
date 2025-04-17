@@ -34,39 +34,6 @@ export class ListEntreeSortieComponent {
       this.loading_get_facturation_transfert = false;
     })
   }
-  // openModal_add_facturation_transfert() {
-  //   let options: any = {
-  //     centered: true,
-  //     scrollable: true,
-  //     size: "lg"//'sm' | 'lg' | 'xl' | string
-  //   }
-  //   const modalRef = this.modalService.open(AddTransfertComponent, { ...options, backdrop: 'static' })
-  //   modalRef.result.then((result: any) => {
-  //     console.log('Modal closed with:', result);
-  //     if (result?.status) {
-  //       this.get_facturation_transfert()
-  //     } else {
-
-  //     }
-  //   })
-  // }
-  // openModal_edit_facturation_transfert(one_facturation_transfert: any) {
-  //   let options: any = {
-  //     centered: true,
-  //     scrollable: true,
-  //     size: "lg"//'sm' | 'lg' | 'xl' | string
-  //   }
-  //   const modalRef = this.modalService.open(EditTransfertComponent, { ...options, backdrop: 'static', })
-  //   modalRef.componentInstance.facturation_transfert_to_edit = one_facturation_transfert;
-  //   modalRef.result.then((result: any) => {
-  //     console.log('Modal closed with:', result);
-  //     if (result?.status) {
-  //       this.get_facturation_transfert()
-  //     } else {
-
-  //     }
-  //   })
-  // }
 
   filter_change() {
     console.log("filter= ", this.filter)

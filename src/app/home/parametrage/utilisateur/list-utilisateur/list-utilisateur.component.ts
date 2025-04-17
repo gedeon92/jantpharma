@@ -3,7 +3,6 @@ import { ApiService } from '../../../../service/api/api.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AddutilisateurComponent } from '../add-utilisateur/add-utilisateur.component';
 import { EditutilisateurComponent } from '../edit-utilisateur/edit-utilisateur.component';
-import { InviteUserComponent } from '../../../pointage/invite-user/invite-user.component';
 @Component({
   selector: 'app-list-utilisateur',
   templateUrl: './list-utilisateur.component.html',
@@ -56,22 +55,6 @@ export class ListutilisateurComponent {
       console.log('Modal closed with:', result);
       if (result?.status) {
         this.get_utilisateur()
-      } else {
-
-      }
-    })
-  }
-  openModal_invite_utilisateur() {
-    let options: any = {
-      centered: true,
-      scrollable: true,
-      size: "lg"//'sm' | 'lg' | 'xl' | string
-    }
-    const modalRef = this.modalService.open(InviteUserComponent, { ...options, backdrop: 'static' })
-    modalRef.result.then((result: any) => {
-      console.log('Modal closed with:', result);
-      if (result?.status) {
-        // this.get_utilisateur()
       } else {
 
       }

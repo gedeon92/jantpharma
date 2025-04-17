@@ -33,12 +33,6 @@ export class BonDeLivraisonComponent implements OnChanges {
         return res
       }, 0)
     }
-    // if (changes["bordeareau_infos"]) {
-    //   this.stats.total = this.bordeareau_infos?.reduce((res: number, actu: any) => {
-    //     res += actu.prix_ui * actu.quantite_livre
-    //     return res
-    //   }, 0)
-    // }
   }
 
   changeCssClassProperty() {

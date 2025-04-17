@@ -5,7 +5,6 @@ import { NotificationService } from '../../../service/notification/notification.
 
 import { SwUpdate, VersionEvent } from '@angular/service-worker';
 import { Router } from '@angular/router';
-import { LaboratoireService } from '../../../service/laboratoire/laboratoire.service';
 declare function initialize(): any;
 
 @Component({
@@ -17,7 +16,7 @@ export class NavbarComponent {
   id_entreprise: string = ""
   granted: boolean = false
   loading_update=false
-  constructor(public api: ApiService,public api2:LaboratoireService, public not: NotificationService, private swUpdate: SwUpdate,private router:Router) {
+  constructor(public api: ApiService, public not: NotificationService, private swUpdate: SwUpdate,private router:Router) {
     this.granted = Notification.permission === "granted"
     if (swUpdate.isEnabled) {
       // Abonnez-vous aux événements de mise à jour
@@ -65,7 +64,6 @@ export class NavbarComponent {
   }
   entreprise_change() {
     this.api.current_entreprise = this.api.infos.les_entreprises.filter((one: any) => one.id_entreprise == this.id_entreprise)[0]
-    this.api2.current_entreprise = this.api.infos.les_entreprises.filter((one: any) => one.id_entreprise == this.id_entreprise)[0]
 
     this.api.save_on_local_storage("old_id_entreprise", this.id_entreprise)
     this.api.loading_get_utilisateur = true

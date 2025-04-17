@@ -23,9 +23,6 @@ import { ListEntrepriseComponent } from './entreprise/list-entreprise/list-entre
 import { NgSelectModule } from '@ng-select/ng-select';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { ToastrModule } from 'ngx-toastr';
-import { BrowserModule } from '@angular/platform-browser';
 
 
 const config: SocketIoConfig = { url: '', options: { reconnection: false } };

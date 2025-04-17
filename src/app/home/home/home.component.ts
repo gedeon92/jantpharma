@@ -3,7 +3,6 @@ import { ApiService } from '../../service/api/api.service';
 import { SioService } from '../../service/sio/sio.service';
 import { NotificationService } from '../../service/notification/notification.service';
 import { Router } from '@angular/router';
-import { LaboratoireService } from '../../service/laboratoire/laboratoire.service';
 declare function initialize(): any;
 @Component({
   selector: 'app-home',
@@ -13,7 +12,7 @@ declare function initialize(): any;
   styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit {
-  constructor(public api: ApiService,public api2:LaboratoireService, private router:Router) {
+  constructor(public api: ApiService, private router:Router) {
   }
   ngOnInit(): void {
     let id_utilisateur = this.api.token.user_connected.id_utilisateur
@@ -35,7 +34,6 @@ export class HomeComponent implements OnInit {
           old_entreprise_existe_index = 0
         }
         this.api.current_entreprise = this.api.infos.les_entreprises[old_entreprise_existe_index]
-        this.api2.current_entreprise = this.api.infos.les_entreprises[old_entreprise_existe_index]
         console.log("this.api.current_entreprise= ", this.api.current_entreprise)
         this.api.custom_menu()
         setTimeout(() => {

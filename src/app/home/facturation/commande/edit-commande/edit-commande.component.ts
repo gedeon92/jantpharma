@@ -88,27 +88,6 @@ export class EditCommandeComponent implements OnInit {
       ),
     });
     this.stats.accompte = this.commande_to_edit.accompte
-    // this.reactiveForm_edit_commande.valueChanges.subscribe((data: any) => {
-    //   console.log("data = ", data)
-    //   if (data.tva) {
-    //     let montant_hors_taxe: any = data.les_details.reduce((res: number, actu: any) => {
-    //       res += actu.prix_ui * actu.quantite
-    //       return res
-    //     }, 0)
-    //     this.stats.montant_total = +montant_hors_taxe + (+montant_hors_taxe * 0.18)
-    //   } else {
-    //     this.stats.montant_total = data.les_details.reduce((res: number, actu: any) => {
-    //       res += actu.prix_ui * actu.quantite
-    //       return res
-    //     }, 0)
-    //   }
-    //   if (this.f.id_client.value) {
-    //     let taux_couverture=this.form_details.les_facturation_clients.filter((one:any)=>one.id_client==this.f.id_client.value)[0]?.taux_couverture
-    //     this.stats.montant_total-=Math.floor(this.stats.montant_total*(taux_couverture/100))
-    //   }
-    //   // remplire l'accompte par defaut
-    //   this.stats.accompte = this.stats.montant_total
-    // })
 
     this.reactiveForm_edit_commande.valueChanges.subscribe((data: any) => {
       console.log("data = ", data)
@@ -162,16 +141,6 @@ export class EditCommandeComponent implements OnInit {
       created_at: [detail?.created_at || this.api.format_current_date().jma3_hour],
     });
   }
-
-  // createForm(): FormGroup {
-  //   return this.formBuilder.group({
-  //     id_detail_approvisionnement: ["", Validators.required],
-  //     quantite: [1, Validators.required],
-  //     prix_ui: ["", Validators.pattern(/^\d+$/)],
-  //     id_approvisionnement: [""],
-  //   });
-  // }
-
   // Ajouter un nouveau formulaire de matière première au tableau
   onAddForm() {
     (this.f.les_details as FormArray).push(this.createForm());

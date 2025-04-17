@@ -162,14 +162,6 @@
             <i *ngIf="api.can('vente.edit')" class='bi bi-pencil fs-5 me-3 clique'
               (click)="openModal_edit_commande(one_commande)" title="Modifier la commande">
             </i>
-
-            <!-- Régler la facture Button -->
-            <!-- <button *ngIf="api.can('vente.acompte')" class="btn btn-light"
-              [class.disabled]="one_commande.reste_a_payer <= 0"
-              [attr.disabled]="one_commande.reste_a_payer <= 0 ? true : null"
-              (click)="one_commande.reste_a_payer > 0 && openModal_add_accompte(one_commande)">
-              Régler la facture
-            </button> -->
           </td>
 
         </tr>

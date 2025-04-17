@@ -41,32 +41,6 @@
       <span for="reduction">{{ reactiveForm_edit_commande.controls['reduction'].value ? 'Actif' : 'Inactif' }}</span>
     </div>
   </div>
-  <!-- TVA field (Switch) -->
-  <!-- <div *ngIf="api.can('vente.acompte')" class="form-group col-sm-2">
-    <label class="">TVA : </label>
-    <br>
-    <div class="form-check form-switch p-0 py-2">
-      <input type="checkbox" class="form-control form-check-input" role="switch" id="tva" formControlName="tva">
-      <span for="tva">{{ reactiveForm_edit_commande.controls['tva'].value ? 'Actif' : 'Inactif' }}</span>
-    </div>
-    <div *ngIf="submitted && f.tva.errors" class="invalid-feedback">
-      <div *ngIf="f.tva.errors.required">Ce champ est obligatoire</div>
-    </div>
-  </div> -->
-  <!-- <ng-container class="px-2" *ngIf="reactiveForm_add_commande?.value.tva == true">
-      <div class="form-group col-sm-6">
-        <label>Montant de TVA</label>
-        <div class="form-control" style="border: none; background: transparent; padding: 0;">
-          {{ commande_to_edit.montant_tva }}
-        </div>
-      </div>
-      <div class="form-group col-sm-6">
-        <label>Montant TTC</label>
-        <div class="form-control" style="border: none; background: transparent; padding: 0;">
-          {{commande_to_edit.montant_ttc}}
-        </div>
-      </div>
-    </ng-container> -->
   <br />
   <div class="col-12" *ngIf="f.id_client.value == '0'">
     <div class="espace_edition">
