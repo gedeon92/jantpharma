@@ -5,9 +5,9 @@
     <div class="d-flex align-items-center gap-2">
       <!-- Filtre État -->
       <div class="form-group">
-        <select 
-          class="form-select rounded-pill py-2 px-3" 
-          [(ngModel)]="filter.id_etat" 
+        <select
+          class="form-select rounded-pill py-2 px-3"
+          [(ngModel)]="filter.id_etat"
           (ngModelChange)="filter_change()"
         >
           <option value="">État</option>
@@ -18,9 +18,9 @@
       </div>
       <!-- Filtre Priorité -->
       <div class="form-group">
-        <select 
-          class="form-select rounded-pill py-2 px-3" 
-          [(ngModel)]="filter.id_priorite" 
+        <select
+          class="form-select rounded-pill py-2 px-3"
+          [(ngModel)]="filter.id_priorite"
           (ngModelChange)="filter_change()"
         >
           <option value="">Priorité</option>
@@ -31,17 +31,17 @@
       </div>
       <!-- Recherche -->
       <div class="form-group">
-        <input 
-          type="text" 
-          [(ngModel)]="filter.text" 
-          class="form-control rounded-pill py-2 px-3" 
-          placeholder="Recherche ici..." 
+        <input
+          type="text"
+          [(ngModel)]="filter.text"
+          class="form-control rounded-pill py-2 px-3"
+          placeholder="Recherche ici..."
           (input)="filter_change()"
         />
       </div>
       <!-- Bouton Ajouter -->
-      <button 
-        class="btn btn-primary rounded-pill px-3 py-2 d-flex align-items-center gap-2" 
+      <button
+        class="btn btn-primary rounded-pill px-3 py-2 d-flex align-items-center gap-2"
         (click)="openModal_add_tickets()"
       >
         <i class="bi bi-plus-square-dotted"></i> Ticket
@@ -59,14 +59,14 @@
               {{one_tickets.message}}
             </h5>
             <div class="d-flex gap-2">
-              <button 
-                class="btn btn-link text-primary p-0" 
+              <button
+                class="btn btn-link text-primary p-0"
                 (click)="openModal_detail_tickets(one_tickets)"
               >
                 <i class="bi bi-eye fs-5"></i>
               </button>
-              <button 
-                class="btn btn-link text-primary p-0" 
+              <button
+                class="btn btn-link text-primary p-0"
                 (click)="openModal_edit_tickets(one_tickets)"
               >
                 <i class="bi bi-pencil-square fs-5"></i>
@@ -81,9 +81,9 @@
               {{one_tickets.created_at | date:'dd MMM'}} - {{one_tickets.prenom + " " + one_tickets.nom}}
             </small>
             <div class="d-flex align-items-center gap-2 text-truncate">
-              <button 
-                *ngIf="api1.can('tickets.edit')" 
-                class="btn btn-link text-primary p-0" 
+              <button
+                *ngIf="api1.can('tickets.edit')"
+                class="btn btn-link text-primary p-0"
                 (click)="openModal_edit_etat_priorite_tickets(one_tickets)"
               >
                 <i class="bi bi-pencil-square fs-6"></i>

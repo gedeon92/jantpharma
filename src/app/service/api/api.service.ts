@@ -480,6 +480,7 @@ export class ApiService {
     "Conversation":[1, 2, 3, 4, 5, 6, 7, 8,9],
     "FAQ":[1, 2, 3, 4, 5, 6, 7, 8,9],
     "Nous contacter":[1, 2, 3, 4, 5, 6, 7, 8,9],
+    "Nous contacter.edit.priority":[1],
     "documentation.add":[1],
 
     // les routes
