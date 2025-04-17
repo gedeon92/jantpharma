@@ -28,24 +28,21 @@ export class HomeComponent implements OnInit {
         this.api.infos = reponse.data
         let old_id_entreprise = (this.api.get_from_local_storage("old_id_entreprise")) || 0
         console.log("old_id_entreprise= ", old_id_entreprise)
+        console.log("old_id_entreprise= ", reponse)
         let old_entreprise_existe_index = this.api.infos.les_entreprises.findIndex((one: any) => +one.id_entreprise == +old_id_entreprise)
         console.log("old_entreprise_existe_index= ", old_entreprise_existe_index)
-        if (old_entreprise_existe_index == -1) {
-          old_entreprise_existe_index = 0
-        }
-        this.api.current_entreprise = this.api.infos.les_entreprises[old_entreprise_existe_index]
-        console.log("this.api.current_entreprise= ", this.api.current_entreprise)
-        this.api.custom_menu()
-        setTimeout(() => {
-          if (this.api.current_entreprise.id_type_entreprise==1) {
-            this.router.navigate(["/home/centre"]);
-          }else if (this.api.current_entreprise.id_type_entreprise==2) {
-            this.router.navigate(["/home/facturation"]);
-          }else if (this.api.current_entreprise.id_type_entreprise==3) {
-            this.router.navigate(["/home/laboratoire"]);
-          }
-          initialize()
-        }, 1500);
+        // if (old_entreprise_existe_index == -1) {
+        //   old_entreprise_existe_index = 0
+        // }
+        // this.api.current_entreprise = this.api.infos.les_entreprises[old_entreprise_existe_index]
+        // console.log("this.api.current_entreprise= ", this.api.current_entreprise)
+        // this.api.custom_menu()
+        // setTimeout(() => {
+        //   if (this.api.current_entreprise.id_type_entreprise==1) {
+        //     this.router.navigate(["/home/facturation"]);
+        //   }
+        //   initialize()
+        // }, 1500);
         console.log("Opération effectuée avec succés sur la table utilisateur. Réponse= eeer", reponse);
       } else {
         console.log("L'opération sur la table utilisateur a échoué. Réponse= ", reponse);

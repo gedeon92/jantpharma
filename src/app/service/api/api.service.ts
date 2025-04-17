@@ -12,8 +12,8 @@ import { IdbService } from '../idb/idb.service';
   providedIn: 'root'
 })
 export class ApiService {
-  taf_base_url = "https://pharma.jant.tech/taf/";
-  files_base_url = "https://pharma.jant.tech/logo/";
+  taf_base_url = "http://localhost/pharma.jant.tech.php/";
+  files_base_url = "http://localhost/pharma.jant.tech.php/logo/";
   network: any = {
     token: undefined,
     status: true,
