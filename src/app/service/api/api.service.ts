@@ -53,7 +53,7 @@ export class ApiService {
   full_menu: any[] = [
     {
       menu_header: "Commerciale",
-      privileges: [2],//privilege du module
+      privileges: [1],//privilege du module
       items: [
         {
           text: "Dashboard",
