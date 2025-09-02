@@ -1,29 +1,32 @@
-<!-- entete -->
-<div class="d-flex align-items-center justify-content-between">
-  <h3>Achats - {{list.length==les_approvisionnements.length?list.length:list.length
-    +" / "+les_approvisionnements.length}}</h3>
-  <div class="d-flex">
-    <div class="input-group">
+<div class="page-header mb-4">
+  <h2 class="page-title">Gestion des Achats</h2>
+  <div class="page-count">
+    <span class="count-label">Total des achats :</span>
+    <span class="count-value">{{list.length==les_approvisionnements.length?list.length:list.length + " / " + les_approvisionnements.length}}</span>
+  </div>
+</div>
+<div class="header-actions mb-4">
+  <div class="d-flex align-items-center justify-content-end w-100">
+    <div class="input-group me-3" style="width: 300px;">
       <input [max]="filter.date_fin" type="date" class="form-control" [(ngModel)]="filter.date_debut"
         (change)="filter_change()">
       <span class="input-group-text">au</span>
       <input [min]="filter.date_debut" type="date" class="form-control" [(ngModel)]="filter.date_fin"
         (change)="filter_change()">
     </div>
-    <a routerLink="/home/facturation/produit/entrepot" class="btn btn-outline-info ms-1 me-1 text-nowrap">
-      <i class="bi bi-arrow-right"></i> Entrepôt
+    <a routerLink="/home/facturation/produit/entrepot" class="btn btn-outline-info me-2 text-nowrap">
+      <i class="bi bi-arrow-right me-1"></i> Entrepôt
     </a>
-    <a routerLink="/home/facturation/produit/fournisseur" class="btn btn-outline-secondary me-1 text-nowrap">
-      <i class="bi bi-arrow-right"></i> Fournisseur
+    <a routerLink="/home/facturation/produit/fournisseur" class="btn btn-outline-secondary me-2 text-nowrap">
+      <i class="bi bi-arrow-right me-1"></i> Fournisseur
     </a>
     <button class="btn btn-primary text-nowrap" (click)="openModal_add_approvisionnement()">
-      <i class="bi bi-plus-square-dotted"></i> Achat
+      <i class="bi bi-plus-square-dotted me-1"></i> Achat
     </button>
-
   </div>
 </div>
 
-<div class="d-flex justify-content-end mt-1">
+<div class="d-flex justify-content-end mt-2 mb-3">
   <div class="form-group me-2 col-sm-3">
     <input placeholder="Rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
       (input)="filter_change()" />
@@ -45,58 +48,57 @@
     </ng-select>
   </div>
 </div>
-<br>
-<!-- list -->
-<div class="table-responsive text-nowrap">
-  <table class="table table-bordered">
-    <thead class="header">
-      <tr class="header1">
-        <th scope="col" class="text-center">Date</th>
-        <th scope="col" class="text-center">N°Facture</th>
-        <th scope="col" class="text-center">Montant.Total</th>
-        <th scope="col" class="text-center">Fournisseur</th>
-        <th scope="col" class="text-center">Etat</th>
-        <th scope="col" class="text-center">Action</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngIf="list.length == 0 && !loading_get_approvisionnement">
-        <td class="text-center" colspan="6">
-          Pas de données
-        </td>
-      </tr>
-      <tr *ngIf="loading_get_approvisionnement">
-        <td class="text-center" colspan="6">
-          En cours de chargement
-        </td>
-      </tr>
-      <ng-container
-        *ngFor="let one_approvisionnement of list | slice:(pageIndex*pageSize):(pageIndex+1)*pageSize; let odd = odd; let even = even">
-        <tr>
-          <td>{{one_approvisionnement.date_arrivee|date:"dd/MM/YYYY"}}</td>
-          <td>{{one_approvisionnement.bon_de_livraison}}</td>
-          <td>{{one_approvisionnement.montant_total |number:'1.0-0':'FR-fr'}}</td>
-          <td>{{one_approvisionnement.nom_fournisseur}}</td>
-          <td class="text-center">
-            <span class="badge" [ngClass]="one_approvisionnement.couleur_etatapprovisionnement">
-              {{one_approvisionnement.titre}}
-            </span>
-          </td>
-          <td>
-            <div class="text-center">
-              <span class="badge border border-success text-success me-1"
-                (click)="openModal_datils_approvisionnement(one_approvisionnement)" style="cursor: pointer;">
-                <i class="bi bi-eye-fill fs-5"></i>
-              </span>
-              <span class="badge border border-secondary text-secondary"
-                (click)="openModal_edit_approvisionnement(one_approvisionnement)" style="cursor: pointer;">
-                <i class="bi bi-pencil fs-5"></i>
-              </span>
-            </div>
-          </td>
-        </tr>
-      </ng-container>
 
-    </tbody>
-  </table>
+<!-- Message de chargement ou pas de données -->
+<div *ngIf="loading_get_approvisionnement" class="text-center my-5">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">En cours de chargement...</span>
+  </div>
+  <p class="mt-2">En cours de chargement...</p>
+</div>
+
+<div *ngIf="!loading_get_approvisionnement && list.length === 0" class="text-center my-5">
+  <i class="bi bi-exclamation-circle-fill fs-1 text-muted"></i>
+  <p class="mt-2">Pas de données à afficher.</p>
+</div>
+
+<!-- Liste des cartes d'approvisionnement -->
+<div class="row" *ngIf="!loading_get_approvisionnement && list.length > 0">
+  <div class="col-lg-4 col-md-6 mb-4"
+       *ngFor="let one_approvisionnement of list | paginate: { itemsPerPage: 10, currentPage: p_approvisionnement, id: 'appro_pagination' }">
+    <div class="card approvisionnement-card h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0 fs-6 fw-bold">Achat: {{ one_approvisionnement.bon_de_livraison || 'N/A' }}</h5>
+        <span class="badge" [ngClass]="one_approvisionnement.couleur_etatapprovisionnement" style="font-size: 0.85rem;">
+          {{ one_approvisionnement.titre }}
+        </span>
+      </div>
+      <div class="card-body">
+        <p class="card-text mb-1"><strong>Date:</strong> {{ one_approvisionnement.date_arrivee | date:"dd/MM/YYYY" }}</p>
+        <p class="card-text mb-1"><strong>Fournisseur:</strong> {{ one_approvisionnement.nom_fournisseur || 'Non spécifié' }}</p>
+        <p class="card-text mb-1"><strong>Montant:</strong> <span class="fw-bold">{{ one_approvisionnement.montant_total | number:'1.0-0':'FR-fr' }} CFA</span></p>
+      </div>
+      <div class="card-footer text-center bg-light">
+        <button class="btn btn-sm btn-outline-info me-2" (click)="openModal_datils_approvisionnement(one_approvisionnement)" title="Voir Détails">
+          <i class="bi bi-eye-fill"></i> Détails
+        </button>
+        <button class="btn btn-sm btn-outline-primary" (click)="openModal_edit_approvisionnement(one_approvisionnement)" title="Modifier">
+          <i class="bi bi-pencil"></i> Modifier
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contrôles de pagination -->
+<div class="d-flex justify-content-center mt-4" *ngIf="!loading_get_approvisionnement && list.length > 0">
+  <pagination-controls id="appro_pagination"
+                       (pageChange)="p_approvisionnement = $event"
+                       previousLabel="Précédent"
+                       nextLabel="Suivant"
+                       [responsive]="true"
+                       screenReaderPaginationLabel="Pagination"
+                       screenReaderPageLabel="page"
+                       screenReaderCurrentLabel="Vous êtes sur la page">
+  </pagination-controls>
 </div>

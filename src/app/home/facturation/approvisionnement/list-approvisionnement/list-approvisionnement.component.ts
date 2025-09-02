@@ -9,7 +9,7 @@ import { DetailsApprovisionnementComponent } from '../details-approvisionnement/
 @Component({
   selector: 'app-list-approvisionnement',
   templateUrl: './list-approvisionnement.component.html',
-  styleUrls: ['./list-approvisionnement.component.css']
+  styleUrls: ['./list-approvisionnement.component.scss']
 })
 
 export class ListApprovisionnementComponent {
@@ -19,12 +19,13 @@ export class ListApprovisionnementComponent {
   approvisionnement_to_edit: any = undefined
   detail_to_edit: any = undefined
   loading_delete_approvisionnement = false
-  pageSize = 50;
-  pageIndex = 0;
-  pageSizeOptions = [10, 20, 30, 40, 50, 100];
-  debut = 0;
-  fin = this.pageSize;
-  // pageEvent!: PageEvent;
+  // pageSize = 50; // Supprimé pour ngx-pagination
+  // pageIndex = 0; // Supprimé pour ngx-pagination
+  // pageSizeOptions = [10, 20, 30, 40, 50, 100]; // Supprimé pour ngx-pagination
+  // debut = 0; // Supprimé pour ngx-pagination
+  // fin = this.pageSize; // Supprimé pour ngx-pagination
+  // pageEvent!: PageEvent; // Supprimé si existant
+  p_approvisionnement: number = 1;
   list: any[] = []
   filter: any = {
     date_debut: moment().subtract(1, "M").format("YYYY-MM-DD"),
@@ -160,13 +161,6 @@ export class ListApprovisionnementComponent {
     this.approvisionnement_to_edit = undefined
   }
 
-  pagination() {
-    this.debut = this.pageSize * this.pageIndex;
-    this.fin = this.debut + this.pageSize;
-    if (this.fin > this.list.length) {
-      this.fin = this.list.length
-    }
-  }
   filter_change() {
     this.list = this.les_approvisionnements.filter((un_appro: any) => {
       let debut = !this.filter.date_debut || moment(un_appro.date_arrivee).isSameOrAfter(this.filter.date_debut, 'day')
@@ -177,7 +171,7 @@ export class ListApprovisionnementComponent {
       return debut && fin && text && id_etat_approvisionnement
     })
     console.log("list = ", this.list)
-    this.pagination()
+    // this.pagination() // Supprimé pour ngx-pagination
   }
   openModal_add_approvisionnement() {
     let options: any = {

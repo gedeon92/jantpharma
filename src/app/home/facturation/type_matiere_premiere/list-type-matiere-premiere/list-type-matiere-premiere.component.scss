@@ -1,0 +1,190 @@
+// Variables
+$primary-color: #1edb76;
+$hover-color: darken($primary-color, 5%);
+$border-radius: 8px;
+$box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+$transition: all 0.3s ease;
+
+// Styles généraux
+:host {
+  display: block;
+  padding: 2rem;
+  background-color: #f8f9fa;
+}
+
+// En-tête
+.header-container {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  .title-section {
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #6c757d;
+      margin: 0;
+    }
+  }
+
+  .actions-section {
+    display: flex;
+    align-items: center;
+    
+    .input-group {
+      width: 300px;
+      
+      .input-group-text {
+        border: 2px solid #e9ecef;
+        border-right: none;
+        padding: 0.75rem;
+        background-color: white;
+        
+        i {
+          font-size: 1.1rem;
+          color: #6c757d;
+        }
+      }
+
+      .form-control {
+        border: 2px solid #e9ecef;
+        border-left: none;
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        transition: $transition;
+
+        &:focus {
+          border-color: $primary-color;
+          box-shadow: 0 0 0 4px rgba($primary-color, 0.1);
+
+          & + .input-group-text {
+            border-color: $primary-color;
+          }
+        }
+
+        &::placeholder {
+          color: #adb5bd;
+        }
+      }
+    }
+
+    .btn-primary {
+      background-color: $primary-color;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: $border-radius;
+      transition: $transition;
+      box-shadow: 0 4px 12px rgba($primary-color, 0.2);
+      white-space: nowrap;
+
+      i {
+        font-size: 1.1rem;
+      }
+
+      &:hover {
+        background-color: $hover-color;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba($primary-color, 0.3);
+      }
+    }
+  }
+}
+
+// Table
+.table-responsive {
+  background: white;
+  border-radius: $border-radius;
+  box-shadow: $box-shadow;
+  overflow: hidden;
+
+  table {
+    margin-bottom: 0;
+
+    thead {
+      background-color: #f8f9fa;
+
+      th {
+        padding: 1rem;
+        font-weight: 600;
+        color: #495057;
+        border-bottom: 2px solid #e9ecef;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+      }
+    }
+
+    tbody {
+      tr {
+        transition: $transition;
+
+        &:hover {
+          background-color: #f8f9fa;
+        }
+
+        td {
+          padding: 1rem;
+          vertical-align: middle;
+
+          .btn {
+            padding: 0.5rem;
+            border-radius: $border-radius;
+            transition: $transition;
+
+            &.btn-warning {
+              background-color: #ffd43b;
+              border: none;
+              color: #664d03;
+
+              &:hover {
+                background-color: #fcc419;
+                transform: translateY(-2px);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+// Modal
+.modal-content {
+  border: none;
+  border-radius: $border-radius;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+  .modal-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1.5rem;
+
+    .modal-title {
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .btn-close {
+      transition: $transition;
+      
+      &:hover {
+        transform: rotate(90deg);
+      }
+    }
+  }
+
+  .modal-body {
+    padding: 1.5rem;
+  }
+}

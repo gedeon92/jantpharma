@@ -62,13 +62,16 @@ import { AddEntreeSortieComponent } from './ajustement-stock/add-entree-sortie/a
 import { ListEntreeSortieComponent } from './ajustement-stock/list-entree-sortie/list-entree-sortie.component';
 import { ButtonModule } from 'primeng/button';
 import { PanelModule } from 'primeng/panel';
-import { AddTransactionCompteComponent } from './transaction-compte/add-transaction-compte/add-transaction-compte.component';
-import { ListTransactionCompteComponent } from './transaction-compte/list-transaction-compte/list-transaction-compte.component';
-import { EditTransactionCompteComponent } from './transaction-compte/edit-transaction-compte/edit-transaction-compte.component';
+import { CalendarModule } from 'primeng/calendar';
+import { CardModule } from 'primeng/card';
+import { TooltipModule } from 'primeng/tooltip';
 import { CheckboxModule } from 'primeng/checkbox';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { PickListModule } from 'primeng/picklist';
+import { AddTransactionCompteComponent } from './transaction-compte/add-transaction-compte/add-transaction-compte.component';
+import { ListTransactionCompteComponent } from './transaction-compte/list-transaction-compte/list-transaction-compte.component';
+import { EditTransactionCompteComponent } from './transaction-compte/edit-transaction-compte/edit-transaction-compte.component';
 import { ListCompteComponent } from './transaction-compte/list-compte/list-compte.component';
 import { ToggleButtonModule } from 'primeng/togglebutton';
 import { DetailsApprovisionnementComponent } from './approvisionnement/details-approvisionnement/details-approvisionnement.component';
@@ -169,6 +172,9 @@ import { ApprovisionnementParMoisComponent } from './facturation-dashboard/appro
     NgbModalModule,
     ButtonModule,
     PanelModule,
+    CalendarModule,
+    CardModule,
+    TooltipModule,
     CheckboxModule,
     InputTextModule,
     InputNumberModule,

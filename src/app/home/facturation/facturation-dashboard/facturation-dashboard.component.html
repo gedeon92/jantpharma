@@ -1,33 +1,59 @@
-<!-- filtre deux dates -->
-<div class="row">
-  <div class="col-sm-6 mb-2">
-    <h3>Vue Globale</h3>
-  </div>
-  <div class="d-flex align-items-center col-sm-6 mb-2">
-    <i class="bi bi-x-square fs-4 me-1" (click)="date_period_reset()"></i>
-    <div class="input-group me-2">
-      <input [max]="filter.date_fin" type="date" class="form-control" id="exampleFormControlInput1"
-        [(ngModel)]="filter.date_debut" (input)="date_change()" />
-      <span class="input-group-text">au</span>
-      <input [min]="filter.date_debut" type="date" class="form-control" id="exampleFormControlInput1"
-        [(ngModel)]="filter.date_fin" (input)="date_change()" />
-    </div>
+<div class="page-header mb-4">
+  <h2 class="page-title">Tableau de Bord</h2>
+  <div class="page-subtitle">Vue globale de l'activité</div>
+</div>
+
+<!-- Filtres de date améliorés avec PrimeNG -->
+<div class="row mb-3 align-items-center">
+  <div class="col-md-6"></div>
+  <div class="col-md-6 d-flex align-items-center justify-content-md-end mt-2 mt-md-0">
+    <button pButton type="button" icon="pi pi-times" class="p-button-rounded p-button-danger p-button-text me-2" (click)="date_period_reset()" pTooltip="Réinitialiser les dates" tooltipPosition="bottom"></button>
+    <p-calendar [(ngModel)]="filter.date_debut" [maxDate]="filter.date_fin" (onSelect)="date_change()" dateFormat="dd/mm/yy" placeholder="Date début" [showIcon]="true" inputId="date_debut" styleClass="me-2"></p-calendar>
+    <span class="me-2">au</span>
+    <p-calendar [(ngModel)]="filter.date_fin" [minDate]="filter.date_debut" (onSelect)="date_change()" dateFormat="dd/mm/yy" placeholder="Date fin" [showIcon]="true" inputId="date_fin"></p-calendar>
   </div>
 </div>
 
-
+<!-- Sections de données avec p-card -->
 <div class="row pb-4">
-  <!-- vente par mois -->
-  <div class=" col-sm-12 bg-white shadow-sm rounded-1 border-light border-1 mb-3">
-    <app-vente-par-mois [input_filter]="this.filter" [les_commandes_input]="les_commandes" *ngIf="les_commandes.length>0"></app-vente-par-mois>
+  <!-- Vente par mois -->
+  <div class="col-12 mb-3">
+    <p-card header="Ventes du Mois">
+      <app-vente-par-mois [input_filter]="this.filter" [les_commandes_input]="les_commandes" *ngIf="les_commandes.length > 0"></app-vente-par-mois>
+      <ng-template [ngIf]="!(les_commandes.length > 0)">
+        <div class="text-center p-3">
+          <i class="pi pi-chart-line" style="font-size: 2rem"></i>
+          <p class="mt-2">Aucune donnée de vente pour la période sélectionnée.</p>
+        </div>
+      </ng-template>
+    </p-card>
   </div>
 
-  <!-- produit plus vendu -->
-  <div class="col-sm-5 shadow-sm rounded-1 border-light border-1 d-flex justify-content-center align-items-center" >
-    <app-produit-plus-vendu [les_commandes_input]="les_commandes" *ngIf="les_commandes.length>0"></app-produit-plus-vendu>
+  <!-- Produit plus vendu -->
+  <div class="col-lg-5 mb-3">
+    <p-card header="Produits Populaires">
+      <app-produit-plus-vendu [les_commandes_input]="les_commandes" *ngIf="les_commandes.length > 0"></app-produit-plus-vendu>
+      <ng-template [ngIf]="!(les_commandes.length > 0)">
+        <div class="text-center p-3">
+          <i class="pi pi-shopping-cart" style="font-size: 2rem"></i>
+          <p class="mt-2">Aucune donnée sur les produits populaires pour la période sélectionnée.</p>
+        </div>
+      </ng-template>
+    </p-card>
   </div>
-  <div class="col-sm-1"></div>
-  <div class="col-sm-6 shadow-sm rounded-1 border-light border-1">
-    <app-approvisionnement-par-mois [input_filter]="this.filter" [les_approvisionnement_input]="les_approvisionnement" *ngIf="les_approvisionnement.length>0"></app-approvisionnement-par-mois>
+
+  <div class="col-lg-1 d-none d-lg-block"></div> <!-- Espaceur visible uniquement sur lg et plus grand -->
+
+  <!-- Approvisionnement par mois -->
+  <div class="col-lg-6 mb-3">
+    <p-card header="Approvisionnements du Mois">
+      <app-approvisionnement-par-mois [input_filter]="this.filter" [les_approvisionnement_input]="les_approvisionnement" *ngIf="les_approvisionnement.length > 0"></app-approvisionnement-par-mois>
+      <ng-template [ngIf]="!(les_approvisionnement.length > 0)">
+        <div class="text-center p-3">
+          <i class="pi pi-inbox" style="font-size: 2rem"></i>
+          <p class="mt-2">Aucune donnée d'approvisionnement pour la période sélectionnée.</p>
+        </div>
+      </ng-template>
+    </p-card>
   </div>
 </div>

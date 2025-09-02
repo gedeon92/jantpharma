@@ -1,22 +1,25 @@
 <!-- entete -->
-<div class="d-flex align-items-center justify-content-between">
-  <div class="fs-1">
-    <a routerLink="/home/facturation/produit"><i class="bi bi-arrow-left me-4 text-primary fs-3"></i>
-</a>
-    Catégories - {{ les_type_matiere_premieres.length }}
+<div class="header-container">
+  <div class="title-section">
+    <h1>Gestion des Catégories</h1>
+    <p class="text-muted">Total des catégories : {{ les_type_matiere_premieres.length }}</p>
   </div>
-  <div class="d-flex">
-    <div class="form-group me-2">
-      <input placeholder="rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
+  <div class="actions-section">
+    <div class="input-group me-3">
+      <span class="input-group-text bg-white">
+        <i class="bi bi-search text-muted"></i>
+      </span>
+      <input placeholder="Rechercher une catégorie..." type="text" class="form-control" [(ngModel)]="filter.text"
         (input)="filter_change()" />
     </div>
 
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_type_matiere_premiere">
-      <i class='bi bi-plus-square-dotted'></i>
-      Catégorie
+      <i class='bi bi-plus-square-dotted me-2'></i>
+      Ajouter une catégorie
     </button>
   </div>
 </div>
+
 <!-- list -->
 <div class="table-responsive">
   <table class="table table-striped">

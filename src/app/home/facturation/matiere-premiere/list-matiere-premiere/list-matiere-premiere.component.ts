@@ -36,14 +36,15 @@ export class ListMatierePremiereComponent {
   }
 
   p: number = 1;
+  p_matiere_premiere: number = 1;
   loading_export_data = false
   print_titre = ""
 
-  displayedItems: any[] = [];
-  searchQuery: string = '';
-  currentIndex: number = 0;
-  pageSize: number = 100;
-  isSearching: boolean = false;
+  // displayedItems: any[] = []; // Supprimé
+  // searchQuery: string = ''; // Supprimé car inutilisé
+  // currentIndex: number = 0; // Supprimé car inutilisé
+  // pageSize: number = 100; // Supprimé car inutilisé
+  // isSearching: boolean = false; // Supprimé car inutilisé
 
   constructor(public api: ApiService, private modalService: NgbModal, public printService: NgxPrintService) {
 
@@ -52,7 +53,7 @@ export class ListMatierePremiereComponent {
   ngOnInit(): void {
     this.get_matiere_premiere();
     this.print_titre = 'JantPharma.Commercial.Produits' + moment().format("Do_MMMM_YYYY_h_mm_ss");
-    this.updateDisplayedItems();
+    // this.updateDisplayedItems(); // Supprimé car displayedItems n'est plus utilisé
   }
 
   get_matiere_premiere() {
@@ -83,7 +84,6 @@ export class ListMatierePremiereComponent {
           }
           return res
         }, [])
-        this.displayedItems = this.les_matiere_premieres.slice(0, 1000);
         console.log("filter = ", this.filter)
         // this.get_les_entrepot(this.les_matiere_premieres)
         this.filter_change(this.is_articles_archive)
@@ -129,14 +129,23 @@ export class ListMatierePremiereComponent {
   }
 
   filter_change(type_artcile:any) {
-    console.log("filter= ", this.filter)
-    this.list = this.displayedItems.filter((one_matiere_premiere: any) => {
-      let text = this.filter.text == "" || JSON.stringify(one_matiere_premiere).toLowerCase().includes(this.filter.text.toLowerCase())// text
-      let type_matiere_premiere = this.filter.id_type_matiere_premiere == "" || one_matiere_premiere.id_type_matiere_premiere == this.filter.id_type_matiere_premiere
-      let type_articles =  one_matiere_premiere.status ==(this.is_articles_archive==true?1:0)
+    console.log("filter_change called with filter: ", this.filter);
+    if (!this.les_matiere_premieres) {
+      this.list = [];
+      return;
+    }
+    this.list = this.les_matiere_premieres.filter((one_matiere_premiere: any) => {
+      let text_match = this.filter.text == "" || JSON.stringify(one_matiere_premiere).toLowerCase().includes(this.filter.text.toLowerCase());
+      let type_matiere_premiere_match = this.filter.id_type_matiere_premiere == "" || one_matiere_premiere.id_type_matiere_premiere == this.filter.id_type_matiere_premiere;
+      // La variable type_artcile passée en argument n'est pas utilisée, this.is_articles_archive l'est.
+      // Assumons que this.is_articles_archive est la source de vérité pour le statut.
+      let type_articles_match = one_matiere_premiere.status == (this.is_articles_archive == true ? 1 : 0);
 
-      return type_matiere_premiere && type_articles
-    })
+      return text_match && type_matiere_premiere_match && type_articles_match;
+    });
+    console.log("Filtered list length: ", this.list.length);
+    // Si vous souhaitez réinitialiser la page à 1 lors d'un changement de filtre (si pagination réactivée plus tard)
+    // this.p_matiere_premiere = 1;
   }
   get_les_entrepot(les_matiere_premieres: any[]) {
     this.filter.les_entrepots = les_matiere_premieres.reduce((res: any[], actu: any) => {
@@ -285,51 +294,51 @@ export class ListMatierePremiereComponent {
     // this.filter_change(this.is_articles_archive);
   }
 
-  updateDisplayedItems() {
-    const start = this.currentIndex * this.pageSize;
-    const end = start + this.pageSize;
-    this.displayedItems = this.les_matiere_premieres.slice(start, end);
-  }
+  // updateDisplayedItems() {
+  //   const start = this.currentIndex * this.pageSize;
+  //   const end = start + this.pageSize;
+  //   this.displayedItems = this.les_matiere_premieres.slice(start, end);
+  // }
 
-  onSearch(query: any) {
-    this.searchQuery = query.toLowerCase();
-    this.currentIndex = 0; // Réinitialise la recherche
-    this.isSearching = true;
-    this.paginateSearch();
-  }
+  // onSearch(query: any) {
+  //   this.searchQuery = query.toLowerCase();
+  //   this.currentIndex = 0; // Réinitialise la recherche
+  //   this.isSearching = true;
+  //   this.paginateSearch();
+  // }
 
-  paginateSearch() {
-    if (this.searchQuery == '') {
-      this.displayedItems = this.les_matiere_premieres.slice(0, 1000);
-      this.filter_change(this.is_articles_archive);
-    } else {
-      const filteredItems = this.les_matiere_premieres.filter((item: any) => {
-        return item.libelle.toLowerCase().includes(this.searchQuery);
-      });
+  // paginateSearch() {
+  //   if (this.searchQuery == '') {
+  //     this.displayedItems = this.les_matiere_premieres.slice(0, 1000);
+  //     this.filter_change(this.is_articles_archive);
+  //   } else {
+  //     const filteredItems = this.les_matiere_premieres.filter((item: any) => {
+  //       return item.libelle.toLowerCase().includes(this.searchQuery);
+  //     });
 
-      if (filteredItems.length === 0) {
-        this.displayedItems = [];
-        this.isSearching = false;
-      } else {
-        const start = this.currentIndex * this.pageSize;
-        const end = start + this.pageSize;
-        this.displayedItems = filteredItems.slice(start, end);
+  //     if (filteredItems.length === 0) {
+  //       this.displayedItems = [];
+  //       this.isSearching = false;
+  //     } else {
+  //       const start = this.currentIndex * this.pageSize;
+  //       const end = start + this.pageSize;
+  //       this.displayedItems = filteredItems.slice(start, end);
 
-        if (this.displayedItems.length === 0 && this.currentIndex < filteredItems.length / this.pageSize) {
-          this.currentIndex++;
-          this.paginateSearch();
-        } else if (this.displayedItems.length === 0) {
-          // Non trouvé après avoir parcouru tous les éléments
-          this.isSearching = false;
-        }
-      }
-    }
-  }
+  //       if (this.displayedItems.length === 0 && this.currentIndex < filteredItems.length / this.pageSize) {
+  //         this.currentIndex++;
+  //         this.paginateSearch();
+  //       } else if (this.displayedItems.length === 0) {
+  //         // Non trouvé après avoir parcouru tous les éléments
+  //         this.isSearching = false;
+  //       }
+  //     }
+  //   }
+  // }
 
-  onClearSearch() {
-    this.searchQuery = '';
-    this.currentIndex = 0;
-    this.isSearching = false;
-    this.updateDisplayedItems();
-  }
+  // onClearSearch() {
+  //   this.searchQuery = '';
+  //   this.currentIndex = 0;
+  //   this.isSearching = false;
+  //   this.updateDisplayedItems();
+  // }
 }

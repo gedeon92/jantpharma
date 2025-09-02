@@ -46,16 +46,20 @@ export class AddRappelComponent {
     if (this.reactiveForm_add_rappel.invalid) {
       return;
     }
-    var rappel = this.reactiveForm_add_rappel.value
-    rappel.id_entreprise = this.api.current_entreprise.id_entreprise
-    rappel.id_utilisateur = this.api.current_entreprise.id_utilisateur
-    rappel.token = await this.api.get_token()
-    rappel.type_rappel = "socketio"
-    rappel.roomid = "1"
-    rappel.hote = "pharma.jant.tech"
-    // let rappel = { "id_reminder": 2, "execution_time": "2024-12-08 17:06:00", "description": "Test task" }
-    console.log("rappel = ", rappel);
+    const dateRappel = moment(this.reactiveForm_add_rappel.value.date_rappel);
+    
+    const rappel = {
+      titre: this.reactiveForm_add_rappel.value.titre,
+      description: this.reactiveForm_add_rappel.value.description || '',
+      execution_time: dateRappel.format('YYYY-MM-DD HH:mm:00'),
+      token: await this.api.get_token(),
+      type_rappel: 'socketio',
+      roomid: '1',
+      hote: 'pharma.jant.tech',
+      appid: 'pharma_app'
+    };
 
+    console.log('[ADD_RAPPEL] Données à envoyer:', rappel);
     this.add_rappel(rappel)
   }
   // vider le formulaire
@@ -65,7 +69,7 @@ export class AddRappelComponent {
   }
   add_rappel(rappel: any) {
     this.loading_add_rappel = true;
-    this.cron.taf_post("add", rappel, (reponse: any) => {
+    this.cron.taf_post("reminder/add", rappel, (reponse: any) => {
       this.loading_add_rappel = false;
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table rappel. Réponse= ", reponse);

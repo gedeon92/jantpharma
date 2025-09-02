@@ -9,6 +9,27 @@ import { EditutilisateurComponent } from '../edit-utilisateur/edit-utilisateur.c
   styleUrls: ['./list-utilisateur.component.scss']
 })
 export class ListutilisateurComponent {
+  // ...
+  toggleActivation(utilisateur: any) {
+    const nouvelEtat = utilisateur.isActive ? 0 : 1;
+    const data = {
+      id_utilisateur: utilisateur.id_utilisateur,
+      etat: nouvelEtat
+    };
+    this.api.taf_post('utilisateur/delete', data, (reponse: any) => {
+      if (reponse.status) {
+        utilisateur.isActive = !!nouvelEtat;
+        this.api.Swal_success(nouvelEtat ? 'Utilisateur réactivé' : 'Utilisateur désactivé');
+        this.list = [...this.list];
+      } else {
+        // Affiche le message d’erreur détaillé du backend
+        let msg = reponse.erreur ? ' : ' + reponse.erreur : (reponse.message ? ' : ' + reponse.message : '');
+        this.api.Swal_error("Impossible de mettre à jour l'état de l'utilisateur" + msg);
+      }
+    }, (error: any) => {
+      this.api.Swal_error("Erreur lors de la modification de l'utilisateur");
+    });
+  }
   loading_get_utilisateur = false
   list: any[] = [];
   selected_utilisateur: any = undefined
@@ -33,6 +54,11 @@ export class ListutilisateurComponent {
     this.api.taf_post("utilisateur/get3", { id_entreprise: this.api.current_entreprise.id_entreprise }, (reponse: any) => {
       if (reponse.status) {
         this.details = reponse.data;
+        // Conversion explicite actif -> isActive pour chaque utilisateur
+        this.details.les_utilisateurs = this.details.les_utilisateurs.map((u: any) => ({
+          ...u,
+          isActive: u.actif == 1
+        }));
         this.filter_change();
         console.log("Opération effectuée avec succés sur la table utilisateur. Réponse= ", reponse);
       } else {

@@ -1,54 +1,89 @@
-<!-- entete -->
-<div class="d-flex align-items-center justify-content-between">
-    <h3 >Inventaires - {{les_facturation_controles.length}}</h3>
-    <div class="d-flex">
+<div class="page-header mb-4">
+    <div class="d-flex align-items-center justify-content-between">
+        <div>
+            <h2 class="page-title mb-0">Gestion des Inventaires</h2>
+            <div class="page-count mt-1">
+                <span class="count-label">Total des inventaires :</span>
+                <span class="count-value">{{ list.length }} / {{ les_facturation_controles.length }}</span>
+            </div>
+        </div>
         <button class="btn btn-primary" (click)="openModal_add_facturation_controle()">
-            <i class='bi bi-plus-square-dotted'></i>
-            inventaire</button>
+            <i class='bi bi-plus-square-dotted me-1'></i>
+            Nouvel Inventaire
+        </button>
     </div>
 </div>
-<!-- list -->
-<div class="table-responsive">
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th scope="col">Date</th>
-                <th scope="col">Titre</th>
-                <th scope="col">Commentaire</th>
-                <th scope="col">actions</th>
-            </tr>
-        </thead>
-        <tbody>
 
-            <tr *ngIf="list.length == 0 && !loading_get_facturation_controle">
-                <td class="text-center" colspan="4">
-                    Pas de données
-                </td>
-            </tr>
-            <tr *ngIf="loading_get_facturation_controle">
-                <td class="text-center" colspan="4">
-                    En cours de chargement ...
-                </td>
-            </tr>
-            @for (one_facturation_controle of list | paginate : { itemsPerPage: 100, currentPage: p }; track $index) {
-            <tr>
-                <td>
-                    <a class="btn btn-primary"
-                        [routerLink]="['/home/facturation/controle',one_facturation_controle.id_controle]">
-                        {{one_facturation_controle.date|date:"dd-MM-YYYY"}}
-                    </a>
-                </td>
-                <td>{{one_facturation_controle.titre}}</td>
-                <td>{{one_facturation_controle.commentaire}}</td>
-                <td>
-                    <a (click)="openModal_edit_facturation_controle(one_facturation_controle)"
-                        class="btn btn-outline-warning">
-                        <i class="bi bi-pencil me-1"></i>
-                    </a>
-                </td>
-            </tr>
-            }
-        </tbody>
-    </table>
+<!-- Filtres (si nécessaire à l'avenir) -->
+<!-- <div class="row mb-3">
+    <div class="col-md-4">
+        <input type="text" class="form-control" placeholder="Rechercher par titre..." [(ngModel)]="filter.text" (ngModelChange)="filter_change()">
+    </div>
+</div> -->
+
+<!-- list -->
+<div *ngIf="loading_get_facturation_controle" class="text-center my-5">
+    <div class="d-flex align-items-center justify-content-center gap-2">
+        <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+        <span>Chargement des inventaires...</span>
+    </div>
 </div>
-<pagination-controls (pageChange)="p = $event" previousLabel="Précédent" nextLabel="Suivant"></pagination-controls>
+
+<div *ngIf="!loading_get_facturation_controle && list.length === 0" class="text-center my-5">
+    <div class="empty-state">
+        <i class="bi bi-folder-x fs-1 text-muted mb-3"></i>
+        <p class="text-muted mb-2">Aucun inventaire à afficher pour le moment</p>
+        <button class="btn btn-primary btn-sm" (click)="openModal_add_facturation_controle()">
+            <i class='bi bi-plus-square-dotted me-1'></i>
+            Créer un inventaire
+        </button>
+    </div>
+</div>
+
+<div class="row" *ngIf="!loading_get_facturation_controle && list.length > 0">
+    @for (one_facturation_controle of list | paginate : { itemsPerPage: 9, currentPage: p, totalItems: les_facturation_controles.length }; track one_facturation_controle.id_controle) {
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white border-bottom-0 d-flex justify-content-between align-items-center py-3">
+                <h5 class="card-title mb-0">
+                    <a [routerLink]="['/home/facturation/controle',one_facturation_controle.id_controle]" class="text-decoration-none text-primary d-inline-flex align-items-center">
+                        <i class="bi bi-journal-richtext me-2"></i>
+                        <span>{{ one_facturation_controle.titre || 'Inventaire sans titre' }}</span>
+                    </a>
+                </h5>
+                <span class="badge rounded-pill"
+                    [ngClass]="{'bg-success-subtle text-success border border-success': one_facturation_controle.etat !== 0, 'bg-warning-subtle text-warning border border-warning': one_facturation_controle.etat === 0}">
+                    <i class="bi" [ngClass]="{'bi-check-circle-fill': one_facturation_controle.etat !== 0, 'bi-exclamation-circle-fill': one_facturation_controle.etat === 0}"></i>
+                    {{ one_facturation_controle.etat === 0 ? 'Ouvert' : 'Clôturé' }}
+                </span>
+            </div>
+            <div class="card-body py-3">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-calendar-event fs-5 text-primary me-2"></i>
+                    <div>
+                        <small class="text-muted d-block">Date de l'inventaire</small>
+                        <strong>{{ one_facturation_controle.date | date:"dd/MM/YYYY" }}</strong>
+                    </div>
+                </div>
+                <div class="text-muted small">
+                    <i class="bi bi-chat-left-text me-2"></i>
+                    {{ (one_facturation_controle.commentaire && one_facturation_controle.commentaire.length > 100) ? (one_facturation_controle.commentaire | slice:0:100) + '...' : (one_facturation_controle.commentaire || 'Aucun commentaire') }}
+                </div>
+            </div>
+            <div class="card-footer bg-white border-top-0 d-flex justify-content-end py-3">
+                <button (click)="openModal_edit_facturation_controle(one_facturation_controle)" class="btn btn-warning btn-sm d-inline-flex align-items-center">
+                    <i class="bi bi-pencil me-2"></i>
+                    <span>Modifier</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+
+<div class="mt-4 d-flex justify-content-center" *ngIf="!loading_get_facturation_controle && list.length > 0">
+    <pagination-controls (pageChange)="p = $event" 
+                         previousLabel="Précédent" 
+                         nextLabel="Suivant"
+                         [responsive]="true"></pagination-controls>
+</div>

@@ -1,3 +1,4 @@
+
 <!-- entete -->
 <div class="d-flex align-items-center justify-content-between">
   <div class="fs-1">
@@ -36,37 +37,36 @@
   </div>
 </div>
 <!-- list -->
-<div class="table-responsive">
-  <table class="table table-striped table-bordered">
-    <thead>
-      <tr>
-        <th class="fw-bold" scope="col">Identifiant</th>
-        <th class="fw-bold" scope="col">libelle</th>
-        <th class="fw-bold" scope="col">Prix</th>
-        <th class="fw-bold" scope="col">Categorie</th>
-        <th class="fw-bold" scope="col">Etat</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngIf="les_produit_fini_commercials.length==0">
-        <td colspan="7" class="text-center">
-          Pas de données
-        </td>
-      </tr>
-      <tr *ngFor="let one_produit_fini_commercial of list | paginate : { itemsPerPage: 100, currentPage: p }">
-        <td>{{"P°"+one_produit_fini_commercial.id_produit_fini_commercial}}</td>
-        <td>{{one_produit_fini_commercial.libelle}}</td>
-        <td>{{one_produit_fini_commercial.prix}}</td>
-        <td>{{one_produit_fini_commercial.libelle}}</td>
-        <td>
-          <span class="badge "
-            [ngClass]="{'bg-success':one_produit_fini_commercial.status==1,'bg-danger':one_produit_fini_commercial.status!=1}">
-            {{one_produit_fini_commercial.status==1?"Actif":"Inactif"}}
-          </span>
+<div class="container-fluid">
+  <div *ngIf="(list | paginate : { itemsPerPage: 9, currentPage: p }).length === 0 && les_produit_fini_commercials.length > 0 && (filter.text || filter.status || filter.id_produit_fini)" class="alert alert-info text-center mt-3">
+    Aucun produit ne correspond à vos critères de recherche.
+  </div>
+  <div *ngIf="les_produit_fini_commercials.length === 0" class="alert alert-warning text-center mt-3">
+    Pas de produits commercialisés à afficher pour le moment.
+  </div>
 
-        </td>
-      </tr>
-    </tbody>
-  </table>
-  <pagination-controls (pageChange)="p = $event" previousLabel="Précédent" nextLabel="Suivant"></pagination-controls>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-2">
+    <div class="col" *ngFor="let one_produit_fini_commercial of list | paginate : { itemsPerPage: 9, currentPage: p }">
+      <p-card styleClass="h-100">
+        <ng-template pTemplate="title">
+          <div class="d-flex justify-content-between align-items-start">
+            <span class="p-card-title mb-0">{{ one_produit_fini_commercial.libelle }}</span>
+            <span class="badge ms-2 flex-shrink-0"
+                  [ngClass]="{'bg-success': one_produit_fini_commercial.status == 1, 'bg-danger': one_produit_fini_commercial.status != 1}">
+              {{ one_produit_fini_commercial.status == 1 ? "Actif" : "Inactif" }}
+            </span>
+          </div>
+        </ng-template>
+        <ul class="list-unstyled mb-0">
+          <li><strong>ID:</strong> {{"P°" + one_produit_fini_commercial.id_produit_fini_commercial}}</li>
+          <li><strong>Prix:</strong> {{ one_produit_fini_commercial.prix | currency:'XOF':'symbol':'3.0-0':'fr' }}</li>
+          <li><strong>Catégorie:</strong> {{ one_produit_fini_commercial.categorie_libelle || 'N/A' }}</li>
+        </ul>
+      </p-card>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-center mt-4" *ngIf="(list | paginate : { itemsPerPage: 9, currentPage: p }).length > 0 && les_produit_fini_commercials.length > 0">
+    <pagination-controls (pageChange)="p = $event" previousLabel="Précédent" nextLabel="Suivant"></pagination-controls>
+  </div>
 </div>

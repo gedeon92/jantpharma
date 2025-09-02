@@ -1,88 +1,87 @@
 <!-- entete -->
-<div class="d-flex align-items-center justify-content-between">
-  <div class="fs-1">
-    <a routerLink="/home/facturation/approvisionnement"><i class="bi bi-arrow-left me-4 text-primary fs-3"></i>
-</a>
-    Entrepôts - {{ les_entrepots.length }}
-  </div>
-  <div class="d-flex">
-    <a class="btn btn-outline-primary me-2" routerLink="/home/facturation/produit/entrepot/categorie">
-      <i class="bi bi-arrow-right"></i> Types d'entrepôt
+<div class="page-header mb-4">
+  <div class="d-flex align-items-center">
+    <a routerLink="/home/facturation/approvisionnement" class="me-3">
+      <i class="bi bi-arrow-left text-primary fs-3"></i>
     </a>
+    <h2 class="page-title mb-0">Gestion des Entrepôts</h2>
+  </div>
+  <div class="page-count">
+    <span class="count-label">Total des entrepôts :</span>
+    <span class="count-value">{{ les_entrepots.length }}</span>
+  </div>
+</div>
 
+<div class="header-actions mb-4">
+  <div class="d-flex align-items-center justify-content-end w-100">
+    <div class="input-group me-3" style="width: 200px;">
+      <span class="input-group-text bg-white">
+        <i class="bi bi-search text-muted"></i>
+      </span>
+      <input placeholder="Rechercher..." type="text" class="form-control" [(ngModel)]="filter.text"
+        (input)="filter_change()" />
+    </div>
+    <div class="input-group me-3" style="width: 200px;">
+      <select name="type_entrepot" class="form-select" [(ngModel)]="filter.type_entrepot" (change)="filter_change()">
+        <option value="">Tous les types</option>
+        @for (one of filter.les_types_entrepots; track $index) {
+        <option [value]="one">{{ one }}</option>
+        }
+      </select>
+    </div>
+    <a class="btn btn-outline-primary me-2" routerLink="/home/facturation/produit/entrepot/categorie">
+      <i class="bi bi-arrow-right me-1"></i> Types d'entrepôt
+    </a>
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_entrepot">
-      <i class='bi bi-plus-square-dotted'></i>
-      Entrepôt
+      <i class='bi bi-plus-square-dotted me-1'></i> Entrepôt
     </button>
   </div>
 </div>
-<div class="d-flex align-items-center justify-content-end">
-  <div class="form-group me-2 col-2 ">
-    <input placeholder="Rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
-      (input)="filter_change()" />
-  </div>
-  <div class="form-group me-2 col-3">
-    <select name="type_entrepot" class="form-select" [(ngModel)]="filter.type_entrepot" (change)="filter_change()">
-      <option value="">Tous les types</option>
-      @for (one of filter.les_types_entrepots; track $index) {
-      <option [value]="one">{{ one }}</option>
-      }
-    </select>
-  </div>
-</div>
 <!-- list -->
-<div class="table-responsive">
-  <table class="table table-striped">
-    <thead>
-      <tr>
-        <th class="fw-bold" scope="col">ID</th>
-        <th class="fw-bold" scope="col">nom</th>
-        <th class="fw-bold" scope="col">Type entrepôt</th>
-        <th class="fw-bold" scope="col">actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngIf="list.length === 0 || loading_get_entrepot">
-        <td [attr.colspan]="4" class="text-center my-5 py-5">
-          @if (loading_get_entrepot) {
-          Chargement en cours ...
-          }@else if (list.length==0) {
-          Pas de données
-          }
-        </td>
-      </tr>
-      <tr *ngFor="
-          let one_entrepot of list
-            | paginate : { itemsPerPage: 100, currentPage: p }
-        ">
-        <td>{{ "E°" + one_entrepot.id_entrepot }}</td>
-        <td>{{ one_entrepot.nom }}</td>
-        <td>{{ one_entrepot.libelle }}</td>
-        <td>
-          <ul class="list-unstyled d-flex">
-            <li>
-              <button class="btn btn-sm btn-warning me-3" data-bs-toggle="modal" data-bs-target="#modal_edit_entrepot"
-                title="Modifier" (click)="on_click_edit(one_entrepot)">
-                <i class="bi bi-pencil"></i>
-              </button>
-            </li>
-            <!-- <li>
-              <button
-                class="btn btn-sm btn-danger"
-                (click)="
-                  delete_entrepot({ id_entrepot: one_entrepot.id_entrepot })
-                "
-              >
-                <i class="bx bx-trash-alt"></i>
-              </button>
-            </li> -->
-          </ul>
-        </td>
-      </tr>
-      <pagination-controls (pageChange)="p = $event" previousLabel="Précédent"
-        nextLabel="Suivant"></pagination-controls>
-    </tbody>
-  </table>
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0">
+      <thead>
+        <tr>
+          <th class="fw-bold text-nowrap" scope="col">ID</th>
+          <th class="fw-bold" scope="col">Nom</th>
+          <th class="fw-bold" scope="col">Type d'entrepôt</th>
+          <th class="fw-bold text-center" scope="col" style="width: 100px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="list.length === 0 || loading_get_entrepot">
+          <td [attr.colspan]="4" class="text-center py-4">
+            @if (loading_get_entrepot) {
+            <div class="d-flex align-items-center justify-content-center gap-2">
+              <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+              <span>Chargement en cours...</span>
+            </div>
+            }@else if (list.length==0) {
+            <span class="text-muted">Aucun entrepôt trouvé</span>
+            }
+          </td>
+        </tr>
+        <tr *ngFor="let one_entrepot of list | paginate : { itemsPerPage: 100, currentPage: p }">
+          <td class="text-nowrap">{{ "E°" + one_entrepot.id_entrepot }}</td>
+          <td>{{ one_entrepot.nom }}</td>
+          <td>{{ one_entrepot.libelle }}</td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#modal_edit_entrepot"
+              title="Modifier" (click)="on_click_edit(one_entrepot)">
+              <i class="bi bi-pencil"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer bg-white border-0 pt-0">
+    <div class="d-flex justify-content-center">
+      <pagination-controls (pageChange)="p = $event" previousLabel="Précédent" nextLabel="Suivant">
+      </pagination-controls>
+    </div>
+  </div>
 </div>
 
 <div class="modal fade" id="modal_add_entrepot" data-bs-backdrop="static">

@@ -51,7 +51,7 @@ export class LoginComponent {
   }
   login(log: any) {
     this.loading_login = true;
-    this.api.taf_post_login("taf_auth/auth", log, async (reponse: any) => {
+    this.api.taf_post_login("taf_auth/auth.php", log, async (reponse: any) => {
       if (reponse.status) {
         console.log("Opération effectuée avec succés sur la table log. Réponse= ", reponse);
         await this.api.save_on_local_storage("token", reponse.data)

@@ -11,6 +11,7 @@ import { ActivatedRoute } from '@angular/router';
 export class DetailControleComponent implements OnInit {
   // @Input()
   // one_facturation_controle: any
+  loading = false
   loading_get_facturation_detail_controle = false
   details: any = {
     les_articles: [],
@@ -85,6 +86,7 @@ export class DetailControleComponent implements OnInit {
 
 
   get_matiere_premiere() {
+    this.loading = true;
     this.loading_get_matiere_premiere = true;
     this.api.taf_post(
       'facturation_detail_controle/get_stock_inventaire',
@@ -204,9 +206,11 @@ export class DetailControleComponent implements OnInit {
           );
           alert("L'opération a echoué");
         }
+        this.loading = false;
         this.loading_get_matiere_premiere = false;
       },
       (error: any) => {
+        this.loading = false;
         this.loading_get_matiere_premiere = false;
       }
     );

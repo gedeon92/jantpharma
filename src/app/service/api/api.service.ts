@@ -12,8 +12,8 @@ import { IdbService } from '../idb/idb.service';
   providedIn: 'root'
 })
 export class ApiService {
-  taf_base_url = "http://localhost/pharma.jant.tech.php/";
-  files_base_url = "http://localhost/pharma.jant.tech.php/logo/";
+  taf_base_url = "https://gedpharma.voicecom-cctva.com/";
+  files_base_url = "https://gedpharma.voicecom-cctva.com/pharma.php/logo/";
   network: any = {
     token: undefined,
     status: true,
@@ -58,21 +58,21 @@ export class ApiService {
         {
           text: "Dashboard",
           path: "/home/facturation/dashboard",
-          icone: "bi bi-speedometer",
+          icone: "fas fa-th-large",
           privileges: [1, 5],
           items: []
         },
         {
           text: "Produits",
           path: "/home/facturation/produit",
-          icone: "bi bi-box-seam",
+          icone: "fas fa-box-open",
           privileges: [1, 5, 6],
           items: []
         },
         {
           text: "Clients",
           path: "/home/facturation/client",
-          icone: "bi bi-people",
+          icone: "fas fa-users",
           privileges: [1, 5, 6],
           items: []
         },
@@ -86,14 +86,14 @@ export class ApiService {
         {
           text: "Achats",
           path: "/home/facturation/approvisionnement",
-          icone: "bi bi-box-arrow-in-down",
+          icone: "fas fa-shopping-cart",
           privileges: [1, 5, 6],
           items: []
         },
         {
           text: "Inventaire",
           path: "/home/facturation/controle",
-          icone: "bi bi-lock",
+          icone: "fas fa-clipboard-list",
           privileges: [1, 5, 6],
           items: []
         },
@@ -107,14 +107,14 @@ export class ApiService {
         {
           text: "Stock",
           path: "/home/facturation/stock",
-          icone: "bi bi-shop",
+          icone: "fas fa-warehouse",
           privileges: [1, 5, 6],
           items: []
         },
         {
           text: "Vente",
           path: "/home/facturation/vente",
-          icone: "bi bi-cart",
+          icone: "fas fa-cash-register",
           privileges: [1, 5, 6, 7],
           items: []
         },
@@ -127,28 +127,28 @@ export class ApiService {
         {
           text: "Rappel",
           path: "/home/rappel",
-          icone: "bi bi-bell",
+          icone: "fas fa-bell",
           privileges: [],
           items: []
         },
         {
           text: "Entreprises",
           path: "/home/entreprise",
-          icone: "bi bi-bank",
+          icone: "fas fa-building",
           privileges: [1],
           items: []
         },
         {
           text: "Utilisateurs",
           path: "/home/utilisateur",
-          icone: "bi bi-person",
+          icone: "fas fa-users-cog",
           privileges: [1, 5],
           items: []
         },
         {
           text: "Mon profil",
           path: "/home/profil",
-          icone: "bi bi-person-circle",
+          icone: "fas fa-id-card",
           privileges: [],
           items: []
         },

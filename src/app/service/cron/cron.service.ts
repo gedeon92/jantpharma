@@ -10,6 +10,11 @@ export class CronService {
   constructor(private http: HttpClient, private api: ApiService) { }
   
   async taf_post(path: string, data_to_send: any, on_success: Function, on_error: Function) {
+    console.log("[CRON] Données envoyées au serveur:", {
+      url: this.cron_taf_base_url + path,
+      data: data_to_send
+    });
+
     let segments = path.split("/")
     let dernier = segments[segments.length - 1]
     if (dernier.includes("get")) {// reception
@@ -28,6 +33,7 @@ export class CronService {
     };
     this.http.post(api_url, data_to_send, httpOptions).subscribe(
       (reponse: any) => {// on success
+        console.log("[CRON] Réponse du serveur:", reponse);
         on_success(reponse)
         this.api.save_on_local_storage(path, reponse)
       },

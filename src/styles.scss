@@ -17,6 +17,47 @@
   border-color: #3e8e41; /* Assurez-vous que la bordure correspond si nécessaire */
 }
 
+// Styles communs pour les en-têtes de page
+.page-header {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+
+  .page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #000;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .page-subtitle {
+    color: #6c757d;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-count {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .count-label {
+      font-size: 1rem;
+      color: #6c757d;
+    }
+
+    .count-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark-color);
+      background-color: var(--light-color);
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.375rem;
+    }
+  }
+}
 
 html,
 body {
@@ -144,22 +185,86 @@ nav .ngx-pagination li a:hover {
 }
 
 
-// Style pour les cellules du calendrier
+// Styles pour le calendrier
+.calendar-container {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 
-.fc-view-harness a {
-  color: #566A7F;
-}
+  .fc {
+    max-width: 100%;
+    background: white;
+    padding: 1rem;
 
-.fc-view-harness a.fc-event div {
-  overflow-x: hidden !important;
-  font-size: 12px;
-}
+    .fc-toolbar {
+      margin-bottom: 1.5rem;
 
-.fc-view-harness a.fc-event div span {
-  // color: green;
-  // color: #ffc107;
-  // color: red;
-  font-weight: bold;
+      .fc-button {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+        text-transform: capitalize;
+
+        &:hover {
+          background-color: darken(#4CAF50, 5%);
+          border-color: darken(#4CAF50, 5%);
+        }
+
+        &:disabled {
+          background-color: #ccc;
+          border-color: #ccc;
+        }
+      }
+
+      .fc-toolbar-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--dark-color);
+      }
+    }
+
+    .fc-view-harness {
+      background: white;
+
+      a {
+        color: #566A7F;
+        text-decoration: none;
+      }
+
+      .fc-event {
+        background-color: var(--primary-color);
+        border: none;
+        padding: 0.25rem;
+        margin: 0.125rem;
+        border-radius: 0.25rem;
+
+        .calendar-event {
+          .event-title {
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+        }
+
+        &:hover {
+          background-color: darken(#4CAF50, 5%);
+        }
+      }
+
+      td {
+        border: 1px solid #e9ecef;
+      }
+
+      .fc-day-today {
+        background-color: rgba(76, 175, 80, 0.1) !important;
+      }
+    }
+  }
 }
 
 .modal-body {

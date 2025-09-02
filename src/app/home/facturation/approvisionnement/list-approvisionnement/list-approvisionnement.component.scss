@@ -1,0 +1,65 @@
+/* Styles pour ListApprovisionnementComponent */
+
+// Style pour le titre de la page (Achats - X / Y)
+.page-title-count {
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #0d6efd; // Bleu primaire Bootstrap
+}
+
+// Styles pour les cartes d'approvisionnement
+.approvisionnement-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem; // Bootstrap's default card radius
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-header {
+    background-color: #f8f9fa; // Gris clair Bootstrap
+    border-bottom: 1px solid #e0e0e0;
+    padding: 0.75rem 1rem;
+
+    .card-title {
+      color: #2c3e50; // Couleur foncée pour le titre de la carte
+    }
+    .badge { // Assure que le badge dans le header a une taille de police lisible
+      padding: 0.4em 0.6em;
+    }
+  }
+
+  .card-body {
+    padding: 1rem;
+    font-size: 0.9rem;
+
+    p.card-text {
+      color: #555;
+      strong {
+        color: #333;
+      }
+    }
+  }
+
+  .card-footer {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #e0e0e0;
+    .btn-sm {
+      font-size: 0.8rem; // Ajuster la taille des boutons si nécessaire
+      padding: 0.25rem 0.6rem;
+    }
+  }
+}
+
+// S'assurer que les boutons dans les cartes ont un espacement correct si plusieurs
+.approvisionnement-card .card-footer .btn + .btn {
+  margin-left: 0.5rem;
+}
+
+

@@ -1,13 +1,32 @@
 <!-- entete -->
-<div class="d-flex align-items-center justify-content-between">
-    <div class="fs-1">Les Rappels - {{les_rappels.length}}</div>
-    <div class="d-flex">
-        <button class="btn btn-primary me-2" (click)="tester()">Not</button>
-        <button class="btn btn-primary" (click)="openModal_add_rappel()">Ajouter Rappel</button>
+<div class="page-header mb-4">
+    <div class="d-flex align-items-center justify-content-between">
+        <div>
+            <h2 class="page-title mb-1" style="font-weight: 700; color: #000;">Gestion des Rappels</h2>
+            <div class="page-count">
+                <span class="count-label">Total des rappels :</span>
+                <span class="count-value">{{les_rappels.length}}</span>
+            </div>
+        </div>
+        <div class="d-flex">
+            <button class="btn btn-primary me-2" (click)="tester()">
+                <i class="bi bi-bell"></i>
+                Notifications
+            </button>
+            <button class="btn btn-primary" (click)="openModal_add_rappel()">
+                <i class="bi bi-plus-square-dotted"></i>
+                Ajouter Rappel
+            </button>
+        </div>
     </div>
 </div>
-<full-calendar defaultView="month" [events]="events" [options]="calendarOptions">
-    <ng-template #eventContent let-arg>
-        <p class="title">{{ arg.event.title}}</p>
-    </ng-template>
-</full-calendar>
+
+<div class="calendar-container">
+    <full-calendar defaultView="month" [events]="events" [options]="calendarOptions">
+        <ng-template #eventContent let-arg>
+            <div class="calendar-event">
+                <p class="event-title mb-0">{{ arg.event.title }}</p>
+            </div>
+        </ng-template>
+    </full-calendar>
+</div>

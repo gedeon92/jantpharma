@@ -1,19 +1,28 @@
-<!-- entete -->
-<div class="d-flex align-items-center justify-content-between mb-4">
-  <h3>Clients - {{ les_clients.length }}</h3>
-  <div class="d-flex">
-    <div class="form-group me-2">
-      <input placeholder="rechercher ici" type="text" class="form-control" [(ngModel)]="filter.text"
+<div class="page-header mb-4">
+  <h2 class="page-title">Gestion des Clients</h2>
+  <div class="page-count">
+    <span class="count-label">Total des clients :</span>
+    <span class="count-value">{{ les_clients.length }}</span>
+  </div>
+</div>
+<div class="header-actions mb-4">
+  <div class="d-flex align-items-center justify-content-end w-100">
+    <div class="input-group" style="width: 250px;">
+      <span class="input-group-text bg-white">
+        <i class="bi bi-search text-muted"></i>
+      </span>
+      <input placeholder="Rechercher..." type="text" class="form-control" [(ngModel)]="filter.text"
         (input)="filter_change()" />
     </div>
     <button class="btn btn-outline-primary me-2" routerLink="/home/facturation/assurance">
-      <i class="bi bi-eye-fill"></i>
+      <i class="bi bi-eye-fill me-2"></i>
       Assurance
     </button>
-    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_client">
-      <i class='bi bi-plus-square-dotted'></i>
-      Ajouter Client
+    <button class="btn btn-primary me-3" data-bs-toggle="modal" data-bs-target="#modal_add_client">
+      <i class='bi bi-plus-square-dotted me-2'></i>
+      Ajouter un client
     </button>
+  
   </div>
 </div>
 <!-- list -->

@@ -1,5 +1,75 @@
-td {
-    white-space: break-spaces !important;
-    // text-overflow: ellipsis;
-    // max-width:200px;
+// Styles pour les cartes de produits
+.product-card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  border: 1px solid #e0e0e0; // Bordure subtile
+  border-radius: 8px; // Coins arrondis
+
+  &:hover {
+    transform: translateY(-5px); // Léger soulèvement au survol
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); // Ombre plus prononcée au survol
+  }
+
+  .p-card-title {
+    font-size: 1.1rem; // Taille de police du titre légèrement augmentée
+    color: #333;
+  }
+
+  .p-card-subtitle small {
+    color: #555; // Couleur du sous-titre un peu plus foncée
+  }
+  
+  .product-status-badge {
+    font-size: 0.75rem; // Taille de police du badge
+    padding: 0.3em 0.6em; // Espacement interne du badge
+  }
+
+  .product-details {
+    ul {
+      margin-bottom: 0; // Enlever la marge par défaut de la liste
+      li {
+        padding: 4px 0; // Espacement pour chaque item de la liste
+        display: flex; // Pour aligner icône et texte
+        align-items: center; // Centrer verticalement icône et texte
+        i {
+          color: var(--primary-color, #007bff); // Utiliser la couleur primaire de PrimeNG ou un bleu par défaut
+         
+        }
+        strong {
+          margin-left: 0.25rem; // Petit espace après l'icône
+          margin-right: 0.25rem; // Petit espace avant le texte
+        }
+      }
+    }
+  }
+
+  .p-card-footer {
+    padding-top: 0.75rem !important; // Ajuster le padding du footer de la carte
+    padding-bottom: 0.75rem !important;
+  }
+
+  // .product-actions {
+  //   // Styles spécifiques pour les boutons d'action si nécessaire
+  // }
+}
+
+// Styles pour la grille de cartes
+.row-cols-lg-3 > .col {
+  display: flex; // Permet aux cartes d'avoir la même hauteur si le contenu varie
+  flex-direction: column;
+  
+  > .p-card {
+    flex-grow: 1; // Fait en sorte que la carte remplisse l'espace de la colonne
+  }
+}
+
+// Ajustement pour les ng-select si besoin (déjà présent dans styles.scss globalement ?)
+:host ::ng-deep .ng-select .ng-select-container {
+  border-radius: 0.375rem; // Assortir aux inputs bootstrap
+}
+
+// Amélioration générale de la page
+
+h3 {
+  color: #495057; // Couleur de titre de page plus douce
+  margin-bottom: 1.5rem; // Plus d'espace sous le titre
 }

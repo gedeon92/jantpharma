@@ -1,0 +1,65 @@
+// ... (styles existants pour .page-title-count et .ngx-pagination)
+
+// Styles pour le tableau des clients
+.table-responsive {
+    margin-top: 1.5rem; // Un peu d'espace au-dessus du tableau
+  }
+  
+  .table {
+    // Appliquer une bordure plus subtile et un style général
+    border: 1px solid #dee2e6; // Bordure standard Bootstrap pour le conteneur du tableau
+    border-radius: 0.375rem; // Coins arrondis pour le conteneur
+    overflow: hidden; // Pour que les coins arrondis s'appliquent bien aux bordures internes
+  
+    thead th {
+      background-color: #f8f9fa; // Fond légèrement grisé pour les en-têtes
+      color: #495057; // Couleur de texte plus foncée pour les en-têtes
+      border-bottom-width: 2px; // Ligne inférieure plus marquée pour les en-têtes
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      vertical-align: middle; // Centrer verticalement le texte
+    }
+  
+    tbody td {
+      padding: 0.85rem 0.75rem; // Ajuster le padding des cellules
+      vertical-align: middle; // Centrer verticalement le contenu des cellules
+    }
+  
+    // Style pour l'icône de modification
+    .bi-pencil {
+      color: var(--bs-orange, #35302c); // Couleur orange pour l'icône
+      cursor: pointer;
+      font-size: 1.1rem; // Légèrement plus grande
+      transition: color 0.15s ease-in-out;
+      margin-right: 8px; // Espace entre l'icône et le texte de l'identifiant
+  
+      &:hover {
+        color: darken(#fd7e14, 10%); // Assombrir au survol
+      }
+    }
+  
+    // Style pour le bouton du nom du client
+    td button.btn-outline-primary {
+      border-width: 1px;
+      padding: 0.25rem 0.5rem; // Rendre le bouton un peu plus petit
+      font-size: 0.9rem; // Taille de police légèrement réduite pour le bouton
+      // Conserver les couleurs par défaut de Bootstrap pour btn-outline-primary
+      // ou les personnaliser si besoin :
+      // color: var(--primary-color, #007bff);
+      // border-color: var(--primary-color, #007bff);
+      // &:hover {
+      //   background-color: var(--primary-color, #007bff);
+      //   color: white;
+      // }
+    }
+  
+    // Message "Chargement en cours..." ou "Pas de données"
+    tbody tr td[colspan="5"].text-center { // Cibler plus spécifiquement
+      padding: 2rem 0;
+      font-style: italic;
+      color: #6c757d;
+    }
+  }
+  
+  // Ajustement pour le champ de recherche et les boutons d'action en haut
+  
